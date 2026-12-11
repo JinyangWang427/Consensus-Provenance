@@ -1,0 +1,3434 @@
+{
+  "forecast_sha256": "62a0b63a211fb83afe814eef13e52dfec42738537dd8a5f8f72486c53ef3c689",
+  "cohorts": {
+    "CNN-DM/all/3": {
+      "test_prompts": 5,
+      "test_items": 15,
+      "reference": 0.7499999999999999,
+      "reference_CI": [
+        0.36666666666666664,
+        0.9666666666666666
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8833333333333334,
+          "error": 0.13333333333333341,
+          "error_CI": [
+            4.4408920985006264e-17,
+            0.4
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7666666666666668,
+          "error": 0.01666666666666672,
+          "error_CI": [
+            -0.08333333333333326,
+            0.18333333333333335
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.7979166666666668,
+          "error": 0.04791666666666672,
+          "error_CI": [
+            -0.05208333333333326,
+            0.21458333333333335
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.06232370762902837,
+          "error_CI": [
+            -0.278990374295695,
+            0.321009625704305
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19138424453262864
+        },
+        "CoVal_count": {
+          "forecast": 0.7180223995500573,
+          "error": -0.03197760044994262,
+          "error_CI": [
+            -0.20456215682784906,
+            0.2896407784791264
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15592203377958994
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7180223995500573,
+          "error": -0.03197760044994262,
+          "error_CI": [
+            -0.20456215682784906,
+            0.2896407784791264
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15592203377958994
+        },
+        "beta_binomial": {
+          "forecast": 0.6573406090429103,
+          "error": -0.09265939095708979,
+          "error_CI": [
+            -0.27512157739703685,
+            0.2427876700588361
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.16956033567048256
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.03546221075303867,
+        "prompt_CI": [
+          0.006494740539206123,
+          0.0763828613547466
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.9230769230769228,
+        0.4285714285714286
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.04913888888888891,
+        "realization_error_percentiles": [
+          -0.035416666666666693,
+          0.18680555555555553
+        ]
+      }
+    },
+    "CoVal/all/3": {
+      "test_prompts": 146,
+      "test_items": 838,
+      "reference": 0.6952030521641458,
+      "reference_CI": [
+        0.6751850679746191,
+        0.71505992860509
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8266508739372569,
+          "error": 0.1314478217731113,
+          "error_CI": [
+            0.12042283894335512,
+            0.14270717383708292
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6533017478745139,
+          "error": -0.041901304289631805,
+          "error_CI": [
+            -0.04619148995801218,
+            -0.037515333347868364
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.6845517478745139,
+          "error": -0.010651304289631808,
+          "error_CI": [
+            -0.014941489958012182,
+            -0.006265333347868372
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.007526759793174112,
+          "error_CI": [
+            -0.02738363623411833,
+            0.012491224396352424
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2119524205387859
+        },
+        "CoVal_count": {
+          "forecast": 0.6880382104316252,
+          "error": -0.007164841732520526,
+          "error_CI": [
+            -0.02243984028915722,
+            0.008160219514870734
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20607280710299183
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6880382104316252,
+          "error": -0.007164841732520526,
+          "error_CI": [
+            -0.02243984028915722,
+            0.008160219514870734
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20607280710299183
+        },
+        "beta_binomial": {
+          "forecast": 0.6851464338514257,
+          "error": -0.010056618312720027,
+          "error_CI": [
+            -0.024994421522618156,
+            0.004942353654104669
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2062971082820121
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.005879613435794086,
+        "prompt_CI": [
+          0.0041687047721765185,
+          0.0075334310978564835
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.775758668074542,
+        0.620858135374925
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.010573744292237676,
+        "realization_error_percentiles": [
+          -0.046078767123287415,
+          0.02630612633181083
+        ]
+      }
+    },
+    "CoVal/reserved/3": {
+      "test_prompts": 141,
+      "test_items": 795,
+      "reference": 0.708180831963462,
+      "reference_CI": [
+        0.6835545778754999,
+        0.7332432900784207
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8231343507579428,
+          "error": 0.11495351879448075,
+          "error_CI": [
+            0.0945840140322194,
+            0.13499083397445563
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6462687015158856,
+          "error": -0.06191213044757651,
+          "error_CI": [
+            -0.08325341388442771,
+            -0.041229923377196366
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.6775187015158854,
+          "error": -0.030662130447576538,
+          "error_CI": [
+            -0.05200341388442771,
+            -0.009979923377196373
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.020504539592490437,
+          "error_CI": [
+            -0.04556699770744907,
+            0.004121714495471731
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.20708117734690076
+        },
+        "CoVal_count": {
+          "forecast": 0.686178021280143,
+          "error": -0.022002810683318972,
+          "error_CI": [
+            -0.04428266990578336,
+            -0.0003779639920889293
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19911044463846736
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.686178021280143,
+          "error": -0.022002810683318972,
+          "error_CI": [
+            -0.04428266990578336,
+            -0.0003779639920889293
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19911044463846736
+        },
+        "beta_binomial": {
+          "forecast": 0.6832557223714024,
+          "error": -0.0249251095920597,
+          "error_CI": [
+            -0.047044683511876226,
+            -0.003557981151725553
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19926687634036258
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.007970732708433386,
+        "prompt_CI": [
+          0.006047129789332713,
+          0.009933610819738514
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8034956365300339,
+        0.6238587106580792
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.03111769109535073,
+        "realization_error_percentiles": [
+          -0.06362785657998407,
+          0.00048463356973945277
+        ]
+      }
+    },
+    "DICES-350/all/3": {
+      "test_prompts": 175,
+      "test_items": 175,
+      "reference": 0.6786836727471902,
+      "reference_CI": [
+        0.6585216260257942,
+        0.6996728806371271
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8200907988361025,
+          "error": 0.14140712608891232,
+          "error_CI": [
+            0.12935906319113005,
+            0.1530093155703215
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.640181597672205,
+          "error": -0.038502075074985244,
+          "error_CI": [
+            -0.04207361476558574,
+            -0.03511013393529579
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.671431597672205,
+          "error": -0.007252075074985247,
+          "error_CI": [
+            -0.010823614765585743,
+            -0.003860133935295799
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": 0.00899261962378141,
+          "error_CI": [
+            -0.011996588266155515,
+            0.02915466634517727
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2181530123012731
+        },
+        "CoVal_count": {
+          "forecast": 0.6845680269822856,
+          "error": 0.005884354235095296,
+          "error_CI": [
+            -0.010409521295696512,
+            0.02149417731984041
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2121872518779185
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6845680269822856,
+          "error": 0.005884354235095296,
+          "error_CI": [
+            -0.010409521295696512,
+            0.02149417731984041
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2121872518779185
+        },
+        "beta_binomial": {
+          "forecast": 0.6637558317537562,
+          "error": -0.014927840993434057,
+          "error_CI": [
+            -0.031356859074238685,
+            0.0008232721340859583
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.21232448906727794
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.00596576042335451,
+        "prompt_CI": [
+          0.005174728287379746,
+          0.006787978739013568
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.7627369380656084,
+        0.6070041855166424
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.00807761904761993,
+        "realization_error_percentiles": [
+          -0.08498809523809642,
+          0.0712499999999991
+        ]
+      }
+    },
+    "DICES-350/reserved/3": {
+      "test_prompts": 175,
+      "test_items": 175,
+      "reference": 0.682652217107771,
+      "reference_CI": [
+        0.662529213173853,
+        0.7042314991431627
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8176722035646503,
+          "error": 0.13501998645687943,
+          "error_CI": [
+            0.12246133374770796,
+            0.14757778793470605
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6353444071293008,
+          "error": -0.04730780997847022,
+          "error_CI": [
+            -0.0547831536677099,
+            -0.03995726014997703
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.6665944071293008,
+          "error": -0.016057809978470224,
+          "error_CI": [
+            -0.023533153667709913,
+            -0.008707260149977034
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": 0.005024075263200612,
+          "error_CI": [
+            -0.01655520677219115,
+            0.025147079197118484
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.216663408917866
+        },
+        "CoVal_count": {
+          "forecast": 0.6832886255802852,
+          "error": 0.0006364084725141957,
+          "error_CI": [
+            -0.01594499780513126,
+            0.016716624160200907
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.21026963890716088
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6832886255802852,
+          "error": 0.0006364084725141957,
+          "error_CI": [
+            -0.01594499780513126,
+            0.016716624160200907
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.21026963890716088
+        },
+        "beta_binomial": {
+          "forecast": 0.6597599574592727,
+          "error": -0.022892259648498278,
+          "error_CI": [
+            -0.03974797243622487,
+            -0.0065705768091559365
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2107461832836561
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.006393770010705102,
+        "prompt_CI": [
+          0.005558620902634806,
+          0.0072424133419517886
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.7707423586772113,
+        0.6096951618305223
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.01685476190476276,
+        "realization_error_percentiles": [
+          -0.09065476190476277,
+          0.059869047619046684
+        ]
+      }
+    },
+    "DICES-990/all/3": {
+      "test_prompts": 468,
+      "test_items": 468,
+      "reference": 0.7012500320018972,
+      "reference_CI": [
+        0.6869876118491246,
+        0.7148517600582631
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8317135334592394,
+          "error": 0.1304635014573421,
+          "error_CI": [
+            0.1229050953356251,
+            0.1385440883752343
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6634270669184785,
+          "error": -0.037822965083418605,
+          "error_CI": [
+            -0.039943001711959934,
+            -0.03564895006524467
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.6946770669184785,
+          "error": -0.006572965083418614,
+          "error_CI": [
+            -0.00869300171195994,
+            -0.004398950065244674
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.013573739630925622,
+          "error_CI": [
+            -0.02717546768729159,
+            0.000688680521846958
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2096826710268035
+        },
+        "CoVal_count": {
+          "forecast": 0.6907162830164549,
+          "error": -0.010533748985442416,
+          "error_CI": [
+            -0.020908967594857775,
+            0.0004179133656872576
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20155838675330984
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6907162830164549,
+          "error": -0.010533748985442416,
+          "error_CI": [
+            -0.020908967594857775,
+            0.0004179133656872576
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20155838675330984
+        },
+        "beta_binomial": {
+          "forecast": 0.6952521086651112,
+          "error": -0.0059979233367859425,
+          "error_CI": [
+            -0.016008859736818946,
+            0.004595934020172431
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20155073876470914
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.008124284273493657,
+        "prompt_CI": [
+          0.0074300271261141665,
+          0.008890997851837579
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.7918677730457279,
+        0.6123767283872995
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.005656695156695811,
+        "realization_error_percentiles": [
+          -0.04925213675213727,
+          0.04193376068375985
+        ]
+      }
+    },
+    "DICES-990/reserved/3": {
+      "test_prompts": 468,
+      "test_items": 468,
+      "reference": 0.6863826196937083,
+      "reference_CI": [
+        0.6713250407562193,
+        0.7010310817082357
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8383777057560516,
+          "error": 0.15199508606234338,
+          "error_CI": [
+            0.14251369370323322,
+            0.16179809723897104
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6767554115121033,
+          "error": -0.009627208181605054,
+          "error_CI": [
+            -0.016173662587868818,
+            -0.0027104901461558286
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.7080054115121033,
+          "error": 0.02162279181839494,
+          "error_CI": [
+            0.015076337412131179,
+            0.02853950985384416
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": 0.0012936726772633388,
+          "error_CI": [
+            -0.013354789337264113,
+            0.016351251614752198
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.21526319266510638
+        },
+        "CoVal_count": {
+          "forecast": 0.6942415323545115,
+          "error": 0.007858912660803108,
+          "error_CI": [
+            -0.0038685100196982963,
+            0.02012490816610905
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20835237151176228
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6942415323545115,
+          "error": 0.007858912660803108,
+          "error_CI": [
+            -0.0038685100196982963,
+            0.02012490816610905
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20835237151176228
+        },
+        "beta_binomial": {
+          "forecast": 0.709046274641749,
+          "error": 0.022663654948040603,
+          "error_CI": [
+            0.011309382013665036,
+            0.0344560790107496
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.20915655661486007
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.006910821153344136,
+        "prompt_CI": [
+          0.006062271774860295,
+          0.007798116934061449
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.7675028140779249,
+        0.6001987616188915
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.02316809116809057,
+        "realization_error_percentiles": [
+          -0.021456552706553476,
+          0.06971153846153763
+        ]
+      }
+    },
+    "INFINITY/all/3": {
+      "test_prompts": 26,
+      "test_items": 260,
+      "reference": 0.6025456582715518,
+      "reference_CI": [
+        0.5814946848835638,
+        0.6243663116661499
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7888613182935705,
+          "error": 0.18631566002201871,
+          "error_CI": [
+            0.17321765535504083,
+            0.19907521377839604
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.5777226365871411,
+          "error": -0.024823021684410744,
+          "error_CI": [
+            -0.0297627549160909,
+            -0.01981662464712375
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.6089726365871411,
+          "error": 0.006426978315589258,
+          "error_CI": [
+            0.0014872450839091065,
+            0.01143337535287624
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709717,
+          "error": 0.08513063409941973,
+          "error_CI": [
+            0.0633099807048217,
+            0.10618160748740778
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2467316128318234
+        },
+        "CoVal_count": {
+          "forecast": 0.6680480901158465,
+          "error": 0.06550243184429466,
+          "error_CI": [
+            0.048430766370143166,
+            0.08205487944620872
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2412189746675293
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6680480901158465,
+          "error": 0.06550243184429466,
+          "error_CI": [
+            0.048430766370143166,
+            0.08205487944620872
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2412189746675293
+        },
+        "beta_binomial": {
+          "forecast": 0.5835748911854343,
+          "error": -0.0189707670861175,
+          "error_CI": [
+            -0.0381257575665469,
+            -0.000281794481121536
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.23665733351601298
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.0055126381642940465,
+        "prompt_CI": [
+          0.0042801915668359055,
+          0.006897115776719248
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.6781614412616294,
+        0.5587836901409783
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.004887179487179441,
+        "realization_error_percentiles": [
+          -0.05852564102564097,
+          0.0684615384615383
+        ]
+      }
+    },
+    "MT-Bench/all/3": {
+      "test_prompts": 21,
+      "test_items": 36,
+      "reference": 0.9208333333333333,
+      "reference_CI": [
+        0.8464285714285713,
+        0.9785714285714286
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.9446428571428571,
+          "error": 0.02380952380952382,
+          "error_CI": [
+            0.0,
+            0.0634920634920635
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.8892857142857143,
+          "error": -0.03154761904761905,
+          "error_CI": [
+            -0.06607142857142856,
+            -0.0019841269841269823
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.9205357142857143,
+          "error": -0.0002976190476190439,
+          "error_CI": [
+            -0.034821428571428566,
+            0.029265873015873016
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.23315704096236173,
+          "error_CI": [
+            -0.2908951362004569,
+            -0.1587522790575998
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.12726151130587998
+        },
+        "CoVal_count": {
+          "forecast": 0.7504542378339308,
+          "error": -0.1703790954994024,
+          "error_CI": [
+            -0.20960874264786564,
+            -0.11655676999151994
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.09827589179849731
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7504542378339308,
+          "error": -0.1703790954994024,
+          "error_CI": [
+            -0.20960874264786564,
+            -0.11655676999151994
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.09827589179849731
+        },
+        "beta_binomial": {
+          "forecast": 0.8610173383063012,
+          "error": -0.059815995027032116,
+          "error_CI": [
+            -0.0897826855514295,
+            -0.01472261186778535
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.07440624251562104
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.028985619507382647,
+        "prompt_CI": [
+          0.012166503893171154,
+          0.044376930688623306
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.9478943611705927,
+        0.7849462365591398
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0017023809523809242,
+        "realization_error_percentiles": [
+          -0.07589285714285714,
+          0.12251984126984115
+        ]
+      }
+    },
+    "MT-Bench/expert-to-author/3": {
+      "test_prompts": 8,
+      "test_items": 11,
+      "reference": 0.9375,
+      "reference_CI": [
+        0.8125,
+        1.0
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.875,
+          "error": -0.06249999999999997,
+          "error_CI": [
+            -0.18749999999999994,
+            0.041666666666666685
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.75,
+          "error": -0.1875,
+          "error_CI": [
+            -0.41666666666666663,
+            -0.02083333333333333
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.78125,
+          "error": -0.15625,
+          "error_CI": [
+            -0.38541666666666663,
+            0.010416666666666671
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.2498237076290284,
+          "error_CI": [
+            -0.3123237076290284,
+            -0.12482370762902839
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.12100563489351424
+        },
+        "CoVal_count": {
+          "forecast": 0.7136141885211813,
+          "error": -0.22388581147881867,
+          "error_CI": [
+            -0.3084268666231988,
+            -0.12092686662319878
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.10223006879445563
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7136141885211813,
+          "error": -0.22388581147881867,
+          "error_CI": [
+            -0.3084268666231988,
+            -0.12092686662319878
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.10223006879445563
+        },
+        "beta_binomial": {
+          "forecast": 0.8031339612482057,
+          "error": -0.13436603875179434,
+          "error_CI": [
+            -0.23541069250119623,
+            -0.038184487501993714
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.0726137162576175
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.018775566099058602,
+        "prompt_CI": [
+          -0.01895007064840394,
+          0.04596778040005979
+        ]
+      },
+      "observed_support_by_minority_count": [
+        1.0,
+        0.8333333333333334
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.15625,
+        "realization_error_percentiles": [
+          -0.15625,
+          -0.15625
+        ]
+      }
+    },
+    "MT-Bench/reserved/3": {
+      "test_prompts": 13,
+      "test_items": 24,
+      "reference": 0.9423076923076923,
+      "reference_CI": [
+        0.8461538461538461,
+        1.0
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.9615384615384616,
+          "error": 0.01923076923076924,
+          "error_CI": [
+            0.0,
+            0.05128205128205131
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.9230769230769231,
+          "error": -0.01923076923076922,
+          "error_CI": [
+            -0.05128205128205126,
+            0.0
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.9543269230769231,
+          "error": 0.012019230769230779,
+          "error_CI": [
+            -0.020032051282051263,
+            0.03125
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.2546313999367207,
+          "error_CI": [
+            -0.3123237076290284,
+            -0.15847755378287454
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.11920105515917798
+        },
+        "CoVal_count": {
+          "forecast": 0.7593917645902784,
+          "error": -0.18291592771741383,
+          "error_CI": [
+            -0.2202626460456783,
+            -0.12067139717030631
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.07299768362803824
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7593917645902784,
+          "error": -0.18291592771741383,
+          "error_CI": [
+            -0.2202626460456783,
+            -0.12067139717030631
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.07299768362803824
+        },
+        "beta_binomial": {
+          "forecast": 0.8927514052272898,
+          "error": -0.049556287080402744,
+          "error_CI": [
+            -0.07451931100376963,
+            -0.007951247208124602
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.03607948242140495
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.04620337153113973,
+        "prompt_CI": [
+          0.041491548909540904,
+          0.04903046510409903
+        ]
+      },
+      "observed_support_by_minority_count": [
+        1.0,
+        0.5
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.012019230769230773,
+        "realization_error_percentiles": [
+          0.01201923076923077,
+          0.01201923076923077
+        ]
+      }
+    },
+    "Prolific/all/3": {
+      "test_prompts": 4,
+      "test_items": 4,
+      "reference": 0.875,
+      "reference_CI": [
+        0.75,
+        1.0
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.875,
+          "error": 0.0,
+          "error_CI": [
+            0.0,
+            0.0
+          ],
+          "within_three_points": true
+        },
+        "leave_one_out": {
+          "forecast": 0.75,
+          "error": -0.125,
+          "error_CI": [
+            -0.25,
+            0.0
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.78125,
+          "error": -0.09375,
+          "error_CI": [
+            -0.21875,
+            0.03125
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.1873237076290284,
+          "error_CI": [
+            -0.3123237076290284,
+            -0.06232370762902839
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.1444651714398857
+        },
+        "CoVal_count": {
+          "forecast": 0.7136141885211813,
+          "error": -0.1613858114788187,
+          "error_CI": [
+            -0.22026264604567836,
+            -0.10250897691195904
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15923829318312593
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7136141885211813,
+          "error": -0.1613858114788187,
+          "error_CI": [
+            -0.22026264604567836,
+            -0.10250897691195904
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15923829318312593
+        },
+        "beta_binomial": {
+          "forecast": 0.566176508836585,
+          "error": -0.308823491163415,
+          "error_CI": [
+            -0.4117646548845534,
+            -0.20588232744227664
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.21107264486070465
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.014773121743240247,
+        "prompt_CI": [
+          -0.07857670859057952,
+          0.04903046510409903
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8,
+        1.0
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.10583333333333325,
+        "realization_error_percentiles": [
+          -0.30208333333333326,
+          0.53125
+        ]
+      }
+    },
+    "Prolific/reserved/3": {
+      "test_prompts": 1,
+      "test_items": 1,
+      "reference": 1.0,
+      "reference_CI": null,
+      "inference_scope": "single prompt, no interval",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.6666666666666667,
+          "error": -0.33333333333333326,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "leave_one_out": {
+          "forecast": 0.33333333333333337,
+          "error": -0.6666666666666666,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "minimax_counts": {
+          "forecast": 0.36458333333333337,
+          "error": -0.6354166666666666,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.3123237076290284,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.09754609834714278
+        },
+        "CoVal_count": {
+          "forecast": 0.6034089127992808,
+          "error": -0.39659108720071923,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.1572844904470485
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6034089127992808,
+          "error": -0.39659108720071923,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.1572844904470485
+        },
+        "beta_binomial": {
+          "forecast": 0.6000000347809327,
+          "error": -0.39999996521906733,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.15999997217525508
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.059738392099905724,
+        "prompt_CI": null
+      },
+      "observed_support_by_minority_count": [
+        null,
+        1.0
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.6354166666666666,
+        "realization_error_percentiles": [
+          -0.6354166666666666,
+          -0.6354166666666666
+        ]
+      }
+    },
+    "Reddit/all/3": {
+      "test_prompts": 411,
+      "test_items": 1873,
+      "reference": 0.7718365018805532,
+      "reference_CI": [
+        0.7575430023096096,
+        0.786255026943096
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8684837664231035,
+          "error": 0.09664726454255024,
+          "error_CI": [
+            0.08828146640069764,
+            0.10488723339414067
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.736967532846207,
+          "error": -0.03486896903434628,
+          "error_CI": [
+            -0.03982257310198479,
+            -0.029731304156234827
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.7682175328462071,
+          "error": -0.0036189690343462807,
+          "error_CI": [
+            -0.008572573101984792,
+            0.0015186958437651775
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.08416020950958168,
+          "error_CI": [
+            -0.09857873457212447,
+            -0.06986670993863803
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.1831878571100406
+        },
+        "CoVal_count": {
+          "forecast": 0.7101671965947324,
+          "error": -0.061669305285820875,
+          "error_CI": [
+            -0.07287699846523604,
+            -0.05092141752788701
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.16795696650257724
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7101671965947324,
+          "error": -0.061669305285820875,
+          "error_CI": [
+            -0.07287699846523604,
+            -0.05092141752788701
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.16795696650257724
+        },
+        "beta_binomial": {
+          "forecast": 0.766533401330631,
+          "error": -0.005303100549922214,
+          "error_CI": [
+            -0.015238062852511412,
+            0.004458057342778553
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.16352244443148084
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.015230890607463354,
+        "prompt_CI": [
+          0.013107812767699858,
+          0.017293701554948908
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8625940659372229,
+        0.6325652662260839
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.003393050245241339,
+        "realization_error_percentiles": [
+          -0.025066636413961136,
+          0.020323543042518682
+        ]
+      }
+    },
+    "Reddit/reserved/3": {
+      "test_prompts": 344,
+      "test_items": 1552,
+      "reference": 0.76749469070938,
+      "reference_CI": [
+        0.7513201234502149,
+        0.7833735494438707
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8736053742231069,
+          "error": 0.10611068351372666,
+          "error_CI": [
+            0.09310656023908725,
+            0.11900179436025086
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7472107484462136,
+          "error": -0.02028394226316659,
+          "error_CI": [
+            -0.03511429727497261,
+            -0.005838232233113848
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.7784607484462136,
+          "error": 0.010966057736833405,
+          "error_CI": [
+            -0.0038642972749726155,
+            0.025411767766886154
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709716,
+          "error": -0.07981839833840856,
+          "error_CI": [
+            -0.09569725707289899,
+            -0.0636438310792434
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.18481756715560188
+        },
+        "CoVal_count": {
+          "forecast": 0.7128764519534787,
+          "error": -0.054618238755901515,
+          "error_CI": [
+            -0.06850766426833896,
+            -0.04063125910498767
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.16837886846926942
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7128764519534787,
+          "error": -0.054618238755901515,
+          "error_CI": [
+            -0.06850766426833896,
+            -0.04063125910498767
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.16837886846926942
+        },
+        "beta_binomial": {
+          "forecast": 0.7775415861830833,
+          "error": 0.010046895473703151,
+          "error_CI": [
+            -0.0032064910577242005,
+            0.023459622868036652
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.16437567538652942
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.01643869868633247,
+        "prompt_CI": [
+          0.014174854205344067,
+          0.018651649659236155
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.860535844931314,
+        0.6151637186771319
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.011025710594313556,
+        "realization_error_percentiles": [
+          -0.008285287467701822,
+          0.031218238587423095
+        ]
+      }
+    },
+    "SummEval-3/crowd-to-expert/3": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.8389150943396226,
+      "reference_CI": [
+        0.8059728773584904,
+        0.8689887971698113
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.9646226415094337,
+          "error": 0.12570754716981133,
+          "error_CI": [
+            0.09638168238993715,
+            0.15825471698113208
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.9292452830188681,
+          "error": 0.09033018867924528,
+          "error_CI": [
+            0.060770440251572376,
+            0.12252653301886796
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.9604952830188681,
+          "error": 0.12158018867924533,
+          "error_CI": [
+            0.09202044025157237,
+            0.15377653301886798
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709718,
+          "error": -0.151238801968651,
+          "error_CI": [
+            -0.1813125047988397,
+            -0.11829658498751894
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15800973404967755
+        },
+        "CoVal_count": {
+          "forecast": 0.761023250529848,
+          "error": -0.07789184380977467,
+          "error_CI": [
+            -0.10732048734957535,
+            -0.04521196528710366
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.14115807180737436
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.761023250529848,
+          "error": -0.07789184380977467,
+          "error_CI": [
+            -0.10732048734957535,
+            -0.04521196528710366
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.14115807180737436
+        },
+        "beta_binomial": {
+          "forecast": 0.9447715509845258,
+          "error": 0.10585645664490322,
+          "error_CI": [
+            0.07655767298471719,
+            0.13844708220642124
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15058125026133015
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.01685166224230316,
+        "prompt_CI": [
+          0.011174039086738422,
+          0.02215932630492956
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8484168865435358,
+        0.7588888888888888
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.121379716981132,
+        "realization_error_percentiles": [
+          0.10513954402515693,
+          0.13816823899371078
+        ]
+      }
+    },
+    "SummEval-4/crowd-to-expert/3": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.5775550314465409,
+      "reference_CI": [
+        0.5482291666666668,
+        0.6078616352201257
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.9034198113207548,
+          "error": 0.32586477987421386,
+          "error_CI": [
+            0.29669614779874215,
+            0.3544811320754716
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.8068396226415093,
+          "error": 0.22928459119496852,
+          "error_CI": [
+            0.19960200471698109,
+            0.2579009433962264
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.8380896226415093,
+          "error": 0.2605345911949685,
+          "error_CI": [
+            0.23085200471698109,
+            0.2891509433962264
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709718,
+          "error": 0.11012126092443075,
+          "error_CI": [
+            0.07981465715084586,
+            0.1394471257043049
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2561119092049126
+        },
+        "CoVal_count": {
+          "forecast": 0.7286478516055086,
+          "error": 0.1510928201589676,
+          "error_CI": [
+            0.12164258028912944,
+            0.17993211819995922
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.27279459135475803
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7286478516055086,
+          "error": 0.1510928201589676,
+          "error_CI": [
+            0.12164258028912944,
+            0.17993211819995922
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.27279459135475803
+        },
+        "beta_binomial": {
+          "forecast": 0.8412976360457107,
+          "error": 0.26374260459916976,
+          "error_CI": [
+            0.23456408886643007,
+            0.2924325010301453
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.3292425199677932
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.016682682149845467,
+        "prompt_CI": [
+          -0.02049626806779656,
+          -0.01267645809816609
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.5792240854502184,
+        0.573463573463573
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.26091037735849054,
+        "realization_error_percentiles": [
+          0.23604559748427695,
+          0.2855837264150943
+        ]
+      }
+    },
+    "SummEval-5/crowd-to-expert/3": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.6481918238993711,
+      "reference_CI": [
+        0.6137568789308177,
+        0.6809394654088051
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8903301886792453,
+          "error": 0.2421383647798742,
+          "error_CI": [
+            0.21021619496855345,
+            0.2761812106918239
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7806603773584907,
+          "error": 0.13246855345911948,
+          "error_CI": [
+            0.10019555817610061,
+            0.16686713836477993
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.8119103773584907,
+          "error": 0.16371855345911948,
+          "error_CI": [
+            0.1314455581761006,
+            0.19811713836477984
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.6876762923709718,
+          "error": 0.03948446847160052,
+          "error_CI": [
+            0.006736826962166533,
+            0.07391941344015396
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.22959820657986255
+        },
+        "CoVal_count": {
+          "forecast": 0.7217236333384531,
+          "error": 0.07353180943908212,
+          "error_CI": [
+            0.04167022643973792,
+            0.10759005933222791
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.23401143621505274
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7217236333384531,
+          "error": 0.07353180943908212,
+          "error_CI": [
+            0.04167022643973792,
+            0.10759005933222791
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.23401143621505274
+        },
+        "beta_binomial": {
+          "forecast": 0.8164993756214102,
+          "error": 0.16830755172203904,
+          "error_CI": [
+            0.1366468997187025,
+            0.20221402236993669
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2628393131516117
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.004413229635190192,
+        "prompt_CI": [
+          -0.009732143467428093,
+          0.0006924816693297206
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.6748096074985356,
+        0.5939068100358422
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.16419143081761006,
+        "realization_error_percentiles": [
+          0.13777515723270445,
+          0.19203026729559763
+        ]
+      }
+    },
+    "CoVal/all/5": {
+      "test_prompts": 146,
+      "test_items": 838,
+      "reference": 0.7139803851411903,
+      "reference_CI": [
+        0.693836617454912,
+        0.7345098993534558
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7937889184939791,
+          "error": 0.07980853335278884,
+          "error_CI": [
+            0.07039799093565156,
+            0.08951658763999193
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6952030521641457,
+          "error": -0.018777332977044574,
+          "error_CI": [
+            -0.022805515663051758,
+            -0.014860090757101862
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.7090919410530346,
+          "error": -0.004888444088155719,
+          "error_CI": [
+            -0.008916626774162903,
+            -0.0009712018682130109
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.7131824065569488,
+          "error": -0.000797978584241548,
+          "error_CI": [
+            -0.004469401024951049,
+            0.002665497614753468
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.7160467004401376,
+          "error": 0.0020663152989473894,
+          "error_CI": [
+            -0.002424733411904962,
+            0.0062312906158739825
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.6896989854844399,
+          "error": -0.024281399656750392,
+          "error_CI": [
+            -0.03387140447135589,
+            -0.014623921788137654
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.008261070527785994,
+          "error_CI": [
+            -0.02879058474005155,
+            0.011882697158492394
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20428064006109292
+        },
+        "CoVal_count": {
+          "forecast": 0.7071854167087136,
+          "error": -0.006794968432476689,
+          "error_CI": [
+            -0.020189726211680994,
+            0.006763028305882505
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.19673499592772625
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7046143714696688,
+          "error": -0.009366013671521553,
+          "error_CI": [
+            -0.024375636424004345,
+            0.005949095006568395
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20035137270658349
+        },
+        "beta_binomial": {
+          "forecast": 0.7010964686517925,
+          "error": -0.012883916489397757,
+          "error_CI": [
+            -0.02550711727977775,
+            -0.00014934287086373525
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.1972231880889032
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.007545644133366643,
+        "prompt_CI": [
+          0.004814221942764713,
+          0.01028351872419901
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8144846175532281,
+        0.7383670363264977,
+        0.5952333923517104
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0006812168236297338,
+        "realization_error_percentiles": [
+          -0.03325684485587817,
+          0.03184570758418983
+        ]
+      }
+    },
+    "CoVal/reserved/5": {
+      "test_prompts": 128,
+      "test_items": 701,
+      "reference": 0.7277577779059856,
+      "reference_CI": [
+        0.6979649006061001,
+        0.7569860311608071
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7870188977731487,
+          "error": 0.05926111986716308,
+          "error_CI": [
+            0.03347222853431209,
+            0.08316084328901713
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6828105472745869,
+          "error": -0.04494723063139881,
+          "error_CI": [
+            -0.07250398650796452,
+            -0.01876466193205622
+          ],
+          "within_three_points": false
+        },
+        "loo_corrected": {
+          "forecast": 0.6966994361634757,
+          "error": -0.031058341742509963,
+          "error_CI": [
+            -0.05861509761907567,
+            -0.004875773043167368
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.7000441002383986,
+          "error": -0.027713677667587127,
+          "error_CI": [
+            -0.05636828773407388,
+            -0.00017622578123652845
+          ],
+          "within_three_points": false
+        },
+        "one_bit_close": {
+          "forecast": 0.7010534093235283,
+          "error": -0.02670436858245719,
+          "error_CI": [
+            -0.058719922488952046,
+            0.003649041733355464
+          ],
+          "within_three_points": false
+        },
+        "one_bit_all": {
+          "forecast": 0.6816411243066316,
+          "error": -0.04611665359935406,
+          "error_CI": [
+            -0.07431951513279159,
+            -0.02037627825169087
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.022038463292581318,
+          "error_CI": [
+            -0.05126671654740281,
+            0.00775441400730427
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19861208846762618
+        },
+        "CoVal_count": {
+          "forecast": 0.7030344318755393,
+          "error": -0.02472334603044634,
+          "error_CI": [
+            -0.05037420324959442,
+            0.0002480043809536388
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.18614380865505786
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7018520971441145,
+          "error": -0.025905680761871164,
+          "error_CI": [
+            -0.05304551846427381,
+            0.0005083408734916718
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.19057463069143932
+        },
+        "beta_binomial": {
+          "forecast": 0.6958454325534472,
+          "error": -0.03191234535253839,
+          "error_CI": [
+            -0.05744293933671721,
+            -0.006983734129494189
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.18631966617503076
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.012468279812568324,
+        "prompt_CI": [
+          0.009124515521302582,
+          0.01577523758129765
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8729672769875294,
+        0.7484136607874989,
+        0.5876681270541306
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.028253349812825186,
+        "realization_error_percentiles": [
+          -0.057390391031900655,
+          0.0008917897542319307
+        ]
+      }
+    },
+    "DICES-350/all/5": {
+      "test_prompts": 175,
+      "test_items": 175,
+      "reference": 0.6963951444024914,
+      "reference_CI": [
+        0.6755031441022654,
+        0.7181380876029968
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7847390173138745,
+          "error": 0.08834387291138308,
+          "error_CI": [
+            0.07830752652056305,
+            0.09795014576628581
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6786836727471902,
+          "error": -0.017711471655301094,
+          "error_CI": [
+            -0.01921144833740767,
+            -0.01619625621674851
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.692572561636079,
+          "error": -0.003822582766412236,
+          "error_CI": [
+            -0.005322559448518814,
+            -0.0023073673278596585
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.6956958197048674,
+          "error": -0.0006993246976239224,
+          "error_CI": [
+            -0.0013794841409448546,
+            -1.0279644436890681e-05
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.6961280918085354,
+          "error": -0.0002670525939557046,
+          "error_CI": [
+            -0.0026121739149483477,
+            0.0021783019609376156
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.6788449880918953,
+          "error": -0.017550156310595977,
+          "error_CI": [
+            -0.0247369245306205,
+            -0.010600044161206844
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134041,
+          "error": 0.009324170210913012,
+          "error_CI": [
+            -0.012418772989592397,
+            0.030216170511138923
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.21151588740524666
+        },
+        "CoVal_count": {
+          "forecast": 0.7016369130065163,
+          "error": 0.005241768604024896,
+          "error_CI": [
+            -0.009304407107126362,
+            0.019256506277745295
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20346345857253315
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7008935679381274,
+          "error": 0.0044984235356361115,
+          "error_CI": [
+            -0.012119003026896212,
+            0.02035904754707799
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20683429720066543
+        },
+        "beta_binomial": {
+          "forecast": 0.6804409841090866,
+          "error": -0.015954160293404608,
+          "error_CI": [
+            -0.030262759309138024,
+            -0.0021759985123507328
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.20376307707666075
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.008052428832713537,
+        "prompt_CI": [
+          0.00685160454139165,
+          0.009218819739741486
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8079957550693199,
+        0.7206943055639627,
+        0.5835010801561479
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0006983482142856156,
+        "realization_error_percentiles": [
+          -0.07200446428571407,
+          0.07275111607142878
+        ]
+      }
+    },
+    "DICES-350/reserved/5": {
+      "test_prompts": 175,
+      "test_items": 175,
+      "reference": 0.7013765558803483,
+      "reference_CI": [
+        0.6803649281059364,
+        0.7238080047975097
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7814725510995533,
+          "error": 0.080095995219205,
+          "error_CI": [
+            0.06847523102345704,
+            0.09173162248657851
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.672873593704262,
+          "error": -0.028502962176086222,
+          "error_CI": [
+            -0.03629768172816121,
+            -0.020459887075597382
+          ],
+          "within_three_points": false
+        },
+        "loo_corrected": {
+          "forecast": 0.6867624825931509,
+          "error": -0.014614073287197372,
+          "error_CI": [
+            -0.02240879283927235,
+            -0.006570998186708529
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.6896342791277797,
+          "error": -0.0117422767525687,
+          "error_CI": [
+            -0.019490458322797728,
+            -0.003584993506143669
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.6893451242655836,
+          "error": -0.012031431614764769,
+          "error_CI": [
+            -0.020270808357214076,
+            -0.002933138921719798
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.6746563898823404,
+          "error": -0.026720165998007885,
+          "error_CI": [
+            -0.036976069790314654,
+            -0.016704097720280395
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134041,
+          "error": 0.004342758733056002,
+          "error_CI": [
+            -0.018088690184105506,
+            0.025354386507467915
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2094663422951825
+        },
+        "CoVal_count": {
+          "forecast": 0.6996354596533053,
+          "error": -0.0017410962270429271,
+          "error_CI": [
+            -0.01670126710437578,
+            0.013147008623359055
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20084350696179595
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.69945769593202,
+          "error": -0.0019188599483284856,
+          "error_CI": [
+            -0.018894951198529474,
+            0.014749672880934421
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2045012210341562
+        },
+        "beta_binomial": {
+          "forecast": 0.6760506909860751,
+          "error": -0.025325864894273232,
+          "error_CI": [
+            -0.040216238588391004,
+            -0.010548139125418457
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.20151601777213743
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.008622835333386555,
+        "prompt_CI": [
+          0.007368822082604012,
+          0.009846074010010163
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8184243531846436,
+        0.7289437108625055,
+        0.5862086488750641
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0114861607142856,
+        "realization_error_percentiles": [
+          -0.07930245535714267,
+          0.06351428571428593
+        ]
+      }
+    },
+    "DICES-990/all/5": {
+      "test_prompts": 468,
+      "test_items": 468,
+      "reference": 0.7168894773380523,
+      "reference_CI": [
+        0.7022544880331412,
+        0.7307345345818419
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7990976580949039,
+          "error": 0.08220818075685137,
+          "error_CI": [
+            0.07605423486335111,
+            0.08857986137617035
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7012500320018972,
+          "error": -0.01563944533615518,
+          "error_CI": [
+            -0.01657497773119085,
+            -0.014691974760362507
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.7151389208907862,
+          "error": -0.0017505564472663129,
+          "error_CI": [
+            -0.002686088842301979,
+            -0.0008030858714736346
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.7174626970272774,
+          "error": 0.0005732196892249789,
+          "error_CI": [
+            9.469647089747916e-05,
+            0.001056486072695521
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.7180153410716761,
+          "error": 0.001125863733623593,
+          "error_CI": [
+            -0.000483860316103411,
+            0.0026426744565751724
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.7025431973325468,
+          "error": -0.014346280005505679,
+          "error_CI": [
+            -0.018664072305698012,
+            -0.009914113437750189
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.011170162724648108,
+          "error_CI": [
+            -0.025015219968437554,
+            0.0034648265802631386
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20308372715532155
+        },
+        "CoVal_count": {
+          "forecast": 0.7104110367233057,
+          "error": -0.006478440614746685,
+          "error_CI": [
+            -0.015584564194082176,
+            0.0030565411774437765
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.19207827740153752
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7090174302761071,
+          "error": -0.007872047061945428,
+          "error_CI": [
+            -0.018126088198908263,
+            0.002867419414145178
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.19585710449400587
+        },
+        "beta_binomial": {
+          "forecast": 0.7101832936192475,
+          "error": -0.006706183718804887,
+          "error_CI": [
+            -0.015113746401371215,
+            0.002072269624010103
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.19212841638294897
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.011005449753784053,
+        "prompt_CI": [
+          0.01007766849239842,
+          0.01199767012361122
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.83981096831093,
+        0.731476103459005,
+        0.5799173468004712
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.0005451388888899892,
+        "realization_error_percentiles": [
+          -0.04114533253205004,
+          0.042986444978633576
+        ]
+      }
+    },
+    "DICES-990/reserved/5": {
+      "test_prompts": 468,
+      "test_items": 468,
+      "reference": 0.6982128222512123,
+      "reference_CI": [
+        0.6825472989138953,
+        0.7132905622153077
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.808120289648304,
+          "error": 0.10990746739709176,
+          "error_CI": [
+            0.10111820978265701,
+            0.11912511592163302
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7173480413250611,
+          "error": 0.01913521907384898,
+          "error_CI": [
+            0.0118438805076805,
+            0.026933381751217178
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.7312369302139501,
+          "error": 0.03302410796273784,
+          "error_CI": [
+            0.02573276939656935,
+            0.04082227064010604
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.7342869475476056,
+          "error": 0.036074125296393346,
+          "error_CI": [
+            0.02874137408745005,
+            0.043977861281347
+          ],
+          "within_three_points": false
+        },
+        "one_bit_close": {
+          "forecast": 0.7368830151243794,
+          "error": 0.038670192873167135,
+          "error_CI": [
+            0.030871872582098413,
+            0.047112456314838104
+          ],
+          "within_three_points": false
+        },
+        "one_bit_all": {
+          "forecast": 0.7140250987731451,
+          "error": 0.01581227652193287,
+          "error_CI": [
+            0.007944313718093893,
+            0.02377283478013268
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": 0.007506492362192083,
+          "error_CI": [
+            -0.007571247601903494,
+            0.023172015699509028
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.21076802452279297
+        },
+        "CoVal_count": {
+          "forecast": 0.7159398459532541,
+          "error": 0.01772702370204183,
+          "error_CI": [
+            0.006857396171412057,
+            0.029062305143242487
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.20117904883514381
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7129534823944108,
+          "error": 0.014740660143198464,
+          "error_CI": [
+            0.003028099578494499,
+            0.0270472099954539
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.2040709183159971
+        },
+        "beta_binomial": {
+          "forecast": 0.7239569909389406,
+          "error": 0.025744168687728455,
+          "error_CI": [
+            0.0155108356090013,
+            0.0363896102045046
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.20183777999294328
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.009588975687649194,
+        "prompt_CI": [
+          0.008437631469333002,
+          0.010775056722774502
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8129084600936886,
+        0.7007430358325365,
+        0.5651642036857798
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.03845270098824874,
+        "realization_error_percentiles": [
+          -0.00603749332264855,
+          0.08148888221153917
+        ]
+      }
+    },
+    "INFINITY/all/5": {
+      "test_prompts": 26,
+      "test_items": 259,
+      "reference": 0.6179100876073331,
+      "reference_CI": [
+        0.5940544128907987,
+        0.6423116604513667
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.7431041633146314,
+          "error": 0.1251940757072983,
+          "error_CI": [
+            0.11308386501510992,
+            0.13749141382284497
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.6041518261099851,
+          "error": -0.013758261497347943,
+          "error_CI": [
+            -0.016948107844745767,
+            -0.010549034424283978
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.6180407149988741,
+          "error": 0.00013062739154091362,
+          "error_CI": [
+            -0.0030592189558569017,
+            0.003339854464604888
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.6176540411898986,
+          "error": -0.0002560464174345326,
+          "error_CI": [
+            -0.0022056239301185185,
+            0.0017132405397335521
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.6084027781073035,
+          "error": -0.009507309500029613,
+          "error_CI": [
+            -0.012148981282670371,
+            -0.006690429154000858
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.6263022532280687,
+          "error": 0.008392165620735616,
+          "error_CI": [
+            -0.0025354165610960325,
+            0.019377445743113203
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": 0.08780922700607123,
+          "error_CI": [
+            0.06340765416203756,
+            0.11166490172260554
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2438076715878348
+        },
+        "CoVal_count": {
+          "forecast": 0.6761222878227776,
+          "error": 0.05821220021544455,
+          "error_CI": [
+            0.041141046601949186,
+            0.07491919238265252
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2347332430203019
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.6828816607699486,
+          "error": 0.06497157316261565,
+          "error_CI": [
+            0.04562971207634583,
+            0.08416197998306667
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.23714201781576436
+        },
+        "beta_binomial": {
+          "forecast": 0.5982690086861692,
+          "error": -0.019641078921163804,
+          "error_CI": [
+            -0.03929010060463636,
+            -0.0005375840867511966
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2314526055089675
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.009074428567532893,
+        "prompt_CI": [
+          0.006856612609399718,
+          0.011321338520612801
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.7416031981032211,
+        0.6446577031781473,
+        0.5495071251557468
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0013194851762820508,
+        "realization_error_percentiles": [
+          -0.06255719150641002,
+          0.06341785189636753
+        ]
+      }
+    },
+    "MT-Bench/all/5": {
+      "test_prompts": 1,
+      "test_items": 2,
+      "reference": 1.0,
+      "reference_CI": null,
+      "inference_scope": "single prompt, no interval",
+      "methods": {
+        "within_panel": {
+          "forecast": 1.0,
+          "error": 0.0,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "leave_one_out": {
+          "forecast": 1.0,
+          "error": 0.0,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "loo_corrected": {
+          "forecast": 1.0138888888888888,
+          "error": 0.01388888888888884,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "minimax_counts": {
+          "forecast": 0.994140625,
+          "error": -0.005859375,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "one_bit_close": {
+          "forecast": 0.9789423439863602,
+          "error": -0.021057656013639847,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "one_bit_all": {
+          "forecast": 1.0643314404696806,
+          "error": 0.06433144046968065,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134043,
+          "error": -0.2942806853865957,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.08660112179160451
+        },
+        "CoVal_count": {
+          "forecast": 0.8330402141455252,
+          "error": -0.1669597858544748,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.027875570092572133
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.8330402141455252,
+          "error": -0.1669597858544748,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.027875570092572133
+        },
+        "beta_binomial": {
+          "forecast": 0.9673746018210946,
+          "error": -0.03262539817890542,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.0010644166063321636
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.058725551699032374,
+        "prompt_CI": null
+      },
+      "observed_support_by_minority_count": [
+        1.0,
+        null,
+        null
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.005859375,
+        "realization_error_percentiles": [
+          -0.005859375,
+          -0.005859375
+        ]
+      }
+    },
+    "MT-Bench/reserved/5": {
+      "test_prompts": 1,
+      "test_items": 2,
+      "reference": 1.0,
+      "reference_CI": null,
+      "inference_scope": "single prompt, no interval",
+      "methods": {
+        "within_panel": {
+          "forecast": 1.0,
+          "error": 0.0,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "leave_one_out": {
+          "forecast": 1.0,
+          "error": 0.0,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "loo_corrected": {
+          "forecast": 1.0138888888888888,
+          "error": 0.01388888888888884,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "minimax_counts": {
+          "forecast": 0.994140625,
+          "error": -0.005859375,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "one_bit_close": {
+          "forecast": 0.9789423439863602,
+          "error": -0.021057656013639847,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "one_bit_all": {
+          "forecast": 1.0643314404696806,
+          "error": 0.06433144046968065,
+          "error_CI": null,
+          "within_three_points": null
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134043,
+          "error": -0.2942806853865957,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.08660112179160451
+        },
+        "CoVal_count": {
+          "forecast": 0.8330402141455252,
+          "error": -0.1669597858544748,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.027875570092572133
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.8330402141455252,
+          "error": -0.1669597858544748,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 0.027875570092572133
+        },
+        "beta_binomial": {
+          "forecast": 0.9999753191129278,
+          "error": -2.4680887072192625e-05,
+          "error_CI": null,
+          "within_three_points": null,
+          "individual_Brier": 6.091461779433871e-10
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.058725551699032374,
+        "prompt_CI": null
+      },
+      "observed_support_by_minority_count": [
+        1.0,
+        null,
+        null
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.005859375,
+        "realization_error_percentiles": [
+          -0.005859375,
+          -0.005859375
+        ]
+      }
+    },
+    "Reddit/all/5": {
+      "test_prompts": 316,
+      "test_items": 1416,
+      "reference": 0.7884160254510035,
+      "reference_CI": [
+        0.7735613192314912,
+        0.8033763059654677
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8468146233020957,
+          "error": 0.058398597851092006,
+          "error_CI": [
+            0.051582059603266325,
+            0.06507778157230061
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7749119243928176,
+          "error": -0.013504101058185834,
+          "error_CI": [
+            -0.016627681143286874,
+            -0.010426442365841946
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.7888008132817066,
+          "error": 0.00038478783070302486,
+          "error_CI": [
+            -0.002738792254398017,
+            0.0034624465230469145
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.78761496369849,
+          "error": -0.0008010617525135034,
+          "error_CI": [
+            -0.003694556499344169,
+            0.0020537392215819513
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.7872018135616192,
+          "error": -0.0012142118893843196,
+          "error_CI": [
+            -0.0046212082928280785,
+            0.0021636247993896715
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.7836641228917626,
+          "error": -0.004751902559240877,
+          "error_CI": [
+            -0.011576743350660073,
+            0.00212053673814151
+          ],
+          "within_three_points": true
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.0826967108375992,
+          "error_CI": [
+            -0.09765699135206338,
+            -0.06784200461808677
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.17365494224640357
+        },
+        "CoVal_count": {
+          "forecast": 0.7395587475567161,
+          "error": -0.04885727789428743,
+          "error_CI": [
+            -0.05860208102867114,
+            -0.03920670050961121
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15366751532001022
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7368260813551977,
+          "error": -0.05158994409580579,
+          "error_CI": [
+            -0.06240189927159396,
+            -0.04094033033417894
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15691137173230463
+        },
+        "beta_binomial": {
+          "forecast": 0.7842753180436437,
+          "error": -0.004140707407359859,
+          "error_CI": [
+            -0.012319425328638283,
+            0.003834376971851516
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.15050873672139928
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.019987426926393374,
+        "prompt_CI": [
+          0.017695030314720795,
+          0.022338523967822255
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.9090643676887308,
+        0.7516454859407075,
+        0.5939053836854196
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": -0.0007082972650747066,
+        "realization_error_percentiles": [
+          -0.02434909156337771,
+          0.023349465156909305
+        ]
+      }
+    },
+    "Reddit/reserved/5": {
+      "test_prompts": 243,
+      "test_items": 1051,
+      "reference": 0.7800955828881395,
+      "reference_CI": [
+        0.7606576456007347,
+        0.7996652477527697
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8513251876343441,
+          "error": 0.07122960474620448,
+          "error_CI": [
+            0.05678561833963988,
+            0.08521183130380132
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.7789712949563772,
+          "error": -0.0011242879317622844,
+          "error_CI": [
+            -0.017769467695470165,
+            0.015217482565012009
+          ],
+          "within_three_points": true
+        },
+        "loo_corrected": {
+          "forecast": 0.7928601838452661,
+          "error": 0.01276460095712657,
+          "error_CI": [
+            -0.0038805788065813104,
+            0.029106371453900864
+          ],
+          "within_three_points": true
+        },
+        "minimax_counts": {
+          "forecast": 0.7894823939263159,
+          "error": 0.009386811038176386,
+          "error_CI": [
+            -0.00814350895181755,
+            0.02578222128677486
+          ],
+          "within_three_points": true
+        },
+        "one_bit_close": {
+          "forecast": 0.7859986301784487,
+          "error": 0.005903047290309251,
+          "error_CI": [
+            -0.01331588667371339,
+            0.023903737054055064
+          ],
+          "within_three_points": true
+        },
+        "one_bit_all": {
+          "forecast": 0.7964944166998723,
+          "error": 0.016398833811732634,
+          "error_CI": [
+            0.0004559032620552388,
+            0.03219855083066303
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.07437626827473524,
+          "error_CI": [
+            -0.09394593313936549,
+            -0.054938330987330315
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.17707829372902875
+        },
+        "CoVal_count": {
+          "forecast": 0.742290756471014,
+          "error": -0.03780482641712556,
+          "error_CI": [
+            -0.0531566366995907,
+            -0.022740943988033627
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.1555729073668733
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.741224368989274,
+          "error": -0.03887121389886538,
+          "error_CI": [
+            -0.054732686256769345,
+            -0.02336850657390292
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.15828577110986514
+        },
+        "beta_binomial": {
+          "forecast": 0.7901925421160848,
+          "error": 0.010096959227945191,
+          "error_CI": [
+            -0.004718209474261771,
+            0.024114353158496783
+          ],
+          "within_three_points": true,
+          "individual_Brier": 0.15290805090256057
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.021505386362155442,
+        "prompt_CI": [
+          0.018527382947945037,
+          0.024385103763473606
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.9071545152414634,
+        0.7257666395130636,
+        0.5766373305542272
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.008833541023662957,
+        "realization_error_percentiles": [
+          -0.015494344689499496,
+          0.032008139806956395
+        ]
+      }
+    },
+    "SummEval-3/crowd-to-expert/5": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.8443396226415095,
+      "reference_CI": [
+        0.8113207547169812,
+        0.8746069182389936
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.9613207547169811,
+          "error": 0.11698113207547169,
+          "error_CI": [
+            0.08749410377358492,
+            0.14992334905660382
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.9514150943396226,
+          "error": 0.10707547169811324,
+          "error_CI": [
+            0.07743317610062898,
+            0.13927083333333334
+          ],
+          "within_three_points": false
+        },
+        "loo_corrected": {
+          "forecast": 0.9653039832285114,
+          "error": 0.12096436058700206,
+          "error_CI": [
+            0.09132206498951777,
+            0.15315972222222218
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.955527712264151,
+          "error": 0.11118808962264154,
+          "error_CI": [
+            0.08145194575471702,
+            0.14287081736438687
+          ],
+          "within_three_points": false
+        },
+        "one_bit_close": {
+          "forecast": 0.9525272496467376,
+          "error": 0.1081876270052281,
+          "error_CI": [
+            0.07854729681654883,
+            0.1401058659989388
+          ],
+          "within_three_points": false
+        },
+        "one_bit_all": {
+          "forecast": 0.978796849274712,
+          "error": 0.13445722663320267,
+          "error_CI": [
+            0.10379488386590707,
+            0.16818953795395739
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": -0.13862030802810515,
+          "error_CI": [
+            -0.1688876036255894,
+            -0.10560144010357686
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.1506458140769096
+        },
+        "CoVal_count": {
+          "forecast": 0.809502239564171,
+          "error": -0.034837383077338274,
+          "error_CI": [
+            -0.06438849528911574,
+            -0.0018560430379197857
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.134178378505102
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.8037185368429502,
+          "error": -0.04062108579855937,
+          "error_CI": [
+            -0.07040842306487236,
+            -0.007345013884413278
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.1357860819141854
+        },
+        "beta_binomial": {
+          "forecast": 0.9481281298641597,
+          "error": 0.10378850722265034,
+          "error_CI": [
+            0.07413329740906908,
+            0.13674167236370127
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.14777019929892424
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": 0.016467435571807604,
+        "prompt_CI": [
+          0.008360256355528865,
+          0.023589813523023688
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.8501872659176032,
+        0.8240740740740742,
+        0.7738095238095237
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.11116804245283023,
+        "realization_error_percentiles": [
+          0.09703714622641513,
+          0.12533903301886795
+        ]
+      }
+    },
+    "SummEval-4/crowd-to-expert/5": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.5786163522012578,
+      "reference_CI": [
+        0.5471698113207547,
+        0.6104658018867924
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8849056603773583,
+          "error": 0.30628930817610067,
+          "error_CI": [
+            0.275,
+            0.33671383647798747
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.8293632075471699,
+          "error": 0.250746855345912,
+          "error_CI": [
+            0.21945459905660375,
+            0.28239190251572327
+          ],
+          "within_three_points": false
+        },
+        "loo_corrected": {
+          "forecast": 0.8432520964360586,
+          "error": 0.26463574423480085,
+          "error_CI": [
+            0.23334348794549264,
+            0.29628079140461216
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.8364773732311321,
+          "error": 0.25786102102987424,
+          "error_CI": [
+            0.2263430191136006,
+            0.28948091710888363
+          ],
+          "within_three_points": false
+        },
+        "one_bit_close": {
+          "forecast": 0.8308291364391904,
+          "error": 0.2522127842379325,
+          "error_CI": [
+            0.21990146348321551,
+            0.2844454886404482
+          ],
+          "within_three_points": false
+        },
+        "one_bit_all": {
+          "forecast": 0.8561553398407497,
+          "error": 0.2775389876394919,
+          "error_CI": [
+            0.2436494436143347,
+            0.310170670029429
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": 0.1271029624121464,
+          "error_CI": [
+            0.09525351272661184,
+            0.1585495032926495
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.25997463222051126
+        },
+        "CoVal_count": {
+          "forecast": 0.7627916619347966,
+          "error": 0.18417530973353877,
+          "error_CI": [
+            0.15275218728212825,
+            0.21458971952747224
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.28515027622071676
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.761676426004699,
+          "error": 0.18306007380344108,
+          "error_CI": [
+            0.15075790333710426,
+            0.2143688309437659
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.28735970665552985
+        },
+        "beta_binomial": {
+          "forecast": 0.847329926743021,
+          "error": 0.26871357454176337,
+          "error_CI": [
+            0.23744653326709542,
+            0.2991324010205936
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.3334771043375014
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.025175644000205475,
+        "prompt_CI": [
+          -0.03069803086520012,
+          -0.019233082676150183
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.569310122501612,
+        0.6685823754789271,
+        0.5095541401273888
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.2580516656839625,
+        "realization_error_percentiles": [
+          0.23624152417452848,
+          0.2786943543632077
+        ]
+      }
+    },
+    "SummEval-5/crowd-to-expert/5": {
+      "test_prompts": 53,
+      "test_items": 848,
+      "reference": 0.6599842767295597,
+      "reference_CI": [
+        0.6234276729559748,
+        0.6957547169811322
+      ],
+      "inference_scope": "descriptive clustered interval; see sample size",
+      "methods": {
+        "within_panel": {
+          "forecast": 0.8679245283018868,
+          "error": 0.207940251572327,
+          "error_CI": [
+            0.17318592767295593,
+            0.2446560534591195
+          ],
+          "within_three_points": false
+        },
+        "leave_one_out": {
+          "forecast": 0.8007075471698116,
+          "error": 0.14072327044025157,
+          "error_CI": [
+            0.10408510220125783,
+            0.1783844339622641
+          ],
+          "within_three_points": false
+        },
+        "loo_corrected": {
+          "forecast": 0.8145964360587001,
+          "error": 0.15461215932914044,
+          "error_CI": [
+            0.11797399109014671,
+            0.19227332285115303
+          ],
+          "within_three_points": false
+        },
+        "minimax_counts": {
+          "forecast": 0.8075066332547169,
+          "error": 0.14752235652515722,
+          "error_CI": [
+            0.11064818568199683,
+            0.1857652349891902
+          ],
+          "within_three_points": false
+        },
+        "one_bit_close": {
+          "forecast": 0.7996970609674923,
+          "error": 0.1397127842379324,
+          "error_CI": [
+            0.10111018989830978,
+            0.17925877480397015
+          ],
+          "within_three_points": false
+        },
+        "one_bit_all": {
+          "forecast": 0.8316270379539572,
+          "error": 0.17164276122439753,
+          "error_CI": [
+            0.13626147191622148,
+            0.20851579581559254
+          ],
+          "within_three_points": false
+        },
+        "CoVal_constant": {
+          "forecast": 0.7057193146134042,
+          "error": 0.045735037883844476,
+          "error_CI": [
+            0.009964597632272145,
+            0.08229164165742939
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2264967248895563
+        },
+        "CoVal_count": {
+          "forecast": 0.7523992583170264,
+          "error": 0.09241498158746665,
+          "error_CI": [
+            0.05765170055644588,
+            0.12910040290365554
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2369506910388059
+        },
+        "CoVal_unanimity_bit": {
+          "forecast": 0.7532680038370488,
+          "error": 0.09328372710748896,
+          "error_CI": [
+            0.05837378316073195,
+            0.1297263006458444
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.2382258357145725
+        },
+        "beta_binomial": {
+          "forecast": 0.8241457707499538,
+          "error": 0.16416149402039387,
+          "error_CI": [
+            0.12923225625674156,
+            0.20076433621315906
+          ],
+          "within_three_points": false,
+          "individual_Brier": 0.26353432608608857
+        }
+      },
+      "external_count_Brier_gain": {
+        "value": -0.010453966149249585,
+        "prompt_CI": [
+          -0.01801665752347516,
+          -0.0032532442773843596
+        ]
+      },
+      "observed_support_by_minority_count": [
+        0.6750348675034866,
+        0.6962962962962962,
+        0.5877192982456141
+      ],
+      "single_realized_panel": {
+        "replicates": 1000,
+        "mean_signed_error": 0.1474747936320756,
+        "realization_error_percentiles": [
+          0.12708210495283032,
+          0.16953493514150958
+        ]
+      }
+    }
+  }
+}

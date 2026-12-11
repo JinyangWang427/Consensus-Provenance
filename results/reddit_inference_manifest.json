@@ -1,0 +1,24 @@
+{
+  "device": "one PPU-ZW810E",
+  "dtype": "bfloat16",
+  "fit": "no gradient training",
+  "qwen_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "skywork_revision": "b755d39d962b7f92117cfe386d8943cf691f16fb",
+  "timing": "inference only; excludes constructing pairs and downloading snapshots",
+  "runs": [
+    {
+      "model": "qwen",
+      "eligible": 1051,
+      "scored": 1051,
+      "seconds": 132.39815817819908,
+      "peak_torch_GiB": 14.839771270751953
+    },
+    {
+      "model": "sky",
+      "eligible": 1051,
+      "scored": 1051,
+      "seconds": 27.802804672159255,
+      "peak_torch_GiB": 2.7446579933166504
+    }
+  ]
+}

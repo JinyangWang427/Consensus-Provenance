@@ -105,7 +105,7 @@ def two_counts(votes):
     return [len(v),sum(v)]
 
 
-def prepare(directory, source_path, audit_path):
+def prepare(directory, source_path, audit_path, independent_path=None):
     sources=[]; audited={}
     def save(dataset,g,k,mode,src,held):
         if not src or (held is not None and not held):
@@ -138,6 +138,9 @@ def prepare(directory, source_path, audit_path):
     for p in (source_path,audit_path):p.parent.mkdir(parents=True,exist_ok=True)
     source_path.write_text(''.join(json.dumps(r)+'\n' for r in sorted(sources,key=lambda r:r['item'])))
     audit_path.write_text(json.dumps(audited,sort_keys=True))
+    if independent_path is not None:
+        independent_path.parent.mkdir(parents=True,exist_ok=True)
+        independent_path.write_text(''.join(json.dumps(r)+'\n' for r in sorted(sources,key=lambda r:r['item']) if r['mode']!='all'))
     print('Available groups',dict(sorted(Counter(r['dataset'] for r in sources if r['mode']=='all').items())))
     print('Source and external ballots were written to separate files.')
 
@@ -145,6 +148,7 @@ def prepare(directory, source_path, audit_path):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ['data','source','audit']:p.add_argument('--'+k,required=True,type=Path)
+    p.add_argument('--independent-source',type=Path)
     a=p.parse_args()
     check_inputs(a.data)
-    prepare(a.data,a.source,a.audit)
+    prepare(a.data,a.source,a.audit,a.independent_source)

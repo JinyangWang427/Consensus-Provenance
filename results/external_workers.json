@@ -1,0 +1,38 @@
+{
+  "CoVal": {
+    "test_prompts": 128,
+    "target_workers": 260,
+    "signed_error": -0.02771367766758713,
+    "crossed_prompt_target_worker_percentiles": [
+      -0.05963308958351945,
+      0.005476972873296099
+    ]
+  },
+  "DICES-350": {
+    "test_prompts": 175,
+    "target_workers": 40,
+    "signed_error": -0.011742276752568708,
+    "crossed_prompt_target_worker_percentiles": [
+      -0.03741656777928508,
+      0.021081664376761063
+    ]
+  },
+  "DICES-990": {
+    "test_prompts": 468,
+    "target_workers": 53,
+    "signed_error": 0.036074125296393346,
+    "crossed_prompt_target_worker_percentiles": [
+      -0.005774891099853344,
+      0.08161561661536638
+    ]
+  },
+  "Reddit": {
+    "test_prompts": 243,
+    "target_workers": 30,
+    "signed_error": 0.009386811038176384,
+    "crossed_prompt_target_worker_percentiles": [
+      -0.0150409626255044,
+      0.03309254506474586
+    ]
+  }
+}

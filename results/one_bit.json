@@ -1,0 +1,54 @@
+{
+  "probability_of_unanimity_question": 0.15982721382289414,
+  "decoded_levels": [
+    0.27070312500000004,
+    0.994140625
+  ],
+  "datasets": {
+    "Reddit": {
+      "full_count_forecast": 0.7913279999714214,
+      "mid_split_weight": 0.26160265203475086,
+      "one_bit_added_conditional_sd": 0.0044807255850817474,
+      "simulated_noise_percentiles": [
+        -0.009108954814671933,
+        0.008531656789408995
+      ]
+    },
+    "CoVal": {
+      "full_count_forecast": 0.6965454101562498,
+      "mid_split_weight": 0.37252604166666664,
+      "one_bit_added_conditional_sd": 0.00633643647792738,
+      "simulated_noise_percentiles": [
+        -0.01278820292154948,
+        0.011705525716145831
+      ]
+    },
+    "DICES-350": {
+      "full_count_forecast": 0.7038191964285715,
+      "mid_split_weight": 0.3657142857142857,
+      "one_bit_added_conditional_sd": 0.01211888389822988,
+      "simulated_noise_percentiles": [
+        -0.023857142857142875,
+        0.021616071428571408
+      ]
+    },
+    "DICES-990": {
+      "full_count_forecast": 0.7306523771367521,
+      "mid_split_weight": 0.32692307692307687,
+      "one_bit_added_conditional_sd": 0.007006652016005457,
+      "simulated_noise_percentiles": [
+        -0.014756944444444454,
+        0.013067574786324775
+      ]
+    },
+    "SummEval-4": {
+      "full_count_forecast": 0.8364773732311308,
+      "mid_split_weight": 0.205188679245283,
+      "one_bit_added_conditional_sd": 0.004123722747440477,
+      "simulated_noise_percentiles": [
+        -0.008693248820754718,
+        0.007515846108490558
+      ]
+    }
+  }
+}

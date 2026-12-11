@@ -1,0 +1,293 @@
+{
+  "worker_partitions": {
+    "Reddit": {
+      "partitions": 200,
+      "worker_count": 72,
+      "test_prompts_range": [
+        145,
+        294
+      ],
+      "error_quantiles": [
+        -0.022229631621396313,
+        -0.0004302659802334199,
+        0.020805620407976892
+      ],
+      "fraction_abs_error_le_three_pp": 0.995
+    },
+    "CoVal": {
+      "partitions": 200,
+      "worker_count": 916,
+      "test_prompts_range": [
+        115,
+        143
+      ],
+      "error_quantiles": [
+        -0.028829047660236008,
+        0.00010694962949901797,
+        0.030277005836009136
+      ],
+      "fraction_abs_error_le_three_pp": 0.95
+    },
+    "DICES-350": {
+      "partitions": 200,
+      "worker_count": 123,
+      "test_prompts_range": [
+        175,
+        175
+      ],
+      "error_quantiles": [
+        -0.03580196747538906,
+        -0.003126340323237286,
+        0.035842989072163614
+      ],
+      "fraction_abs_error_le_three_pp": 0.89
+    },
+    "DICES-990": {
+      "partitions": 200,
+      "worker_count": 169,
+      "test_prompts_range": [
+        468,
+        468
+      ],
+      "error_quantiles": [
+        -0.04428928425652182,
+        0.0023580420924885796,
+        0.06051792230644008
+      ],
+      "fraction_abs_error_le_three_pp": 0.715
+    }
+  },
+  "probability_sample_audit": {
+    "Reddit": {
+      "test_prompts": 243,
+      "fixed_panel_truth": 0.7815499743740485,
+      "minimax_without_target_audit": 0.791327999971422,
+      "budgets": {
+        "24": {
+          "audit_only": {
+            "design_RMSE": 0.08379223063883127
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.08168790312890585
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.08194896928303574
+          },
+          "minimax_control": {
+            "design_RMSE": 0.08396509619373951
+          }
+        },
+        "48": {
+          "audit_only": {
+            "design_RMSE": 0.058840955511869075
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.05750849185603245
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.05767361472486636
+          },
+          "minimax_control": {
+            "design_RMSE": 0.05895056204611976
+          }
+        },
+        "96": {
+          "audit_only": {
+            "design_RMSE": 0.04102216608870241
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.04030363748514856
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.04039247417369373
+          },
+          "minimax_control": {
+            "design_RMSE": 0.041081436913990216
+          }
+        }
+      }
+    },
+    "CoVal": {
+      "test_prompts": 128,
+      "fixed_panel_truth": 0.7267248094787158,
+      "minimax_without_target_audit": 0.69654541015625,
+      "budgets": {
+        "24": {
+          "audit_only": {
+            "design_RMSE": 0.08957808166173029
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.08800603298071334
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.08827273080532318
+          },
+          "minimax_control": {
+            "design_RMSE": 0.08931897431638441
+          }
+        },
+        "48": {
+          "audit_only": {
+            "design_RMSE": 0.06230065196119785
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.06143287248716019
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.0615798652785652
+          },
+          "minimax_control": {
+            "design_RMSE": 0.062157404624779054
+          }
+        },
+        "96": {
+          "audit_only": {
+            "design_RMSE": 0.04254339543439907
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.0422902567092507
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.04233299197641049
+          },
+          "minimax_control": {
+            "design_RMSE": 0.04250146865776861
+          }
+        }
+      }
+    },
+    "DICES-350": {
+      "test_prompts": 175,
+      "fixed_panel_truth": 0.679324225173628,
+      "minimax_without_target_audit": 0.7038191964285715,
+      "budgets": {
+        "24": {
+          "audit_only": {
+            "design_RMSE": 0.09388121504990915
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.09124717770288406
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.09109159284063927
+          },
+          "minimax_control": {
+            "design_RMSE": 0.098750933979457
+          }
+        },
+        "48": {
+          "audit_only": {
+            "design_RMSE": 0.06534195287913933
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.06375347609444677
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.06365984322995094
+          },
+          "minimax_control": {
+            "design_RMSE": 0.06829388589992284
+          }
+        },
+        "96": {
+          "audit_only": {
+            "design_RMSE": 0.04469356709265722
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.043974252146192806
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.04393204203050997
+          },
+          "minimax_control": {
+            "design_RMSE": 0.04604572505738164
+          }
+        }
+      }
+    },
+    "DICES-990": {
+      "test_prompts": 468,
+      "fixed_panel_truth": 0.6969509318753985,
+      "minimax_without_target_audit": 0.7306523771367522,
+      "budgets": {
+        "24": {
+          "audit_only": {
+            "design_RMSE": 0.09335789275511222
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.09277750780062993
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.09163683583027213
+          },
+          "minimax_control": {
+            "design_RMSE": 0.10260268425823274
+          }
+        },
+        "48": {
+          "audit_only": {
+            "design_RMSE": 0.06567829833681656
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.06528815753401629
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.06452170706435595
+          },
+          "minimax_control": {
+            "design_RMSE": 0.07190607521088317
+          }
+        },
+        "96": {
+          "audit_only": {
+            "design_RMSE": 0.04596314000144358
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.04571632415704283
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.045231860267467644
+          },
+          "minimax_control": {
+            "design_RMSE": 0.0499206377148017
+          }
+        }
+      }
+    },
+    "SummEval-4": {
+      "test_prompts": 53,
+      "fixed_panel_truth": 0.5786163522012578,
+      "minimax_without_target_audit": 0.8364773732311322,
+      "budgets": {
+        "24": {
+          "audit_only": {
+            "design_RMSE": 0.09944092327366331
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.09930408701200504
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.09932475596818899
+          },
+          "minimax_control": {
+            "design_RMSE": 0.09933900493423528
+          }
+        },
+        "48": {
+          "audit_only": {
+            "design_RMSE": 0.06930397758909439
+          },
+          "vote_share_control": {
+            "design_RMSE": 0.06928706133128804
+          },
+          "CoVal_count_control": {
+            "design_RMSE": 0.06928961528326306
+          },
+          "minimax_control": {
+            "design_RMSE": 0.06929137620620243
+          }
+        }
+      }
+    }
+  }
+}

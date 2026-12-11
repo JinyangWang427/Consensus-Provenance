@@ -1,0 +1,120 @@
+{
+  "eligible_test_pairs": 1051,
+  "qwen_scored": 1051,
+  "sky_scored": 1051,
+  "matched_pairs": 1051,
+  "matched_prompts": 243,
+  "metrics": {
+    "qwen": {
+      "public_majority": {
+        "value": 0.7581086799193797,
+        "paired_prompt_CI": [
+          0.7271169997983276,
+          0.7880485774132895
+        ]
+      },
+      "all_source_votes": {
+        "value": 0.719355170340253,
+        "paired_prompt_CI": [
+          0.6955382310757179,
+          0.7438164173123016
+        ]
+      },
+      "external_workers": {
+        "value": 0.7152698576001039,
+        "paired_prompt_CI": [
+          0.6911697268114448,
+          0.7391271953212543
+        ]
+      },
+      "public_minus_external": {
+        "value": 0.04283882231927583,
+        "paired_prompt_CI": [
+          0.021504763440720186,
+          0.06464237690845205
+        ]
+      },
+      "all_votes_minus_external": {
+        "value": 0.004085312740149116,
+        "paired_prompt_CI": [
+          -0.011322595854552897,
+          0.019565187206198542
+        ]
+      },
+      "decrease_absolute_external_grade_error": {
+        "value": 0.03875350957912671,
+        "paired_prompt_CI": [
+          0.011692410646243347,
+          0.050204279514400596
+        ]
+      }
+    },
+    "sky": {
+      "public_majority": {
+        "value": 0.7118696347091407,
+        "paired_prompt_CI": [
+          0.6801903633346534,
+          0.7430580533435467
+        ]
+      },
+      "all_source_votes": {
+        "value": 0.685697790720939,
+        "paired_prompt_CI": [
+          0.6610229683035108,
+          0.7103202435329491
+        ]
+      },
+      "external_workers": {
+        "value": 0.6854537838196959,
+        "paired_prompt_CI": [
+          0.6600724040255077,
+          0.7095032236218788
+        ]
+      },
+      "public_minus_external": {
+        "value": 0.02641585088944476,
+        "paired_prompt_CI": [
+          0.004433306327810689,
+          0.04927036156224256
+        ]
+      },
+      "all_votes_minus_external": {
+        "value": 0.00024400690124304347,
+        "paired_prompt_CI": [
+          -0.015556363848866609,
+          0.015696175030451048
+        ]
+      },
+      "decrease_absolute_external_grade_error": {
+        "value": 0.026171843988201715,
+        "paired_prompt_CI": [
+          -0.009195140807409458,
+          0.03769572934876443
+        ]
+      }
+    },
+    "sky_minus_qwen": {
+      "public_majority": {
+        "value": -0.04623904521023903,
+        "paired_prompt_CI": [
+          -0.08083936068504025,
+          -0.01214409561631831
+        ]
+      },
+      "all_source_votes": {
+        "value": -0.03365737961931403,
+        "paired_prompt_CI": [
+          -0.05753732428218061,
+          -0.009728026660125507
+        ]
+      },
+      "external_workers": {
+        "value": -0.02981607378040796,
+        "paired_prompt_CI": [
+          -0.05404548896018329,
+          -0.005780526391380041
+        ]
+      }
+    }
+  }
+}

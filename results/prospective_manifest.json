@@ -1,0 +1,11 @@
+{
+  "frame": {
+    "3": 558,
+    "4": 526,
+    "5": 182
+  },
+  "distinct_prompts": 360,
+  "tasks": 720,
+  "admin_sha256": "fe7e935eb406c7f3ba7e34cc699d2705d666dd96fd4d4c7bc6841c701a4ab304",
+  "tasks_sha256": "4bec24d915a8d88c15dcc45cec8ac3de800aa27e32c513408f2159fa4abaec5e"
+}
