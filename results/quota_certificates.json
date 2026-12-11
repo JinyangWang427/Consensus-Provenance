@@ -1,0 +1,17 @@
+{
+  "five_voter_exact_group_total_cases": 31,
+  "three_voter_exact_group_total_cases": 9,
+  "coverage_identity_grid_points": 361,
+  "old_rule_counterexample": {
+    "group_yes_probabilities": [
+      1,
+      0
+    ],
+    "target_weights": [
+      0.6,
+      0.4
+    ],
+    "pooled_forecast": 0,
+    "actual_agreement": 0.6
+  }
+}

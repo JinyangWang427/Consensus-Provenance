@@ -1,0 +1,114 @@
+{
+  "cohorts": {
+    "dices-350-man3": {
+      "n_items": 350,
+      "n_prompts": 350,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.7820359781804085,
+          "forecast": 0.7194132095876706,
+          "pooled": 0.7194132095876706,
+          "raw": 0.8308986286226039
+        },
+        "quota": {
+          "coverage": 0.7864605015767807,
+          "forecast": 0.7209917539855173,
+          "pooled": 0.7153658854422137,
+          "raw": 0.8295996232911437
+        }
+      }
+    },
+    "dices-350-woman3": {
+      "n_items": 350,
+      "n_prompts": 350,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.7724405834474026,
+          "forecast": 0.7069759326172442,
+          "pooled": 0.7069759326172442,
+          "raw": 0.824815114777767
+        },
+        "quota": {
+          "coverage": 0.7704681770217703,
+          "forecast": 0.7062257880030898,
+          "pooled": 0.7087857982468045,
+          "raw": 0.8253906437745403
+        }
+      }
+    },
+    "dices-990-man3": {
+      "n_items": 990,
+      "n_prompts": 990,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.7759983044508002,
+          "forecast": 0.712090827901542,
+          "pooled": 0.712090827901542,
+          "raw": 0.8275558717112607
+        },
+        "quota": {
+          "coverage": 0.7704237651603076,
+          "forecast": 0.7100076094644495,
+          "pooled": 0.7172432887653506,
+          "raw": 0.8292023930220005
+        }
+      }
+    },
+    "dices-990-woman3": {
+      "n_items": 990,
+      "n_prompts": 990,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.7908377605201992,
+          "forecast": 0.7315960631862164,
+          "pooled": 0.7315960631862164,
+          "raw": 0.8373888059820168
+        },
+        "quota": {
+          "coverage": 0.7951561919426406,
+          "forecast": 0.7330537440876392,
+          "pooled": 0.7276228218786448,
+          "raw": 0.8360995658434414
+        }
+      }
+    },
+    "multipref-expert-target": {
+      "n_items": 2232,
+      "n_prompts": 1970,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.6032148900169209,
+          "forecast": 0.6711079943899013,
+          "pooled": 0.6711079943899013,
+          "raw": 0.8903693314632746
+        },
+        "quota": {
+          "coverage": 0.6159898477157361,
+          "forecast": 0.6571899464359291,
+          "pooled": 0.6571899464359291,
+          "raw": 0.8857299821453077
+        }
+      }
+    },
+    "multipref-normal-target": {
+      "n_items": 1897,
+      "n_prompts": 1683,
+      "rules": {
+        "pooled_release": {
+          "coverage": 0.601307189542489,
+          "forecast": 0.6684782608695593,
+          "pooled": 0.6684782608695593,
+          "raw": 0.8894927536231615
+        },
+        "quota": {
+          "coverage": 0.6054664289958408,
+          "forecast": 0.6638861629048086,
+          "pooled": 0.6638861629048086,
+          "raw": 0.8879620543016005
+        }
+      }
+    }
+  },
+  "n_items": 6809,
+  "source_sha256": "b17a2cfe9f9fb2e3b27aa32794e442a14908485dbc8f25cba1ee5ca6f0d44aec"
+}
