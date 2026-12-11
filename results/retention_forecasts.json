@@ -1,0 +1,56 @@
+{
+  "CoVal/reserved/fold1": {
+    "prompts": 128,
+    "pairs": 701,
+    "coverage": 0.7915832990028763,
+    "forecast": 0.7309429058254079
+  },
+  "DICES-350/reserved/fold1": {
+    "prompts": 175,
+    "pairs": 175,
+    "coverage": 0.7828020852094175,
+    "forecast": 0.7208394650073197
+  },
+  "DICES-990/reserved/fold1": {
+    "prompts": 468,
+    "pairs": 468,
+    "coverage": 0.8184555033535141,
+    "forecast": 0.7655587755650807
+  },
+  "MT-Bench/reserved/fold1": {
+    "prompts": 1,
+    "pairs": 2,
+    "coverage": 1.0,
+    "forecast": 1.0
+  },
+  "Reddit/reserved/fold0": {
+    "prompts": 207,
+    "pairs": 867,
+    "coverage": 0.8567887071648286,
+    "forecast": 0.822644367974927
+  },
+  "Reddit/reserved/fold1": {
+    "prompts": 243,
+    "pairs": 1051,
+    "coverage": 0.8552922146440667,
+    "forecast": 0.8261707404556141
+  },
+  "SummEval-3/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.9801886792452831,
+    "forecast": 0.9605389797882579
+  },
+  "SummEval-4/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.8889150943396227,
+    "forecast": 0.8705226850623506
+  },
+  "SummEval-5/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.8655660377358491,
+    "forecast": 0.8474114441416892
+  }
+}

@@ -1,0 +1,7 @@
+# Release probabilities and an external check
+
+The estimand is the chance a different human agrees with the published five-person majority among retained comparisons. Retain every 5:0 or 4:1 record and each 3:2 record with independent probability 2/5. The expected rate is the ratio of expected supported-and-retained mass to expected retained mass. Prompts have equal starting weight and items within a prompt have equal starting weight. Integrate over source panels and release coins exactly.
+
+The new archival check uses Reddit hash-even prompts and the previous global source/reserved worker partition. These prompts supplied source margins for the earlier Reddit fit. The source-only forecaster rejects pooled rows. Hash-odd prompts and other corpora were previously examined and provide secondary analyses. Both Reddit folds come from the same archive and worker partition. Freeze predictions before computing the retained-set audit. Report coverage, forecast, observed endorsement, signed error and prompt-clustered uncertainty. Separately reweight prompts and target workers on Reddit with the source fixed. Use 3,000 draws per interval. This manuscript extension has no new equivalence or superiority threshold. Include the expert transfer result.
+
+Uniformly thinning the whole batch independently of votes to the same coverage preserves its expected agreement. Compare this to observed endorsement under the designed release. This comparison assesses the composition of retained items. Downstream training utility requires a different experiment.
