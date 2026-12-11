@@ -141,6 +141,9 @@ Pairs & Judge & Winner & Raw & Hidden & Human\\
 \end{table}
 
 
+\paragraph{Transfer to human choices among LLM dialogue responses.}
+On previously unused Community Alignment data \citep{community}, 343 globally reserved English-speaking raters supplied 2,431 choices between the focal responses in four-answer menus. The hidden-ballot forecast was 72.87\% and their measured support was 73.00\%. The prompt-and-worker interval for error, $[-3.20,3.06]$ points, crossed the prespecified equivalence band. Appendix~\ref{sec:community} reports all five languages and bounds the effect of missing pair directions.
+
 \paragraph{Holding out a ballot from the same finite pool.}
 When all ballots for an item are pooled and five are drawn without replacement, a sixth distinct voter supplies the outcome. On 1,416 Reddit pairs (316 test prompts) the measured target was 78.84\% and the forecast 78.76\%. The in-panel share overstated support by 5.84 points. The corrected LOO error was $+0.04$ points. CoVal and the strict binary version of INFINITY had respective minimax errors of $-0.08$ and $-0.03$ points. Close agreement in these exact-enumeration results is partly algebraic, since the forecast and reference both depend on the same finite population. Realizing only one source panel and one outside vote per pair adds variability. On the disjoint Reddit test, repeating that sampling 1,000 times gave a central error range of $[-1.55,3.20]$ points conditional on the observed ballots and test items.
 
@@ -183,6 +186,7 @@ For the matching lower bound take $d+1$ consecutive extrema $z_i=b(1-\cos(i\pi/d
 \input{retention_proof}
 \input{quota_proof}
 \input{quota_results}
+\input{community_transfer}
 
 \section{Closed forms for five ballots}\label{sec:strata}
 Put $m_k=\E[z^k]$. At five voters,

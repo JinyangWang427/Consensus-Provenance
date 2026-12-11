@@ -1,0 +1,29 @@
+\section{Transfer to first-turn dialogue preferences}
+\label{sec:community}
+
+The Community Alignment dataset records a person's first choice among four LLM responses to a prompt \citep{community}. We used the five language cohorts for a transfer test on previously unused ballots. Both the prompt and all four response texts had to match exactly across raters. We hashed each menu to select two focal texts before reading choices. A person who chose either focal response supplied one binary vote. A person who chose another response supplied no direction for this comparison. The estimand is support among people who chose either focal answer from this particular menu. Only the first turn was eligible.
+
+The direction-free screen found 2,694 menus with five source workers and at least one reserved worker before applying the focal-choice requirement. No two-answer menu met this requirement. We dropped all repeated exposures of the same worker to the same menu. A single hash partition across all five languages assigned each worker to one role. The beta-binomial fit used separate prompts in each language and only source votes. The estimates weighted test prompts equally and menus equally within each prompt. An automated partitioner produced source, direction-free eligibility and reserved-choice files. The analysis protocol and forecasts were committed in that order before the audit read target directions.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+ & & & & \multicolumn{5}{c}{Support on the same retained comparisons (\%)} & \\
+\cmidrule(lr){5-9}
+Language & Prompts & Menus & Kept (\%) & Outside & Hidden & Raw & LOO & Beta & Crossed error interval (pp) \\
+\midrule
+English    & 373 & 396 & 79.05 & 73.00 & 72.87 & 83.47 & 78.17 & 73.44 & $[-3.20,3.06]$ \\
+French     & 201 & 206 & 81.41 & 76.30 & 76.83 & 85.96 & 81.40 & 74.50 & $[-4.19,5.83]$ \\
+Hindi      & 171 & 175 & 88.74 & 82.88 & 84.59 & 89.67 & 87.13 & 81.85 & $[-2.72,6.48]$ \\
+Italian    & 186 & 193 & 83.28 & 75.95 & 78.29 & 86.33 & 82.31 & 72.95 & $[-2.65,7.87]$ \\
+Portuguese & 207 & 214 & 85.24 & 77.48 & 80.50 & 87.43 & 83.97 & 77.63 & $[-1.42,7.86]$ \\
+\bottomrule
+\end{tabular}
+\caption{Transfer to Community Alignment. Outside is the measured endorsement of the source majority by reserved people who chose a focal answer. Kept is expected coverage among eligible test menus. The final column reweights prompts and target workers jointly for the hidden-ballot forecast minus outside support, conditional on the fixed source votes. English was primary.}\label{tab:community}
+\end{table*}
+
+The English cohort had 4,573 focal source choices and 2,431 focal reserved choices from 343 reserved people. For the hidden ballot, the 95\% prompt interval for signed error was $[-2.73,2.48]$ points. Joint reweighting of prompts and reserved workers gave $[-3.20,3.06]$. The locked test required both intervals to lie strictly within $\pm3$ points. It failed despite a point error of $-0.13$ points. Each secondary crossed interval also extended beyond the band. The fitted beta-binomial had smaller absolute point error than the hidden ballot in Hindi and Portuguese (Table~\ref{tab:community}).
+
+\paragraph{What would a forced binary question measure?}
+For the English test menus, only 2,431 of 4,213 reserved exposures gave a known direction for the focal pair. Suppose a focal chooser would keep that choice if shown only the two focal texts. If $y$ reserved voters chose B, $d$ chose either focal text, and $t$ were exposed, the possible B share is $[y/t,(y+t-d)/t]$. On each menu the retained agreement mass is linear in that share, with slope equal to retained B-majority mass minus retained A-majority mass. Taking both endpoints on each menu and applying the original prompt weights yields a sharp range of 45.07--83.10\% for all reserved respondents, holding the observed source experiment fixed. This is an identification range, not a sampling interval. The archive cannot determine how all respondents would vote or how the source majority would change in a new forced-choice experiment.

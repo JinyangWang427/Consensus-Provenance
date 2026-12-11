@@ -1,0 +1,59 @@
+{
+  "prism_screen": {
+    "conversations": 8011,
+    "distinct_exact_pairs": 42146,
+    "maximum_reviewers_per_pair": 3,
+    "menus_with_six_reviewers": 0,
+    "pairs_with_six_reviewers": 0
+  },
+  "rates": {
+    "en": {
+      "all_reserved_lower": 0.4507232061724785,
+      "all_reserved_upper": 0.8310043857054858,
+      "coverage": 0.7904903420169309,
+      "hidden": 0.7286514781017779,
+      "loo": 0.7816589968144041,
+      "observed": 0.7299669791549968,
+      "raw": 0.8346665155270333
+    },
+    "fr": {
+      "all_reserved_lower": 0.5969223437856566,
+      "all_reserved_upper": 0.8220475349852197,
+      "coverage": 0.8141361126435759,
+      "hidden": 0.7682993837523605,
+      "loo": 0.8139585516654276,
+      "observed": 0.7629736862888165,
+      "raw": 0.859617719578495
+    },
+    "hi": {
+      "all_reserved_lower": 0.6924933946864115,
+      "all_reserved_upper": 0.8697320384136181,
+      "coverage": 0.8874319637477532,
+      "hidden": 0.8459129297421578,
+      "loo": 0.8712823193631618,
+      "observed": 0.8288143873317081,
+      "raw": 0.8966517089841651
+    },
+    "it": {
+      "all_reserved_lower": 0.5897835844553572,
+      "all_reserved_upper": 0.8466725798221993,
+      "coverage": 0.8327752892269022,
+      "hidden": 0.7829389973871699,
+      "loo": 0.8230998217863512,
+      "observed": 0.759549721616098,
+      "raw": 0.8632606461855328
+    },
+    "pt": {
+      "all_reserved_lower": 0.5986888400962735,
+      "all_reserved_upper": 0.8357562560837041,
+      "coverage": 0.8523764480286222,
+      "hidden": 0.8050367266027593,
+      "loo": 0.8396748380411502,
+      "observed": 0.7747754067012621,
+      "raw": 0.8743129494795417
+    }
+  },
+  "topology_menus_by_option_count_with_5_plus_1": {
+    "4": 2694
+  }
+}
