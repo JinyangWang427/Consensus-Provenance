@@ -1,12 +1,12 @@
 # Which preference comparisons should a dataset keep?
 
-Research manuscript and reproducible experiments for an ACL main-conference submission. We estimate the probability that a future rater supports a panel majority and optimize how many records a publisher can retain while identifying agreement on the retained set. The paper includes the identification argument, an independently checked sharp lower bound, a test on workers excluded globally from the source pool, and a population-shift failure. No submission has been made.
+Research manuscript and reproducible experiments for an ACL main-conference submission. We estimate the probability that a future rater supports a panel majority and optimize how many records a publisher can retain while identifying agreement on the retained set. All empirical results use already published human judgments. In the Reddit test, one group of workers supplies the source votes. A second group rated the same answer pairs and supplies the independent check. Reproducing the paper requires no new annotation. No submission has been made.
 
 - [English manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex)
 - [Frozen study protocol](study/protocol.md), [source-only forecasts](results/sealed_forecasts.json), [external audit](results/audit.json), [worker partitions and audit budgets](results/robustness.json), and [theory certificates](results/theory.json), [crossed-worker sensitivity](results/external_workers.json) and [truthful randomized encoding](results/one_bit.json)
 - [Earlier pilot report in Chinese](confirmation/validation.pdf), [original panel experiment](confirmation/panel_size_results.json), and [negative 7B primary gate](confirmation/model_gate_results.json)
 - [Fresh single-card fixed-judge test on Reddit](results/reddit_judges.json) and [its frozen protocol](study/judge_protocol.md)
-- [Independent human study design](prospective/README.md) and [blinded packet hashes](results/prospective_manifest.json). No fresh human responses have been collected.
+- [Optional HelpSteer2 follow-up](prospective/README.md) and [blinded packet hashes](results/prospective_manifest.json). This archived design would test a new group of people on the original answer pairs. Recruitment is outside the current study.
 
 ## Results
 
