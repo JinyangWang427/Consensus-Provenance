@@ -1,0 +1,205 @@
+[
+  {
+    "dataset": "alpaca",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "fit_pairs": 309,
+    "test_pairs": 336,
+    "fit_prompts": 297,
+    "test_prompts": 306,
+    "inverse_temperatures": {
+      "retained": 0.13876289002695208,
+      "raw": 0.10357889345088003
+    },
+    "retained_coverage": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.039162559328222005
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.0
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.03881473655817302
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        0.25,
+        0.8526785714285714
+      ],
+      "undefined_bootstrap": 2094
+    },
+    "raw_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        0.25,
+        0.9229166666666663
+      ],
+      "undefined_bootstrap": 2962
+    },
+    "extra_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        0.25,
+        0.8571428571428571
+      ],
+      "undefined_bootstrap": 2094
+    },
+    "raw_target_nll_difference": {
+      "estimate": -0.0013559281150716054,
+      "bootstrap_CI": [
+        -0.005483518889704012,
+        0.005323699998919415
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 0,
+      "raw": 0,
+      "extra_pairs": 0,
+      "extra_prompts": 0
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6716021509840395,
+        "Brier_individual_vote": 0.23932217709117226
+      },
+      "raw": {
+        "NLL": 0.6729580790991111,
+        "Brier_individual_vote": 0.2400165814912307
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6739826067240765,
+        "Brier_individual_vote": 0.240513654071349
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.66178730929268,
+        "Brier_individual_vote": 0.23460187705721613
+      },
+      "raw": {
+        "NLL": 0.6656318376120023,
+        "Brier_individual_vote": 0.23643282877265018
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6674683471289559,
+        "Brier_individual_vote": 0.2373126054350157
+      }
+    },
+    "binary_iid_correction": {
+      "slope": 0.09209903900951692,
+      "coverage": 0.0,
+      "external_agreement": null
+    }
+  },
+  {
+    "dataset": "multipref",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "fit_pairs": 1081,
+    "test_pairs": 1131,
+    "fit_prompts": 1081,
+    "test_prompts": 1131,
+    "inverse_temperatures": {
+      "retained": 0.15640759059353737,
+      "raw": 0.12980647452692112
+    },
+    "retained_coverage": {
+      "estimate": 0.0008841732979664014,
+      "bootstrap_CI": [
+        0.0,
+        0.007073386383731211
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.0008841732979664014,
+      "bootstrap_CI": [
+        0.0,
+        0.0035366931918656055
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.005305039787798408
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 1.0,
+      "bootstrap_CI": [
+        0.41093749999999996,
+        1.0
+      ],
+      "undefined_bootstrap": 954
+    },
+    "raw_external_agreement": {
+      "estimate": 1.0,
+      "bootstrap_CI": [
+        0.75,
+        1.0
+      ],
+      "undefined_bootstrap": 1973
+    },
+    "extra_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        0.125,
+        1.0
+      ],
+      "undefined_bootstrap": 1275
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.0010478571121601014,
+      "bootstrap_CI": [
+        -7.026073642829457e-05,
+        0.003608828078203117
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 1,
+      "raw": 1,
+      "extra_pairs": 0,
+      "extra_prompts": 0
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6908303491830095,
+        "Brier_individual_vote": 0.24877336191650545
+      },
+      "raw": {
+        "NLL": 0.6897824920708494,
+        "Brier_individual_vote": 0.2483070074509013
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6860373271910192,
+        "Brier_individual_vote": 0.2464706639440363
+      },
+      "raw": {
+        "NLL": 0.6858046462083228,
+        "Brier_individual_vote": 0.24637288014663575
+      }
+    }
+  }
+]

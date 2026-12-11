@@ -1,0 +1,8 @@
+{
+  "timing": "Specified before any 7B or Skywork scores and before opening 1.5B confirmation predictions.",
+  "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+  "revision": "b755d39d962b7f92117cfe386d8943cf691f16fb",
+  "role": "Independent reward-model comparator. It cannot replace the prespecified primary 7B test.",
+  "datasets": ["AlpacaFarm crossannotations","MultiPref","HelpSteer2"],
+  "evaluation": "Same split, 80% rule, raw and retained targets and bootstrap. Compare two official scalar rewards, B minus A. Match length eligibility to the same Qwen tokenization (both orderings <=1536), and skip pairs if either RM input exceeds 1536. No training."
+}

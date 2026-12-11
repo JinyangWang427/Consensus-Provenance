@@ -1,0 +1,102 @@
+{
+  "HelpSteer2-four-plus-one": {
+    "test_prompts": 698,
+    "calibration_pairs": 717,
+    "unanimous_coverage": 0.7199140401146092,
+    "reserved_voter_agreement": 0.6549253731343349,
+    "test_prompt_CI": [
+      0.6290966227389772,
+      0.6786353643695082
+    ],
+    "at_least_15_positive_test_prompts": true,
+    "passes_unanimity_warning": true,
+    "predictors": {
+      "blind_among_unanimous": {
+        "expected_panel_calibrated_confidence": 0.6241248249649991,
+        "test_Brier": 0.2269468025267187,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.22727372811613936,
+        "one_trial_Brier_simulation_percentiles": [
+          0.22600457397013657,
+          0.23025657311291198
+        ]
+      },
+      "inside_third_given_two": {
+        "expected_panel_calibrated_confidence": 0.8735438024231041,
+        "test_Brier": 0.2737921463838757,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.2737716007131254,
+        "one_trial_Brier_simulation_percentiles": [
+          0.2635141555247388,
+          0.2846671876696303
+        ]
+      },
+      "random_triple_unanimous": {
+        "expected_panel_calibrated_confidence": 0.6046709129511679,
+        "test_Brier": 0.22852363952748864,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.22916424858291654,
+        "one_trial_Brier_simulation_percentiles": [
+          0.22603219881267858,
+          0.23644112885887875
+        ]
+      },
+      "blind_without_unanimity_stratification": {
+        "expected_panel_calibrated_confidence": 0.5827057182705755,
+        "test_Brier": 0.23121380730782765,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.2315259703218057,
+        "one_trial_Brier_simulation_percentiles": [
+          0.22807693218561884,
+          0.23626067034880077
+        ]
+      }
+    }
+  },
+  "INFINITY-five-plus-outside": {
+    "test_prompts": 26,
+    "calibration_pairs": 240,
+    "unanimous_coverage": 0.6663028379090252,
+    "reserved_voter_agreement": 0.555422050803917,
+    "test_prompt_CI": [
+      0.520672384299273,
+      0.5870943623296058
+    ],
+    "at_least_15_positive_test_prompts": true,
+    "passes_unanimity_warning": true,
+    "predictors": {
+      "blind_among_unanimous": {
+        "expected_panel_calibrated_confidence": 0.5342681430443283,
+        "test_Brier": 0.24737588409818922,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.24878792738617167,
+        "one_trial_Brier_simulation_percentiles": [
+          0.2469310355528232,
+          0.2560580335346638
+        ]
+      },
+      "inside_third_given_two": {
+        "expected_panel_calibrated_confidence": 0.9275228114143662,
+        "test_Brier": 0.38538737233156284,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.3846872815074921,
+        "one_trial_Brier_simulation_percentiles": [
+          0.3574558783111579,
+          0.4116730370275652
+        ]
+      },
+      "random_triple_unanimous": {
+        "expected_panel_calibrated_confidence": 0.5956506601479467,
+        "test_Brier": 0.2485467372944426,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.25290520566158625,
+        "one_trial_Brier_simulation_percentiles": [
+          0.2469368718506541,
+          0.2768016535554897
+        ]
+      },
+      "blind_without_unanimity_stratification": {
+        "expected_panel_calibrated_confidence": 0.4923449261414562,
+        "test_Brier": 0.2509071199403717,
+        "one_audit_trial_per_calibration_pair_mean_test_Brier": 0.25220459318974997,
+        "one_trial_Brier_simulation_percentiles": [
+          0.2469928152683909,
+          0.2632666129810883
+        ]
+      }
+    }
+  }
+}

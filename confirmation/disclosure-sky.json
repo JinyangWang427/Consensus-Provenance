@@ -1,0 +1,278 @@
+{
+  "CoVal": {
+    "fit_prompts": 165,
+    "test_prompts": 146,
+    "scored_pairs": 1791,
+    "absolute_matched_coverage": 0.29756414690267374,
+    "eligible_unanimous_coverage": 1.0000000000000002,
+    "brier_strength": {
+      "value": 0.20429981606260736,
+      "bootstrap_CI": [
+        0.1960300972693921,
+        0.21239627751190698
+      ]
+    },
+    "brier_text_and_strength": {
+      "value": 0.19155774496093295,
+      "bootstrap_CI": [
+        0.18274512461132061,
+        0.2005075316747356
+      ]
+    },
+    "brier_plus_bit": {
+      "value": 0.18969842123489797,
+      "bootstrap_CI": [
+        0.1810128910228773,
+        0.19874673996101827
+      ]
+    },
+    "brier_all_direction_counts": {
+      "value": 0.18880087714706806,
+      "bootstrap_CI": [
+        0.18004833431487785,
+        0.19817433593052436
+      ]
+    },
+    "brier_full_counts_and_strength_sum": {
+      "value": 0.18886802521959214,
+      "bootstrap_CI": [
+        0.18011544142810623,
+        0.19849213552527561
+      ]
+    },
+    "precision_strength": {
+      "value": 0.7126108728514902,
+      "bootstrap_CI": [
+        0.6888593226970361,
+        0.7372377112573707
+      ]
+    },
+    "precision_text_and_strength": {
+      "value": 0.8425600800893311,
+      "bootstrap_CI": [
+        0.8203298830669582,
+        0.8616532146429672
+      ]
+    },
+    "precision_plus_bit": {
+      "value": 0.8424508296961509,
+      "bootstrap_CI": [
+        0.8202009715863218,
+        0.8647902430257293
+      ]
+    },
+    "precision_all_direction_counts": {
+      "value": 0.8485567453044542,
+      "bootstrap_CI": [
+        0.8235997059449368,
+        0.8703872233157525
+      ]
+    },
+    "precision_full_counts_and_strength_sum": {
+      "value": 0.8485567453044542,
+      "bootstrap_CI": [
+        0.823687721578849,
+        0.8699869879771832
+      ]
+    },
+    "brier_gain_over_text_and_strength": {
+      "value": 0.0018593237260349782,
+      "bootstrap_CI": [
+        0.000449462714678172,
+        0.002967494529784532
+      ]
+    },
+    "precision_gain_over_text_and_strength": {
+      "value": -0.00010925039318021579,
+      "bootstrap_CI": [
+        -0.012550442834339126,
+        0.014113189208858437
+      ]
+    },
+    "brier_gate": true
+  },
+  "CoVal-disjoint-raters": {
+    "fit_prompts": 152,
+    "test_prompts": 132,
+    "scored_pairs": 1526,
+    "absolute_matched_coverage": 0.30769167175417167,
+    "eligible_unanimous_coverage": 1.0,
+    "brier_strength": {
+      "value": 0.20669611956597111,
+      "bootstrap_CI": [
+        0.19465054628113146,
+        0.21949772383188182
+      ]
+    },
+    "brier_text_and_strength": {
+      "value": 0.19368968871531017,
+      "bootstrap_CI": [
+        0.1800451015977589,
+        0.20907541064403512
+      ]
+    },
+    "brier_plus_bit": {
+      "value": 0.19125343920711432,
+      "bootstrap_CI": [
+        0.17815272744172453,
+        0.20702569963623813
+      ]
+    },
+    "brier_all_direction_counts": {
+      "value": 0.1900592425064569,
+      "bootstrap_CI": [
+        0.17731146571231735,
+        0.20616496651037503
+      ]
+    },
+    "brier_full_counts_and_strength_sum": {
+      "value": 0.1900697021196902,
+      "bootstrap_CI": [
+        0.1774040822942298,
+        0.20628326861725288
+      ]
+    },
+    "precision_strength": {
+      "value": 0.6940665033196936,
+      "bootstrap_CI": [
+        0.6529031404602489,
+        0.7416701155372664
+      ]
+    },
+    "precision_text_and_strength": {
+      "value": 0.8495581123277492,
+      "bootstrap_CI": [
+        0.7861389520212969,
+        0.8817080123059641
+      ]
+    },
+    "precision_plus_bit": {
+      "value": 0.8574601351857488,
+      "bootstrap_CI": [
+        0.8070593019757175,
+        0.8854553163650258
+      ]
+    },
+    "precision_all_direction_counts": {
+      "value": 0.865454967771422,
+      "bootstrap_CI": [
+        0.8076902038269959,
+        0.8886544890859849
+      ]
+    },
+    "precision_full_counts_and_strength_sum": {
+      "value": 0.865454967771422,
+      "bootstrap_CI": [
+        0.8044558225541187,
+        0.8871364092740798
+      ]
+    },
+    "brier_gain_over_text_and_strength": {
+      "value": 0.002436249508195848,
+      "bootstrap_CI": [
+        0.0003627409768784826,
+        0.003851497565528684
+      ]
+    },
+    "precision_gain_over_text_and_strength": {
+      "value": 0.007902022857999569,
+      "bootstrap_CI": [
+        -0.02861996347715644,
+        0.051097795603541475
+      ]
+    },
+    "brier_gate": true
+  },
+  "INFINITY": {
+    "fit_prompts": 24,
+    "test_prompts": 26,
+    "scored_pairs": 490,
+    "absolute_matched_coverage": 0.09282936475453199,
+    "eligible_unanimous_coverage": 0.6644173669140224,
+    "brier_strength": {
+      "value": 0.24353622346258494,
+      "bootstrap_CI": [
+        0.23962178489156208,
+        0.24769047202640623
+      ]
+    },
+    "brier_text_and_strength": {
+      "value": 0.24210157314605793,
+      "bootstrap_CI": [
+        0.23770263955933818,
+        0.24699919888377628
+      ]
+    },
+    "brier_plus_bit": {
+      "value": 0.2413858107232491,
+      "bootstrap_CI": [
+        0.2367763208893091,
+        0.24659275184380733
+      ]
+    },
+    "brier_all_direction_counts": {
+      "value": 0.24095625706577933,
+      "bootstrap_CI": [
+        0.23619226201001675,
+        0.24638480592412368
+      ]
+    },
+    "brier_full_counts_and_strength_sum": {
+      "value": 0.2407874299846365,
+      "bootstrap_CI": [
+        0.23598396821894796,
+        0.2462880299648355
+      ]
+    },
+    "precision_strength": {
+      "value": 0.6860011756945515,
+      "bootstrap_CI": [
+        0.6128155727139076,
+        0.7278826032181133
+      ]
+    },
+    "precision_text_and_strength": {
+      "value": 0.7002718593631031,
+      "bootstrap_CI": [
+        0.6293944475561184,
+        0.7656683912697347
+      ]
+    },
+    "precision_plus_bit": {
+      "value": 0.729928576256286,
+      "bootstrap_CI": [
+        0.6364004235037113,
+        0.7720760913575301
+      ]
+    },
+    "precision_all_direction_counts": {
+      "value": 0.7299285762562857,
+      "bootstrap_CI": [
+        0.6430258548513511,
+        0.7784051509062563
+      ]
+    },
+    "precision_full_counts_and_strength_sum": {
+      "value": 0.7300963912677312,
+      "bootstrap_CI": [
+        0.6428151640767089,
+        0.7790171037724932
+      ]
+    },
+    "brier_gain_over_text_and_strength": {
+      "value": 0.0007157624228088244,
+      "bootstrap_CI": [
+        0.0003075452147234162,
+        0.0010958669687084126
+      ]
+    },
+    "precision_gain_over_text_and_strength": {
+      "value": 0.029656716893182944,
+      "bootstrap_CI": [
+        -0.01823796428105401,
+        0.03953387451953175
+      ]
+    },
+    "brier_gate": true
+  }
+}

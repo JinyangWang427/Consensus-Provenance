@@ -1,0 +1,133 @@
+{
+  "readme": "Run python confirmation/reproduce.py --out rerun after unpacking. This CPU workflow fetches three pinned public human datasets and uses the saved, per-item frozen 7B and reward-model scores. It recalculates seven sets of results. It also runs the independent enumeration test. All seven outputs were reproduced before archiving. The source code for full GPU inference is included.",
+  "device": "One PPU-ZW810E. bfloat16. The logged peak PyTorch allocation does not include all device memory. Some inference jobs overlapped. Inference seconds exclude download and should not be added up as a wall clock total.",
+  "primary_research_tests": {
+    "panel_size_protocol.json": "Defined locally before the panel-size contrasts. CoVal was new; INFINITY had been used for an earlier question.",
+    "disclosure_control.json": "Additional test defined after the panel-size contrasts and before model scoring on the two corpora.",
+    "continuous_results.json": "Exploratory continuous-margin robustness control. Intervals resample test prompts holding fits fixed. Two CoVal intervals include zero.",
+    "protocol.json": "Original 80% gate. The primary Qwen 7B AlpacaFarm test failed."
+  },
+  "versions": {
+    "python": "3.12",
+    "numpy": "1.26.4",
+    "scipy": "1.11.3",
+    "pyarrow": "24.0.0",
+    "torch": "2.9.0",
+    "transformers": "4.57.1"
+  },
+  "models": {
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "Skywork/Skywork-Reward-V2-Llama-3.2-1B": "b755d39d962b7f92117cfe386d8943cf691f16fb",
+    "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "public_human_revisions": {
+    "openai/coval": "eec757bc2949be0be096283dba32e0f3330cecef",
+    "liweijiang/infinite-chats-human-pairwise": "e852eba42ac23a4cfa0f8e16ae264883ae11c361",
+    "tatsu-lab/alpaca_eval": "2edc6fad8be6b14ea7230aabfd08188da6b8b814",
+    "allenai/multipref": "12910233a0238a997ebe425656e9dfed7b0ff031",
+    "nvidia/HelpSteer2": "990b2711a36180dd19d9c94b8627844866f8982a"
+  },
+  "raw_data_used": {
+    "CoVal": "comparisons.jsonl; 1078 prompts and 18384 assessments. 4901 assessments have a nonempty personal ranking list. Require >=6 distinct strict preferences per pair. 311 eligible prompts and 1791 pairs, 146 held-out prompts and 838 pairs. Other ranking types excluded.",
+    "INFINITY": "500 pairs from 50 prompts, 260 pairs on 26 holdout prompts, with 258 surviving the text length filter. The release does not provide cross-prompt rater identifiers.",
+    "interpretation": "Both sources contain real human judgments; publication protocols were simulated on the same existing votes. The one-bit vs random-thinning comparison is at the same EXPECTED retention mass. Ties in nearest-panel selection are averaged exactly. No downstream DPO experiment."
+  },
+  "model_runs": [
+    {
+      "source": "alpaca",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "eligible": 645,
+      "scored": 645,
+      "seconds": 50.363162104040384,
+      "peak_GiB": 15.11780309677124
+    },
+    {
+      "source": "multipref",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "eligible": 2400,
+      "scored": 2212,
+      "seconds": 468.1052716197446,
+      "peak_GiB": 15.476208209991455
+    },
+    {
+      "source": "helpsteer",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "eligible": 1415,
+      "scored": 1314,
+      "seconds": 385.7155876029283,
+      "peak_GiB": 15.47864580154419
+    },
+    {
+      "source": "coval",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "eligible": 1791,
+      "scored": 1791,
+      "seconds": 370.24691879888996,
+      "peak_GiB": 15.082357406616211
+    },
+    {
+      "source": "infinity",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "eligible": 500,
+      "scored": 490,
+      "seconds": 57.55772873805836,
+      "peak_GiB": 15.454993724822998
+    },
+    {
+      "source": "coval",
+      "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "eligible": 1791,
+      "scored": 1791,
+      "seconds": 97.96426115604118,
+      "peak_GiB": 2.9513092041015625
+    },
+    {
+      "source": "infinity",
+      "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "eligible": 500,
+      "scored": 490,
+      "seconds": 31.202244027983397,
+      "peak_GiB": 2.9513092041015625
+    },
+    {
+      "source": "alpaca",
+      "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "eligible": 645,
+      "scored": 645,
+      "seconds": 33.9038999681361,
+      "peak_GiB": 2.9513092041015625
+    },
+    {
+      "source": "multipref",
+      "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "eligible": 2400,
+      "scored": 2212,
+      "seconds": 198.94671054417267,
+      "peak_GiB": 3.190460681915283
+    },
+    {
+      "source": "helpsteer",
+      "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "eligible": 1415,
+      "scored": 1314,
+      "seconds": 71.7438609469682,
+      "peak_GiB": 3.3860244750976562
+    },
+    {
+      "source": "alpaca",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "eligible": 645,
+      "scored": 645,
+      "seconds": 19.662524749990553,
+      "peak_GiB": 3.3032822608947754
+    },
+    {
+      "source": "multipref",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "eligible": 2400,
+      "scored": 2212,
+      "seconds": 125.11336138099432,
+      "peak_GiB": 3.475672721862793
+    }
+  ]
+}

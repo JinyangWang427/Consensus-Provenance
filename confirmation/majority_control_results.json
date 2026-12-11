@@ -1,0 +1,42 @@
+{
+  "CoVal": {
+    "public_random3_majority": 0.6952030521641457,
+    "public_closest3_of_5_majority": 0.7139803851411903,
+    "original5_majority": 0.7139803851411903,
+    "closest_minus_random3_all_pair_agreement": 0.018777332977044568,
+    "prompt_bootstrap_CI": [
+      0.01476019325917142,
+      0.02307503582156211
+    ]
+  },
+  "CoVal-disjoint-rater-IDs": {
+    "public_random3_majority": 0.6903641194730661,
+    "public_closest3_of_5_majority": 0.7097004738887857,
+    "original5_majority": 0.7097004738887857,
+    "closest_minus_random3_all_pair_agreement": 0.0193363544157195,
+    "prompt_bootstrap_CI": [
+      0.010900514520502341,
+      0.026631783291647566
+    ]
+  },
+  "INFINITY-ordinal": {
+    "public_random3_majority": 0.4913326852912973,
+    "public_closest3_of_5_majority": 0.49749405226880145,
+    "original5_majority": 0.5034653050405559,
+    "closest_minus_random3_all_pair_agreement": 0.006161366977504124,
+    "prompt_bootstrap_CI": [
+      0.0037937331286328245,
+      0.00855792386891259
+    ]
+  },
+  "INFINITY-nonneutral-binary": {
+    "public_random3_majority": 0.6041518261099852,
+    "public_closest3_of_5_majority": 0.617910087607333,
+    "original5_majority": 0.617910087607333,
+    "closest_minus_random3_all_pair_agreement": 0.013758261497347931,
+    "prompt_bootstrap_CI": [
+      0.010573686804457277,
+      0.016965134936099625
+    ]
+  }
+}

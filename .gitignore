@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.cache/
+data/
+build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fdb_latexmk
+*.fls

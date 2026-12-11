@@ -1,0 +1,682 @@
+{
+  "CoVal": {
+    "total_prompts": 311,
+    "total_pairs": 1791,
+    "all": {
+      "random3_coverage": {
+        "value": 0.47879260225271036,
+        "bootstrap_CI": [
+          0.46000597755131045,
+          0.4981107267697183
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.3001390607334385,
+        "bootstrap_CI": [
+          0.27755370336070384,
+          0.3227894806818656
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.699860939266562,
+        "bootstrap_CI": [
+          0.6772105193181343,
+          0.7224462966392962
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.7781741489784549,
+        "bootstrap_CI": [
+          0.7628887891738129,
+          0.7922624723910238
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.7095975020637476,
+        "bootstrap_CI": [
+          0.694911037643597,
+          0.7240244124399269
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.825085962643783,
+        "bootstrap_CI": [
+          0.8085090585930926,
+          0.8402025592038583
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.660069665690469,
+        "bootstrap_CI": [
+          0.6454330883406801,
+          0.6747452664379876
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.5212073977472896,
+        "bootstrap_CI": [
+          0.5018892732302818,
+          0.5399940224486894
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06857664691470733,
+        "bootstrap_CI": [
+          -0.07604766698349803,
+          -0.06047990252243302
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.11548846058003537,
+        "bootstrap_CI": [
+          0.10107767576665123,
+          0.12964675704800097
+        ]
+      },
+      "prompts": 311,
+      "positive_coverage_prompts_all5": 308,
+      "gate": true
+    },
+    "heldout": {
+      "random3_coverage": {
+        "value": 0.4799526218117707,
+        "bootstrap_CI": [
+          0.45277122978049045,
+          0.5065749870982199
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.2975641469026738,
+        "bootstrap_CI": [
+          0.2658636866400395,
+          0.3294372344900356
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.7024358530973264,
+        "bootstrap_CI": [
+          0.6705627655099643,
+          0.7341363133599607
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.7757586680745417,
+        "bootstrap_CI": [
+          0.7540605839677624,
+          0.7954187836575196
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.7139803851411906,
+        "bootstrap_CI": [
+          0.6933241144662438,
+          0.7342620616208916
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.8144846175532289,
+        "bootstrap_CI": [
+          0.7886713984605973,
+          0.8367959612173169
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.6714050296180823,
+        "bootstrap_CI": [
+          0.6504891789317097,
+          0.6923117437202474
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.5200473781882293,
+        "bootstrap_CI": [
+          0.49342501290178015,
+          0.5472287702195096
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06177828293335119,
+        "bootstrap_CI": [
+          -0.07280352523805828,
+          -0.050084212905777796
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.10050423241203832,
+        "bootstrap_CI": [
+          0.07880262441549497,
+          0.1203872408198681
+        ]
+      },
+      "prompts": 146,
+      "positive_coverage_prompts_all5": 145,
+      "published_strength_only_at_matched_coverage": 0.7139803851411907,
+      "one_bit_gain_vs_strength_only": 0.10050423241203821,
+      "gate": true
+    }
+  },
+  "CoVal-disjoint-rater-IDs": {
+    "total_prompts": 284,
+    "total_pairs": 1526,
+    "all": {
+      "random3_coverage": {
+        "value": 0.4884552560645122,
+        "bootstrap_CI": [
+          0.46452568268547506,
+          0.5122204432402498
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.31197748905550654,
+        "bootstrap_CI": [
+          0.2829559659857887,
+          0.34056711455699407
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.6880225109444933,
+        "bootstrap_CI": [
+          0.6594328854430065,
+          0.7170440340142121
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.7720314085855955,
+        "bootstrap_CI": [
+          0.7485804575879036,
+          0.7936204045856458
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.708332950151116,
+        "bootstrap_CI": [
+          0.6884129422162766,
+          0.7273795281816161
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.8097739523161016,
+        "bootstrap_CI": [
+          0.7801871021820361,
+          0.8360430232391155
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.6623354593142804,
+        "bootstrap_CI": [
+          0.6405903350603224,
+          0.6830786540517622
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.5115447439354879,
+        "bootstrap_CI": [
+          0.4877795567597502,
+          0.535474317314525
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06369845843447952,
+        "bootstrap_CI": [
+          -0.07489944520667399,
+          -0.052826543983056994
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.10144100216498564,
+        "bootstrap_CI": [
+          0.08007263194073072,
+          0.12239298985071471
+        ]
+      },
+      "prompts": 284,
+      "positive_coverage_prompts_all5": 260,
+      "gate": true
+    },
+    "heldout": {
+      "random3_coverage": {
+        "value": 0.4838147385022385,
+        "bootstrap_CI": [
+          0.44820138069001697,
+          0.5211260484832932
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.30769167175417184,
+        "bootstrap_CI": [
+          0.26480054544921994,
+          0.35258927388898986
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.6923083282458281,
+        "bootstrap_CI": [
+          0.6474107261110098,
+          0.7351994545507803
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.7703492152072197,
+        "bootstrap_CI": [
+          0.7358614502626075,
+          0.8014917001141341
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.7097004738887858,
+        "bootstrap_CI": [
+          0.6783781626872807,
+          0.7392031876753199
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.8065131304416193,
+        "bootstrap_CI": [
+          0.7639360844764628,
+          0.8438833579106285
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.666672754986166,
+        "bootstrap_CI": [
+          0.6326834795893042,
+          0.696633866658305
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.5161852614977616,
+        "bootstrap_CI": [
+          0.4788739515167068,
+          0.551798619309983
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.060648741318433896,
+        "bootstrap_CI": [
+          -0.07792903573950541,
+          -0.04440009765100502
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.09681265655283355,
+        "bootstrap_CI": [
+          0.06742016526920537,
+          0.12702530903986858
+        ]
+      },
+      "prompts": 132,
+      "positive_coverage_prompts_all5": 123,
+      "published_strength_only_at_matched_coverage": 0.7097004738887858,
+      "one_bit_gain_vs_strength_only": 0.09681265655283355,
+      "gate": true
+    }
+  },
+  "INFINITY-ordinal": {
+    "total_prompts": 50,
+    "total_pairs": 500,
+    "all": {
+      "random3_coverage": {
+        "value": 0.216953779264214,
+        "bootstrap_CI": [
+          0.19330287290969897,
+          0.2407289974916388
+        ]
+      },
+      "closest3_coverage": {
+        "value": 0.6528862466518985,
+        "bootstrap_CI": [
+          0.6080031316364796,
+          0.6958633503851223
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.08636765553287291,
+        "bootstrap_CI": [
+          0.0695472077560121,
+          0.10398952608985218
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.5665185911190257,
+        "bootstrap_CI": [
+          0.5323611336344812,
+          0.5993943304195802
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.6078910873181436,
+        "bootstrap_CI": [
+          0.5757315872906513,
+          0.6366983645895384
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.5454942220122764,
+        "bootstrap_CI": [
+          0.5225180729045508,
+          0.5680307129530401
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.6927889626715557,
+        "bootstrap_CI": [
+          0.6525374111503538,
+          0.7256384806193305
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.5230386457567185,
+        "bootstrap_CI": [
+          0.5038462775384683,
+          0.542240675030852
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.43593246738768454,
+        "bootstrap_CI": [
+          0.40938963697896286,
+          0.4612077304217523
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06239686530586719,
+        "bootstrap_CI": [
+          -0.07325726919388596,
+          -0.050442851926700526
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.14729474065927928,
+        "bootstrap_CI": [
+          0.12125152748146838,
+          0.17027074294851272
+        ]
+      },
+      "prompts": 50,
+      "positive_coverage_prompts_all5": 50,
+      "gate": true
+    },
+    "heldout": {
+      "random3_coverage": {
+        "value": 0.22650951890918444,
+        "bootstrap_CI": [
+          0.1918909747234371,
+          0.25941220735785947
+        ]
+      },
+      "closest3_coverage": {
+        "value": 0.6663028379090252,
+        "bootstrap_CI": [
+          0.6048141122951742,
+          0.7201376645094036
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.09296169549514029,
+        "bootstrap_CI": [
+          0.06723592864771795,
+          0.11924436050293075
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.5733411424138849,
+        "bootstrap_CI": [
+          0.5250373481382052,
+          0.6171879468218517
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.6181968932460872,
+        "bootstrap_CI": [
+          0.5692222812143876,
+          0.6596205917913865
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.555422050803917,
+        "bootstrap_CI": [
+          0.520672384299273,
+          0.5870943623296058
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.7006525366245988,
+        "bootstrap_CI": [
+          0.6380566481182595,
+          0.7478956095601034
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.5318743386292212,
+        "bootstrap_CI": [
+          0.5032948816561333,
+          0.5585427351722118
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.43979331899984075,
+        "bootstrap_CI": [
+          0.4027885982885568,
+          0.47332876886909075
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06277484244217013,
+        "bootstrap_CI": [
+          -0.07908295469557998,
+          -0.0447979915086969
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.14523048582068177,
+        "bootstrap_CI": [
+          0.10690631353648332,
+          0.17918281157064264
+        ]
+      },
+      "prompts": 26,
+      "positive_coverage_prompts_all5": 26,
+      "published_strength_only_at_matched_coverage": 0.6673109240935171,
+      "one_bit_gain_vs_strength_only": 0.0333416125310817,
+      "gate": true
+    }
+  },
+  "INFINITY-nonneutral-binary": {
+    "total_prompts": 50,
+    "total_pairs": 499,
+    "all": {
+      "random3_coverage": {
+        "value": 0.3545138618866812,
+        "bootstrap_CI": [
+          0.3370700072919688,
+          0.37282591222302214
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.16392114327756066,
+        "bootstrap_CI": [
+          0.1453525674487696,
+          0.183949299178509
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.8360788567224398,
+        "bootstrap_CI": [
+          0.816050700821491,
+          0.8546474325512305
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.663568877063186,
+        "bootstrap_CI": [
+          0.641456990469379,
+          0.6852583562225074
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.605707553173832,
+        "bootstrap_CI": [
+          0.590052272601813,
+          0.6219173405735785
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.7240077309375537,
+        "bootstrap_CI": [
+          0.6943338889127747,
+          0.7493844444651802
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.5825136878666916,
+        "bootstrap_CI": [
+          0.5696183987896555,
+          0.5964901556806577
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.6454861381133188,
+        "bootstrap_CI": [
+          0.6271740877769779,
+          0.6629299927080313
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.057861323889354055,
+        "bootstrap_CI": [
+          -0.06656450081709715,
+          -0.04819165435451401
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.1183001777637217,
+        "bootstrap_CI": [
+          0.0978607399088358,
+          0.13692255798449193
+        ]
+      },
+      "prompts": 50,
+      "positive_coverage_prompts_all5": 50,
+      "gate": true
+    },
+    "heldout": {
+      "random3_coverage": {
+        "value": 0.36826482714854036,
+        "bootstrap_CI": [
+          0.34061409146125765,
+          0.3963865254232535
+        ]
+      },
+      "closest3_coverage": {
+        "value": 1.0,
+        "bootstrap_CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "all5_coverage": {
+        "value": 0.1786952739219777,
+        "bootstrap_CI": [
+          0.14847216977629463,
+          0.20983660703086443
+        ]
+      },
+      "dissenter_present_coverage": {
+        "value": 0.8213047260780221,
+        "bootstrap_CI": [
+          0.7901633929691355,
+          0.8515278302237055
+        ]
+      },
+      "random3_agreement": {
+        "value": 0.6797318375638693,
+        "bootstrap_CI": [
+          0.6454104251376884,
+          0.7103986709025372
+        ]
+      },
+      "closest3_agreement": {
+        "value": 0.617910087607333,
+        "bootstrap_CI": [
+          0.5937012635032941,
+          0.6422806375208647
+        ]
+      },
+      "all5_agreement": {
+        "value": 0.7416031981032212,
+        "bootstrap_CI": [
+          0.6969423109451914,
+          0.7775465566909676
+        ]
+      },
+      "dissenter_present_agreement": {
+        "value": 0.5909975744310432,
+        "bootstrap_CI": [
+          0.5718877468929509,
+          0.6115580506937444
+        ]
+      },
+      "five_minus_three_coverage": {
+        "value": 0.6317351728514596,
+        "bootstrap_CI": [
+          0.6036134745767465,
+          0.6593859085387423
+        ]
+      },
+      "five_minus_three_agreement": {
+        "value": -0.06182174995653633,
+        "bootstrap_CI": [
+          -0.07474628590695376,
+          -0.047042235123647136
+        ]
+      },
+      "one_bit_gain_at_matched_coverage": {
+        "value": 0.12369311049588816,
+        "bootstrap_CI": [
+          0.0929177228556019,
+          0.14920248557234034
+        ]
+      },
+      "prompts": 26,
+      "positive_coverage_prompts_all5": 26,
+      "published_strength_only_at_matched_coverage": 0.617910087607333,
+      "one_bit_gain_vs_strength_only": 0.12369311049588816,
+      "gate": true
+    }
+  }
+}

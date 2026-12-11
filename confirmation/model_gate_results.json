@@ -1,0 +1,598 @@
+[
+  {
+    "dataset": "alpaca",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "fit_pairs": 309,
+    "test_pairs": 336,
+    "fit_prompts": 297,
+    "test_prompts": 306,
+    "inverse_temperatures": {
+      "retained": 0.08204101862066035,
+      "raw": 0.0618331754741122
+    },
+    "retained_coverage": {
+      "estimate": 0.0744047619047619,
+      "bootstrap_CI": [
+        0.0,
+        0.23620857080625843
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.0560555132480765
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.0744047619047619,
+      "bootstrap_CI": [
+        0.0,
+        0.19242299404233745
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.79,
+      "bootstrap_CI": [
+        0.5,
+        0.875
+      ],
+      "undefined_bootstrap": 221
+    },
+    "raw_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        0.5,
+        0.8902597402597396
+      ],
+      "undefined_bootstrap": 1783
+    },
+    "extra_external_agreement": {
+      "estimate": 0.79,
+      "bootstrap_CI": [
+        0.5,
+        0.8880558076225045
+      ],
+      "undefined_bootstrap": 221
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.0027091775454510616,
+      "bootstrap_CI": [
+        -0.004518466872931241,
+        0.017646093965885404
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 25,
+      "raw": 0,
+      "extra_pairs": 25,
+      "extra_prompts": 24
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6500795789888574,
+        "Brier_individual_vote": 0.2292197538655635
+      },
+      "raw": {
+        "NLL": 0.6473704014434063,
+        "Brier_individual_vote": 0.22799564047631177
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6484500686619681,
+        "Brier_individual_vote": 0.22840919589928385
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6211759909554625,
+        "Brier_individual_vote": 0.21648342672929
+      },
+      "raw": {
+        "NLL": 0.625586168863799,
+        "Brier_individual_vote": 0.2178921036499802
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6294009136833676,
+        "Brier_individual_vote": 0.21942432916720112
+      }
+    },
+    "binary_iid_correction": {
+      "slope": 0.05406982954855177,
+      "coverage": 0.0,
+      "external_agreement": null
+    }
+  },
+  {
+    "dataset": "alpaca",
+    "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+    "fit_pairs": 309,
+    "test_pairs": 336,
+    "fit_prompts": 297,
+    "test_prompts": 306,
+    "inverse_temperatures": {
+      "retained": 0.20181019325176427,
+      "raw": 0.15844586995699864
+    },
+    "retained_coverage": {
+      "estimate": 0.017857142857142856,
+      "bootstrap_CI": [
+        0.0,
+        0.09226749587118087
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.008928571428571428,
+      "bootstrap_CI": [
+        0.0,
+        0.029585798816568046
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.008928571428571428,
+      "bootstrap_CI": [
+        0.0,
+        0.07058823529411765
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.75,
+      "bootstrap_CI": [
+        0.475,
+        1.0
+      ],
+      "undefined_bootstrap": 185
+    },
+    "raw_external_agreement": {
+      "estimate": 0.9166666666666666,
+      "bootstrap_CI": [
+        0.5,
+        1.0
+      ],
+      "undefined_bootstrap": 678
+    },
+    "extra_external_agreement": {
+      "estimate": 0.5833333333333334,
+      "bootstrap_CI": [
+        0.1528125000000001,
+        1.0
+      ],
+      "undefined_bootstrap": 356
+    },
+    "raw_target_nll_difference": {
+      "estimate": -0.0006031162470164954,
+      "bootstrap_CI": [
+        -0.004959308993767467,
+        0.008586534979134355
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 6,
+      "raw": 3,
+      "extra_pairs": 3,
+      "extra_prompts": 3
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6634467080257971,
+        "Brier_individual_vote": 0.23525947170364345
+      },
+      "raw": {
+        "NLL": 0.6640498242728136,
+        "Brier_individual_vote": 0.23570798699901077
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6660295718515291,
+        "Brier_individual_vote": 0.2366715113004229
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6473422698252376,
+        "Brier_individual_vote": 0.22772826084272407
+      },
+      "raw": {
+        "NLL": 0.6514058558005518,
+        "Brier_individual_vote": 0.22965289296999944
+      },
+      "binary_iid_correction": {
+        "NLL": 0.6556365276467092,
+        "Brier_individual_vote": 0.2316279939136201
+      }
+    },
+    "binary_iid_correction": {
+      "slope": 0.1302387722768207,
+      "coverage": 0.002976190476190476,
+      "external_agreement": 1.0
+    }
+  },
+  {
+    "dataset": "multipref",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "fit_pairs": 1081,
+    "test_pairs": 1131,
+    "fit_prompts": 1081,
+    "test_prompts": 1131,
+    "inverse_temperatures": {
+      "retained": 0.10525360702287978,
+      "raw": 0.08357291570636098
+    },
+    "retained_coverage": {
+      "estimate": 0.09195402298850575,
+      "bootstrap_CI": [
+        0.034482758620689655,
+        0.15296198054818744
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.023872679045092837,
+      "bootstrap_CI": [
+        0.005305039787798408,
+        0.04420866489832007
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.0680813439434129,
+      "bootstrap_CI": [
+        0.02475685234305924,
+        0.11317418213969938
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.7716346153846154,
+      "bootstrap_CI": [
+        0.7220141212043232,
+        0.815625
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_external_agreement": {
+      "estimate": 0.7685185185185185,
+      "bootstrap_CI": [
+        0.6927031250000001,
+        0.964310515873016
+      ],
+      "undefined_bootstrap": 0
+    },
+    "extra_external_agreement": {
+      "estimate": 0.7727272727272727,
+      "bootstrap_CI": [
+        0.6875,
+        0.8102320075757575
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.0017238967795108267,
+      "bootstrap_CI": [
+        -0.0016798391967451432,
+        0.006451291531901386
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 104,
+      "raw": 27,
+      "extra_pairs": 77,
+      "extra_prompts": 77
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.64604127794343,
+        "Brier_individual_vote": 0.2270408482216719
+      },
+      "raw": {
+        "NLL": 0.6443173811639192,
+        "Brier_individual_vote": 0.22646169805757266
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6134616726455286,
+        "Brier_individual_vote": 0.2124693936687769
+      },
+      "raw": {
+        "NLL": 0.618448694243611,
+        "Brier_individual_vote": 0.21444338433011384
+      }
+    }
+  },
+  {
+    "dataset": "multipref",
+    "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+    "fit_pairs": 1081,
+    "test_pairs": 1131,
+    "fit_prompts": 1081,
+    "test_prompts": 1131,
+    "inverse_temperatures": {
+      "retained": 0.23822342687061646,
+      "raw": 0.17499314647035807
+    },
+    "retained_coverage": {
+      "estimate": 0.21750663129973474,
+      "bootstrap_CI": [
+        0.17418213969938107,
+        0.2696728558797524
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.11936339522546419,
+      "bootstrap_CI": [
+        0.07869142351900972,
+        0.15207780725022105
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.09814323607427056,
+      "bootstrap_CI": [
+        0.0742705570291777,
+        0.13085764809902742
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.7667682926829268,
+      "bootstrap_CI": [
+        0.7367141096459967,
+        0.7901971696212732
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_external_agreement": {
+      "estimate": 0.7675925925925926,
+      "bootstrap_CI": [
+        0.7310833881578948,
+        0.8080123863838888
+      ],
+      "undefined_bootstrap": 0
+    },
+    "extra_external_agreement": {
+      "estimate": 0.7657657657657657,
+      "bootstrap_CI": [
+        0.7154754645760744,
+        0.800597249034749
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.012301581372523357,
+      "bootstrap_CI": [
+        0.005831761971654375,
+        0.0215489119091689
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 246,
+      "raw": 135,
+      "extra_pairs": 111,
+      "extra_prompts": 111
+    },
+    "primary_gate": true,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6528527782965424,
+        "Brier_individual_vote": 0.22634128443252327
+      },
+      "raw": {
+        "NLL": 0.6405511969240191,
+        "Brier_individual_vote": 0.22380073366333447
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.597565949054858,
+        "Brier_individual_vote": 0.20484902522859658
+      },
+      "raw": {
+        "NLL": 0.5999388342590057,
+        "Brier_individual_vote": 0.2064277657164421
+      }
+    }
+  },
+  {
+    "dataset": "helpsteer",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "fit_pairs": 669,
+    "test_pairs": 645,
+    "fit_prompts": 669,
+    "test_prompts": 645,
+    "inverse_temperatures": {
+      "retained": 0.08347401362673992,
+      "raw": 0.04778886931545924
+    },
+    "retained_coverage": {
+      "estimate": 0.03875968992248062,
+      "bootstrap_CI": [
+        0.0015503875968992248,
+        0.12562015503875984
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.0,
+      "bootstrap_CI": [
+        0.0,
+        0.0
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.03875968992248062,
+      "bootstrap_CI": [
+        0.0015503875968992248,
+        0.12562015503875984
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.7440000000000001,
+      "bootstrap_CI": [
+        0.6610303617571059,
+        0.8999999999999999
+      ],
+      "undefined_bootstrap": 44
+    },
+    "raw_external_agreement": {
+      "estimate": null,
+      "bootstrap_CI": [
+        1.0,
+        1.0
+      ],
+      "undefined_bootstrap": 2958
+    },
+    "extra_external_agreement": {
+      "estimate": 0.7440000000000001,
+      "bootstrap_CI": [
+        0.6603174603174604,
+        0.8999999999999999
+      ],
+      "undefined_bootstrap": 44
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.004437492198652879,
+      "bootstrap_CI": [
+        -0.004015699848201093,
+        0.017010462032150758
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 25,
+      "raw": 0,
+      "extra_pairs": 25,
+      "extra_prompts": 25
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6708582984257854,
+        "Brier_individual_vote": 0.23858044015353314
+      },
+      "raw": {
+        "NLL": 0.6664208062271325,
+        "Brier_individual_vote": 0.23688849933653
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6318563058056637,
+        "Brier_individual_vote": 0.22065841999269717
+      },
+      "raw": {
+        "NLL": 0.6440921670808242,
+        "Brier_individual_vote": 0.2260525515495277
+      }
+    }
+  },
+  {
+    "dataset": "helpsteer",
+    "model": "Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+    "fit_pairs": 669,
+    "test_pairs": 645,
+    "fit_prompts": 669,
+    "test_prompts": 645,
+    "inverse_temperatures": {
+      "retained": 0.2433890400340407,
+      "raw": 0.13415833218267073
+    },
+    "retained_coverage": {
+      "estimate": 0.11782945736434108,
+      "bootstrap_CI": [
+        0.06666666666666667,
+        0.2
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_coverage": {
+      "estimate": 0.018604651162790697,
+      "bootstrap_CI": [
+        0.006201550387596899,
+        0.043410852713178294
+      ],
+      "undefined_bootstrap": 0
+    },
+    "coverage_gain": {
+      "estimate": 0.09922480620155039,
+      "bootstrap_CI": [
+        0.05426356589147287,
+        0.1674806201550389
+      ],
+      "undefined_bootstrap": 0
+    },
+    "retained_external_agreement": {
+      "estimate": 0.7342105263157894,
+      "bootstrap_CI": [
+        0.6672575757575758,
+        0.807843137254902
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_external_agreement": {
+      "estimate": 0.8000000000000002,
+      "bootstrap_CI": [
+        0.6833333333333335,
+        0.9400588235294115
+      ],
+      "undefined_bootstrap": 1
+    },
+    "extra_external_agreement": {
+      "estimate": 0.721875,
+      "bootstrap_CI": [
+        0.6380862533692723,
+        0.8
+      ],
+      "undefined_bootstrap": 0
+    },
+    "raw_target_nll_difference": {
+      "estimate": 0.013017875515396687,
+      "bootstrap_CI": [
+        0.0004785339396365894,
+        0.033249512638269446
+      ],
+      "undefined_bootstrap": 0
+    },
+    "acceptance_counts": {
+      "retained": 76,
+      "raw": 12,
+      "extra_pairs": 64,
+      "extra_prompts": 64
+    },
+    "primary_gate": false,
+    "raw_test_loss": {
+      "retained": {
+        "NLL": 0.6726698458604236,
+        "Brier_individual_vote": 0.23770257644643558
+      },
+      "raw": {
+        "NLL": 0.6596519703450268,
+        "Brier_individual_vote": 0.233728004944482
+      }
+    },
+    "retained_test_loss": {
+      "retained": {
+        "NLL": 0.6110833114805694,
+        "Brier_individual_vote": 0.2113568897769019
+      },
+      "raw": {
+        "NLL": 0.6257048923001142,
+        "Brier_individual_vote": 0.21771519385314414
+      }
+    }
+  }
+]

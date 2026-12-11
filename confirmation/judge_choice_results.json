@@ -1,0 +1,279 @@
+{
+  "design": "Exploratory follow-up, existing held-out prompts. Compare two frozen judges on identical panel-draw events for which the released three endorse one direction. Score each judge against the released direction and separately against a random ballot outside all five. Half credit for neutral and for a judge tie. The random-three control conditions on three uniformly sampled source ballots being unanimous and holds out all five source votes, so eligibility can change. Equal weight per prompt before conditioning. Paired 95% prompt bootstrap intervals.",
+  "coval": {
+    "heldout_prompts": 146,
+    "heldout_pairs": 838,
+    "metrics": {
+      "public_qwen": {
+        "estimate": 0.7675625227461605,
+        "paired_prompt_CI": [
+          0.7365476031609959,
+          0.7951349445871051
+        ]
+      },
+      "public_skywork": {
+        "estimate": 0.7665984608433396,
+        "paired_prompt_CI": [
+          0.7354717624584348,
+          0.7957426231462115
+        ]
+      },
+      "outside_qwen": {
+        "estimate": 0.6931267975632933,
+        "paired_prompt_CI": [
+          0.6699775966590841,
+          0.7146652554993497
+        ]
+      },
+      "outside_skywork": {
+        "estimate": 0.6935305072105563,
+        "paired_prompt_CI": [
+          0.6697559853606149,
+          0.716661828353686
+        ]
+      },
+      "skywork_minus_qwen_public": {
+        "estimate": -0.0009640619028209452,
+        "paired_prompt_CI": [
+          -0.026466731434247815,
+          0.024624273624575733
+        ]
+      },
+      "skywork_minus_qwen_outside": {
+        "estimate": 0.0004037096472629953,
+        "paired_prompt_CI": [
+          -0.017024504986985083,
+          0.01882642106733046
+        ]
+      },
+      "public_minus_outside_gap": {
+        "estimate": -0.0013677715500839405,
+        "paired_prompt_CI": [
+          -0.011449218161043561,
+          0.008737853127861081
+        ]
+      },
+      "qwen_public_minus_outside": {
+        "estimate": 0.07443572518286723,
+        "paired_prompt_CI": [
+          0.06317275514170033,
+          0.08530767776037732
+        ]
+      },
+      "skywork_public_minus_outside": {
+        "estimate": 0.07306795363278329,
+        "paired_prompt_CI": [
+          0.06163692128772952,
+          0.08385139621374689
+        ]
+      }
+    },
+    "random_three_unanimous_control": {
+      "heldout_prompts": 146,
+      "heldout_pairs": 838,
+      "metrics": {
+        "public_qwen": {
+          "estimate": 0.8485361655813148,
+          "paired_prompt_CI": [
+            0.8123823815046345,
+            0.8777693954336014
+          ]
+        },
+        "public_skywork": {
+          "estimate": 0.8501448293937818,
+          "paired_prompt_CI": [
+            0.8167169259320785,
+            0.8798756791806261
+          ]
+        },
+        "outside_qwen": {
+          "estimate": 0.7408340719923524,
+          "paired_prompt_CI": [
+            0.7088196923580508,
+            0.7679235342234504
+          ]
+        },
+        "outside_skywork": {
+          "estimate": 0.7439777738498389,
+          "paired_prompt_CI": [
+            0.715566977290265,
+            0.7700338781110875
+          ]
+        },
+        "skywork_minus_qwen_public": {
+          "estimate": 0.0016086638124669372,
+          "paired_prompt_CI": [
+            -0.030183260642319732,
+            0.03650157289875127
+          ]
+        },
+        "skywork_minus_qwen_outside": {
+          "estimate": 0.0031437018574864695,
+          "paired_prompt_CI": [
+            -0.02067005492022025,
+            0.03160578868047366
+          ]
+        },
+        "public_minus_outside_gap": {
+          "estimate": -0.0015350380450195322,
+          "paired_prompt_CI": [
+            -0.013551585966665735,
+            0.010922553983352476
+          ]
+        },
+        "qwen_public_minus_outside": {
+          "estimate": 0.10770209358896243,
+          "paired_prompt_CI": [
+            0.09303994907160547,
+            0.12297990881018711
+          ]
+        },
+        "skywork_public_minus_outside": {
+          "estimate": 0.1061670555439429,
+          "paired_prompt_CI": [
+            0.09046909490076353,
+            0.12185317634601077
+          ]
+        }
+      }
+    }
+  },
+  "infinity": {
+    "heldout_prompts": 26,
+    "heldout_pairs": 258,
+    "metrics": {
+      "public_qwen": {
+        "estimate": 0.6025576027409394,
+        "paired_prompt_CI": [
+          0.5326473358757521,
+          0.6720365570208114
+        ]
+      },
+      "public_skywork": {
+        "estimate": 0.6200133913506237,
+        "paired_prompt_CI": [
+          0.5656628544131835,
+          0.6761648371933608
+        ]
+      },
+      "outside_qwen": {
+        "estimate": 0.5662240953005535,
+        "paired_prompt_CI": [
+          0.5228692290637952,
+          0.6080725396275475
+        ]
+      },
+      "outside_skywork": {
+        "estimate": 0.5693164880558885,
+        "paired_prompt_CI": [
+          0.534181128272155,
+          0.6032350456470696
+        ]
+      },
+      "skywork_minus_qwen_public": {
+        "estimate": 0.01745578860968433,
+        "paired_prompt_CI": [
+          -0.04570773793591666,
+          0.07789839026129175
+        ]
+      },
+      "skywork_minus_qwen_outside": {
+        "estimate": 0.003092392755335016,
+        "paired_prompt_CI": [
+          -0.030280875097801505,
+          0.03489509987162444
+        ]
+      },
+      "public_minus_outside_gap": {
+        "estimate": 0.014363395854349315,
+        "paired_prompt_CI": [
+          -0.015844952322790075,
+          0.04371794718558959
+        ]
+      },
+      "qwen_public_minus_outside": {
+        "estimate": 0.03633350744038588,
+        "paired_prompt_CI": [
+          0.0061935698372194495,
+          0.06533992677335404
+        ]
+      },
+      "skywork_public_minus_outside": {
+        "estimate": 0.050696903294735196,
+        "paired_prompt_CI": [
+          0.02591917717330081,
+          0.07755639704760624
+        ]
+      }
+    },
+    "random_three_unanimous_control": {
+      "heldout_prompts": 26,
+      "heldout_pairs": 258,
+      "metrics": {
+        "public_qwen": {
+          "estimate": 0.6618307848518594,
+          "paired_prompt_CI": [
+            0.561721252263653,
+            0.7492798454091358
+          ]
+        },
+        "public_skywork": {
+          "estimate": 0.6708673221961007,
+          "paired_prompt_CI": [
+            0.5897508471004564,
+            0.7426916266106811
+          ]
+        },
+        "outside_qwen": {
+          "estimate": 0.6052476221326,
+          "paired_prompt_CI": [
+            0.5425723958468134,
+            0.661644698407292
+          ]
+        },
+        "outside_skywork": {
+          "estimate": 0.603083720648413,
+          "paired_prompt_CI": [
+            0.5469765284168533,
+            0.6534570072304207
+          ]
+        },
+        "skywork_minus_qwen_public": {
+          "estimate": 0.009036537344241258,
+          "paired_prompt_CI": [
+            -0.06698410953545036,
+            0.08437329591541105
+          ]
+        },
+        "skywork_minus_qwen_outside": {
+          "estimate": -0.002163901484186992,
+          "paired_prompt_CI": [
+            -0.0397521054284893,
+            0.03499497190306047
+          ]
+        },
+        "public_minus_outside_gap": {
+          "estimate": 0.01120043882842825,
+          "paired_prompt_CI": [
+            -0.028318496416581386,
+            0.05093592681874602
+          ]
+        },
+        "qwen_public_minus_outside": {
+          "estimate": 0.05658316271925945,
+          "paired_prompt_CI": [
+            0.013818603011782742,
+            0.09641957591455708
+          ]
+        },
+        "skywork_public_minus_outside": {
+          "estimate": 0.0677836015476877,
+          "paired_prompt_CI": [
+            0.034657670592919666,
+            0.10272988935381644
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "7B": {
+    "CoVal": {
+      "test_prompts": 146,
+      "continuous_text_and_votes_Brier": 0.190698197465496,
+      "continuous_text_and_votes_plus_flag_Brier": 0.1896283331199746,
+      "Brier_gain": 0.0010698643455213687,
+      "test_prompt_CI_fixed_fits": [
+        -0.00012508747234477122,
+        0.0024505517658840524
+      ]
+    },
+    "CoVal-disjoint-raters": {
+      "test_prompts": 132,
+      "continuous_text_and_votes_Brier": 0.1932333771960547,
+      "continuous_text_and_votes_plus_flag_Brier": 0.19172871758520343,
+      "Brier_gain": 0.0015046596108512424,
+      "test_prompt_CI_fixed_fits": [
+        7.441807021866882e-05,
+        0.0031449947932738775
+      ]
+    },
+    "INFINITY": {
+      "test_prompts": 26,
+      "continuous_text_and_votes_Brier": 0.23933257097676935,
+      "continuous_text_and_votes_plus_flag_Brier": 0.23860319023120277,
+      "Brier_gain": 0.0007293807455665499,
+      "test_prompt_CI_fixed_fits": [
+        0.00045082331844433957,
+        0.0010650898813346753
+      ]
+    }
+  },
+  "sky": {
+    "CoVal": {
+      "test_prompts": 146,
+      "continuous_text_and_votes_Brier": 0.18949590651022383,
+      "continuous_text_and_votes_plus_flag_Brier": 0.18890307666889872,
+      "Brier_gain": 0.0005928298413251179,
+      "test_prompt_CI_fixed_fits": [
+        -0.0005596391109360115,
+        0.0017391697204702686
+      ]
+    },
+    "CoVal-disjoint-raters": {
+      "test_prompts": 132,
+      "continuous_text_and_votes_Brier": 0.19044339485963507,
+      "continuous_text_and_votes_plus_flag_Brier": 0.1893818471625592,
+      "Brier_gain": 0.001061547697075885,
+      "test_prompt_CI_fixed_fits": [
+        -0.00034829113500367933,
+        0.0025576514389124877
+      ]
+    },
+    "INFINITY": {
+      "test_prompts": 26,
+      "continuous_text_and_votes_Brier": 0.24056487316403288,
+      "continuous_text_and_votes_plus_flag_Brier": 0.23973623567422403,
+      "Brier_gain": 0.0008286374898088709,
+      "test_prompt_CI_fixed_fits": [
+        0.0005120183294595875,
+        0.0011899596981151917
+      ]
+    }
+  }
+}
