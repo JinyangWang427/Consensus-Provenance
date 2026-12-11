@@ -1,0 +1,38 @@
+{
+  "0": {
+    "eligible": 867,
+    "matched": 867,
+    "prompts": 207,
+    "coverage": 0.8567887071648284,
+    "grades": {
+      "qwen": {
+        "majority": 0.7729028842995026,
+        "raw_fraction": 0.7439750773123217,
+        "hidden_ballot": 0.7392103026368081
+      },
+      "sky": {
+        "majority": 0.7382972825963658,
+        "raw_fraction": 0.7158150054107153,
+        "hidden_ballot": 0.7121389220685777
+      }
+    }
+  },
+  "1": {
+    "eligible": 1051,
+    "matched": 1051,
+    "prompts": 243,
+    "coverage": 0.8552922146440669,
+    "grades": {
+      "qwen": {
+        "majority": 0.784870717758341,
+        "raw_fraction": 0.7530865732973078,
+        "hidden_ballot": 0.7395604613154553
+      },
+      "sky": {
+        "majority": 0.7389058371281692,
+        "raw_fraction": 0.7153541457892396,
+        "hidden_ballot": 0.7083059514515614
+      }
+    }
+  }
+}
