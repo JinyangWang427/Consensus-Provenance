@@ -15,11 +15,11 @@ from score_judge import score,digest
 from score_specialist import reward_scores
 
 
-def examples(data,source):
+def examples(data,source,fold=1):
     keys={}
     for l in source.read_text().splitlines():
         r=json.loads(l)
-        if r['dataset']=='Reddit' and r['mode']=='reserved' and int(r['group'][:16],16)%2 and r['source'][0]>=5:keys[r['item']]=r['group']
+        if r['dataset']=='Reddit' and r['mode']=='reserved' and int(r['group'][:16],16)%2==fold and r['source'][0]>=5:keys[r['item']]=r['group']
     rows={}
     for name in ['reddit-train','reddit-validation']:
         for batch in pq.ParquetFile(data/(name+'.parquet')).iter_batches(columns=['info','summaries'],batch_size=3000):
@@ -59,5 +59,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ['data','source','qwen','reward','out']:p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--judge',choices=['qwen','sky'],required=True)
+    p.add_argument('--fold',type=int,choices=(0,1),default=1)
     args=p.parse_args();check_inputs(args.data)
-    inference(examples(args.data,args.source),args)
+    inference(examples(args.data,args.source,args.fold),args)
