@@ -1,0 +1,25 @@
+{
+  "scope": "Design only. Full balanced initial allocation, fixed cases, binary votes; no human outcomes.",
+  "mean_matched_constant": 0.6746575716304903,
+  "designed_release_on_selected_frame": {
+    "coverage": 0.7355450236966825,
+    "forecast": 0.6473367697594502
+  },
+  "ideal_independent_exact_transport": {
+    "expected_gain": 0.008449187835634957,
+    "se": 0.003414650795101394,
+    "normal_approx_two_sided_5pct_power": 0.6965285593093897
+  },
+  "worst_case_se_bounds": {
+    "independent_ballots": 0.0035540663682031327,
+    "arbitrary_within_prompt": 0.005026208859486957,
+    "arbitrary_within_prompt_or_worker": 0.010032710723877443
+  },
+  "original_assignment_gain_interval_width_per_unobserved_ballot": {
+    "3": 0.00043223007018692347,
+    "4": 2.08519084491581e-05,
+    "5": 0.00015253030354690626
+  },
+  "three_entire_balanced_packets_unobserved_width": 0.007267347386195854,
+  "36_unknowns_in_3_to_2_stratum_width": 0.015560282526729245
+}

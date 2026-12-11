@@ -1,0 +1,443 @@
+{
+  "CoVal/reserved/fold1": {
+    "prompts": 128,
+    "pairs": 701,
+    "coverage": 0.7915832990028763,
+    "forecast": 0.7309429058254079,
+    "point": {
+      "coverage": 0.7915832990028762,
+      "forecast": 0.730942905825408,
+      "observed": 0.7646421120135407,
+      "signed_error": -0.03369920618813274,
+      "uniform_thinning_observed": 0.7277577779059855,
+      "gain_vs_uniform_thinning": 0.036884334107555206
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.7676605980505912,
+        0.8148095292294515
+      ],
+      "forecast": [
+        0.704067001323,
+        0.7557960702176243
+      ],
+      "observed": [
+        0.7336097260500353,
+        0.7920065321743724
+      ],
+      "signed_error": [
+        -0.061109849236260366,
+        -0.005924743061013991
+      ],
+      "uniform_thinning_observed": [
+        0.6975759684523754,
+        0.755800293477798
+      ],
+      "gain_vs_uniform_thinning": [
+        0.03096407970963229,
+        0.04269818098531303
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        -0.06634120539810504,
+        0.0016251860771035983
+      ],
+      "median_realized_coverage": 0.7911458333333385,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "DICES-350/reserved/fold1": {
+    "prompts": 175,
+    "pairs": 175,
+    "coverage": 0.7828020852094175,
+    "forecast": 0.7208394650073197,
+    "point": {
+      "coverage": 0.7828020852094177,
+      "forecast": 0.7208394650073197,
+      "observed": 0.7333312858497394,
+      "signed_error": -0.012491820842419765,
+      "uniform_thinning_observed": 0.7013765558803483,
+      "gain_vs_uniform_thinning": 0.03195472996939108
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.7659335095432719,
+        0.8006156522812002
+      ],
+      "forecast": [
+        0.7000582050653351,
+        0.7416150638207781
+      ],
+      "observed": [
+        0.7125947549263352,
+        0.7539964710660909
+      ],
+      "signed_error": [
+        -0.021111701013909773,
+        -0.0033596515608798594
+      ],
+      "uniform_thinning_observed": [
+        0.6809671322680936,
+        0.7226067083650303
+      ],
+      "gain_vs_uniform_thinning": [
+        0.029832040765752993,
+        0.03378552194386889
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        -0.09532099184782666,
+        0.0759705938881401
+      ],
+      "median_realized_coverage": 0.7828571428571416,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "DICES-990/reserved/fold1": {
+    "prompts": 468,
+    "pairs": 468,
+    "coverage": 0.8184555033535141,
+    "forecast": 0.7655587755650807,
+    "point": {
+      "coverage": 0.8184555033535144,
+      "forecast": 0.7655587755650808,
+      "observed": 0.7277248047450723,
+      "signed_error": 0.037833970820008445,
+      "uniform_thinning_observed": 0.6982128222512125,
+      "gain_vs_uniform_thinning": 0.02951198249385978
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.8068751361043704,
+        0.8307672639930415
+      ],
+      "forecast": [
+        0.7523464836374765,
+        0.779325728925395
+      ],
+      "observed": [
+        0.712647124893794,
+        0.7439589483788595
+      ],
+      "signed_error": [
+        0.029057567853252295,
+        0.046418082313960274
+      ],
+      "uniform_thinning_observed": [
+        0.6833388917890483,
+        0.714493559091011
+      ],
+      "gain_vs_uniform_thinning": [
+        0.027785318272602312,
+        0.03113818784220624
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        -0.011892577365977633,
+        0.08920172750069615
+      ],
+      "median_realized_coverage": 0.8183760683760661,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "MT-Bench/reserved/fold1": {
+    "prompts": 1,
+    "pairs": 2,
+    "coverage": 1.0,
+    "forecast": 1.0,
+    "point": {
+      "coverage": 1.0,
+      "forecast": 1.0,
+      "observed": 1.0,
+      "signed_error": 0.0,
+      "uniform_thinning_observed": 1.0,
+      "gain_vs_uniform_thinning": 0.0
+    },
+    "prompt_95pct": null,
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        0.0,
+        0.0
+      ],
+      "median_realized_coverage": 1.0,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "Reddit/reserved/fold0": {
+    "prompts": 207,
+    "pairs": 867,
+    "coverage": 0.8567887071648286,
+    "forecast": 0.822644367974927,
+    "point": {
+      "coverage": 0.8567887071648284,
+      "forecast": 0.8226443679749271,
+      "observed": 0.822376472566386,
+      "signed_error": 0.00026789540854108647,
+      "uniform_thinning_observed": 0.7885227374263869,
+      "gain_vs_uniform_thinning": 0.03385373513999912
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.8387964827998472,
+        0.8748323900239013
+      ],
+      "forecast": [
+        0.8033683433135409,
+        0.8411687751174363
+      ],
+      "observed": [
+        0.802245520048453,
+        0.841247855486089
+      ],
+      "signed_error": [
+        -0.016574959408633832,
+        0.017883650246059323
+      ],
+      "uniform_thinning_observed": [
+        0.7665515969780642,
+        0.8103278063751379
+      ],
+      "gain_vs_uniform_thinning": [
+        0.02860533318479871,
+        0.03906149156928424
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        -0.03026990028510284,
+        0.02864701527045293
+      ],
+      "median_realized_coverage": 0.8563722107200398,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    },
+    "worker_sensitivity": {
+      "target_workers": 31,
+      "signed_error": 0.00026789540854075443,
+      "crossed_prompt_target_worker_95pct": [
+        -0.021832415053019732,
+        0.024524802533602726
+      ]
+    }
+  },
+  "Reddit/reserved/fold1": {
+    "prompts": 243,
+    "pairs": 1051,
+    "coverage": 0.8552922146440667,
+    "forecast": 0.8261707404556141,
+    "point": {
+      "coverage": 0.8552922146440669,
+      "forecast": 0.8261707404556136,
+      "observed": 0.8145188976378017,
+      "signed_error": 0.011651842817811803,
+      "uniform_thinning_observed": 0.7800955828881391,
+      "gain_vs_uniform_thinning": 0.03442331474966265
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.8392635750737606,
+        0.8711212036420378
+      ],
+      "forecast": [
+        0.8091312990951377,
+        0.8426873727010687
+      ],
+      "observed": [
+        0.7964225113115382,
+        0.8312737943364393
+      ],
+      "signed_error": [
+        -0.004889265757328221,
+        0.028348555213503546
+      ],
+      "uniform_thinning_observed": [
+        0.7610250349396149,
+        0.7980955026213188
+      ],
+      "gain_vs_uniform_thinning": [
+        0.029238775257781784,
+        0.039647731429938826
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        -0.01695380577249957,
+        0.03840451238859932
+      ],
+      "median_realized_coverage": 0.8552869227251851,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    },
+    "worker_sensitivity": {
+      "target_workers": 30,
+      "signed_error": 0.011651842817811498,
+      "crossed_prompt_target_worker_95pct": [
+        -0.011559758887654896,
+        0.035210561814255005
+      ]
+    }
+  },
+  "SummEval-3/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.9801886792452831,
+    "forecast": 0.9605389797882579,
+    "point": {
+      "coverage": 0.9801886792452826,
+      "forecast": 0.960538979788258,
+      "observed": 0.845765158806545,
+      "signed_error": 0.11477382098171293,
+      "uniform_thinning_observed": 0.8443396226415093,
+      "gain_vs_uniform_thinning": 0.0014255361650357123
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.9745283018867918,
+        0.9858490566037732
+      ],
+      "forecast": [
+        0.9540507859733984,
+        0.966939375216366
+      ],
+      "observed": [
+        0.8108399525277388,
+        0.8768868302855315
+      ],
+      "signed_error": [
+        0.08560264587709555,
+        0.14672633349351244
+      ],
+      "uniform_thinning_observed": [
+        0.8093553459119496,
+        0.8753930817610062
+      ],
+      "gain_vs_uniform_thinning": [
+        -0.001037033646850946,
+        0.0040730940163219796
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        0.09903846153846355,
+        0.13133406817272492
+      ],
+      "median_realized_coverage": 0.9799528301886664,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "SummEval-4/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.8889150943396227,
+    "forecast": 0.8705226850623506,
+    "point": {
+      "coverage": 0.8889150943396226,
+      "forecast": 0.8705226850623509,
+      "observed": 0.5872468382417971,
+      "signed_error": 0.28327584682055373,
+      "uniform_thinning_observed": 0.578616352201258,
+      "gain_vs_uniform_thinning": 0.008630486040539176
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.8712264150943398,
+        0.9066037735849055
+      ],
+      "forecast": [
+        0.8578359449940324,
+        0.8831168831168831
+      ],
+      "observed": [
+        0.5530638967057495,
+        0.6199058392441438
+      ],
+      "signed_error": [
+        0.2513408629472758,
+        0.31656818065668374
+      ],
+      "uniform_thinning_observed": [
+        0.5448113207547168,
+        0.6104559748427674
+      ],
+      "gain_vs_uniform_thinning": [
+        0.002004165337681349,
+        0.01523395428616983
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        0.25619208895192447,
+        0.31226876494023614
+      ],
+      "median_realized_coverage": 0.887971698113198,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  },
+  "SummEval-5/crowd-to-expert/fold1": {
+    "prompts": 53,
+    "pairs": 848,
+    "coverage": 0.8655660377358491,
+    "forecast": 0.8474114441416892,
+    "point": {
+      "coverage": 0.8655660377358492,
+      "forecast": 0.8474114441416896,
+      "observed": 0.6712079927338783,
+      "signed_error": 0.1762034514078112,
+      "uniform_thinning_observed": 0.6599842767295597,
+      "gain_vs_uniform_thinning": 0.011223716004318596
+    },
+    "prompt_95pct": {
+      "coverage": [
+        0.8492924528301888,
+        0.8811320754716985
+      ],
+      "forecast": [
+        0.8346228423825038,
+        0.8594903362279951
+      ],
+      "observed": [
+        0.6330369021779814,
+        0.7093016011845101
+      ],
+      "signed_error": [
+        0.13961327250598538,
+        0.21294381751404795
+      ],
+      "uniform_thinning_observed": [
+        0.625383254716981,
+        0.695371462264151
+      ],
+      "gain_vs_uniform_thinning": [
+        0.0042350542240568,
+        0.01836178824032549
+      ]
+    },
+    "single_panel_coin_auditor": {
+      "replicates": 2000,
+      "nonempty": 2000,
+      "signed_error_conditional_archive_percentiles": [
+        0.1479428119016068,
+        0.20299831017507924
+      ],
+      "median_realized_coverage": 0.8655660377358403,
+      "scope": "Conditional on archived items and voter pools. Items independently draw an auditor from the reserved pool."
+    }
+  }
+}

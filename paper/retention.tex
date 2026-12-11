@@ -1,0 +1,14 @@
+\section{An exactly identifiable release rule}\label{sec:retention}
+A publisher can also decide which records to release while preserving the original majority winner. Let $s_j$ be the probability of retaining an item with minority count $j$, with a separate random coin independent of the ballots. Coverage is $D_s=\sum_j s_j q_j$. Our target in this section is the future voter's agreement \emph{among retained records}. It can differ from agreement over the original batch.
+
+\paragraph{Which items should a publisher keep?}
+For any odd $n=2m+1\geq3$, accept every record except those decided by one vote. Accept a one-vote majority with probability $m/n$. The resulting agreement is determined exactly by the retained margin histogram. Among all margin-dependent rules with this identification property for every mixture of independent binary voters, this rule attains the greatest expected coverage for every such mixture. The competing rules may have arbitrary, even nonmonotone retention probabilities (Appendix~\ref{sec:designproof}).
+
+For five ballots this keeps all 5--0 and 4--1 records and 40\% of 3--2 records. If $q^*_{50}$ and $q^*_{41}$ are the proportions \emph{among retained records}, the population agreement is
+\begin{equation}
+ R_{\mathrm{kept}}=q^*_{50}+0.8q^*_{41}.\label{eq:exactrelease}
+\end{equation}
+The zero weight on a close split is an accounting identity across the batch. For example, fair coin voters support either winner with probability one half. Their retained margins are 10\% unanimous, 50\% 4--1, and 40\% 3--2, giving exactly one half in Eq.~\ref{eq:exactrelease}.
+
+\paragraph{Why holding out one person works.}
+Hide one uniformly chosen source ballot and release only when the remaining even panel has a strict majority. On every released comparison this majority agrees with the original winner. A close split survives exactly when the hidden ballot was a dissenting vote. On all other splits, the hidden ballot supports the majority with probability $1-j/n$. Swapping the hidden person with the future person preserves the law whenever the $n+1$ ballots are jointly exchangeable. Thus the aggregate identity also holds under sampling without replacement. Optimality of coverage uses the stronger conditional independence model. The empirical retained histogram and another finite set of people both have sampling variation.

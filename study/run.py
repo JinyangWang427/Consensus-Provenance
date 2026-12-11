@@ -23,6 +23,10 @@ jobs=[('study/prepare.py',['--data',a.data,'--source',source,'--audit',audit,'--
       ('study/external_workers.py',['--data',a.data,'--out',out/'external_workers.json']),
       ('study/one_bit.py',['--source',source,'--out',out/'one_bit.json']),
       ('study/reddit_evaluate.py',['--source',source,'--audit',audit,'--qwen',ROOT/'results'/'reddit-qwen.jsonl.gz','--sky',ROOT/'results'/'reddit-sky.jsonl.gz','--out',out/'reddit_judges.json']),
+      ('study/retention_forecast.py',['--source',restricted,'--out',out/'retention_forecasts.json']),
+      ('study/retention_evaluate.py',['--source',restricted,'--audit',audit,'--forecasts',out/'retention_forecasts.json','--data',a.data,'--out',out/'retention_audit.json']),
+      ('study/native_margins.py',['--data',a.data/'helpsteer-preference.jsonl.gz','--out',out/'native_margins.json']),
+      ('theory/check_retention.py',['--out',out/'retention_certificates.json']),
       ('theory/check.py',['--out',out/'theory.json'])]
 for script,opts in jobs:
     subprocess.run([sys.executable,ROOT/script,*opts],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
@@ -35,7 +39,7 @@ def matches(left,right):
         return math.isclose(left,right,rel_tol=1e-8,abs_tol=1e-10)
     return left==right
 
-for name in ['sealed_forecasts.json','restricted_forecast.json','audit.json','robustness.json','external_workers.json','one_bit.json','reddit_judges.json','theory.json']:
+for name in ['sealed_forecasts.json','restricted_forecast.json','audit.json','robustness.json','external_workers.json','one_bit.json','reddit_judges.json','theory.json','retention_forecasts.json','retention_audit.json','native_margins.json','retention_certificates.json']:
     one=(out/name).read_bytes()
     two=(ROOT/'results'/name).read_bytes()
     if one==two:

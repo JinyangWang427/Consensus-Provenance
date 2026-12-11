@@ -11,6 +11,10 @@
     "sha256": "14332b6391cdee80383b765c734de3bebf6d8553141ee7d2f47ef0910a12fcf7",
     "url": "https://raw.githubusercontent.com/google-research-datasets/dices-dataset/b5596d9edd585361967991a591abc7b11fb1f7a3/990/diverse_safety_adversarial_dialog_990.csv"
   },
+  "helpsteer-preference.jsonl.gz": {
+    "sha256": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b",
+    "url": "https://huggingface.co/datasets/nvidia/HelpSteer2/resolve/990b2711a36180dd19d9c94b8627844866f8982a/preference/preference.jsonl.gz"
+  },
   "infinity.parquet": {
     "sha256": "4ee28c3310aae10a13bcb37e2c7fafa70a21b56ccbe3fceae5036daa76fab613",
     "url": "https://huggingface.co/datasets/liweijiang/infinite-chats-human-pairwise/resolve/e852eba42ac23a4cfa0f8e16ae264883ae11c361/data/train-00000-of-00001.parquet"

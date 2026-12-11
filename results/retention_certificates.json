@@ -1,0 +1,15 @@
+{
+  "odd_panel_sizes": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+  ],
+  "fixed_total_cases_exact_fraction": 96,
+  "independent_unrestricted_margin_rule_linear_programs": 288,
+  "max_LP_objective_discrepancy": 3.3306690738754696e-16
+}

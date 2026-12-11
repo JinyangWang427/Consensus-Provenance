@@ -1,0 +1,59 @@
+{
+  "all_native_five": {
+    "prompts": 1647,
+    "margin_counts_50_41_32": [
+      225,
+      664,
+      758
+    ],
+    "E_z": 0.21870066788099574,
+    "E_z2": 0.046023072252580455,
+    "implied_variance_z": -0.0018069098790131424,
+    "upper_constraint_slack": 0.00865209471766848,
+    "plug_in_identification_interval": null,
+    "e_value": 3.1334333918051747,
+    "split_log_e_values": [
+      0.02338267183410636,
+      1.656933638007395
+    ],
+    "assumption": "Independent prompts, each with five conditionally iid binary ballots, conditional on inclusion."
+  },
+  "prospective_eligible_frame": {
+    "prompts": 1266,
+    "margin_counts_50_41_32": [
+      182,
+      526,
+      558
+    ],
+    "E_z": 0.21532385466034756,
+    "E_z2": 0.04407582938388626,
+    "implied_variance_z": -0.002288533001904222,
+    "upper_constraint_slack": 0.00975513428120063,
+    "plug_in_identification_interval": null,
+    "e_value": 4.193827293466,
+    "split_log_e_values": [
+      0.18572839216307457,
+      1.9717950001461588
+    ],
+    "assumption": "Independent prompts, each with five conditionally iid binary ballots, conditional on inclusion."
+  },
+  "unanimous_published_triple": {
+    "prompts": 1366,
+    "margin_counts_50_41_32": [
+      194,
+      568,
+      604
+    ],
+    "E_z": 0.2158125915080527,
+    "E_z2": 0.04421669106881406,
+    "implied_variance_z": -0.0023583835846075624,
+    "upper_constraint_slack": 0.009736456808199116,
+    "plug_in_identification_interval": null,
+    "e_value": 4.723685723947845,
+    "split_log_e_values": [
+      -1.4821957571049467,
+      2.221400313629161
+    ],
+    "assumption": "Independent prompts, each with five conditionally iid binary ballots, conditional on inclusion."
+  }
+}

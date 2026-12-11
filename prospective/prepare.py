@@ -62,7 +62,7 @@ def build(hs,coval,score_dir,out):
         raw=[e['strength'] for e in r['all_preferences_unprocessed']]
         kept=[e['strength'] for e in r['three_most_similar_preferences']]
         gid=digest(r['prompt'])
-        if len(raw)!=5 or len(kept)!=3 or min(kept)<=0<=max(kept) or any(gid not in v for v in hscore.values()):continue
+        if len(raw)!=5 or 0 in raw or len(kept)!=3 or min(kept)<=0<=max(kept) or any(gid not in v for v in hscore.values()):continue
         sign=1 if min(kept)>0 else -1
         count=sum(x*sign>0 for x in raw)
         strata[count].append((digest('blind-population-v1'+gid),r,gid,sign))

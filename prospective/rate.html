@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Response preference study</title>
+<style>
+body{max-width:900px;margin:2rem auto;padding:0 1rem 4rem;color:#192a37;font:17px/1.5 'Source Sans 3',system-ui,sans-serif}
+button,input{font:inherit}button{padding:.45rem .85rem;cursor:pointer}button:disabled{cursor:default}
+fieldset{border:1px solid #b8c5cd;padding:1rem;margin:1rem 0}label{display:inline-block;margin:.4rem .75rem .4rem 0}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}h2,h3{font-size:1.13rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}#status{min-height:1.5em}input[type=text]{width:12rem}
+</style>
+<h1>Response preference study</h1>
+<p>Open the packet your study coordinator sent you and enter your assigned study code. Save your responses before closing this page.</p>
+<label>Study code <input id="worker" type="text" autocomplete="off"></label>
+<label>Assigned packet <input id="file" type="file" accept=".jsonl,.txt"></label>
+<p id="status" role="status"></p>
+<main hidden>
+<p id="progress"></p><h2>Instruction</h2><pre id="prompt"></pre>
+<h3>Response A</h3><pre id="answerA"></pre><h3>Response B</h3><pre id="answerB"></pre>
+<fieldset><legend>Which response do you prefer overall?</legend>
+<p>Consider helpfulness, factual accuracy, and how well each response follows the instruction. Select Skip if you cannot make a meaningful choice.</p>
+<label><input type="radio" name="choice" value="A">Response A</label>
+<label><input type="radio" name="choice" value="B">Response B</label>
+<label><input type="radio" name="choice" value="Skip">Skip</label></fieldset>
+<nav><button id="prev">Previous</button><button id="next">Next</button><button id="save">Download responses</button></nav>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let rows = [], pos = 0, choices = new Map();
+const radios = Array.from(document.querySelectorAll('input[name="choice"]'));
+function render() {
+  const row = rows[pos];
+  el('progress').textContent = 'Item ' + (pos + 1) + ' of ' + rows.length + ' · ' + choices.size + ' answered';
+  for (const [key, field] of [['prompt','prompt'],['answerA','answer_A'],['answerB','answer_B']])
+    el(key).textContent = row[field];
+  for (const r of radios) r.checked = choices.get(row.task_id) === r.value;
+  el('prev').disabled = pos === 0;
+  el('next').disabled = pos === rows.length - 1;
+  el('save').disabled = choices.size === 0;
+}
+el('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const packet = (await file.text()).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+    const valid = packet.length > 0 && packet.length <= 12 && packet.every(r=>
+      ['task_id','prompt','answer_A','answer_B'].every(k=>typeof r[k] === 'string')) &&
+      new Set(packet.map(r=>r.task_id)).size === packet.length;
+    if (!valid) throw new Error('Unexpected packet format');
+    rows = packet; choices = new Map(); pos = 0;
+    document.querySelector('main').hidden = false;
+    el('file').disabled = true; el('status').textContent = ''; render();
+  } catch { el('status').textContent = 'This packet could not be opened. Contact the study coordinator.'; }
+};
+for (const radio of radios) radio.onchange = () => {choices.set(rows[pos].task_id, radio.value); render();};
+el('prev').onclick = () => {pos--; render();};
+el('next').onclick = () => {pos++; render();};
+el('save').onclick = () => {
+  const worker = el('worker').value.trim();
+  if (!worker) {el('status').textContent = 'Enter your assigned study code before downloading.'; el('worker').focus(); return;}
+  const lines = rows.filter(r=>choices.has(r.task_id)).map(r=>JSON.stringify({task_id:r.task_id,worker,choice:choices.get(r.task_id)}));
+  const url = URL.createObjectURL(new Blob([lines.join('\n')+'\n'], {type:'application/x-ndjson'}));
+  const a = document.createElement('a'); a.href=url; a.download='study-responses.jsonl'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  el('status').textContent = 'Downloaded ' + choices.size + ' responses. Return your latest file to the study coordinator.';
+};
+</script></html>

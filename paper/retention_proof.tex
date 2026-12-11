@@ -1,0 +1,27 @@
+\section{Sharp coverage for identifiable releases}\label{sec:designproof}
+Let $u_j=1-s_j$, $c_j=\binom nj$, and $T_k=p^k+(1-p)^k$. Retained-and-supported mass given $p$ equals
+\[
+ A_s(z)=\sum_{j=0}^{m}s_jc_jz^j T_{2m+2-2j}.
+\]
+The recurrence in Appendix~\ref{sec:proof} gives leading coefficient $2(-1)^k$ for $T_{2k}$ as a polynomial in $z$ for $k\geq1$. The coefficient of $z^{m+1}$ in $A_s$ is therefore
+\[
+ L_s=2\sum_{j=0}^m(-1)^{m+1-j}c_js_j .
+\]
+For all original margins observed, the sharp worst-case population radius for the \emph{joint mass} is $r_s=|L_s|/2^{4m+3}$ by the same approximation and matching-moment lower bound as Eq.~\ref{eq:minimax}. If $L_s\ne0$, two mixing distributions agree on all original margins and hence on coverage and retained margins, but have different joint masses. This also proves necessity for identifying the conditional rate using retained margins alone. A nonzero release rule has positive coverage at the common interior moment vector. A valid conditional error envelope when $D_s>0$ is $r_s/D_s$. At a fixed histogram the range of feasible next moments can make the actual conditional interval narrower.
+
+For any $j<m$, let $k=m-j$ and $v=1-p$. Since
+\[
+ T_{2k+1}-(pv)^k=(p^{k+1}-v^{k+1})(p^k-v^k)\geq0,
+\]
+we have $q_j/c_j\geq q_m/c_m$ for every binomial mixture. Write $C=\binom{2m}{m}$. Using $L_{\boldsymbol{1}}=-2C$, any allowed numerator radius $r_s\leq r$ implies
+\begin{align*}
+ \sum_j q_j u_j
+ &\geq \frac{q_m}{c_m}\sum_j c_j u_j\\
+ &\geq \frac{q_m}{c_m}\sum_j(-1)^{m-j}c_j u_j\\
+ &\geq \frac{q_m}{c_m}(C-2^{4m+2}r).
+\end{align*}
+For every $0\leq r\leq\epsilon_n$, equality is attained by $s_j=1$ for $j<m$ and
+\[
+ s_m=\frac{m}{n}+\frac{2^{4m+2}}{c_m}r.
+\]
+Thus thinning only the closest splits achieves maximal coverage for each budget on joint identification error, even against nonmonotone rules. At $r=0$ every retention probability is positive. The retained-bin decoder is $1-j/n$ for $j<m$ and zero otherwise by the hidden-voter argument. For $n=5$, $D_s=1-0.6q_{32}\geq5/8$ under iid mixing because $q_{32}=10\E[z^2]\leq5/8$. Finite exchangeability preserves the decoder but can change the optimal coverage: with three yes votes among six people, every five-vote sample has a 3--2 split. The alternative rule $(0,1,1/2)$ covers half those samples while our rule covers two fifths. Independent certificates verify the decoder in all 96 fixed-total configurations for odd $n$ from 3 through 17, and 288 numerical linear programs over unrestricted margin rules verify the coverage frontier.
