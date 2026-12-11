@@ -10,6 +10,8 @@
     17
   ],
   "fixed_total_cases_exact_fraction": 96,
+  "fixed_judge_finite_cases_exact_fraction": 192,
+  "raw_grade_bias_exact_fraction_cases": 88,
   "independent_unrestricted_margin_rule_linear_programs": 288,
   "max_LP_objective_discrepancy": 3.3306690738754696e-16
 }

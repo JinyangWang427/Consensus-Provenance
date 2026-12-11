@@ -122,6 +122,20 @@ The majority-versus-person target differs from asking how often a fixed reward m
 
 Qwen scored 75.81\% against the displayed majority and 71.53\% against reserved workers. Counting individual source votes gave 71.94\%, reducing the absolute external-grade error from 4.28 to 0.41 points. The paired prompt interval for the reduction was $[1.17,5.02]$ points. Skywork scored 71.19\% against the displayed majority, 68.57\% against source individuals and 68.55\% against reserved workers. Its point error also shrank, though the interval for the reduction included zero ($[-0.92,3.77]$). Both references ranked Qwen above Skywork on these summaries. Counts change the interpretation of the reported grade even when model order is preserved.
 
+Table~\ref{tab:retainedjudges} applies the same test after the publisher selects comparisons. On retained records the original vote share can itself be biased. We grade each judge using the probability that the hidden voter chose its answer (Appendix~\ref{sec:designproof}). We specified the test before the additional 867 pairs were scored by either judge, then sealed source-only grades before checking their reserved-worker errors. Archived votes on these pairs had already been examined for the majority-agreement outcome. Qwen's absolute error dropped by 3.37 points versus the displayed winner on the additional fold (crossed prompt/worker interval $[1.40,4.97]$). Against the raw-vote baseline its reduction was only 0.48 points, interval $[-0.57,1.20]$. All four comparisons with raw votes favored the hidden-ballot score in point estimate, but every such interval included zero. Qwen ranked above Skywork under every grading rule in both folds.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Pairs & Judge & Winner & Raw & Hidden & Human\\
+\midrule
+\input{retained_grades}
+\end{tabular}
+\caption{Fixed-judge agreement on retained Reddit pairs (\%). Winner scores against the five-person majority; Raw counts all five ballots. Hidden uses the ballot excluded from the release decision. Human averages reserved workers. The folds shared a source/target worker partition.}\label{tab:retainedjudges}
+\end{table}
+
+
 \paragraph{Holding out a ballot from the same finite pool.}
 When all ballots for an item are pooled and five are drawn without replacement, a sixth distinct voter supplies the outcome. On 1,416 Reddit pairs (316 test prompts) the measured target was 78.84\% and the forecast 78.76\%. The in-panel share overstated support by 5.84 points. The corrected LOO error was $+0.04$ points. CoVal and the strict binary version of INFINITY had respective minimax errors of $-0.08$ and $-0.03$ points. Close agreement in these exact-enumeration results is partly algebraic, since the forecast and reference both depend on the same finite population. Realizing only one source panel and one outside vote per pair adds variability. On the disjoint Reddit test, repeating that sampling 1,000 times gave a central error range of $[-1.55,3.20]$ points conditional on the observed ballots and test items.
 

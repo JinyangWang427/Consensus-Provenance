@@ -48,3 +48,12 @@ for ds,m in names:
  err=[methods[n]['error']*100 for n in ['within_panel','leave_one_out','beta_binomial','minimax_counts']]
  lines.append(' & '.join([ds.replace('SummEval-4','SummEval'),str(s['test_prompts']),str(s['test_items']),f"{100*s['reference']:.2f}",*[f'{x:+.2f}' for x in err],f'[{lo:+.2f}, {hi:+.2f}]'])+r' \\')
 (HERE/'rates.tex').write_text('\n'.join(lines+[r'\bottomrule'])+'\n')
+
+graded=data('results/retained_judge_audit.json')
+sealed=data('results/retained_judge_forecasts.json')
+lines=[]
+for fold in ('0','1'):
+ for key,label in [('qwen','Qwen'),('sky','Skywork')]:
+  rates=[graded[fold][key+'_'+name]['estimate'] for name in ('majority','raw_fraction','hidden_ballot','reserved')]
+  lines.append(' & '.join([str(sealed[fold]['matched']),label,*[f'{100*v:.2f}' for v in rates]])+chr(92)*2)
+(HERE/'retained_grades.tex').write_text('\n'.join(lines)+'\n')

@@ -11,14 +11,32 @@
       "eligible": 1051,
       "scored": 1051,
       "seconds": 132.39815817819908,
-      "peak_torch_GiB": 14.839771270751953
+      "peak_torch_GiB": 14.839771270751953,
+      "prompt_fold": 1
     },
     {
       "model": "sky",
       "eligible": 1051,
       "scored": 1051,
       "seconds": 27.802804672159255,
-      "peak_torch_GiB": 2.7446579933166504
+      "peak_torch_GiB": 2.7446579933166504,
+      "prompt_fold": 1
+    },
+    {
+      "model": "qwen",
+      "eligible": 867,
+      "scored": 867,
+      "seconds": 108.00557556096464,
+      "peak_torch_GiB": 14.81938362121582,
+      "prompt_fold": 0
+    },
+    {
+      "model": "sky",
+      "eligible": 867,
+      "scored": 867,
+      "seconds": 22.986062470823526,
+      "peak_torch_GiB": 2.7157559394836426,
+      "prompt_fold": 0
     }
   ]
 }

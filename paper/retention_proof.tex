@@ -25,3 +25,13 @@ For every $0\leq r\leq\epsilon_n$, equality is attained by $s_j=1$ for $j<m$ and
  s_m=\frac{m}{n}+\frac{2^{4m+2}}{c_m}r.
 \]
 Thus thinning only the closest splits achieves maximal coverage for each budget on joint identification error, even against nonmonotone rules. At $r=0$ every retention probability is positive. The retained-bin decoder is $1-j/n$ for $j<m$ and zero otherwise by the hidden-voter argument. For $n=5$, $D_s=1-0.6q_{32}\geq5/8$ under iid mixing because $q_{32}=10\E[z^2]\leq5/8$. Finite exchangeability preserves the decoder but can change the optimal coverage: with three yes votes among six people, every five-vote sample has a 3--2 split. The alternative rule $(0,1,1/2)$ covers half those samples while our rule covers two fifths. Independent certificates verify the decoder in all 96 fixed-total configurations for odd $n$ from 3 through 17, and 288 numerical linear programs over unrestricted margin rules verify the coverage frontier.
+
+\paragraph{Grading a fixed judge on retained comparisons.}
+Hold the judge's answer fixed given the pair, independently of the source and future ballots. Let $u$ be the probability a person chooses this answer, $K$ the number of source people who choose it, and $S$ the indicator for retaining the record. Put $z=u(1-u)$. Under iid voting, $D(u)=\E[S\mid u]=1-Cz^m$. Differentiating the binomial probabilities, with continuous extension at the endpoints, gives
+\begin{align*}
+ \E[(K/n-u)S\mid u]&=\tfrac{z}{n}D'(u)\\
+ &=\tfrac mn C z^m(2u-1).
+\end{align*}
+Thus raw votes from retained panels can overstate support for a judge that often agrees with people on contested pairs. With five voters and $u=0.75$ on every pair, the expected retained-panel raw grade is $80.35\%$ while the next person agrees with the judge $75\%$ of the time. With heterogeneous items, average the joint discrepancy and divide by mean coverage. Its sign can vary across populations.
+
+The hidden-ballot score has a simpler derivation. On an accepted margin $j<m$, the omitted ballot agrees with the majority with probability $1-j/n$. On an accepted one-vote majority that probability is zero. A judge choosing the majority receives this score; a judge choosing the other answer receives its complement. An independent fair tie-break receives half credit. Swapping the hidden and future ballot gives equality of the expected judge grades under exchangeability of the $n+1$ ballots conditional on the item and judge choice. This last result also applies to sampling without replacement. The derivative calculation specifically uses independent ballots.

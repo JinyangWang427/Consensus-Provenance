@@ -15,6 +15,8 @@ if out==ROOT/'results':p.error('Choose a separate regeneration directory')
 source=out/'source.jsonl'; audit=out/'audit-counts.json'; forecast=out/'sealed_forecasts.json'
 common=['--source',source,'--audit',audit,'--forecasts',forecast]
 restricted=out/'independent-source.jsonl'
+judge_inputs=['--source',restricted,'--scores',ROOT/'results']
+judge_seal=out/'retained_judge_forecasts.json'
 jobs=[('study/prepare.py',['--data',a.data,'--source',source,'--audit',audit,'--independent-source',restricted]),
       ('study/restricted_forecast.py',['--source',restricted,'--out',out/'restricted_forecast.json']),
       ('study/forecast.py',['--source',source,'--out',forecast]),
@@ -25,6 +27,8 @@ jobs=[('study/prepare.py',['--data',a.data,'--source',source,'--audit',audit,'--
       ('study/reddit_evaluate.py',['--source',source,'--audit',audit,'--qwen',ROOT/'results'/'reddit-qwen.jsonl.gz','--sky',ROOT/'results'/'reddit-sky.jsonl.gz','--out',out/'reddit_judges.json']),
       ('study/retention_forecast.py',['--source',restricted,'--out',out/'retention_forecasts.json']),
       ('study/retention_evaluate.py',['--source',restricted,'--audit',audit,'--forecasts',out/'retention_forecasts.json','--data',a.data,'--out',out/'retention_audit.json']),
+      ('study/retained_judges.py',['seal',*judge_inputs,'--out',judge_seal]),
+      ('study/retained_judges.py',['audit',*judge_inputs,'--audit',audit,'--sealed',judge_seal,'--worker-data',a.data,'--out',out/'retained_judge_audit.json']),
       ('study/native_margins.py',['--data',a.data/'helpsteer-preference.jsonl.gz','--out',out/'native_margins.json']),
       ('theory/check_retention.py',['--out',out/'retention_certificates.json']),
       ('theory/check.py',['--out',out/'theory.json'])]
@@ -39,7 +43,7 @@ def matches(left,right):
         return math.isclose(left,right,rel_tol=1e-8,abs_tol=1e-10)
     return left==right
 
-for name in ['sealed_forecasts.json','restricted_forecast.json','audit.json','robustness.json','external_workers.json','one_bit.json','reddit_judges.json','theory.json','retention_forecasts.json','retention_audit.json','native_margins.json','retention_certificates.json']:
+for name in ['sealed_forecasts.json','restricted_forecast.json','audit.json','robustness.json','external_workers.json','one_bit.json','reddit_judges.json','theory.json','retention_forecasts.json','retention_audit.json','native_margins.json','retention_certificates.json','retained_judge_forecasts.json','retained_judge_audit.json']:
     one=(out/name).read_bytes()
     two=(ROOT/'results'/name).read_bytes()
     if one==two:
