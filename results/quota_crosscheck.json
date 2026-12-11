@@ -1,0 +1,41 @@
+{
+  "cohorts": {
+    "dices-350-man3": {
+      "coverage": 0.7864605015767807,
+      "error": -0.02611894614114416,
+      "n_items": 350,
+      "pooled_error": -0.031744814684447745
+    },
+    "dices-350-woman3": {
+      "coverage": 0.7704681770217703,
+      "error": -0.03292193603068142,
+      "n_items": 350,
+      "pooled_error": -0.030361925786965966
+    },
+    "dices-990-man3": {
+      "coverage": 0.7704237651603086,
+      "error": -0.053648755122127315,
+      "n_items": 990,
+      "pooled_error": -0.04641307582122669
+    },
+    "dices-990-woman3": {
+      "coverage": 0.7951561919426399,
+      "error": -0.03750543341104259,
+      "n_items": 990,
+      "pooled_error": -0.04293635562003637
+    },
+    "multipref-expert-target": {
+      "coverage": 0.6159898477157361,
+      "forecast": 0.6571899464359291,
+      "n_items": 2232,
+      "observed": 0.6711990111248455
+    },
+    "multipref-normal-target": {
+      "coverage": 0.6054664289958408,
+      "forecast": 0.6638861629048086,
+      "n_items": 1897,
+      "observed": 0.6712463199214916
+    }
+  },
+  "matched_to_absolute_tolerance": 1e-12
+}

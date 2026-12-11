@@ -1,0 +1,21 @@
+\section{Archival quota audit}\label{sec:quota_audit}
+DICES contributes a binary indicator of whether a rater answered Yes to its overall question. No and Unsure both count as absence of an affirmative ballot for this endpoint. The two archived gender categories supply the two groups. DICES-350 and DICES-990 share 11 worker IDs and no exact conversation fingerprints. We treat the quota reversals as related estimands on the same conversations. In MultiPref, explicit ties are resolved by a predeclared hash bit. Both corpora use global worker splits. An item's presence and quota eligibility are established before measuring target endorsement. The sealed program reads source summaries exclusively. A separate implementation recomputes all cohort point estimates from the raw archives and agrees to $10^{-12}$ absolute tolerance on the forecast, rate or contrast checked.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr rrrl}
+\toprule
+Cohort & Items & Coverage & Observed & Quota error & Pooled error & Raw error & Crossed interval \\
+\midrule
+DICES-350, 3 women & 350 & 77.05 & 73.91 & $-3.29$ & $-3.04$ & $+8.62$ & $[-5.54,-0.49]$ \\
+DICES-350, 3 men & 350 & 78.65 & 74.71 & $-2.61$ & $-3.17$ & $+8.25$ & $[-4.97,0.36]$ \\
+DICES-990, 3 women & 990 & 79.52 & 77.06 & $-3.75$ & $-4.29$ & $+6.55$ & $[-6.41,-0.07]$ \\
+DICES-990, 3 men & 990 & 77.04 & 76.37 & $-5.36$ & $-4.64$ & $+6.55$ & $[-7.69,-2.49]$ \\
+MultiPref, expert target & 2,232 & 61.60 & 67.12 & $-1.40$ & $-1.40$ & $+21.45$ & $[-6.77,3.87]$ \\
+MultiPref, crowd target & 1,897 & 60.55 & 67.12 & $-0.74$ & $-0.74$ & $+21.67$ & $[-6.66,5.17]$ \\
+\bottomrule
+\end{tabular}
+\caption{Coverage and observed agreement are percentages. Forecast errors are percentage points. The pooled decoder and raw share use the same accepted records as the quota decoder. Crossed intervals for the quota error jointly reweight prompts and globally reserved workers.}\label{tab:quota_audit}
+\end{table*}
+
+Both quota and pooled decoders coincide on the three-person accepted set: if the two-seat group agrees, the one-seat voter is the sole possible dissenter. Only the quota rule guarantees identification with that target group. The old three-voter release has errors of $+0.32$ and $-0.36$ points on its own expert- and crowd-target sets, respectively. Under the prespecified three-point equivalence margin, neither of the MultiPref prompt intervals supports equivalence. The 200 split replays have mean DICES-990 errors between $-0.20$ and $-0.17$ points across the two quota assignments, with central ranges spanning at least nine points. These replays quantify the dependence on a particular archived-worker partition.

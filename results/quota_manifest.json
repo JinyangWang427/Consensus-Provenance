@@ -1,0 +1,25 @@
+{
+  "datasets": {
+    "dices-350.csv": {
+      "sha256": "63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301",
+      "shared_conversations": 0,
+      "shared_worker_ids": 0,
+      "url": "https://raw.githubusercontent.com/google-research-datasets/dices-dataset/b5596d9edd585361967991a591abc7b11fb1f7a3/350/diverse_safety_adversarial_dialog_350.csv"
+    },
+    "dices-990.csv": {
+      "sha256": "14332b6391cdee80383b765c734de3bebf6d8553141ee7d2f47ef0910a12fcf7",
+      "shared_conversations": 0,
+      "shared_worker_ids": 11,
+      "url": "https://raw.githubusercontent.com/google-research-datasets/dices-dataset/b5596d9edd585361967991a591abc7b11fb1f7a3/990/diverse_safety_adversarial_dialog_990.csv"
+    },
+    "multipref.parquet": {
+      "sha256": "14dfd204e4e25e426a49904e738e1edd5269bc5fcd5fc3b2b9344864c3569d87",
+      "url": "https://huggingface.co/datasets/allenai/multipref/resolve/12910233a0238a997ebe425656e9dfed7b0ff031/data/train-00000-of-00001.parquet"
+    }
+  },
+  "n_items": 6809,
+  "reserved_workers": 182,
+  "shared_workers": 0,
+  "source_workers": 327,
+  "worker_salt": "quota-independent-worker-v1"
+}

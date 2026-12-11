@@ -20,6 +20,12 @@ The locked Reddit worker split produced a forecast of 78.95% and observed 78.01%
 
 On retained comparisons, even the fraction of the five voters agreeing with a fixed judge can overstate its agreement with an independent person. An exactly identifiable score uses the expected choice of the hidden voter conditional on retention and the observed panel. On the complementary Reddit fold Qwen scored 77.29% against majority, 74.40% against raw votes, and 73.92% by this correction. Reserved people gave 72.47%. The correction reduced absolute grade error by 3.37 points relative to majority (crossed 95% range +1.40 to +4.97) and by 0.48 points relative to raw counts (−0.57 to +1.20). See the [locked protocol](study/retained_judge_protocol.md), [source-only forecasts](results/retained_judge_forecasts.json) and [both judges on both folds](results/retained_judge_audit.json).
 
+### Panels with fixed rater quotas
+
+Equal proportions in the source panel and target population do not imply whole-panel exchangeability. The new [identification criterion and proof](paper/quota_proof.tex) give the unique three-plus-two rule that preserves every wide majority while identifying future agreement for any target mixture. The rule needs the ordinary retained margin histogram and one additional count when the target mixture is also three to two. An independent exact enumeration verifies the identities over 31 five-person and nine three-person augmented group totals. [Certificates](results/quota_certificates.json)
+
+The quota audit has six cohort designs spanning DICES-350, DICES-990 and MultiPref. It uses 182 globally reserved workers, with zero source/target worker overlap. The source forecasts were committed at `762baab` under the protocol at `2de42b2` before measuring reserved outcomes. MultiPref errors were −1.40 and −0.74 points, with crossed intervals extending beyond the three-point equivalence band. The primary DICES-350 estimate was −3.29 points, and 200 worker partitions gave a mean error of +0.15 with a central range of −3.75 to +5.11 points. The quota decoder did not consistently improve on the pooled decoder. The mathematical guarantee and the observed sensitivity to the target pool are both part of the paper. [Protocol](study/quota_protocol.md) · [Data and worker manifest](results/quota_manifest.json) · [Source-only forecasts](results/quota_forecasts.json) · [Audit](results/quota_audit.json) · [Independent recomputation](results/quota_crosscheck.json) · [Worker partition sensitivity](results/quota_worker_splits.json)
+
 ## Reproduce
 
 Use Python 3.12. The CPU study was tested with NumPy 1.26.4, SciPy 1.11.3, PyArrow 24.0.0, requests and Matplotlib 3.10.9. The command verifies and caches source files from immutable URLs, constructs separate source and audit inputs, and compares regeneration against the committed result JSONs. SummEval uses a content-addressed SHA-256 check on the authors' download URL. The code never displays dialog texts during this analysis. All paper statistics, including the Reddit fixed-judge test, can be regenerated from the bundled frozen scores on CPU.
@@ -32,6 +38,18 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
 The independent enumeration checks and linear-program certificates can also be run alone with `python theory/check.py --out /tmp/consensus-theory.json`. The prior single-device model study can be replayed from frozen scores with `python confirmation/reproduce.py --out data/pilot-reproduction`. To regenerate the later judge-choice diagnostic, use `python confirmation/judge_choice.py --coval data/public/coval.jsonl --infinity data/public/infinity.parquet --scores confirmation --output data/judge-choice.json`. Weight and dataset revisions are recorded in [the pilot manifest](confirmation/manifest.json). Across both Reddit folds the inference scored 1,918 distinct eligible comparison pairs with Qwen and Skywork on one accelerator. Use --fold 0 for the 867-pair complementary fold and --fold 1 for the original 1,051 pairs. To regenerate these margins run study/reddit_judges.py with the pinned snapshots (see --help) and a new output path for each judge. Repeating either text inference requires one accelerator.
+
+For the quota audit, add the [pinned MultiPref parquet](https://huggingface.co/datasets/allenai/multipref/resolve/12910233a0238a997ebe425656e9dfed7b0ff031/data/train-00000-of-00001.parquet) as `data/public/multipref.parquet`. The two DICES inputs come from the base study, and the quota program verifies all three hashes. These steps run on CPU.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python study/prepare_quota.py --data data/public --out data/quota-replay
+python study/quota.py seal --source data/quota-replay/source.jsonl --out data/quota-replay/quota_forecasts.json
+python study/quota.py audit --source data/quota-replay/source.jsonl --sealed data/quota-replay/quota_forecasts.json --reserved data/quota-replay/reserved.json --out data/quota-replay/quota_audit.json
+python study/quota_crosscheck.py --data data/public --audit data/quota-replay/quota_audit.json --out data/quota-replay/quota_crosscheck.json
+python study/quota_worker_splits.py --data data/public --out data/quota-replay/quota_worker_splits.json
+python theory/check_quota.py
+```
 
 ## Study record
 

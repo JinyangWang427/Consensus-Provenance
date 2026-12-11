@@ -1,0 +1,42 @@
+\section{Fixed group quotas}\label{sec:quota_proof}
+For group $g$ there are $n_g\geq1$ source ballots and a conditional probability $p_g$ of choosing A. Let $\mathbf K$ be the vector of A counts, and let $s(\mathbf K)$ denote the probability of retaining the original majority $M\in\{-1,1\}$. Define $D(\mathbf p)=\E[s(\mathbf K)\mid\mathbf p]$ and $F(\mathbf p)=\E[s(\mathbf K)M\mid\mathbf p]$. A new person is sampled independently of release from group weights $\pi_g$ and votes from that group. The joint mass of retention and endorsement is
+\begin{equation}
+ N(\mathbf p)=\{D(\mathbf p)+(2\textstyle\sum_g\pi_gp_g-1)F(\mathbf p)\}/2.
+\end{equation}
+Conditional on $\mathbf p$, independent ballots in the fixed group roster give product Bernstein polynomials. Their degrees in $p_g$ are at most $n_g$. The joint mass is identifiable for all mixtures from the full group-count histogram if and only if $\deg_{p_g}F<n_g$ for each $\pi_g>0$. Indeed, only the term $\pi_gp_gF$ can contain degree $n_g+1$ in $p_g$. When these terms vanish, expand $N$ in the original Bernstein basis and apply its coefficients to the observed histogram. If the retention probabilities are positive, division of each coefficient by its retention probability gives the decoder on retained cells. When a degree condition fails, take a rectangular grid with at least $n_g+2$ distinct interior points in each coordinate. There is a signed grid measure annihilating all observed basis functions whose integral against $N$ is nonzero, by linear independence of polynomial evaluations. Its positive and negative parts have the same mass since the basis spans constants. After normalization, they give two observationally identical mixtures with different endorsement on their common positive coverage.
+
+\paragraph{Three plus two.}
+Assume retention is unchanged if A and B exchange names. List the group counts for the majority answer as $(1,2),(2,1),(3,0),(2,2),(3,1),(3,2)$, with retention probabilities $(a,b,c,d,e,f)$. Both target weights are positive. Vanishing of the highest degrees in the two group coordinates gives
+\begin{equation}
+ e=3b,\qquad d=a+2b,\qquad f+c=2e.
+\end{equation}
+For example, the $p_1$ coefficient condition at second-group count 1 is $e-3b-3b+e=0$. The $p_2$ coefficient at first-group count 1 is $-d+2b+a=0$. The remaining slices give $f+c=2e$ and redundant equations. Preserving all wide majorities fixes $d=e=f=1$ and uniquely gives $(a,b,c)=(1/3,1/3,1)$. If the release probability depends only on the pooled margin, $a=b=c$ and $d=e=3b$, $f=5b$. The largest such rule keeps one fifth of close splits and three fifths of 4--1 splits. This conclusion allows the consumer to observe group counts even when the release rule uses only pooled margins.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrr}
+\toprule
+Majority counts & Retain & Group 1 & Group 2 & $3{:}2$ mix \\
+\midrule
+$(1,2)$ & $1/3$ & $-1$ & $1$ & $-1/5$ \\
+$(2,1)$ & $1/3$ & $0$ & $-1/2$ & $-1/5$ \\
+$(3,0)$ & $1$ & $1$ & $0$ & $3/5$ \\
+$(2,2)$ & $1$ & $2/3$ & $1$ & $4/5$ \\
+$(3,1)$ & $1$ & $1$ & $1/2$ & $4/5$ \\
+$(3,2)$ & $1$ & $1$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Identifying weights on retained panels. The target mixtures in the last three columns hold the source quotas fixed.}\label{tab:quota_weights}
+\end{table}
+
+Table~\ref{tab:quota_weights} gives Bernstein coefficients divided by the retention probabilities. The $3{:}2$ mixture requires only the aggregate number of retained close splits with unanimous disagreement between groups in addition to the pooled margin histogram. The negative coefficient is part of an aggregate identity. It is not a probability for one panel. With $(p_1,p_2)=(1,0)$, the old pooled rule retains 40\% and assigns zero support, while the actual $3{:}2$ target mixture agrees 60\% of the time. The new rule retains all these panels and forecasts 60\%.
+
+The new rule's conditional coverage is $1-2p_1(1-p_1)[p_1+2(1-p_1)p_2-p_2^2]$. The bracket is maximized at $p_2=1-p_1$. Writing $z=p_1(1-p_1)$, the discarded mass is at most $2z(1-z)\leq3/8$, with equality at $p_1=p_2=1/2$.
+
+Grading a fixed judge $t\in\{-1,1\}$ instead of the panel majority uses joint mass $D(\mathbf p)[1+t(2\sum_g\pi_gp_g-1)]/2$. Identification for a constant judge requires the degree reductions for $D$ itself. The wide-majority rule meets them for $F$ and fails them for $D$, as seen from the coverage polynomial. Thus the quota result estimates majority endorsement. It cannot justify applying the pooled-panel fixed-judge correction to a quota panel.
+
+\paragraph{Two plus one.}
+Only the one-seat group's member is the target. Conditional on the larger group's two votes, the signed release expectation must have degree zero in the smaller group's voting probability. If the larger group splits, the smaller group's vote changes the majority. The two signed retention entries can be equal only if both are zero. If the larger group agrees, retain regardless of the smaller group's vote and score the smaller group's source member's endorsement. This maximizes coverage for every population subject to identifying the specified target.
+
+\paragraph{Verification with exchangeable groups.}
+For a fixed target group, augment its ballot vector with the reserved vote. The prediction and observed retained mass have the same expectation for all product Bernoulli parameters by the polynomial identity. Both expectations expand in the product Bernstein basis of the augmented roster. Uniqueness of this expansion gives equality conditional on each vector of augmented group totals, with votes uniformly permuted within each group. This proves the identity under within-group exchangeability of the augmented roster, allowing sampling without replacement and dependence across groups. The exact checker enumerates all augmented group totals and target ballot placements. It does not use the empirical forecaster.

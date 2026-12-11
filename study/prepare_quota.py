@@ -33,7 +33,7 @@ def verify(path, expected):
         raise ValueError(f"Wrong snapshot for {path.name}: {actual}")
 
 
-def dices(path, salt=SALT):
+def read_dices(path):
     ratings = defaultdict(dict)
     workers = {}
     texts = {}
@@ -55,6 +55,11 @@ def dices(path, salt=SALT):
             if item not in texts:
                 texts[item] = digest(row["context"], row["response"])
 
+    return ratings, workers, set(texts.values())
+
+
+def dices(path, salt=SALT):
+    ratings, workers, texts = read_dices(path)
     rows = []
     for item, votes in sorted(ratings.items()):
         by_pool = {name: [[], []] for name in ("Woman", "Man")}
@@ -66,7 +71,7 @@ def dices(path, salt=SALT):
                 continue
             cohort = f"{path.stem}-{first.lower()}3"
             rows.append((cohort, item, item, (3, 2), [a[0], b[0]], [a[1], b[1]]))
-    return rows, set(workers), set(texts.values())
+    return rows, set(workers), texts
 
 
 def binary_preference(label, item, worker):

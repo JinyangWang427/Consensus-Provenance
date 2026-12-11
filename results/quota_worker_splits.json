@@ -1,0 +1,114 @@
+{
+  "dices-350-man3": {
+    "central_95_percent": {
+      "coverage": [
+        0.7804067194856552,
+        0.8068675234926184
+      ],
+      "eligible_items": [
+        350.0,
+        350.0
+      ],
+      "pooled_signed_error": [
+        -0.03642062173009843,
+        0.039569768888952805
+      ],
+      "signed_error": [
+        -0.03337215909664456,
+        0.040813567539743016
+      ]
+    },
+    "mean": {
+      "coverage": 0.7937793010709209,
+      "eligible_items": 350.0,
+      "pooled_signed_error": -0.0005422951895491905,
+      "signed_error": 0.002177847366901564
+    },
+    "n_splits": 200,
+    "outside_3_points": 0.13
+  },
+  "dices-350-woman3": {
+    "central_95_percent": {
+      "coverage": [
+        0.7657816087333444,
+        0.8041947058371015
+      ],
+      "eligible_items": [
+        350.0,
+        350.0
+      ],
+      "pooled_signed_error": [
+        -0.03427422579161248,
+        0.05143118316424171
+      ],
+      "signed_error": [
+        -0.03753576173492535,
+        0.051081692171119256
+      ]
+    },
+    "mean": {
+      "coverage": 0.7839890339922998,
+      "eligible_items": 350.0,
+      "pooled_signed_error": 0.0037780163235426605,
+      "signed_error": 0.001529375062007941
+    },
+    "n_splits": 200,
+    "outside_3_points": 0.245
+  },
+  "dices-990-man3": {
+    "central_95_percent": {
+      "coverage": [
+        0.787042144333429,
+        0.825604713293825
+      ],
+      "eligible_items": [
+        990.0,
+        990.0
+      ],
+      "pooled_signed_error": [
+        -0.04420075854821985,
+        0.06384466448251999
+      ],
+      "signed_error": [
+        -0.0493511113427929,
+        0.06421264146544685
+      ]
+    },
+    "mean": {
+      "coverage": 0.8030414095042141,
+      "eligible_items": 990.0,
+      "pooled_signed_error": 0.0011379520088360276,
+      "signed_error": -0.0016633634034538816
+    },
+    "n_splits": 200,
+    "outside_3_points": 0.365
+  },
+  "dices-990-woman3": {
+    "central_95_percent": {
+      "coverage": [
+        0.7966773876850064,
+        0.8314899099151556
+      ],
+      "eligible_items": [
+        990.0,
+        990.0
+      ],
+      "pooled_signed_error": [
+        -0.048981975694643645,
+        0.05299626946785721
+      ],
+      "signed_error": [
+        -0.04834416270163343,
+        0.05550135071483472
+      ]
+    },
+    "mean": {
+      "coverage": 0.8112740431610499,
+      "eligible_items": 990.0,
+      "pooled_signed_error": -0.0032945381914894806,
+      "signed_error": -0.001997362773238309
+    },
+    "n_splits": 200,
+    "outside_3_points": 0.28
+  }
+}
