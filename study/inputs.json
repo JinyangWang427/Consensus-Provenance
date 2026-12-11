@@ -1,0 +1,38 @@
+{
+  "coval.jsonl": {
+    "sha256": "e107b7d233baedbc8c1b9c3f9aef9739592b93f6f202b9e4503b9cd3ca00d759",
+    "url": "https://huggingface.co/datasets/openai/coval/resolve/eec757bc2949be0be096283dba32e0f3330cecef/comparisons.jsonl"
+  },
+  "dices-350.csv": {
+    "sha256": "63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301",
+    "url": "https://raw.githubusercontent.com/google-research-datasets/dices-dataset/b5596d9edd585361967991a591abc7b11fb1f7a3/350/diverse_safety_adversarial_dialog_350.csv"
+  },
+  "dices-990.csv": {
+    "sha256": "14332b6391cdee80383b765c734de3bebf6d8553141ee7d2f47ef0910a12fcf7",
+    "url": "https://raw.githubusercontent.com/google-research-datasets/dices-dataset/b5596d9edd585361967991a591abc7b11fb1f7a3/990/diverse_safety_adversarial_dialog_990.csv"
+  },
+  "infinity.parquet": {
+    "sha256": "4ee28c3310aae10a13bcb37e2c7fafa70a21b56ccbe3fceae5036daa76fab613",
+    "url": "https://huggingface.co/datasets/liweijiang/infinite-chats-human-pairwise/resolve/e852eba42ac23a4cfa0f8e16ae264883ae11c361/data/train-00000-of-00001.parquet"
+  },
+  "mt.parquet": {
+    "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+    "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet"
+  },
+  "prolific.parquet": {
+    "sha256": "ec8349ec5afb698d09be0bf55d0865fa8d30c193fc4e97ee37b134f81187ba0c",
+    "url": "https://huggingface.co/datasets/ProlificAI/autoresearch-hitl-annotations/resolve/5b52b56609b281523b9cf77b50ac3106fe4095d8/annotations.parquet"
+  },
+  "reddit-train.parquet": {
+    "sha256": "8520dcdbd838ec0d03a850a661a07a410450eafdcdd6c862d868510e82f8f1fb",
+    "url": "https://huggingface.co/datasets/openai/summarize_from_feedback/resolve/a4d82a1068e43c8edee69c452a7e763722bd5496/comparisons/train/0000.parquet"
+  },
+  "reddit-validation.parquet": {
+    "sha256": "e38618270bbc24d35da7b03671a6a701d20efbd4c96a6a853e0096ab85b8e4de",
+    "url": "https://huggingface.co/datasets/openai/summarize_from_feedback/resolve/a4d82a1068e43c8edee69c452a7e763722bd5496/comparisons/validation/0000.parquet"
+  },
+  "summeval.jsonl": {
+    "sha256": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab",
+    "url": "https://storage.googleapis.com/sfr-summarization-repo-research/model_annotations.aligned.jsonl"
+  }
+}
