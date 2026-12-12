@@ -1,0 +1,21 @@
+# Exploratory comparison at a ten percent reduction in re-audit ballots
+
+This is a follow-up after examining the four archives in the 1,000-draw release study, including the 54- and 64-ballot adaptive results and the 65-ballot fixed allocation. We use the same archival votes with another simulation seed. The choice of the comparison was informed by the earlier analysis. This local record precedes the additional simulation. It provides no independent test set or evidence about newly recruited raters.
+
+## Decision and methods
+
+The reference is the 65-ballot fixed allocation with 32 complete pairs and the first ballot of one more item. The largest integer budget that spends at least ten percent less on the audit is floor(0.9 × 65) = 58. Compare the adaptive rule at 58 to this fixed reference on root mean squared error (RMSE), independently of the population minimax threshold. Both choices concern estimation of the conditional flip probability after a realized five-person release. The fixed reference is a population certificate witness. The most accurate allocation in a particular archive can differ.
+
+Use the integer prior for adaptive58 from results/flip_curve_design.json and the adaptive54, adaptive64 and fixed65 priors from results/flip_design.json. The adaptive rule follows a first endorsement with a second ballot while the budget permits. Implement the rounded posterior as in theory/flip_certificate.py, checking the lookup table against live deployment on the first eight usable releases per group. Report adaptive54 and adaptive64 as descriptive context. Also compare against three estimators with no further ballots, the constant 0.20, iid_uniform and the frozen five-component EM predictor fitted on official Reddit training items. No adjustment of the priors, thresholds, seed or sample size based on replay outcomes.
+
+## Coupled releases
+
+Use 10,000 draws per group, resetting NumPy default_rng(130247) for each. Reuse the previous release sampling with one common shuffled prefix of 78 different close items and a common pair of possible ballots per item. Count and omit any draw with fewer than 78 such items across all methods. Draw five ballots without replacement per item and condition on that release. On each 3–2 item let h of the m remaining ballots oppose the majority. Average h(h−1)/(m(m−1)) over these items with equal weights for the target. Each method pays only for the ballots it uses. Show both incremental costs and costs including the five original ballots per item. Ignore other overhead.
+
+Use all ChaosNLI alpha items. For Japanese AdParaphrase PT combine all splits. In the primary Japanese group keep rows with no skips. Normalize the two candidate outputs with NFKC and collapse whitespace, discard equal candidates, and keep the first row per unordered pair. Take the LLM–LLM subset within that retained group. Repeat the initial selection using at least seven decisive votes, applying the same deduplication, for the fourth group. The last group counts decisive votes only, so its costs cannot be used to estimate bills when ties are charged. The groups overlap and none provides worker identities.
+
+## Monte Carlo error
+
+For each method report RMSE on the same draws. For each group let A and F be the two squared errors per draw, with sample root means rA and rF. The primary contrast is rA − rF for adaptive58 minus fixed65. Estimate its Monte Carlo standard error by the sample standard deviation of A/(2rA) − F/(2rF) divided by the square root of the number of common draws. Report differences and standard errors in percentage points.
+
+Use a one-sided Bonferroni upper bound with nominal 99% simultaneous coverage across the four primary contrasts. Add the standard normal quantile at 1 − 0.01/4 times the paired standard error to the estimated difference. This delta-method bound is approximate and describes only simulation noise conditional on the archives. A group's lower error is supported only when its upper bound is strictly negative. A claim covering all four requires all four upper bounds below zero. No noninferiority or equivalence margin is specified. All comparisons to alternative budgets and zero-ballot rules are descriptive.
