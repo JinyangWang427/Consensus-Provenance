@@ -21,6 +21,10 @@ A five-component mixture fitted on disjoint training IDs scored 0.04 and 4.84 po
 
 The [joint rejection diagnostic](results/opposition.json) quantifies why the average rejection rate alone is inadequate. On full Reddit validation the single-voter rate was 23.41%. Squaring it gives 5.48%, versus 9.39% observed joint objections and 9.41% predicted from the original margins. The [matched-coverage comparison](results/threshold_two.json) shows the loss in single-voter endorsement from requiring exact two-person identification.
 
+## Follow-up experiment on paid audits
+
+The [experimental notes in Chinese](study/flip_results.md), [cost and error figure](results/flip_tradeoff.pdf) and [proof with executable checks](theory/flip_certificate.md) concern the probability that adding two votes reverses a 3–2 majority. This experiment postdates the manuscript. Under the stated population model, the minimum budget for worst-case RMSE of 2.5 percentage points is 54 added votes in two rounds, versus 65 with a fixed allocation. Simple forecasts using only the original five-vote releases scored better on all four finite replay groups. No new raters were recruited.
+
 ## Build the paper
 
 ~~~bash

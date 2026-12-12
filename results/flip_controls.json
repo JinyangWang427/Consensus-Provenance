@@ -1,0 +1,407 @@
+{
+  "scope": "Retrospective fixed archives. Independent draws with replacement across items. The target w weights prompts equally, then eligible items equally, multiplies by source 3-2 probability and normalizes. g integrates the winning direction and all distinct reserved pairs conditional on that item and 3-2. c2 = w @ g.",
+  "cost": {
+    "new_votes_per_draw": 2,
+    "budgets": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "original_panel_votes": 5,
+    "cached_scores_per_judge": {
+      "train": 1083,
+      "validation": 835
+    },
+    "added_model_inferences": 0,
+    "note": "Source and reserved totals describe the integrated archive. Each new draw charges both votes. No early stopping. Training and scores are additional inputs."
+  },
+  "training": {
+    "official_train_items": 1083,
+    "items": 793,
+    "prompts": 193,
+    "items_with_close_mass": 318,
+    "q32": 0.19781751064134476,
+    "c2": 0.20003735979628018,
+    "source_votes": 6819,
+    "source_votes_beyond_five": 2854,
+    "reserved_votes_used_for_training": 0,
+    "fits": {
+      "qwen": {
+        "degree": 1,
+        "ridge": 1.0,
+        "cv_brier": 0.16032248552880887
+      },
+      "sky": {
+        "degree": 2,
+        "ridge": 1.0,
+        "cv_brier": 0.16025945902411032
+      },
+      "both": {
+        "degree": 1,
+        "ridge": 1.0,
+        "cv_brier": 0.16030841355514175
+      }
+    }
+  },
+  "features": "Reddit only. Cached absolute order-balanced Qwen2.5-7B-Instruct logit gaps and Skywork-Reward-V2-Llama-3.2-1B reward gaps, from post and summary text only. Two hash files per judge span the official train and validation splits. No shared prompt ID, normalized prompt or normalized individual response across train and validation. Validation outcomes are opened after fitting. Pretraining overlap unknown. No analogous Wikipedia scores.",
+  "calibration": "All disjoint 5+2 partitions of official training items with >=7 source votes. Equal prompts then items before conditioning. Logistic regression on log1p gaps, standardized within training, degree 2 includes squares and interactions. Mean log loss plus ridge times squared slopes / 2. Choose degree and ridge by five-fold training Brier score grouped by post. Clip probabilities to [.001,.999].",
+  "estimator": "One draw gives w @ f + (w_i / p_i) * (Y - f_i), with Y=1 if both object. Direct uses f=0 and p=w. Control uses prediction f and p=w. IS uses no correction and p proportional to w sqrt(prediction). Neyman IS and active use p proportional to w sqrt(prediction * (1-prediction)), without and with correction, respectively. A constant control under p=w equals direct. RMSE in percentage points. Other quantities in probability units, variances in squared probability units.",
+  "oracle": "Infeasible. Set f=g. Oracle control uses p=w. Oracle active uses p proportional to w sqrt(g(1-g)). Deterministic items have zero residual and may be omitted. The squared weighted mean conditional SD bounds variance only for this indicator residual estimator with item-level allocation and a fixed two-vote cost. Knowledge of g would already give the target. No universal lower bound is claimed.",
+  "cohorts": {
+    "Reddit/official/validation": {
+      "items": 806,
+      "prompts": 189,
+      "items_with_close_mass": 317,
+      "source_votes": 5897,
+      "reserved_votes": 4330,
+      "q32": 0.2656507500832268,
+      "c2": 0.2216229647907666,
+      "archive_flip": 0.05887430683233571,
+      "oracle_variance_lower_bound": 0.061718062989840165,
+      "zero_new_vote_forecasts": {
+        "qwen": {
+          "prediction": 0.2001771828754444,
+          "bias": -0.021445781915322204,
+          "rmse_pp": 2.1445781915322204,
+          "new_votes": 0
+        },
+        "sky": {
+          "prediction": 0.2002767520662374,
+          "bias": -0.02134621272452919,
+          "rmse_pp": 2.134621272452919,
+          "new_votes": 0
+        },
+        "both": {
+          "prediction": 0.2003078004360817,
+          "bias": -0.02131516435468489,
+          "rmse_pp": 2.1315164354684892,
+          "new_votes": 0
+        }
+      },
+      "methods": {
+        "direct": {
+          "expectation": 0.22162296479076662,
+          "bias": 0.0,
+          "variance_per_draw": 0.17250622626811718,
+          "conditional_noise": 0.10429367588682559,
+          "between_item_variance": 0.06821255038129162,
+          "variance_ratio_to_direct": 0.9999999999999997,
+          "max_importance_weight": 0.9999999999999999,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.68444016076699,
+            "32": 10.383467215606416,
+            "64": 7.342220080383495,
+            "128": 5.191733607803208,
+            "256": 3.6711100401917474
+          }
+        },
+        "qwen_control": {
+          "expectation": 0.22162296479076662,
+          "bias": 0.0,
+          "variance_per_draw": 0.17247929497351666,
+          "conditional_noise": 0.10429367588682559,
+          "between_item_variance": 0.0681856190866911,
+          "variance_ratio_to_direct": 0.9998438821880046,
+          "max_importance_weight": 0.9999999999999999,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.683293864691798,
+            "32": 10.3826566618784,
+            "64": 7.341646932345899,
+            "128": 5.1913283309392,
+            "256": 3.6708234661729495
+          }
+        },
+        "qwen_is": {
+          "expectation": 0.22162296479076662,
+          "bias": 0.0,
+          "variance_per_draw": 0.17247281523911046,
+          "conditional_noise": 0.10431397072123341,
+          "between_item_variance": 0.06815884451787707,
+          "variance_ratio_to_direct": 0.9998063198660734,
+          "max_importance_weight": 1.0038766588371055,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.683018049736507,
+            "32": 10.382461631253161,
+            "64": 7.3415090248682535,
+            "128": 5.1912308156265805,
+            "256": 3.6707545124341268
+          }
+        },
+        "qwen_neyman_is": {
+          "expectation": 0.22162296479076665,
+          "bias": 0.0,
+          "variance_per_draw": 0.17248096488704956,
+          "conditional_noise": 0.10430877061918462,
+          "between_item_variance": 0.068172194267865,
+          "variance_ratio_to_direct": 0.9998535624967622,
+          "max_importance_weight": 1.0029074631008552,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.683364945025781,
+            "32": 10.382706923264568,
+            "64": 7.341682472512891,
+            "128": 5.191353461632284,
+            "256": 3.6708412362564453
+          }
+        },
+        "qwen_active": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.17246438340635217,
+          "conditional_noise": 0.10430877061918462,
+          "between_item_variance": 0.06815561278716753,
+          "variance_ratio_to_direct": 0.9997574414404032,
+          "max_importance_weight": 1.0029074631008552,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.682659134432708,
+            "32": 10.382207839807972,
+            "64": 7.341329567216354,
+            "128": 5.191103919903986,
+            "256": 3.670664783608177
+          }
+        },
+        "sky_control": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.1724000708981021,
+          "conditional_noise": 0.10429367588682559,
+          "between_item_variance": 0.06810639501127651,
+          "variance_ratio_to_direct": 0.9993846287620359,
+          "max_importance_weight": 0.9999999999999999,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.679921274401565,
+            "32": 10.38027188041401,
+            "64": 7.339960637200782,
+            "128": 5.190135940207005,
+            "256": 3.669980318600391
+          }
+        },
+        "sky_is": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.17237694988692898,
+          "conditional_noise": 0.10421828359474239,
+          "between_item_variance": 0.06815866629218661,
+          "variance_ratio_to_direct": 0.9992505987523759,
+          "max_importance_weight": 1.0264770571819832,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.678936860640187,
+            "32": 10.379575794767849,
+            "64": 7.339468430320093,
+            "128": 5.189787897383924,
+            "256": 3.6697342151600467
+          }
+        },
+        "sky_neyman_is": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.17240601141228645,
+          "conditional_noise": 0.10423550577606121,
+          "between_item_variance": 0.06817050563622526,
+          "variance_ratio_to_direct": 0.999419065282461,
+          "max_importance_weight": 1.0199593639009938,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.680174190565932,
+            "32": 10.380450719148905,
+            "64": 7.340087095282966,
+            "128": 5.190225359574453,
+            "256": 3.670043547641483
+          }
+        },
+        "sky_active": {
+          "expectation": 0.22162296479076657,
+          "bias": 0.0,
+          "variance_per_draw": 0.1723435672178692,
+          "conditional_noise": 0.10423550577606121,
+          "between_item_variance": 0.06810806144180798,
+          "variance_ratio_to_direct": 0.9990570830180052,
+          "max_importance_weight": 1.0199593639009938,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.67751542401971,
+            "32": 10.378570687294483,
+            "64": 7.338757712009855,
+            "128": 5.189285343647241,
+            "256": 3.6693788560049274
+          }
+        },
+        "both_control": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.17241179438935167,
+          "conditional_noise": 0.10429367588682559,
+          "between_item_variance": 0.06811811850252608,
+          "variance_ratio_to_direct": 0.9994525885771868,
+          "max_importance_weight": 0.9999999999999999,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.680420395434513,
+            "32": 10.38062481228104,
+            "64": 7.340210197717257,
+            "128": 5.19031240614052,
+            "256": 3.6701050988586283
+          }
+        },
+        "both_is": {
+          "expectation": 0.22162296479076662,
+          "bias": 0.0,
+          "variance_per_draw": 0.17238876370350953,
+          "conditional_noise": 0.1042673424157626,
+          "between_item_variance": 0.06812142128774695,
+          "variance_ratio_to_direct": 0.9993190821737348,
+          "max_importance_weight": 1.014512070774563,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.679439860886617,
+            "32": 10.379931469653037,
+            "64": 7.339719930443309,
+            "128": 5.189965734826519,
+            "256": 3.6698599652216544
+          }
+        },
+        "both_neyman_is": {
+          "expectation": 0.22162296479076662,
+          "bias": 0.0,
+          "variance_per_draw": 0.17241692486738766,
+          "conditional_noise": 0.10427342020867866,
+          "between_item_variance": 0.068143504658709,
+          "variance_ratio_to_direct": 0.9994823294053701,
+          "max_importance_weight": 1.0109101996572247,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.68063881730746,
+            "32": 10.380779259868563,
+            "64": 7.34031940865373,
+            "128": 5.190389629934281,
+            "256": 3.670159704326865
+          }
+        },
+        "both_active": {
+          "expectation": 0.2216229647907666,
+          "bias": 0.0,
+          "variance_per_draw": 0.1723592189232864,
+          "conditional_noise": 0.10427342020867866,
+          "between_item_variance": 0.06808579871460776,
+          "variance_ratio_to_direct": 0.9991478142672813,
+          "max_importance_weight": 1.0109101996572247,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 14.678181891981989,
+            "32": 10.379041951310054,
+            "64": 7.3390909459909945,
+            "128": 5.189520975655027,
+            "256": 3.6695454729954973
+          }
+        },
+        "oracle_control": {
+          "expectation": 0.22162296479076657,
+          "bias": 0.0,
+          "variance_per_draw": 0.10429367588682559,
+          "conditional_noise": 0.10429367588682559,
+          "between_item_variance": 0.0,
+          "variance_ratio_to_direct": 0.6045791977660417,
+          "max_importance_weight": 0.9999999999999999,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 11.417841076951982,
+            "32": 8.073632852023058,
+            "64": 5.708920538475991,
+            "128": 4.036816426011529,
+            "256": 2.8544602692379955
+          }
+        },
+        "oracle_active": {
+          "expectation": 0.22162296479076657,
+          "bias": 0.0,
+          "variance_per_draw": 0.06171806298984016,
+          "conditional_noise": 0.06171806298984016,
+          "between_item_variance": 0.0,
+          "variance_ratio_to_direct": 0.3577729588375266,
+          "max_importance_weight": 1.5117313596841098,
+          "excluded_target_mass": 0.39219968274053085,
+          "rmse_pp": {
+            "16": 8.783369441011816,
+            "32": 6.210780093406149,
+            "64": 4.391684720505908,
+            "128": 3.1053900467030746,
+            "256": 2.195842360252954
+          }
+        }
+      }
+    },
+    "Wikimedia/all": {
+      "items": 19995,
+      "prompts": 19995,
+      "items_with_close_mass": 4554,
+      "source_votes": 208815,
+      "reserved_votes": 110892,
+      "q32": 0.1130849773037803,
+      "c2": 0.1911802554714198,
+      "archive_flip": 0.02161961485091643,
+      "oracle_variance_lower_bound": 0.07724965108784439,
+      "zero_new_vote_forecasts": {},
+      "methods": {
+        "direct": {
+          "expectation": 0.1911802554714198,
+          "bias": 0.0,
+          "variance_per_draw": 0.15463036538930228,
+          "conditional_noise": 0.11559354244672801,
+          "between_item_variance": 0.03903682294257409,
+          "variance_ratio_to_direct": 0.9999999999999988,
+          "max_importance_weight": 0.9999999999999976,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 13.902803916355428,
+            "32": 9.830766926761815,
+            "64": 6.951401958177714,
+            "128": 4.915383463380907,
+            "256": 3.475700979088857
+          }
+        },
+        "oracle_control": {
+          "expectation": 0.19118025547141965,
+          "bias": 0.0,
+          "variance_per_draw": 0.11559354244672801,
+          "conditional_noise": 0.11559354244672801,
+          "between_item_variance": 0.0,
+          "variance_ratio_to_direct": 0.7475474959637192,
+          "max_importance_weight": 0.9999999999999976,
+          "excluded_target_mass": 0.0,
+          "rmse_pp": {
+            "16": 12.020479526974372,
+            "32": 8.49976258663764,
+            "64": 6.010239763487186,
+            "128": 4.24988129331882,
+            "256": 3.005119881743593
+          }
+        },
+        "oracle_active": {
+          "expectation": 0.19118025547141987,
+          "bias": 0.0,
+          "variance_per_draw": 0.07724965108784432,
+          "conditional_noise": 0.07724965108784432,
+          "between_item_variance": 0.0,
+          "variance_ratio_to_direct": 0.4995762047988315,
+          "max_importance_weight": 3.2532713410769105,
+          "excluded_target_mass": 0.3133579841256682,
+          "rmse_pp": {
+            "16": 9.82659981172559,
+            "32": 6.948455362877616,
+            "64": 4.913299905862795,
+            "128": 3.474227681438808,
+            "256": 2.4566499529313974
+          }
+        }
+      }
+    }
+  }
+}
