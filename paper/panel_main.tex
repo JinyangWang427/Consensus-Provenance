@@ -1,0 +1,58 @@
+\section{Can the same panel forecast two people?}\label{sec:two-main}
+Suppose two new readers rate each retained comparison. Let $H_d$ count the opponents of the original majority among $d$ further voters. We want the distribution of $H_d$ conditional on release. For $d=2$, this distinguishes a split from two rejections. With 80\% mean support, the frequencies of these events could be 32\% and 4\% if everyone faces an 80\% chance of agreeing, or 20\% and 10\% if 60\% of labels have unanimous support and the rest have even odds. Knowing the mean alone leaves the difference unresolved.
+
+\paragraph{An exact rule for two.}
+Hide two of the five votes uniformly. Release the original majority only when the three visible voters agree. A 4--1 panel passes if the dissenting voter is hidden, with probability $2/5$. A 3--2 panel passes if both dissenters are hidden, with probability $1/10$. Given release, every dissenter is hidden. Exchanging the two hidden and two future voters preserves the visible unanimity and the winner. Thus under joint exchangeability,
+\begin{equation}
+ \Prb(H_2=j\mid\text{release})=q^*_j .
+ \label{eq:two}
+\end{equation}
+For example, if 15\% of retained panels are 4--1, two fresh voters split on 15\% of retained items in the population. The equation says nothing about the future votes on any one 4--1 record. A publisher can implement the same randomized design after collection from the margins alone. Drawing three people first, requiring unanimity and collecting two additional votes gives the same joint law for released items.
+
+\paragraph{How far does the construction extend?}
+For $n=2m+1$, let
+\[
+ F(p)=\sum_{j=0}^m s_j\binom{n}{j}p^{n-j}(1-p)^j
+\]
+be the probability of releasing a B victory. Under conditional iid voting, the original margin probabilities determine the law of $H_d$ among releases for every mixture with positive coverage \emph{if and only if} $\deg F\leq n-d$. Indeed, for $r\leq d$ the joint probability of release and support from the first $r$ new voters is $p^rF(p)+(1-p)^rF(1-p)$ at $p$. These polynomials must all lie in the observable space. At each step, a term of degree $n+1$ would add with the same sign under reflection. This successively forces the top $d$ coefficients of $F$ to vanish (Appendix~\ref{sec:panel-depth}).
+
+Every nonzero $F$ has a factor $p^{m+1}$, hence $d\le m$. At this limit $F$ is a multiple of $p^{m+1}$. The unique maximum-coverage rule has $s_j=\binom{m}{j}/\binom{n}{j}$, yielding Eq.~\ref{eq:two} for five votes. These results fix the original majority and use no text or per-item prior.
+
+\paragraph{Keeping all five-voter records.}
+For any odd $n\geq3$, two fresh people split with probability $2\E z$, the same as two distinct source voters. The full law of $H_2$ is
+\begin{equation}
+ (R_n-\E z,\ 2\E z,\ 1-R_n-\E z).
+ \label{eq:all-two}
+\end{equation}
+At five voters $\E z=q_{41}/5+3q_{32}/10$. Only $R_n$ remains unknown. Substituting the minimax forecast and projecting to the probability simplex if needed gives a sharp worst-case total variation (TV) error of $\epsilon_n$, exactly the one-person radius. Indeed the vector error before projection is $(e,0,-e)$ for scalar error $e$. Conversely any two-person forecast also forecasts mean support with error bounded by its TV. Thus the second vote costs nothing in additional worst-case error when we keep everything.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/frontier.pdf}
+\caption{Maximum coverage at each uniform two-person population error budget. Coverage uses the observed five-vote histograms for the two test cohorts. The horizontal axis excludes finite samples and population change. The dotted line marks the point at which every 4--1 panel is retained.}\label{fig:frontier}
+\end{figure}
+
+\paragraph{When voters are dependent.}
+The difference between exact and approximate identification can be substantial. Suppose the seven voters are jointly exchangeable, so their order is random but the votes can be dependent. The exact degree test still holds. One way to see this is to expand the iid identity in the degree-seven Bernstein basis. Each coefficient describes a uniform permutation given the total number of B votes. Equality of polynomials implies equality for each total separately, which suffices for any mixture of these permutations.
+
+With all records kept, however, the sharp two-person TV radius rises from $3/512$ to $3/35$ (8.57 points). Two populations can have the very same margin frequencies $(1,3,3)/7$ while their probabilities of both rejecting the winner differ by 17.14 points. The exact release in Eq.~\ref{eq:two} still works in both populations. Appendix~\ref{sec:exchangeable-two} proves the bounds. Neither model covers arbitrary changes in who votes.
+
+\paragraph{The intermediate choices.}
+Can a publisher spend a smaller error budget to retain more comparisons? Returning to conditional iid voting, the optimal curve for five voters, in order 5--0, 4--1, 3--2, is
+\begin{equation}
+ s(t)=
+ \begin{cases}
+ (1,.4+.075t,.1+t/16) & 0\leq t\leq8,\\
+ (1,1,(t-2)/10) & 8<t\leq12 .
+ \end{cases}
+ \label{eq:frontier}
+\end{equation}
+Here $t$ indexes the sensitivity to the unobserved third moment of $z$. The worst-case TV increases continuously from zero to $3/512$ along this curve. For any uniform budget in that range, take the largest feasible $t$ using Eq.~\ref{eq:uniformtv}. This maximizes coverage simultaneously for every admissible histogram among margin rules fixed before observing the histogram. For example, a budget of 0.25 percentage points permits keeping 68.2\% of 4--1 and 33.5\% of 3--2 outcomes, retaining 73.2\% overall on the Reddit validation histogram (Figure~\ref{fig:frontier}).
+
+The proof exploits a shared unknown across all three predicted frequencies. Write $s=(x,y,w)$, $m_i=\E z^i$ and $D(z)$ for the release probability at $z$. The probabilities of the three margins at $z$ are $1-5z+5z^2$, $5z-15z^2$ and $10z^2$, so $q$ reveals $m_1,m_2$. The split mass is $2\E[zD(z)]$. This quantity and the joint probability of release and endorsement are both linear in the unknown $m_3$. As $m_3$ varies, the slopes of the three joint masses are
+\[
+ (A-B,\ 2B,\ -A-B),
+\]
+where $A=-2x+10y-20w$ and $B=5x-15y+10w$. The largest absolute slope is $t$. The feasible distributions form a line segment. Bounding its length jointly bounds $s_1$ and $s_1+2s_2$. Because $q_{32}\leq2q_{41}$, maximizing both suffices for maximum coverage (Appendix~\ref{sec:frontier-proof}). The exact one-person policy $(1,1,.4)$ has two-person worst-case TV of 0.691 points. It loses coverage and gives a weaker guarantee for this target than keeping everything.
+
+\paragraph{Computing a forecast.}
+For a known population histogram we can take the midpoint of this line segment. A finite sample may fall outside the feasible moment region. We give a second decoder attaining the uniform bound that works directly on any observed histogram. It replaces $m_3$ with a linear combination of $m_1,m_2$ and coverage, divides the joint masses by coverage, then projects onto the simplex if necessary (Appendix~\ref{sec:frontier-proof}). The empirical approximation still has sampling error.

@@ -46,3 +46,6 @@ In Table~\ref{tab:dpo}, the primary contrast is negative in all three main-set r
 \input{dpo_deep}
 
 Length is informative. The untrained policy's total log probability favors the shorter answer on 67.08\% of unequal-length main pairs and obtains 45.76\% support overall. Averaging log probabilities per token gives 52.77\%. For the 40\% rule and random control, the corresponding totals give 46.65\% and 46.46\%, and per-token scoring gives 53.58\% and 53.30\%. The preference for longer answers in this archive need not reflect a causal effect of length. All scores concern supplied summaries. None evaluates the quality of fresh generations.
+
+\paragraph{Recorded compute.}
+One PPU-ZW810E ran the 36 final fits using PyTorch 2.9.0 and Transformers 4.57.1. The per-run timers sum to 58.4 seconds for the 27 fits on cached features and 416.9 seconds for the nine all-layer fits, including their in-run evaluation. Training steps alone took 23.2 and 343.0 seconds, respectively. Peak recorded allocations were 7.15 and 24.54 GiB or less. These totals exclude checkpoint preparation, feature caching, development runs and the separate text-judge experiments. We do not have a total accelerator-time log for the whole project.

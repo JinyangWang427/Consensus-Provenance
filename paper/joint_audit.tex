@@ -1,0 +1,43 @@
+\section{When can the release also grade a model?}
+\label{sec:joint-audit}
+
+A publisher may want to audit both the human majority and a fixed text judge against the next person. These are different targets even when the judge guides selection. We use the orientation of Appendix~\ref{sec:guided}. Let $Y=1$ if the outside voter agrees with the judge, $S$ indicate release, and $K$ count the $n=2m+1$ source votes for the judge. Assume the human votes are exchangeable conditional on the item and the fixed judge. The judge cannot inspect the panel.
+
+\paragraph{Two identification constraints.}
+For a rule $s_k=\Prb(S=1\mid K=k)$ using a separate coin, the full signed histogram $h$ identifies $\Prb(Y=1\mid S=1)$ for every exchangeable population with positive coverage exactly when
+\begin{equation}
+ \sum_{k=0}^n(-1)^k\binom nk s_k=0 .
+ \label{eq:fixed-signed}
+\end{equation}
+Indeed, write $h=H\pi$ as in Appendix~\ref{sec:guided}, where $\pi$ is the law of $K+Y$. The joint probability of release and judge endorsement is
+\[
+ g^\top\pi=\sum_{k=0}^n s_k\frac{k+1}{n+1}\pi_{k+1}.
+\]
+Applying this functional to the kernel vector of $H$ gives the negative of the sum in Eq.~\ref{eq:fixed-signed}. Coverage is already known from $h$. A nonzero result gives indistinguishable populations by perturbing an interior $\pi$ in opposite directions.
+
+With all wide majorities kept, Eq.~\ref{eq:fixed-signed} requires $s_m=s_{m+1}$. The majority constraint in Eq.~\ref{eq:signed} requires $s_m+s_{m+1}=2m/n$. Their unique intersection keeps both close wins with probability $m/n$. For five voters this is the symmetric 40\% rule. The hidden ballot recovers both targets from the retained records alone.
+
+\paragraph{A failure despite knowing majority support.}
+Use the even and odd six-coin populations of Appendix~\ref{sec:guided}. Under the 80\% guided rule, both have coverage $20/32$ and majority support $10/20$. In the even population the judge is endorsed when $K$ is odd, with retained mass $(5+0.8\cdot10+1)/32$. In the odd population this mass is $(1+0+5)/32$. Judge support is therefore 70\% versus 30\% for exactly the same source data. This example concerns finite exchangeability. It gives no estimate of the effect on Reddit.
+
+\paragraph{When only retained counts are shared.}
+Suppose Eq.~\ref{eq:fixed-signed} holds. There is a unique real vector $t_0,\ldots,t_{n-1}$, with boundary convention $t_{-1}=t_n=0$, such that
+\begin{equation}
+ ns_k=(n-k)t_k+k t_{k-1},\quad c_k=\frac{k}{n}t_{k-1}.
+ \label{eq:joint-hidden}
+\end{equation}
+The displayed linear map from $t$ to $s$ is injective by forward substitution and its image lies in the hyperplane in Eq.~\ref{eq:fixed-signed}, hence fills it. Hiding a uniform ballot leaves $k-1$ votes for the judge with probability $k/n$ given $K=k$. Weight the remaining count by $t$ and exchange the hidden and outside ballots. This gives $g=H^\top c$ by linearity, including for signed weights.
+
+For $A=\operatorname{diag}(s)H$, the retained histogram is $A\pi/D$ with $D=\boldsymbol{1}^\top A\pi$. The ratio $g^\top\pi/D$ is identifiable from it exactly when $g$ is in the row space of $A$. Otherwise perturb an interior law along a vector in the kernel of $A$ on which $g$ is nonzero, then renormalize. The observed ratios agree and the target ratios differ. Since $H$ has full row rank, the row space condition is equivalent to $c_k=0$ whenever $s_k=0$. The unique linear grade on visible bins is $w_k=c_k/s_k$. It is a valid probability on each bin precisely when $t_j\geq 0$ for all $j$, since $s_k-c_k=(n-k)t_k/n$. Requiring the majority target as well forces $t_m=0$ by substituting Eq.~\ref{eq:joint-hidden} in Eq.~\ref{eq:signed}. In that case a majority grade uses $w_k$ for $k>m$ and $1-w_k$ otherwise.
+
+\paragraph{Implications for learning.}
+For equal close-win retention $\rho>0$ and all wider wins kept, $w_k=k/n$ outside the two close bins. Inside, $w_m=m/(n\rho)$ and $w_{m+1}=1-m/(n\rho)$. Thus $m/n$ is also the smallest $\rho$ allowing probability-valued grades. At equality the grade favors the minority on each close win. This is an aggregate correction, with no claim to estimate the conditional preference on that record.
+
+For any fixed prediction $f$ based on the item, use $w_k\ell(f,1)+(1-w_k)\ell(f,0)$ on retained records. Its expected value matches the future ballot loss conditional on retention, by applying the identity within each item. Predictions that vary by item require the count attached to each record. Examples include Brier and log loss, and, under differentiation, the expected DPO gradient at fixed parameters. Raw vote fractions generally target a different quantity after selection. Inverse inclusion weighting instead recovers the original population when all inclusion probabilities are positive. The identity gives no guarantee for a model fitted and scored on the same ballots.
+
+\paragraph{Maximum coverage with five voters.}
+Allowing wide wins to be dropped, the two constraints reduce to $s_2=s_1/2-s_0/10$ and $s_3=s_4/2-s_5/10$. Increasing $s_1,s_4$ to one weakly improves coverage. Now the optimal gain over the symmetric rule is
+\[
+ [h_2/10-h_0]_+ + [h_3/10-h_5]_+ ,
+\]
+where $[x]_+=\max(x,0)$. Set $s_0$ or $s_5$ to zero when its respective term is positive, and one otherwise. These optima admit valid grades since $t=(s_0,(5-s_0)/4,0,(5-s_5)/4,s_5)$ is nonnegative. On all four observed signed Reddit histograms in Table~\ref{tab:guided} the gain is zero. Jointly identifiable coverage is 85.68\% and 85.53\% on the two folds for either judge. The additional coverage in that table comes with the loss of a universal judge audit. The supplementary file \texttt{joint\_audit.json} reports the checks.

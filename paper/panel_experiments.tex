@@ -1,0 +1,49 @@
+\section{Paired human tests and controls}\label{sec:two-experiments}
+\input{panel_transfer_table}
+\input{full_panel_table}
+
+\paragraph{Sampling.}
+We use the native binary attack label and official train and test files from Wikipedia Talk Labels v6. We skip development comments. We read worker membership and eligibility before forecasts. We reserve an identifier if the integer represented by the first 16 hexadecimal digits of the SHA-256 digest of \texttt{reserved-worker:} followed by the decimal identifier is divisible by three. We filter on numbers of distinct workers independently of judgment direction. The source program ignores the label values of reserved workers. Input hashes, eligible counts and the hash of the forecast file accompany the code. An independent implementation used a three-person visible panel and two hidden voters to reproduce the forecast directly from the raw archive. The resulting probabilities and audit point estimates agreed within $2\times10^{-8}$ including refitting the prior.
+
+Within an eligible comment we integrate over every five-person source subset by hypergeometric probabilities, multiply by the release probabilities and average the resulting masses. We divide by average coverage only at the end. Among $N$ reserved people with $a$ opponents of the source winner, the probability of two opposing votes is $a(a-1)/(N(N-1))$ and the probability of a split is $2a(N-a)/(N(N-1))$. The one-vote rule retained 93.21\% and forecast 90.85\% endorsement versus 90.66\% observed on this archive.
+
+\paragraph{Controls.}
+The winner baseline assigns all probability to agreement. For each source minority count $j$, Share uses a binomial law with two trials at $j/5$. Panel uses a hypergeometric law with $j$ opponents among five. Beta integrates the binomial predictive distribution under a $\mathrm{Beta}(j+\alpha,5-j+\alpha)$ posterior for the probability of opposition. A symmetric prior fit on 55,001 eligible training comments gave $\alpha=0.2284$ overall. None of the competing forecasts uses outcomes of reserved people for fitting. All are aggregated over the same selected items. On Wikipedia the always-agree baseline scored 12.08 points of TV.
+
+After scoring the primary comparison we fit two more flexible tables on 30,095 eligible training comments with at least seven source votes. We averaged all ways to take five votes and two further distinct votes on each comment. One table estimates the distribution of opposition conditional on the margin. The second also conditions on winner direction. Selection depends only on the margin, so the tables can be averaged against the corresponding retained source frequencies on test. These models used 274,203 training ballots, 123,728 beyond five per comment, and a more densely labeled training population. Overall TV was 0.52 and 0.35 points. In separate fits for the blocked stratum, the errors were 1.56 and 1.29, versus 0.73 under Eq.~\ref{eq:two}. In the random stratum the respective errors were 0.40, 0.42 and 0.18. These comparisons are exploratory.
+
+\paragraph{Sensitivity.}
+The crossed calculation gives each comment and each reserved worker an independent unit-mean exponential weight. Each distinct reserved pair receives the product of the two worker weights, normalized over distinct pairs within that comment. Source workers and fitted predictors are fixed. In the separate 200 reassignments, reserve each person independently with probability $1/3$, recompute eligibility, and integrate again. Between 19,867 and 20,237 items qualify, and all 200 point errors are below two points. These assignments reuse both workers and items. Neither procedure models a newly recruited workforce.
+
+\paragraph{Other archives.}
+Tables~\ref{tab:panel-transfer} and~\ref{tab:full-panel} require at least two distinct reserved judgments. We keep the original role separations and thresholds, and weight prompts equally before release. The symmetric prior uses other training prompts or the opposite prompt fold. Replacing the task or the rater pool can change the distribution of dissent. At the four-point SummEval threshold, even the full-release forecast had 32.52 points of TV. A label shift cannot be diagnosed from closeness of source margins alone. The full-release linear estimator required no simplex projection in any observed aggregate or its 3,000 prompt resamples per row.
+
+\section{Checking preference gradients}\label{sec:gradient-test}
+We use the official Reddit split, model and adapter initialization in Appendix~\ref{sec:dpo}. Before optimization the policy equals the reference, so each B-over-A logit is zero. Its gradient $\phi_i$ is $0.1$ times the gradient of the log probability contrast, with a fixed reference. We compute gradients on the 835 validation pairs independently of vote values. The 806 pairs with at least two reserved judgments support the decomposition in Appendix~\ref{sec:panel-depth}.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$\rho$ & $D$ (\%) & Hard & Share & Corrected & Beta \\
+\midrule
+1.0 &100.00&.597&.359&.359&.340\\
+.8 &94.76&.559&.346&.338&.323\\
+.4 &84.28&.486&.325&.322&.292\\
+.2 &79.04&.452&.319&.332&.281\\
+\bottomrule
+\end{tabular}
+\caption{Relative Euclidean error of the mean gradient, averaged over three seeds. Each row uses its own reserved-vote reference after retention. Hard uses the majority, Share the five-vote fraction. Corrected uses the identity in Appendix~\ref{sec:joint-audit}. Beta uses the symmetric fitted prior.}\label{tab:g}
+\end{table}
+
+\paragraph{Comparing gradients.}
+For release probability $\rho$ on both directions of a 3--2 split, keep all wider wins. For a B majority the corrected target on a close split is $1-.4/\rho$, otherwise use its complement for an A majority. On wider wins use the fraction supporting B. For $\rho=.2$ a signed coefficient falls outside $[0,1]$. We only evaluate fixed gradients with it. We compute the mean vector $G$ of $(.5-t_i)\phi_i$ integrating source panels and release, weighting posts equally then pairs equally before selection. Reference $G_*$ uses the proportion of reserved people choosing B on each comparison. We report $\|G-G_*\|/\|G_*\|$ using the pairwise Gram matrix of the gradients.
+
+At $\rho=.4$ the corrected-minus-Share change is $-.003$ with a 3,000-resample paired prompt interval $[-.091,.093]$. The two vectors have norm ratios to reference of 1.002 and 1.101, and cosines of .948 and .957, respectively. Beta has smaller relative error (Table~\ref{tab:g}). At initialization this prior merely scales the Share vector by $5/(5+2\alpha)$, preserving its direction. The evidence supports no stable improvement in gradient estimation.
+
+\paragraph{Gradient-weighted forecasts.}
+For the two-voter policy, we average the squared norm for each item across the three seeds. Dividing the two expected squared errors in Appendix~\ref{sec:panel-depth} by the mean squared logit gradient norm on that release gives 4.48\% label error and 9.37\% vote variance. The reserved two-person proxies are 4.13\% and 11.05\%. TV of the weighted three-component distribution is 3.36 points. These ratios concern expected squared errors on individual pairs, distinct from the error of the mean vector.
+
+\paragraph{Implementation checks.}
+The zero-initialized LoRA factor makes the other factor's gradient zero. We used shared backpropagation and per-example outer products in 24 layers. We checked three individual losses at each of three initializations and eight batch sums for the last initialization against ordinary automatic differentiation. Relative discrepancies were below 0.17\% with cosine above .99999. We used bfloat16 model operations and accumulated the Gram matrix on CPU in double precision because shared summaries produce linear dependencies. Two forward/backward runs changed mean relative errors and cosines by less than $10^{-4}$. The supplementary matrices permit CPU verification of the metric calculations.

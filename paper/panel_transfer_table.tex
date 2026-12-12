@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrccccc@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{Total variation (estimate / bootstrap 95th percentile)}\\
+\cmidrule(lr){5-9}
+Cohort & Prompts & Items & $D$ & Hidden & Beta & Share & Panel & Winner\\
+\midrule
+Reddit fold 0 & 206 & 862 & 61.48 & 0.63/3.31 & 1.42/3.70 & 13.63/15.85 & 12.66/14.87 & 22.73/25.29\\
+Reddit fold 1 & 237 & 1,021 & 62.71 & 2.80/4.64 & 1.53/3.31 & 14.61/16.42 & 13.72/15.52 & 23.03/25.19\\
+Reddit official & 189 & 806 & 58.83 & 1.97/4.93 & 4.72/7.42 & 15.86/18.56 & 14.81/17.49 & 25.79/28.75\\
+\midrule
+CoVal & 119 & 635 & 46.25 & 6.12/10.42 & 4.08/7.97 & 16.57/20.62 & 14.86/18.86 & 32.72/37.30\\
+DICES-350 & 175 & 175 & 45.30 & 2.12/3.41 & 2.39/4.37 & 21.59/23.30 & 19.80/21.41 & 38.42/41.11\\
+DICES-990 & 468 & 468 & 51.51 & 5.37/6.53 & 6.41/8.04 & 25.09/26.54 & 23.63/25.05 & 38.75/40.65\\
+\midrule
+SummEval-3 & 53 & 848 & 89.39 & 16.20/19.94 & 17.61/21.39 & 19.98/23.75 & 19.73/23.50 & 22.26/26.11\\
+SummEval-4 & 53 & 848 & 71.03 & 44.14/47.83 & 44.75/48.20 & 52.47/55.90 & 51.85/55.28 & 58.30/61.69\\
+SummEval-5 & 53 & 848 & 67.10 & 30.73/35.24 & 30.75/35.21 & 40.03/44.49 & 39.33/43.80 & 46.73/51.26\\
+\midrule
+English & 355 & 376 & 46.74 & 2.28/5.55 & 2.05/5.19 & 21.50/24.58 & 19.78/22.87 & 37.67/41.01\\
+French & 172 & 174 & 54.72 & 4.30/10.23 & 1.30/6.78 & 21.37/26.47 & 20.10/25.27 & 33.26/38.73\\
+Hindi & 156 & 158 & 66.91 & 0.08/6.18 & 1.98/6.34 & 13.01/17.39 & 12.11/16.49 & 21.30/25.92\\
+Italian & 163 & 169 & 57.17 & 2.77/8.65 & 7.09/12.25 & 19.15/24.34 & 17.94/23.12 & 30.48/35.96\\
+Portuguese & 186 & 192 & 57.78 & 7.50/13.52 & 6.27/11.08 & 24.36/29.36 & 23.15/28.18 & 35.64/40.70\\
+\bottomrule
+\end{tabular*}
+\caption{Exploratory forecasts of how many of two distinct reserved voters oppose the five-person majority. Items have at least two reserved votes before selection. Coverage $D$ is a percentage under retention probabilities $(1,0.4,0.1)$. Each cell gives the total variation distance to the observed three-outcome distribution in percentage points and its 95th percentile over 3,000 paired prompt resamples, fixing worker pools and fitted priors. Lower is better. Hidden uses the retained margin histogram. Beta fits a symmetric beta-binomial on separate source prompts. Share and Panel draw twice from the five votes with and without replacement, respectively. Winner predicts no dissent. Official Reddit validation overlaps both folds. SummEval thresholds reuse prompts and compare crowd votes with experts. The final five rows condition on focal choices in Community Alignment. Neither MT-Bench pair had two reserved votes.}
+\label{tab:panel-transfer}
+\end{table*}

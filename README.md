@@ -1,8 +1,21 @@
-# Which preference comparisons should a dataset keep?
+# Predicting Future Disagreement from Preference Vote Margins
 
-Research manuscript and reproducible experiments for an ACL main-conference submission. We estimate the probability that a future rater supports a panel majority and optimize how many records a publisher can retain while identifying agreement on the retained set. All empirical results use already published human judgments. In the Reddit test, one group of workers supplies the source votes. A second group rated the same answer pairs and supplies the independent check. Reproducing the paper requires no new annotation. No submission has been made.
+This is a research manuscript for ACL review. No submission has been made. Given the frequencies of 5–0, 4–1 and 3–2 votes, we estimate how often two new people will split or both oppose the original winner. The result is a population forecast over retained items. A close vote is never by itself an estimate of the label quality of one item.
 
-- [English manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex)
+- [Manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex)
+- [Two-person results and reproduction guide](study/panel_results.md), [frozen protocol](study/panel_protocol.md), [sealed Wikimedia predictions](results/wiki_predictions.json) and [reserved-worker audit](results/wiki_audit.json)
+- [Optimal coverage proof](paper/frontier.tex), [seven-voter counterexample](paper/exchangeable_two.tex), [119 policy evaluations](results/curve_replay.json) and [single-release simulations](results/finite_two.json)
+- [Run the forecast](theory/forecast.py) with Python 3 and NumPy. The following example uses 60 unanimous comparisons, 30 with a 4–1 split and 10 with a 3–2 split. The budget is in percentage points and assumes conditional iid voting.
+
+~~~bash
+python3 theory/forecast.py 60 30 10 --budget-pp 0.25
+python3 study/check_panels.py
+~~~
+
+The maximum-coverage rule for exact identification of two-voter disagreement retains 100%, 40% and 10% of the three margins. The observed TV error under this rule was 0.32 percentage points on Wikimedia and 1.97 on Reddit validation. The same policy reached 44.14 points when changing from crowd to expert judgments on SummEval. Keeping everything has a worst-case population radius of 0.586 points under iid mixing and 8.57 under finite exchangeability. Sampling and shifts in rater population are outside those guarantees.
+
+## Earlier single-person studies
+
 - [Frozen study protocol](study/protocol.md), [source-only forecasts](results/sealed_forecasts.json), [external audit](results/audit.json), [worker partitions and audit budgets](results/robustness.json), and [theory certificates](results/theory.json), [crossed-worker sensitivity](results/external_workers.json) and [truthful randomized encoding](results/one_bit.json)
 - [Earlier pilot report in Chinese](confirmation/validation.pdf), [original panel experiment](confirmation/panel_size_results.json), and [negative 7B primary gate](confirmation/model_gate_results.json)
 - [Fresh single-card fixed-judge test on Reddit](results/reddit_judges.json) and [its frozen protocol](study/judge_protocol.md)
@@ -10,7 +23,7 @@ Research manuscript and reproducible experiments for an ACL main-conference subm
 
 ## Which decisions do the experiments support?
 
-This paper studies how to release and evaluate existing preference labels. It introduces no new human preference corpus. The desired outcome is the next person's endorsement of a majority label. A separate [single-card DPO pilot](downstream/README.md) evaluates how well trained policies rank supplied summaries. Human preferences for new generations and factual accuracy remain unmeasured.
+This paper studies how to release and evaluate existing preference labels. It introduces no new human preference corpus. The original target was the next person's endorsement of a majority label. A separate [single-card DPO pilot](downstream/README.md) evaluates how well trained policies rank supplied summaries. Human preferences for new generations and factual accuracy remain unmeasured.
 
 The DPO pilot used 1,083 training pairs, 835 validation pairs and 2,910 additional comparisons. The main last-layer contrast of the 40% rule against a random subset of the same size was −0.75 percentage points in implicit reward agreement (paired 95% interval −1.78 to +0.27). On additional Reddit posts it was +0.43 points (−0.28 to +1.10). We found no reliable evidence of a training benefit. [Protocol](downstream/protocol.md) · [Dataset and benchmark review](downstream/research.md) · [Main results](results/dpo_main.json) · [Extra tests](results/dpo_extra.json) · [All-layer comparison](results/dpo_deep.json)
 
@@ -61,7 +74,7 @@ python study/community_check.py --data data/community-transfer --prism data/comm
 
 ## Reproduce
 
-Use Python 3.12. The CPU study was tested with NumPy 1.26.4, SciPy 1.11.3, PyArrow 24.0.0, requests and Matplotlib 3.10.9. The command verifies and caches source files from immutable URLs, constructs separate source and audit inputs, and compares regeneration against the committed result JSONs. SummEval uses a content-addressed SHA-256 check on the authors' download URL. The code never displays dialog texts during this analysis. All paper statistics, including the Reddit fixed-judge test, can be regenerated from the bundled frozen scores on CPU.
+Use Python 3.12. The CPU study was tested with NumPy 1.26.4, SciPy 1.11.3, PyArrow 24.0.0, requests and Matplotlib 3.10.9. The command verifies and caches source files from immutable URLs, constructs separate source and audit inputs, and compares regeneration against the committed result JSONs. SummEval uses a content-addressed SHA-256 check on the authors' download URL. The code never displays dialog texts during this analysis. The original single-person study, including the Reddit fixed-judge test, can be regenerated from the archives and frozen scores on CPU. The two-person study has its own reproduction guide above.
 
 ```bash
 python study/run.py --data data/public --out data/reproduction

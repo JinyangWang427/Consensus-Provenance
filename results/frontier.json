@@ -1,0 +1,112 @@
+{
+  "scope": "Five conditionally iid source votes, two new votes, known population histogram. All checks outside the uniform section use exact fractions. The radius excludes sampling and worker shift.",
+  "enumerated_ballot_strings": 128,
+  "cubic_rows_by_number_opposed": [
+    [
+      -7,
+      25,
+      -30
+    ],
+    [
+      10,
+      -30,
+      20
+    ],
+    [
+      -3,
+      5,
+      10
+    ]
+  ],
+  "joint_constraints": 14,
+  "joint_vertices": 20,
+  "budget_knots": {
+    "0": [
+      "1",
+      "2/5",
+      "1/10"
+    ],
+    "8": [
+      "1",
+      "1",
+      "3/5"
+    ],
+    "12": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  "attainment": "All three coordinate bounds met on both affine segments.",
+  "histograms": 17,
+  "zero_width_histograms": 8,
+  "conditional_rational_LPs": 80,
+  "example": {
+    "m1": "1/8",
+    "m2": "3/128",
+    "m3_range": [
+      "9/2048",
+      "11/2048"
+    ],
+    "histogram": [
+      "63/128",
+      "35/128",
+      "15/64"
+    ],
+    "policies": {
+      "two": {
+        "coverage": "5/8",
+        "tv_radius": "0"
+      },
+      "one": {
+        "coverage": "55/64",
+        "tv_radius": "3/440"
+      },
+      "full": {
+        "coverage": "1",
+        "tv_radius": "3/512"
+      },
+      "knot_8": {
+        "coverage": "29/32",
+        "tv_radius": "1/232"
+      }
+    }
+  },
+  "uniform": {
+    "policies": 27,
+    "moment_pairs_per_policy": 9801,
+    "witness_tolerance": 1e-13,
+    "examples": {
+      "T=0": {
+        "radius": 0.0,
+        "u": 0.6666666666666666,
+        "v": 0.5,
+        "witness_radius": 0.0
+      },
+      "T=8": {
+        "radius": 0.004333095030249818,
+        "u": 0.5358983848622454,
+        "v": 0.5086661900604996,
+        "witness_radius": 0.004333095030249818
+      },
+      "T=12": {
+        "radius": 0.005859375,
+        "u": 0.5,
+        "v": 0.5,
+        "witness_radius": 0.005859375
+      },
+      "one_ballot": {
+        "radius": 0.006911582202051537,
+        "u": 0.5584815598877471,
+        "v": 0.513823164404103,
+        "witness_radius": 0.006911582202051539
+      },
+      "partial_unanimity": {
+        "radius": 0.013597383030377596,
+        "u": 0.4785319247208981,
+        "v": 0.5271947660607552,
+        "witness_radius": 0.013597383030377594
+      }
+    }
+  }
+}

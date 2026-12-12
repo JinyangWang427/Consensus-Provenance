@@ -1,0 +1,179 @@
+{
+  "scope": "Independent standard-library point checks from two raw Wikimedia files. No original estimation modules, processed outcomes or bootstrap replicates are used.",
+  "method": "Enumerate strict winners among the first three or four source voters, then count hidden dissenters and distinct outside dissenters separately. Exact rational checks cover all acceptance and hidden-vote masses. The beta-binomial fit uses a bisection of the training likelihood derivative.",
+  "input_sha256": {
+    "attack_annotated_comments.tsv": "35348ef473842424f78bee54e83125064eddfbc250ebe49b4258a462a2509126",
+    "attack_annotations.tsv": "eb97decf252083d359273fe358d7b212614ead2119310c10601fd575fb91b5cf"
+  },
+  "prediction_sha256": "39a840e2df3c189a9cb2c80017d9e51b96d168e44327d838277690da52541b54",
+  "masked_source_sha256": "7ad66e1f44fe0e6a7505b2149149a72632a208228d20231e038dcf249fd7ac3a",
+  "unmasked_source_sha256": "7ad66e1f44fe0e6a7505b2149149a72632a208228d20231e038dcf249fd7ac3a",
+  "sealed_source_sha256": "7ad66e1f44fe0e6a7505b2149149a72632a208228d20231e038dcf249fd7ac3a",
+  "reserved_payloads_masked_without_source_change": true,
+  "categories": [
+    "both support",
+    "split",
+    "both oppose"
+  ],
+  "cohorts": {
+    "all": {
+      "train": 55001,
+      "test": 19995,
+      "reserved_votes": 110892,
+      "coverage": 0.7779359790914959,
+      "predictions": {
+        "hidden_two": [
+          0.8823808199993053,
+          0.10308263967563543,
+          0.014536540325059277
+        ],
+        "winner": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "raw_share": [
+          0.9535868639087333,
+          0.03996398405223179,
+          0.006449152039034903
+        ],
+        "without_replacement": [
+          0.9485913659022044,
+          0.049954980065289735,
+          0.0014536540325059278
+        ],
+        "fitted_beta": [
+          0.8858608843067605,
+          0.09613665539263197,
+          0.01800246030060754
+        ]
+      },
+      "observed": [
+        0.8791921703778198,
+        0.10599421465588896,
+        0.014813614966291189
+      ],
+      "tv": {
+        "hidden_two": 0.0031886496214854525,
+        "winner": 0.12080782962218016,
+        "raw_share": 0.07439469353091345,
+        "without_replacement": 0.06939919552438452,
+        "fitted_beta": 0.00985755926325699
+      },
+      "one_coverage": 0.932149013617732,
+      "one_support": 0.9084590159012861,
+      "one_observed": 0.9065656562375488,
+      "one_signed_error": 0.0018933596637372707,
+      "beta_shape": 0.2283762122673807,
+      "beta_shape_gap": 3.634837375532385e-09,
+      "max_forecast_gap_excluding_fit": 1.8207657603852567e-14,
+      "max_fitted_prediction_gap": 1.0228871083484137e-09
+    },
+    "blocked": {
+      "train": 37147,
+      "test": 12238,
+      "reserved_votes": 67246,
+      "coverage": 0.6971098135353152,
+      "predictions": {
+        "hidden_two": [
+          0.8297994765433205,
+          0.14630806514121816,
+          0.023892458315461315
+        ],
+        "winner": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "raw_share": [
+          0.9320379232272662,
+          0.05828696083661125,
+          0.009675115936122539
+        ],
+        "without_replacement": [
+          0.9247520531226898,
+          0.07285870104576406,
+          0.0023892458315461318
+        ],
+        "fitted_beta": [
+          0.8407812363756546,
+          0.1325181981998686,
+          0.026700565424476748
+        ]
+      },
+      "observed": [
+        0.8224744004262465,
+        0.15291846029539258,
+        0.02460713927836089
+      ],
+      "tv": {
+        "hidden_two": 0.007325076117073996,
+        "winner": 0.17752559957375347,
+        "raw_share": 0.10956352280101966,
+        "without_replacement": 0.10227765269644329,
+        "fitted_beta": 0.020400262095523956
+      },
+      "one_coverage": 0.9000659970328508,
+      "one_support": 0.8693217352536795,
+      "one_observed": 0.8651505968342436,
+      "one_signed_error": 0.004171138419435949,
+      "beta_shape": 0.33252888873239095,
+      "beta_shape_gap": 1.910123431647648e-08,
+      "max_forecast_gap_excluding_fit": 2.3092638912203256e-14,
+      "max_fitted_prediction_gap": 4.7841643979751325e-09
+    },
+    "random": {
+      "train": 17854,
+      "test": 7757,
+      "reserved_votes": 43646,
+      "coverage": 0.9054531396015566,
+      "predictions": {
+        "hidden_two": [
+          0.9462488547852669,
+          0.05057878952991226,
+          0.003172355684820897
+        ],
+        "winner": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "raw_share": [
+          0.9797613281309462,
+          0.01770794337828596,
+          0.0025307284907678342
+        ],
+        "without_replacement": [
+          0.9775478352086605,
+          0.02213492922285744,
+          0.0003172355684820897
+        ],
+        "fitted_beta": [
+          0.9537343480395326,
+          0.03948163704576155,
+          0.006784014914705902
+        ]
+      },
+      "observed": [
+        0.9480845239419992,
+        0.04899758513238615,
+        0.0029178909256146494
+      ],
+      "tv": {
+        "hidden_two": 0.0018356691567323188,
+        "winner": 0.05191547605800082,
+        "raw_share": 0.03167680418894702,
+        "without_replacement": 0.02946331126666131,
+        "fitted_beta": 0.009515948086624652
+      },
+      "one_coverage": 0.9827654835114764,
+      "one_support": 0.9650089058635861,
+      "one_observed": 0.9664067339334323,
+      "one_signed_error": -0.0013978280698462298,
+      "beta_shape": 0.07994153826270473,
+      "beta_shape_gap": 3.5330028014257664e-08,
+      "max_forecast_gap_excluding_fit": 6.8833827526759706e-15,
+      "max_fitted_prediction_gap": 1.1722548043380243e-08
+    }
+  }
+}

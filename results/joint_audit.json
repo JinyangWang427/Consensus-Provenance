@@ -1,0 +1,69 @@
+{
+  "scope": "Exact exchangeable laws and a numerical coverage check for two targets. Reddit histograms are retrospective and use repeated pairs and workers.",
+  "exact_verification": {
+    "all_binary_rules_n_3_5_7": 336,
+    "wide_preserving_cases_n_3_to_17": 200,
+    "symmetric_cases_including_zero": 40
+  },
+  "guided_parity_example": {
+    "even": {
+      "source_counts_of_32": [
+        1,
+        5,
+        10,
+        10,
+        5,
+        1
+      ],
+      "coverage": "5/8",
+      "majority_support": "1/2",
+      "judge_support": "7/10"
+    },
+    "odd": {
+      "source_counts_of_32": [
+        1,
+        5,
+        10,
+        10,
+        5,
+        1
+      ],
+      "coverage": "5/8",
+      "majority_support": "1/2",
+      "judge_support": "3/10"
+    }
+  },
+  "coverage_lp": {
+    "random_histograms": 200,
+    "strict_improvements": 39,
+    "tolerance": 1e-09,
+    "feasible_analytic_corner_rules_checked": 4
+  },
+  "guided_release_sha256": "66a37b35abec25931a7290eab268128d746dee2e2509c97f78ca68cd2469cb5e",
+  "reddit": {
+    "fold0/qwen": {
+      "symmetric_coverage": 0.8567887071648288,
+      "optimal_coverage": 0.8567887071648288,
+      "optimal_minus_symmetric": 0.0,
+      "joint_lp_coverage": 0.8567887071648289
+    },
+    "fold0/sky": {
+      "symmetric_coverage": 0.8567887071648292,
+      "optimal_coverage": 0.8567887071648292,
+      "optimal_minus_symmetric": 0.0,
+      "joint_lp_coverage": 0.8567887071648291
+    },
+    "fold1/qwen": {
+      "symmetric_coverage": 0.8552922146440674,
+      "optimal_coverage": 0.8552922146440674,
+      "optimal_minus_symmetric": 0.0,
+      "joint_lp_coverage": 0.8552922146440674
+    },
+    "fold1/sky": {
+      "symmetric_coverage": 0.8552922146440675,
+      "optimal_coverage": 0.8552922146440675,
+      "optimal_minus_symmetric": 0.0,
+      "joint_lp_coverage": 0.8552922146440675
+    }
+  }
+}

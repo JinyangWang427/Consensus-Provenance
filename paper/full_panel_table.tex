@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrccccc@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Total variation (estimate / bootstrap 95th percentile)}\\
+\cmidrule(lr){4-8}
+Cohort & Prompts & Items & Minimax & Beta & Share & Panel & Winner\\
+\midrule
+Wikimedia all & 19,995 & 19,995 & 0.36/0.68 & 0.75/1.05 & 4.39/4.69 & 2.91/3.21 & 18.85/19.20\\
+Wikimedia blocked & 12,238 & 12,238 & 0.79/1.27 & 0.76/1.15 & 6.63/7.07 & 4.61/5.05 & 26.47/26.99\\
+Wikimedia random & 7,757 & 7,757 & 0.32/0.65 & 1.32/1.64 & 0.97/1.28 & 0.52/0.65 & 6.82/7.17\\
+\midrule
+Reddit fold 0 & 206 & 862 & 0.49/2.82 & 0.94/2.96 & 8.73/10.77 & 6.16/8.20 & 34.23/36.95\\
+Reddit fold 1 & 237 & 1,021 & 2.03/3.99 & 1.61/3.50 & 10.41/12.34 & 7.93/9.86 & 35.21/37.58\\
+Reddit official & 189 & 806 & 0.60/3.87 & 3.17/5.74 & 10.07/12.68 & 7.33/10.02 & 37.43/40.49\\
+\midrule
+CoVal & 119 & 635 & 4.06/7.80 & 3.71/7.27 & 8.64/12.00 & 8.61/10.82 & 44.46/48.40\\
+DICES-350 & 175 & 175 & 1.93/2.99 & 3.66/5.50 & 10.90/12.24 & 8.77/9.65 & 47.34/49.95\\
+DICES-990 & 468 & 468 & 5.36/6.37 & 4.23/5.51 & 15.97/17.09 & 12.74/13.80 & 48.09/49.90\\
+\midrule
+SummEval-3 & 53 & 848 & 14.74/18.23 & 14.12/17.66 & 16.02/19.57 & 15.31/18.83 & 22.72/26.34\\
+SummEval-4 & 53 & 848 & 32.52/35.55 & 34.00/36.97 & 39.29/42.24 & 37.36/40.32 & 58.53/61.67\\
+SummEval-5 & 53 & 848 & 18.80/22.60 & 20.88/24.63 & 27.04/30.76 & 24.84/28.59 & 49.02/52.83\\
+\midrule
+English & 355 & 376 & 1.15/4.11 & 0.67/3.38 & 11.04/13.63 & 8.63/10.47 & 46.43/49.29\\
+French & 172 & 174 & 4.40/9.42 & 0.32/5.87 & 14.55/19.05 & 11.53/16.07 & 44.58/49.52\\
+Hindi & 156 & 158 & 2.46/7.28 & 3.44/7.85 & 7.67/12.02 & 5.46/9.88 & 29.09/33.87\\
+Italian & 163 & 169 & 4.08/8.97 & 7.00/11.84 & 11.20/16.04 & 8.35/13.14 & 39.40/44.63\\
+Portuguese & 186 & 192 & 6.82/11.93 & 2.82/7.32 & 14.98/19.51 & 12.16/16.80 & 42.68/47.28\\
+\bottomrule
+\end{tabular*}
+\caption{Post hoc forecasts of dissent among two distinct reserved voters under full retention. Every eligible five-vote panel is kept. Cells report total variation in percentage points and the 95th percentile over 3,000 paired prompt resamples, fixing voters and fitted priors. Minimax projects the aggregate three-outcome estimate onto the simplex. Beta uses separate source prompts. Share and Panel draw two source votes with and without replacement, respectively. Winner predicts zero dissent. Wikimedia subgroups partition the first row. Reddit official validation reuses pairs from both folds. SummEval thresholds reuse prompts and compare crowds with experts. The final five rows condition on focal choices in Community Alignment. Neither MT-Bench pair has two reserved votes.}
+\label{tab:full-panel}
+\end{table*}

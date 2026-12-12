@@ -1,0 +1,147 @@
+{
+  "arithmetic": "exact rational",
+  "panels": [
+    {
+      "source_votes": 3,
+      "max_future": 1,
+      "max_depth_inclusion": [
+        "1",
+        "1/3"
+      ],
+      "depth_rank_checks": 2,
+      "exchangeable_cases": 5
+    },
+    {
+      "source_votes": 5,
+      "max_future": 2,
+      "max_depth_inclusion": [
+        "1",
+        "2/5",
+        "1/10"
+      ],
+      "depth_rank_checks": 3,
+      "exchangeable_cases": 15
+    },
+    {
+      "source_votes": 7,
+      "max_future": 3,
+      "max_depth_inclusion": [
+        "1",
+        "3/7",
+        "1/7",
+        "1/35"
+      ],
+      "depth_rank_checks": 4,
+      "exchangeable_cases": 30
+    },
+    {
+      "source_votes": 9,
+      "max_future": 4,
+      "max_depth_inclusion": [
+        "1",
+        "4/9",
+        "1/6",
+        "1/21",
+        "1/126"
+      ],
+      "depth_rank_checks": 5,
+      "exchangeable_cases": 50
+    },
+    {
+      "source_votes": 11,
+      "max_future": 5,
+      "max_depth_inclusion": [
+        "1",
+        "5/11",
+        "2/11",
+        "2/33",
+        "1/66",
+        "1/462"
+      ],
+      "depth_rank_checks": 6,
+      "exchangeable_cases": 75
+    },
+    {
+      "source_votes": 13,
+      "max_future": 6,
+      "max_depth_inclusion": [
+        "1",
+        "6/13",
+        "5/26",
+        "10/143",
+        "3/143",
+        "2/429",
+        "1/1716"
+      ],
+      "depth_rank_checks": 7,
+      "exchangeable_cases": 105
+    },
+    {
+      "source_votes": 15,
+      "max_future": 7,
+      "max_depth_inclusion": [
+        "1",
+        "7/15",
+        "1/5",
+        "1/13",
+        "1/39",
+        "1/143",
+        "1/715",
+        "1/6435"
+      ],
+      "depth_rank_checks": 8,
+      "exchangeable_cases": 140
+    },
+    {
+      "source_votes": 17,
+      "max_future": 8,
+      "max_depth_inclusion": [
+        "1",
+        "8/17",
+        "7/34",
+        "7/85",
+        "1/34",
+        "2/221",
+        "1/442",
+        "1/2431",
+        "1/24310"
+      ],
+      "depth_rank_checks": 9,
+      "exchangeable_cases": 180
+    }
+  ],
+  "polynomial_rowspace_checks": 44,
+  "exchangeable_total_checks": 600,
+  "gradient_configurations": 126,
+  "one_ballot_ambiguity": {
+    "first": {
+      "source": [
+        "63/128",
+        "35/128",
+        "15/64"
+      ],
+      "coverage": "55/64",
+      "support": "91/110",
+      "future_dissent": [
+        "57/80",
+        "101/440",
+        "51/880"
+      ]
+    },
+    "second": {
+      "source": [
+        "63/128",
+        "35/128",
+        "15/64"
+      ],
+      "coverage": "55/64",
+      "support": "91/110",
+      "future_dissent": [
+        "633/880",
+        "19/88",
+        "57/880"
+      ]
+    },
+    "both_dissent_gap": "3/440"
+  }
+}

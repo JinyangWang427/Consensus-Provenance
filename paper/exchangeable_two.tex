@@ -1,0 +1,42 @@
+\section{Two future votes under finite exchangeability}\label{sec:exchangeable-two}
+
+Suppose only that the $n+d$ binary votes are jointly exchangeable. Given the total number of B votes, all arrangements have the same probability. This includes drawing people without replacement as in Appendix~\ref{sec:finite}.
+
+\paragraph{Exact identification.}
+Equation~\ref{eq:depth} remains necessary and sufficient for identification from the original population histogram over this larger class. Necessity follows because every conditionally iid mixture is exchangeable. For sufficiency take any rule satisfying the degree condition. For each $h$, the proof in Appendix~\ref{sec:panel-depth} gives coefficients $a_{hj}$ such that
+\[
+ \Prb_p(S=1,H_d=h)=\sum_j a_{hj}\Prb_p(J=j)
+\]
+for every iid Bernoulli parameter $p$. Let $\Delta_k$ denote the difference between the two sides evaluated under a uniform arrangement of exactly $k$ B votes among $N=n+d$ people. Conditioning the iid identity on that total gives
+\[
+ 0=\sum_{k=0}^{N}\Delta_k\binom Nk p^k(1-p)^{N-k}
+ \qquad (0<p<1).
+\]
+The Bernstein basis is linearly independent, so every $\Delta_k$ vanishes. Mixing the arrangements in any proportions preserves the identity. Dividing by positive coverage gives the conditional distribution.
+
+Thus $d=m$ remains the largest possible depth for $n=2m+1$, with the same unique maximum-coverage rule at that depth. Every other nonzero identifying rule at this depth scales its release probabilities by one common factor below one. The iid lower bound $2^{-m}$ on coverage need not hold. With three B votes among seven people, the probability that three visible votes agree is $1/7$. This argument makes no coverage comparison at smaller depths.
+
+\paragraph{Sharp error with full release.}
+Take $n=5$ and $d=2$. Write $\pi_t$ for the probability of $t$ minority votes among all seven people, $t=0,1,2,3$. Label symmetry allows us to use these four totals. The source histogram is $q=Q\pi$ and the future dissent distribution is $G\pi$, with rows indexed by $0,1,2$.
+\begin{align*}
+ 21Q&=\begin{pmatrix}
+ 21&6&1&0\\
+ 0&15&10&3\\
+ 0&0&10&18
+ \end{pmatrix},\\
+ 21G&=\begin{pmatrix}
+ 21&15&10&0\\
+ 0&6&10&12\\
+ 0&0&1&9
+ \end{pmatrix}.
+\end{align*}
+Each column counts the $\binom72$ possible future pairs. For instance, when $t=3$, six pairs consist of two voters for the seven-person majority. Removing them reverses the winner, so both oppose the five-person majority.
+
+The kernel of $Q$ is spanned by $v=(-1,5,-9,5)^\top$, with $Gv=(-12,0,12)^\top/7$. For any feasible $q$, the probability vectors satisfying $Q\pi=q$ form a segment, possibly a point. Two such vectors differ by $\lambda v$, where $|\lambda|\leq 1/10$ because their $\ell_1$ distance is at most two. Thus their future laws are at most $6/35$ apart in TV. The midpoint of the two endpoint laws has error at most $3/35$.
+
+For sharpness take the two distributions
+\[
+ \pi_+=(0,5,0,5)^\top/10,\quad
+ \pi_-=(1,0,9,0)^\top/10 .
+\]
+Both give $q=(1,3,3)^\top/7$ and attain the TV separation $6/35$. No forecast at this histogram can have smaller maximum error than half that distance. The sharp uniform radius is therefore $3/35$ (8.57 percentage points), compared with $3/512$ under iid mixing. The script \texttt{check\_exchangeable\_two.py} checks the matrices by enumerating all binary arrangements and the identification criterion by exact linear algebra.

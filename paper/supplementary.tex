@@ -1,0 +1,106 @@
+\section{Additional publication policies and one-vote evidence}\label{sec:one-results}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/reversal.pdf}
+\caption{Change from three random source voters to the three closest of five. Both rules use the same original ballot pool and reserve a distinct outside ballot. Bars are paired 95\% prompt-bootstrap intervals. The all-pair and unanimous-record quantities have different denominators.}\label{fig:reversal}
+\end{figure}
+
+\paragraph{Which bit to release.}
+Suppose a publisher can reveal one deterministic bit per five-person record, invariant to the names of the answers and to rater order. Up to complementation the bit identifies one of the three margins. Knowing the proportion of close (3--2) splits has worst-case population error 2.11 points for $R_5$. Identifying unanimous panels has error 6.43 points. Identifying 4--1 has error at least 20 points. A consumer who instead wants to select a small subset with high support can profitably ask for the unanimity bit. On CoVal, five clear endorsements select 29.8\% of records with 81.4\% outside agreement, versus 71.4\% for equal-volume random retention among displayed unanimous triples. The corresponding INFINITY values are 9.3\%, 70.1\% and 55.5\%. The application determines which bit is useful. A truthful randomized alternative recovers the full count forecast in expectation with one bit per record (Appendix~\ref{sec:encoder}).
+
+\paragraph{How much agreement does a publisher gain?}
+Under conditionally iid voting, the next person's endorsement probability increases weakly with the winning margin, even for arbitrary mixtures of items. Keeping wider victories first therefore maximizes agreement at a given coverage among rules using only the margin. The usual margin threshold makes exactly the same selections at our coverage. Identification determines where to place the threshold. Mere exchangeability allows a reversal (Appendix~\ref{sec:equal-coverage}).
+
+\paragraph{Can a text judge help?}
+Suppose a fixed model also reads each comparison. Keep all wide majorities. On a 3--2 vote, keep 80\% of victories that agree with the judge and none of the others. The original human winner stays unchanged. Let $D$ be coverage and $J$ the minority count before selection. Under exchangeability of the six humans given the judge's choice,
+\[
+ R_{\rm guided}=1-\frac{\E[J/5]}{D}.
+\]
+Why can the numerator stay fixed? A 3--2 winner opposed by the sixth voter implies a 3--3 split among all six. Either side is then equally likely to have won the first five votes. The new rule keeps the same fraction of these disputed records in expectation. If a judge agrees with more than half the close winners, coverage rises without increasing the expected number of opposed releases. Appendix~\ref{sec:guided} proves necessity of the sum of the two probabilities and gives the general rule.
+
+\paragraph{Fixed group quotas.}
+Suppose a publisher draws three people from group 1 and two from group 2. The next person is sampled in those same proportions. If each group votes unanimously in opposite directions, the original pooled rule forecasts zero agreement while the true agreement is 60\%. Appendix~\ref{sec:quota_proof} characterizes the release probabilities that identify endorsement for any declared target proportions. The unique exact rule preserving every wide majority also keeps every 3--2 panel with unanimous group disagreement and a random one third of other 3--2 panels. Coverage is at least 62.5\% under independent sampling. At the $3{:}2$ target mix, the decoder needs one extra aggregate count beyond the retained margin histogram: the number of 3--2 panels with unanimous group disagreement. The identity extends to within-group exchangeability of the original and future voters.
+
+\subsection{Single-person tests}
+\paragraph{Primary external test.}
+We reconstruct exact pairs of summaries in OpenAI's Reddit preference comparisons \citep{reddit}. We canonicalize the two summary texts and their post, count each worker once per pair, and discard conflicting responses by the same worker to that pair. We hash entire prompts into fitting and test halves. A separate hash assigns workers globally to a source pool (approximately two thirds) or a reserved pool. Each eligible pair has at least five decisive source workers and one distinct reserved worker. We enumerate five-person panels uniformly within the source pool and score their winners against every reserved vote on the same pair. No reserved worker supplies any source ballot anywhere in that corpus.
+
+The split and estimator were committed locally before the new forecast errors were computed. The forecast program processed source-pool rows for the disjoint-worker estimates and separate, pooled rows for the finite-pool analysis. Its outputs were committed before the audit program opened the reserved counts. Since the original input also contained pooled summaries, we repeated the analytic forecast with a standalone program accepting exclusively unpooled source records. Every disjoint-worker forecast matched to numerical precision. This is a retrospective experiment on previously collected human judgments. CoVal and INFINITY-CHAT \citep{infinity} had been used for the earlier publication-rule study. We treat them as developmental data. All pairs from the same prompt belong to one split.
+
+\paragraph{Replications.}
+For CoVal we project each person's ranking of four answers to strict pairwise votes and use disjoint workers as above. On DICES-350 and DICES-990 \citep{dices} an item is a generated conversation; we use the released overall binary safety judgments, excluding unsure responses before sampling either group. These are replications on a different construct. On SummEval \citep{summ}, five crowd ratings of a summary's relevance form the source, and separately collected expert ratings form the target. Both use the prespecified threshold of at least four out of five. The target is expert endorsement of the crowd-majority direction. We do not infer pairwise comparisons from these single-summary scores. Expert and crowd roles are known, but the released annotation objects do not identify individuals. Appendix~\ref{sec:data} documents smaller or ineligible cohorts.
+
+\paragraph{Comparators and uncertainty.}
+The in-panel majority share treats the source as its own reference. Leave-one-out (LOO) predicts each source ballot using the other four, averaging tied outcomes. Its weights for 5--0, 4--1 and 3--2 are $(1,.8,.3)$. Under conditional independence its expected agreement equals that of a three-voter majority, which can differ from $R_5$ by up to $1/36$. Adding $1/72$ yields a strong constant correction. We also fit a symmetric beta-binomial prior to the training prompts' source histograms and obtain posterior predictive probabilities. Analytic predictions have no fitted parameters. Paired 95\% percentile intervals resample whole held-out prompts 3,000 times. They condition on the particular worker assignment. We separately repeat the global assignment 200 times to examine how sensitive point estimates are to that choice. The empirical equivalence band of $\pm3$ percentage points was fixed ahead of the test and is separate from Eq.~\ref{eq:minimax}.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr rrrr l}
+\toprule
+ & & & & \multicolumn{4}{c}{Forecast minus observed agreement (pp)} & \\
+\cmidrule(lr){5-8}
+Reserved human pool & Prompts & Items & Observed (\%) & Vote share & LOO & Beta-binomial & Eq.~\ref{eq:forecast} & 95\% CI for Eq.~\ref{eq:forecast} \\
+\midrule
+\input{rates}
+\end{tabular}
+\caption{The same held-out items and external votes score each predictor within a row. Positive values overstate external agreement. Reddit is the primary external preference test. SummEval evaluates transport from crowdworkers to experts on an ordinal rubric threshold. Only that row changes the stated rater role.}\label{tab:main}
+\end{table*}
+
+\paragraph{Testing the release rule.}
+We sealed Eq.~\ref{eq:exactrelease}'s forecast on a complementary Reddit prompt fold before evaluating its retained-set outcomes. These prompts had supplied source margins for an earlier baseline. On 867 comparisons from 207 prompts the release retains 85.68\% in expectation. Predicted and observed endorsement were 82.26\% and 82.24\%. The unrounded signed error was $+0.03$ points; its prompt-bootstrap interval was $[-1.66,1.79]$, and jointly reweighting prompts and target workers gave $[-2.18,2.45]$. Uniform thinning to the same coverage gives 78.85\% observed support. On the previously examined fold of 1,051 comparisons, 85.53\% coverage gave 82.62\% predicted and 81.45\% observed endorsement (crossed error interval $[-1.16,3.52]$). Both folds use the same worker partition. As a finite-batch check, we simulated 2,000 releases on the complementary fold, drawing one source panel, release coin and reserved ballot per comparison. The central 95\% of realized errors was $[-3.03,2.86]$ points, conditional on the archive. These rates describe the selected labels.
+
+The identity failed to transport from crowd to experts on SummEval. Coverage was 88.89\%, the forecast was 87.05\%, and experts agreed 58.72\% of the time. The corresponding signed errors on CoVal, DICES-350 and DICES-990 were $-3.37$, $-1.25$ and $+3.78$ points. We integrated over random panels and release coins in each evaluation; the resulting ratios concern expected publication, not a single realized coin draw.
+
+On the same retained complementary Reddit pairs, raw panel share, ordinary leave-one-out and a source-only cross-fitted beta-binomial predicted 88.95\%, 85.61\% and 82.54\%, respectively. In 2,000 finite-release replays the beta-binomial had lower RMSE than the hidden-ballot estimate on both folds (1.36 versus 1.53 points and 1.60 versus 1.78 points). A linear estimator optimized for worst-case prediction of 100 actual outside votes also loses to the fitted prior on both Reddit folds (Appendix~\ref{sec:finite-batch}).
+
+\paragraph{Different people in the same dataset.}
+Table~\ref{tab:main} reports the original single-person test cohorts. On Reddit, Eq.~\ref{eq:forecast} forecasts 78.95\% support. Reserved workers give 78.01\%, a signed error of $+0.94$ points (95\% CI $[-0.81,2.58]$). The interval meets the prespecified equivalence criterion. The in-panel vote share overstates support by 7.12 points. Ordinary LOO is closer on this particular split ($-0.11$ points); the minimax property concerns worst-case bias. In 199 of 200 separate worker partitions of Reddit, the point error of Eq.~\ref{eq:forecast} was within three points. These partitions reuse raters and items. A further sensitivity fixes the source and independently reweights test prompts and the 30 reserved workers using unit-mean exponential weights. Its central 95\% range is $[-1.50,3.31]$ points. It crosses the three-point threshold, so evidence for equivalence is conditional on the realized workforce.
+
+Figure~\ref{fig:errors} illustrates why a confidence interval from one worker split cannot establish cross-population transport. On CoVal the signed error was $-2.77$ points, and its interval extended to $-5.64$. DICES-350 passed the three-point criterion; DICES-990 missed it, with error $+3.61$. Changing the worker partition gave central 95\% ranges of point errors of $[-2.88,3.03]$ on CoVal, $[-3.58,3.58]$ on DICES-350 and $[-4.43,6.05]$ on DICES-990. Both worker composition and item availability can vary across assignments.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.90\textwidth]{figures/error.pdf}
+\caption{Left: population identification error with exact margin frequencies under conditionally independent ballots. Right: empirical signed errors using separate human pools with prompt-bootstrap intervals. Shading marks the prespecified practical equivalence band. The left-hand guarantee excludes finite-prompt sampling error and population change.}\label{fig:errors}
+\end{figure*}
+
+\paragraph{Grading actual text judges.}
+The majority-versus-person target differs from asking how often a fixed reward model would agree with an individual human. The distinction has a measurable consequence on the Reddit worker split. We froze a second protocol and scored all 1,051 pairs using an order-balanced Qwen2.5-7B-Instruct judge and Skywork Reward V2 Llama-3.2-1B. Neither received any ballots. For a fixed judge, let $I$ indicate agreement with the displayed binary majority and $J$ its minority count. The score against an unfiltered ballot from the five is exactly $I-(2I-1)J/5$. This identity holds for each panel. A judge independent of the source ballots can therefore be graded directly against source individuals when the count is available.
+
+Qwen scored 75.81\% against the displayed majority and 71.53\% against reserved workers. Counting individual source votes gave 71.94\%, reducing the absolute external-grade error from 4.28 to 0.41 points. The paired prompt interval for the reduction was $[1.17,5.02]$ points. Skywork scored 71.19\% against the displayed majority, 68.57\% against source individuals and 68.55\% against reserved workers. Its point error also shrank, though the interval for the reduction included zero ($[-0.92,3.77]$). Both references ranked Qwen above Skywork on these summaries. Counts change the interpretation of the reported grade even when model order is preserved.
+
+Table~\ref{tab:retainedjudges} applies the same test after the publisher selects comparisons. On retained records the original vote share can itself be biased. We grade each judge using the probability that the hidden voter chose its answer (Appendix~\ref{sec:designproof}). We specified the test before the additional 867 pairs were scored by either judge, then sealed source-only grades before checking their reserved-worker errors. Archived votes on these pairs had already been examined for the majority-agreement outcome. Qwen's absolute error dropped by 3.37 points versus the displayed winner on the additional fold (crossed prompt/worker interval $[1.40,4.97]$). Against the raw-vote baseline its reduction was only 0.48 points, interval $[-0.57,1.20]$. All four comparisons with raw votes favored the hidden-ballot score in point estimate, but every such interval included zero. Qwen ranked above Skywork under every grading rule in both folds.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Pairs & Judge & Winner & Raw & Hidden & Human\\
+\midrule
+\input{retained_grades}
+\end{tabular}
+\caption{Fixed-judge agreement on retained Reddit pairs (\%). Winner scores against the five-person majority; Raw counts all five ballots. Hidden uses the ballot excluded from the release decision. Human averages reserved workers. The folds shared a source/target worker partition.}\label{tab:retainedjudges}
+\end{table}
+
+
+\paragraph{Using a judge to select comparisons.}
+In a retrospective test we applied the 80\% rule to each judge separately. On 1,051 pairs Qwen agreed with 60.0\% of 3--2 victories, raising coverage from 85.53\% to 87.46\%. At this new coverage, retaining close victories uniformly gave 80.93\% support. Qwen-guided selection gave 81.80\%, a gain of 0.88 points (paired prompt and worker range $[0.38,1.44]$). On the 867 pairs the gain was 0.38 points, range $[-0.23,0.97]$. Skywork yielded smaller point gains. Against the original 40\% rule, all four support changes had intervals spanning zero (Table~\ref{tab:guided}).
+
+\paragraph{Transfer to human choices among LLM dialogue responses.}
+On previously unused Community Alignment data \citep{community}, 343 globally reserved English-speaking raters supplied 2,431 choices between the focal responses in four-answer menus. The hidden-ballot forecast was 72.87\% and their measured support was 73.00\%. The prompt-and-worker interval for error, $[-3.20,3.06]$ points, crossed the prespecified equivalence band. Appendix~\ref{sec:community} reports all five languages and bounds the effect of missing pair directions.
+
+\paragraph{Holding out a ballot from the same finite pool.}
+When all ballots for an item are pooled and five are drawn without replacement, a sixth distinct voter supplies the outcome. On 1,416 Reddit pairs (316 test prompts) the measured target was 78.84\% and the forecast 78.76\%. The in-panel share overstated support by 5.84 points. The corrected LOO error was $+0.04$ points. CoVal and the strict binary version of INFINITY had respective minimax errors of $-0.08$ and $-0.03$ points. Close agreement in these exact-enumeration results is partly algebraic, since the forecast and reference both depend on the same finite population. Realizing only one source panel and one outside vote per pair adds variability. On the disjoint Reddit test, repeating that sampling 1,000 times gave a central error range of $[-1.55,3.20]$ points conditional on the observed ballots and test items.
+
+\paragraph{Changing who evaluates.}
+Crowd counts forecast 83.65\% agreement with the crowd majority on SummEval, while separately recruited experts agree 57.86\% of the time (error $+25.79$ points, CI $[22.63,28.95]$). In-panel share, LOO and the beta-binomial also overstate support. Experts agreed with a unanimous crowd on 56.9\% of those events. Changing the relevance threshold to three or five still gave errors of $+11.12$ and $+14.75$ points. The study establishes a failure of transport for this acquisition setting; it does not attribute the gap to expertise alone.
+
+\paragraph{What an independent audit can recover.}
+Even a perfectly estimated source distribution cannot identify the preferences of a target population allowed to differ arbitrarily. For prompt-level source forecasts $h_g$ and a simple random sample $S$ of target prompts, the generalized difference estimator is
+\[
+ \widehat R_{\rm audit}=\overline h+|S|^{-1}\sum_{g\in S}(Y_g-h_g),
+\]
+where $Y_g$ is one uniformly sampled target judgment of a uniformly sampled comparison from prompt $g$ \citep{survey}. It is design-unbiased for the finite target batch, even under shift. In our conditional replay of 48 target judgments on SummEval its design RMSE is 6.93 points using the CoVal count forecast as a control; ordinary random auditing gives the same value to two decimals. On Reddit the corresponding values are 5.77 and 5.88. These calculations use archived target ballots. A small target sample can address bias, but it leaves considerable uncertainty.
+
+\paragraph{Reserved raters under group quotas.}
+We sealed quota forecasts on DICES-350 and DICES-990 using three women and two men, and also reversed the quotas. On the primary DICES-350 design, the rule kept 77.05\% in expectation. The prediction was 70.62\% and reserved raters endorsed 73.91\%, a signed error of $-3.29$ points (prompt and worker sensitivity interval $[-5.54,-0.49]$). The pooled decoder under the same release erred by $-3.04$ points. Across 200 random global worker partitions the quota estimator's mean error was $+0.15$ points, with a central range of $[-3.75,5.11]$. More conversations alone cannot remove variation from the composition of a rater pool.
+
+MultiPref provides an external preference test with two expert and two crowd ballots per pair \citep{multipref}. With two crowd source voters, one expert source voter and one reserved expert, 2,232 pairs yielded 61.60\% coverage and predicted support of 65.72\% versus observed 67.12\%. Reversing the roles gave 66.39\% versus 67.12\% over 1,897 pairs. Both prompt-and-worker intervals extended beyond the prespecified three-point equivalence band. The ordinary pooled release gave smaller signed errors in these two cases, on differently retained sets. No globally reserved worker supplied a source vote. Appendix~\ref{sec:quota_audit} gives the controls, cohort sizes and robustness ranges.

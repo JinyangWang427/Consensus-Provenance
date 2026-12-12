@@ -1,0 +1,80 @@
+\section{The cost of forecasting two votes}\label{sec:frontier-proof}
+
+\paragraph{Keeping everything.}
+Write $z=p(1-p)$ and let $R$ denote mean support for the winner of an odd panel of size $n\geq3$. Two fresh voters split with probability $2\E z$, regardless of who won. A random pair of source voters also splits with this probability. Given the minority count $J$, its split probability is $2J(n-J)/(n(n-1))$. Thus $\E z$ is identified. The probabilities of zero, one, and two opponents are
+\[
+ (R-\E z,\ 2\E z,\ 1-R-\E z).
+\]
+Replacing $R$ by its minimax approximation changes this vector by $(e,0,-e)$, with $|e|\leq\epsilon_n$. The signed estimate sums to one. If necessary, project it onto the probability simplex in Euclidean distance. This subtracts a common nonnegative threshold from all coordinates and clips at zero. For any true distribution the sum of positive coordinate errors cannot increase. This sum equals half the $\ell_1$ error. Conversely, the mean of $(1,\tfrac12,0)$ under the vector recovers $R$, and its error is at most the total variation (TV). Equation~\ref{eq:minimax} gives the matching lower bound.
+
+\paragraph{A conditional radius for any five-vote policy.}
+Let $s=(x,y,w)$ correspond to the 5--0, 4--1 and 3--2 margins. Assume the original population histogram $q$ is given and $D_s=s^\top q>0$. At fixed $p$ define $D(z)$ as the release probability and $A(z)$ as the joint probability of release and endorsement by a fresh voter. Then
+\begin{align*}
+ D(z)&=x+5(y-x)z+Bz^2,\\
+ B&=5x-15y+10w,\\
+ A(z)&=x(1-6z+9z^2-2z^3)\\
+ &\quad +y(5z-20z^2+10z^3)\\
+ &\quad +w(10z^2-20z^3).
+\end{align*}
+Let $A_3=-2x+10y-20w$ denote the cubic coefficient. The joint distribution of release and opposition count has mass vector
+\[
+ \E\big(A-zD,\ 2zD,\ D-A-zD\big).
+\]
+Appendix~\ref{sec:strata} gives the sharp interval $[L,U]$ for $m_3=\E z^3$ conditional on $m_1,m_2$. Thus the conditional target lies on an attainable line segment with slope
+\[
+ (A_3-B,\ 2B,\ -A_3-B)/D_s
+\]
+in $m_3$. Its midpoint is minimax. In three categories the TV of two distributions is the largest absolute coordinate difference. The exact conditional radius is therefore
+\begin{align}
+ r_s(q)&=\frac{(U-L)t}{2D_s},\nonumber\\
+ t&=\max\{|A_3|+|B|,2|B|\}.\label{eq:tv-cond}
+\end{align}
+This provides a decoder by substituting $(L+U)/2$ in the mass vector and dividing by $D_s$. It uses a feasible population histogram. A boundary with $U=L$ allows full release even at zero error for that particular histogram. For the all-record empirical test we instead use the uniform linear approximation and simplex projection above, which are defined for arbitrary empirical histograms.
+
+\paragraph{Coverage optimality.}
+First constrain $t\leq T$. For any feasible $s$,
+\begin{align*}
+ y&=.4x-(A_3+2B)/20\\
+ &\leq\min(1,.4+.075T),\\
+ y+2w&=.6x-(A_3+B)/5\leq .6+.2T.
+\end{align*}
+Here $|B|\leq T/2$. For $0\leq T\leq12$ the rule in Eq.~\ref{eq:frontier} attains both upper bounds with $x=1$ and $t=T$. Also $2q_{41}-q_{32}=10\E[z(1-4z)]\geq0$. Consequently all three coefficients in
+\[
+ D_s=q_{50}x+(q_{41}-q_{32}/2)y+
+              (q_{32}/2)(y+2w)
+\]
+are nonnegative. The same rule maximizes coverage for each admissible mixture. Larger $t$ is dominated by full release, which has $t=12$. At any fixed $t$ the maximum-coverage rule also minimizes Eq.~\ref{eq:tv-cond}. Along the curve $D_s$ is piecewise affine in $t$, with positive intercept on both pieces (on the second, $1-1.2q_{32}\geq1/4$). Thus $t/D_s$ increases strictly. For any conditional budget we take the largest feasible $t$ on the curve. The pointwise dominance works simultaneously over all $q$, giving the same prescription for a uniform budget.
+
+\paragraph{Sharp uniform error.}
+Put $b=1/4$, $m_1=bu$, $m_2=b^2[u^2+u(1-u)v]$ for $u,v\in[0,1]$. Then $U-L=b^3 u(1-u)v(1-v)$. Write $D_i$ for $D_s$ at $v=i$. The expected coverage is $(1-v)D_0+vD_1$, and
+\[
+ D_1=x(1-u)+fu,\qquad
+ D_0=D_1-b^2B u(1-u),
+\]
+where $f=(x+5y+10w)/16$ is coverage at $p=1/2$. At fixed $u$, the maximum of $v(1-v)/D_s$ is $(\sqrt{D_0}+\sqrt{D_1})^{-2}$ at $v=\sqrt{D_0}/(\sqrt{D_0}+\sqrt{D_1})$. Both $D_i/[u(1-u)]$ are minimized at $u=\sqrt{x}/(\sqrt{x}+\sqrt f)$, since the two functions differ by a constant. Hence for $h=\sqrt{x}+\sqrt f$,
+\begin{equation}
+ \sup_q r_s(q)=
+ \frac{t}{128\big(h+\sqrt{h^2-B/16}\big)^2}.
+ \label{eq:uniformtv}
+\end{equation}
+For $x=0$ and nonzero policy take the limit $u\downarrow0$. All policies on our curve have $x=1$. The upper bound is attained by the two moment-matching endpoint distributions in Appendix~\ref{sec:strata}. This is a uniform identification bound for a fixed policy using the original histogram. Optimizing an empirical policy on an observed sample introduces additional uncertainty.
+
+\paragraph{A linear implementation for empirical histograms.}
+The moment midpoint decoder for a given $q$ need not be defined outside the feasible set. We give a single linear approximation attaining the uniform bound for every policy on the curve. Write $k=\sqrt{h^2-B/16}$, $C=1/[128(h+k)^2]$, $u_*=\sqrt{x}/h$ and $v_*=k/(h+k)$. Put
+\[
+ a=\tfrac14[u_*+(1-u_*)v_*],\qquad
+ c=\tfrac14 u_*(1-v_*).
+\]
+These correspond to the two interior support points of the extremizing measures. Replace $m_3$ in the predicted joint masses by
+\[
+ \widetilde m_3=2a m_2-a^2m_1+C D_s .
+\]
+To verify the bound, write $P(z)=z^3-2az^2+a^2z-CD(z)$. By expansion,
+\begin{align*}
+ P(z)+CD(z)&=z(z-a)^2,\\
+ P(z)-CD(z)&=(z-\tfrac14)(z-c)^2 .
+\end{align*}
+It follows that $|P(z)|\leq CD(z)$ on the whole interval. Thus the error after dividing by coverage is at most $tC$ in TV, matching Eq.~\ref{eq:uniformtv}. Projecting onto the simplex preserves the bound. Only three pre-selection counts and the chosen retention probabilities are needed. At $t=0$ and $12$ the implementation recovers Eqs.~\ref{eq:two} and~\ref{eq:all-two}, respectively.
+
+\paragraph{Independent checks.}
+We verified the mass formulas by enumerating all 128 binary sequences of seven voters, the coverage inequalities at the vertices of the feasible polytope and conditional optima by rational linear programming. A separate check evaluated the uniform linear formula at 10,001 values of $p$ for each of 105 rules, including rules off the curve. The tests supplement the proofs.

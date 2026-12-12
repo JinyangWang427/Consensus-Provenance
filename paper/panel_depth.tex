@@ -1,0 +1,65 @@
+\section{How many future ballots can the margins predict?}\label{sec:panel-depth}
+
+Suppose two new readers evaluate the same pair. Knowing the mean rate of endorsement leaves open how often they will \emph{both} reject the label. The latter quantifies the squared difference between the displayed binary label and its population support under conditionally iid voting. We first characterize the joint prediction problem for any number of readers.
+
+\paragraph{Identification criterion.}
+Let $n=2m+1$, let $S$ indicate release with prespecified probabilities $s_j$ given $J=j$, and suppose the rule is nonzero. Let $H_d$ count how many of $d$ new voters oppose the original winner. Assume conditionally iid ballots and any mixing distribution of $p$ with positive coverage. Define the probability of releasing a B victory at $p$ by
+\[
+ F(p)=\sum_{j=0}^{m}s_j\binom nj p^{n-j}(1-p)^j.
+\]
+Then the \emph{original} margin histogram identifies the population law of $H_d$ given $S=1$ for all such mixtures exactly when
+\begin{equation}
+ \deg F\le n-d. \label{eq:depth}
+\end{equation}
+The criterion uses the histogram before selection. If each $s_j>0$, the original probabilities can also be recovered by normalizing $q_j^*/s_j$ from the retained histogram.
+
+\paragraph{Proof.}
+Write $V=d-H_d$. For $r=0,\ldots,d$, the conditional expectation of $S\binom Vr/\binom dr$ given $p$ is
+\[
+ T_r(p)=p^r F(p)+(1-p)^r F(1-p).
+\]
+These moments determine the joint masses of release and the count by triangular inversion. In particular $T_0$ determines coverage. Each $T_r$ is symmetric in $p$ and $1-p$. Its mean is identified precisely when it is a polynomial of degree at most $m$ in $p(1-p)$, or equivalently degree at most $n$ in $p$. Indeed, the margin polynomials span this space. For a polynomial outside the space, interpolate on $m+1$ interior points of $[0,1/4]$ and add a point where interpolation fails. The interpolation residual on these points is a signed measure annihilating the space. Its positive and negative parts, normalized to probability, have the same margins and different target means. The points can all be interior, ensuring positive coverage.
+
+Equation~\ref{eq:depth} suffices by direct multiplication. For necessity, suppose $\deg F\le n-r+1$, initially true at $r=1$. If equality holds, the coefficient of $p^{n+1}$ in $T_r$ is twice the leading coefficient of $F$ because $n+1$ is even. Identification thus requires $\deg F\le n-r$. Iterating through $r=d$ proves the criterion.
+
+\paragraph{The largest possible number of future voters.}
+Every term in $F$ is divisible by $p^{m+1}$. Thus $d\le m$. At $d=m$, Eq.~\ref{eq:depth} forces $F(p)=c p^{m+1}$ with $c=s_0\in(0,1]$. Expanding $p^{m+1}[p+(1-p)]^m$ and matching coefficients gives
+\[
+ s_j=c\,\binom mj \big/ \binom nj .
+\]
+The unique maximum-coverage choice is $c=1$, with coverage $\E[p^{m+1}+(1-p)^{m+1}]\ge 2^{-m}$.
+
+\paragraph{A construction for each $1\le d\le m$.}
+Hide a uniform subset of $d$ source voters. Release exactly when one answer already has at least $m+1$ visible votes, which fixes the winner regardless of the hidden votes. Given $J=j$, the chance of releasing and hiding $h$ dissenters is
+\[
+ b_{jh}=
+ \frac{\binom jh\binom{n-j}{d-h}}{\binom nd}
+ \mathbf{1}\{j-h\le m-d\}.
+\]
+Averaging $b_{jh}/\sum_\ell b_{j\ell}$ over retained margins gives $\Prb(H_d=h\mid S=1)$. Swapping the hidden people with the $d$ new ones preserves release and the winner, so this identity requires only exchangeability of the $n+d$ voters. We do not claim maximum coverage at intermediate $d$. At $d=m$ the visible panel must be unanimous. All dissenters are hidden and the retained margin histogram itself is the law of $H_m$.
+
+\paragraph{Five source voters.}
+For $d=1$, Eq.~\ref{eq:depth} requires $s_0-5s_1+10s_2=0$. For $d=2$ it further requires $5s_1-20s_2=0$. The maximal rule now keeps 100\%, 40\%, and 10\% of 5--0, 4--1, and 3--2 outcomes, respectively. Coverage is $1-3\E[p(1-p)]$. To see why the original one-ballot rule cannot suffice, consider two distributions of $p(1-p)$,
+\[
+ \tfrac13\delta_0+\tfrac23\delta_{3/16},
+ \qquad \tfrac23\delta_{1/16}+\tfrac13\delta_{1/4}.
+\]
+Both yield source margins $(63,35,30)/128$. Under the original $(1,1,0.4)$ release both give coverage $55/64$ and support $91/110$. The probabilities that two new people both oppose the winner are $51/880$ and $57/880$.
+
+\paragraph{What a second ballot measures for DPO.}
+Fix a model independently of the panel. For a given pair let $u=\sigma(z)$ with $z$ the DPO logit for B over A, $\phi=\nabla_\theta z$, and $w=\|\phi\|^2$. The logistic loss gradient with target $t$ is $g_t=(u-t)\phi$. Let $M$ indicate a B majority, $Y$ a new ballot for B, and $g_p$ the gradient averaged over voters conditional on the item. Use the five-voter two-ballot rule above. All expectations below condition on release. For iid ballots given the item,
+\begin{align*}
+ \E\|g_M-g_p\|^2 &= \E[w\mathbf{1}\{J=2\}],\\
+ \E\|g_Y-g_p\|^2 &= \tfrac12\E[w\mathbf{1}\{J=1\}].
+\end{align*}
+Indeed, $(M-p)^2$ is the probability that two new people both reject the observed label. The variance $p(1-p)$ is half their probability of disagreeing. The two errors sum to $\E\|g_M-g_Y\|^2$ by conditional centering. A single future ballot suffices for this sum but cannot in general separate its parts.
+
+For either hidden-panel construction, let $\eta$ be the mean choice of B for a uniformly sampled hidden voter, conditional on release, winner and margin. Under the two-ballot rule, $\eta=1-J/2$ for a B win and $J/2$ otherwise. Under the one-ballot rule use the weights from Eq.~\ref{eq:exactrelease} and their complements. Swapping one hidden voter with a future voter gives
+\[
+ \E\langle g_M,g_p\rangle
+ =\E\langle g_M,g_\eta\rangle .
+\]
+These are aggregate identities. A particular 3--2 label need not be wrong. Weighting requires pairing each observed margin with its own model features. For derivatives with respect to the scalar logit, $w=1$. The calculations give no guarantee for a model already adapted to the same ballots, for a changed voter population, or for optimization gains after multiple updates.
+
+\paragraph{Verification.}
+The exact rational checks in \texttt{panel\_depth.json} compare the polynomial constraints from the entire future count distribution with Eq.~\ref{eq:depth} for 44 combinations of $n$ and $d$, with odd $n$ from 3 to 17. They also check 600 fixed-total exchangeable configurations and 126 gradient settings.
