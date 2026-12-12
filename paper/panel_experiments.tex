@@ -18,32 +18,36 @@ The crossed calculation gives each comment and each reserved worker an independe
 \paragraph{Other archives.}
 Tables~\ref{tab:panel-transfer} and~\ref{tab:full-panel} require at least two distinct reserved judgments. We keep the original role separations and thresholds, and weight prompts equally before release. The symmetric prior uses other training prompts or the opposite prompt fold. Replacing the task or the rater pool can change the distribution of dissent. At the four-point SummEval threshold, even the full-release forecast had 32.52 points of TV. A label shift cannot be diagnosed from closeness of source margins alone. The full-release linear estimator required no simplex projection in any observed aggregate or its 3,000 prompt resamples per row.
 
-\section{Checking preference gradients}\label{sec:gradient-test}
-We use the official Reddit split, model and adapter initialization in Appendix~\ref{sec:dpo}. Before optimization the policy equals the reference, so each B-over-A logit is zero. Its gradient $\phi_i$ is $0.1$ times the gradient of the log probability contrast, with a fixed reference. We compute gradients on the 835 validation pairs independently of vote values. The 806 pairs with at least two reserved judgments support the decomposition in Appendix~\ref{sec:panel-depth}.
+
+\paragraph{Exact-text overlap.}
+The official split separates revision IDs. Thirty eligible Wikipedia test comments had text identical to training text. No predictor used the text itself. In a retrospective check, we removed all occurrences of every repeated comment string across the pooled eligible training and test records, matching UTF-8 bytes. Among 54,917 remaining training and 19,957 test comments, coverage was 77.78\%. TV was 0.32 points for the exact rule and 0.99 for a refitted Beta model.
+
+\paragraph{Implementation.}
+We used Python 3.12, NumPy 1.26.4, SciPy 1.11.3 and PyArrow 24.0.0. The provided software computes the forecast from the three original margin counts, a TV budget in percentage points and a choice of sampling assumptions. If only retained margins are available and all $s_j$ are positive, divide each retained frequency by $s_j$, renormalize, and use this reconstructed histogram. This is exact for population proportions and introduces extra sampling variability in finite releases. The reproduction driver regenerates the held-out results from the public archives. It separately checks that the original predictions can be reproduced when the held-out vote values are masked.
+
+\paragraph{Changing the sampling model.}
+Table~\ref{tab:model-cost} evaluates both linear estimators on identical populations. The two intermediate policies maximize minimum coverage under exchangeability, whereas Table~\ref{tab:curve} uses the iid optimum. The budgets constrain the respective population radii. The empirical coverage is evaluated on each corpus.
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{rrrrrr}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrr}
 \toprule
-$\rho$ & $D$ (\%) & Hard & Share & Corrected & Beta \\
+Corpus & Budget & $D$ & iid TV & Exch.\ TV\\
 \midrule
-1.0 &100.00&.597&.359&.359&.340\\
-.8 &94.76&.559&.346&.338&.323\\
-.4 &84.28&.486&.325&.322&.292\\
-.2 &79.04&.452&.319&.332&.281\\
+Wikipedia & 0 &77.79&0.32&0.32\\
+ &2&79.97&0.32&1.28\\
+ &5&85.20&0.33&2.93\\
+ &8.57&100&0.36&3.85\\
+\midrule
+Reddit &0&58.83&1.97&1.97\\
+ &2&62.87&1.76&1.76\\
+ &5&72.55&1.34&1.74\\
+ &8.57&100&0.60&1.31\\
 \bottomrule
 \end{tabular}
-\caption{Relative Euclidean error of the mean gradient, averaged over three seeds. Each row uses its own reserved-vote reference after retention. Hard uses the majority, Share the five-vote fraction. Corrected uses the identity in Appendix~\ref{sec:joint-audit}. Beta uses the symmetric fitted prior.}\label{tab:g}
+\caption{Post hoc comparison of estimators. The budget is for the exchangeable model (points). The final policy per dataset keeps every panel. $D$ is coverage in percent.}\label{tab:model-cost}
 \end{table}
 
-\paragraph{Comparing gradients.}
-For release probability $\rho$ on both directions of a 3--2 split, keep all wider wins. For a B majority the corrected target on a close split is $1-.4/\rho$, otherwise use its complement for an A majority. On wider wins use the fraction supporting B. For $\rho=.2$ a signed coefficient falls outside $[0,1]$. We only evaluate fixed gradients with it. We compute the mean vector $G$ of $(.5-t_i)\phi_i$ integrating source panels and release, weighting posts equally then pairs equally before selection. Reference $G_*$ uses the proportion of reserved people choosing B on each comparison. We report $\|G-G_*\|/\|G_*\|$ using the pairwise Gram matrix of the gradients.
-
-At $\rho=.4$ the corrected-minus-Share change is $-.003$ with a 3,000-resample paired prompt interval $[-.091,.093]$. The two vectors have norm ratios to reference of 1.002 and 1.101, and cosines of .948 and .957, respectively. Beta has smaller relative error (Table~\ref{tab:g}). At initialization this prior merely scales the Share vector by $5/(5+2\alpha)$, preserving its direction. The evidence supports no stable improvement in gradient estimation.
-
-\paragraph{Gradient-weighted forecasts.}
-For the two-voter policy, we average the squared norm for each item across the three seeds. Dividing the two expected squared errors in Appendix~\ref{sec:panel-depth} by the mean squared logit gradient norm on that release gives 4.48\% label error and 9.37\% vote variance. The reserved two-person proxies are 4.13\% and 11.05\%. TV of the weighted three-component distribution is 3.36 points. These ratios concern expected squared errors on individual pairs, distinct from the error of the mean vector.
-
-\paragraph{Implementation checks.}
-The zero-initialized LoRA factor makes the other factor's gradient zero. We used shared backpropagation and per-example outer products in 24 layers. We checked three individual losses at each of three initializations and eight batch sums for the last initialization against ordinary automatic differentiation. Relative discrepancies were below 0.17\% with cosine above .99999. We used bfloat16 model operations and accumulated the Gram matrix on CPU in double precision because shared summaries produce linear dependencies. Two forward/backward runs changed mean relative errors and cosines by less than $10^{-4}$. The supplementary matrices permit CPU verification of the metric calculations.
+\paragraph{Joint rejection diagnostic.}
+For each full-coverage reference vector $(a,b,c)$, we estimate the mean one-voter opposition rate as $b/2+c$. Figure~\ref{fig:opening} compares its square with $c$ and the third component of Eq.~\ref{eq:all-two}. The square uses held-out observations and serves only to measure the cost of pooling. We recompute every term within each bootstrap draw. All intervals for this diagnostic and the intermediate coverage curve use 2,000 draws. The primary Wikipedia stability statistics and the 3,000-draw retrospective tables use separate resamples. The single-release experiment resamples ballots and coins within each fixed item, leaving all prompt and worker pools unchanged.

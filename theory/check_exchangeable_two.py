@@ -50,11 +50,116 @@ def multiply(a, x):
     return [dot(row, x) for row in a]
 
 
+def conditional_matrix(joint, s):
+    x, y, w = s = list(map(F, s))
+    g = [[dot(row, s) for row in block] for block in joint]
+    check([[21*z for z in row] for row in g] ==
+          [[21*x, 15*y, 10*w, 0], [0, 6*x, 10*y, 12*w], [0, 0, x, 3*y+6*w]],
+          ('joint masses', s))
+    return g
+
+
+def verify_rule(joint, q, s):
+    """Compare two indistinguishable populations and a matching linear map."""
+    x, y, w = s = list(map(F, s))
+    g = conditional_matrix(joint, s)
+    W = x+3*y+3*w
+    v = [-1, 5, -9, 5]
+    T = [7*z for z in multiply(g, v)]
+    check(T == [-7*x+25*y-30*w, 10*x-30*y+20*w, -3*x+5*y+10*w], 'kernel image')
+    r = max(map(abs, T))/(20*W)
+    plus = [F(max(0, z), 10) for z in v]
+    minus = [F(max(0, -z), 10) for z in v]
+    d = multiply(zip(*q), s)
+    check(dot(d, plus) == dot(d, minus) == W/7, 'shared coverage')
+    check(sum(abs(a-b) for a, b in zip(multiply(g, plus), multiply(g, minus))) ==
+          4*W*r/7, 'lower bound from opposite priors')
+
+    b = [di if vi>0 else -di for vi, di in zip(v, d)]
+    adjusted = [[z-ti*bj/(20*W) for z, bj in zip(row, b)] for ti, row in zip(T, g)]
+    check(not any(multiply(adjusted, v)), 'adjusted image')
+    # Solve the full overdetermined equation C Q = adjusted.
+    augmented = [list(col) for col in zip(*q, *adjusted)]
+    rows, pivots = reduce_rows(augmented)
+    check(pivots == [0, 1, 2], 'unique solution')
+    C = list(zip(*(row[3:] for row in rows)))
+    for i, hist in enumerate(zip(*q)):
+        predicted = multiply(C, hist)
+        check(predicted == [row[i] for row in adjusted], 'decoder interpolation')
+        check(sum(predicted) == d[i], 'mass conservation')
+        check(sum(abs(f-row[i]) for f,row in zip(predicted,g)) == 2*r*d[i],
+              'upper bound at finite-population vertex')
+    return r
+
+
+def policies(L):
+    """Extremal policies at the scaled radius L=20 epsilon."""
+    left = (16-L)/(40-15*L)
+    right = min(F(1), (160+9*L)/(400-165*L))
+    check(0 <= left <= right <= 1, 'interval of feasible policies')
+    return [(F(1), y, ((3+L)+(3*L-5)*y)/(10-3*L)) for y in (left,right)]
+
+
+def vertices(q, joint, L):
+    """All 3D vertices, independently imposing the two-prior TV constraint."""
+    from itertools import combinations
+    eye = [[int(i==j) for i in range(3)] for j in range(3)]
+    planes = [(a,1) for a in eye] + [([-x for x in a],0) for a in eye]
+    pos, neg = [F(0),F(1,2),F(0),F(1,2)], [F(1,10),F(0),F(9,10),F(0)]
+    common = multiply(q, pos)
+    check(common == multiply(q, neg), 'shared histogram')
+    for block in joint:
+        diff = [dot(col, pos)-dot(col, neg) for col in zip(*block)]
+        for sign in (1,-1):
+            # For three categories TV is the largest component difference.
+            # Require TV <= twice the budget between these two populations.
+            planes.append(([sign*z-L*u/10 for z,u in zip(diff,common)], 0))
+    result = set()
+    for selected in combinations(planes, 3):
+        rows, pivots = reduce_rows([list(a)+[b] for a,b in selected])
+        if pivots != [0,1,2]:
+            continue
+        s = tuple(r[-1] for r in rows)
+        if all(dot(a,s) <= b for a,b in planes):
+            result.add(s)
+    return result
+
+
+def verify_coverage(joint, q):
+    # A linear objective at each fixed population is maximized at a vertex.
+    # Maximizing coverage for column 3 also bounds the worst-population optimum.
+    budgets = {F(i,21) for i in range(37)} | {F(40,29), F(4,3), F(5,3)}
+    # Include neighbors of both internal breakpoints.
+    for z in [F(40,29), F(4,3)]:
+        budgets.update([z-F(1,10000), z+F(1,10000)])
+    populations = list(zip(*q))
+    for i in range(1,12):
+        populations.append(multiply(q,[F(0),F(i,12),F(0),F(12-i,12)]))
+    count = 0
+    for L in sorted(budgets):
+        points = vertices(q, joint, L)
+        count += len(points)
+        left, right = policies(L)
+        for s in [left, right]:
+            check(s in points, ('endpoint missing', L, s))
+            check(verify_rule(joint,q,s) == L/20, 'attain budget')
+        candidate = left if L<F(4,3) else right
+        cov = multiply(zip(*q),candidate)
+        check(min(cov) == cov[3] == max(dot(populations[3],s) for s in points),
+              ('worst coverage', L))
+        for hist in populations:
+            chosen = right if (10-3*L)*hist[1] >= (5-3*L)*hist[2] else left
+            check(dot(hist,chosen) == max(dot(hist,s) for s in points),
+                  ('pointwise coverage', L, hist))
+    return len(budgets), count, len(populations)
+
+
 def seven_people():
     # Independently count all labelled ballot strings. The denominator is
     # the size of a fixed-total class, not the number of possible pairs.
     q = [[F(0)]*4 for _ in range(3)]
     g = [[F(0)]*4 for _ in range(3)]
+    joint = [[[F(0)]*3 for _ in range(4)] for _ in range(3)]
     for ballots in product([0, 1], repeat=7):
         total = sum(ballots)
         t = min(total, 7-total)
@@ -63,6 +168,7 @@ def seven_people():
         weight = F(1, 2*comb(7, t))
         q[min(panel, 5-panel)][t] += weight
         g[h][t] += weight
+        joint[h][t][min(panel, 5-panel)] += weight
     check([[21*x for x in row] for row in q] ==
           [[21, 6, 1, 0], [0, 15, 10, 3], [0, 0, 10, 18]], 'Q')
     check([[21*x for x in row] for row in g] ==
@@ -82,6 +188,18 @@ def seven_people():
     lower = sum(abs(x-y) for x, y in zip(multiply(g, plus), multiply(g, minus)))/4
     upper = sum(map(abs, image))/(4*mass)
     check(upper == lower == F(3, 35), 'TV radius')
+    check(verify_rule(joint, q, (1,1,1)) == upper, 'full release')
+    check(verify_rule(joint, q, (1,1,F(2,5))) == F(3,26), 'one hidden')
+    check(verify_rule(joint, q, (1,F(2,5),F(1,10))) == 0, 'two hidden')
+    count = 0
+    for s in product([F(i,5) for i in range(6)], repeat=3):
+        if any(s):
+            verify_rule(joint, q, s)
+            count += 1
+    budgets, points, populations = verify_coverage(joint, q)
+    print(f'Checked lower and upper TV certificates for {count} nonzero grid policies.')
+    print(f'Checked {budgets} rational budgets, {points} LP vertices and '
+          f'{populations} populations per budget.')
     return upper
 
 

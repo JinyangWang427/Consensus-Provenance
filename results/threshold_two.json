@@ -1,0 +1,413 @@
+{
+  "scope": "Retrospective. Identical expected coverage, different selected items. Point radii evaluate the observed policy held fixed over the model class. No conditional guarantees for a data-adaptive policy.",
+  "uncertainty": "2,000 paired prompt draws on the two focus archives. Within each draw re-match expected coverage by the source margins alone.",
+  "cohorts": {
+    "CoVal/reserved/fold1": {
+      "coverage": 0.46250728571971783,
+      "threshold": [
+        1.0,
+        0.4993684973015027,
+        0.0
+      ],
+      "exact_observed": [
+        0.6728401625786626,
+        0.26346119411201246,
+        0.06369864330932447
+      ],
+      "threshold_observed": [
+        0.6871882721649974,
+        0.2584810703581813,
+        0.05433065747682069
+      ],
+      "exact_support": 0.8045707596346688,
+      "threshold_support": 0.8164288073440881,
+      "support_difference": 0.011858047709419228,
+      "frozen_threshold_radius_iid": 0.00480180033337441,
+      "frozen_threshold_radius_exchangeable": 0.10976743076523376
+    },
+    "DICES-350/reserved/fold1": {
+      "coverage": 0.4530166106939511,
+      "threshold": [
+        1.0,
+        0.4981967244742023,
+        0.0
+      ],
+      "exact_observed": [
+        0.6158222177975009,
+        0.30984028175942113,
+        0.07433750044307794
+      ],
+      "threshold_observed": [
+        0.6295242172307358,
+        0.3052476302765032,
+        0.06522815249276104
+      ],
+      "exact_support": 0.7707423586772115,
+      "threshold_support": 0.7821480323689874,
+      "support_difference": 0.01140567369177592,
+      "frozen_threshold_radius_iid": 0.004779772402881462,
+      "frozen_threshold_radius_exchangeable": 0.10933495549633401
+    },
+    "DICES-990/reserved/fold1": {
+      "coverage": 0.5151331172681545,
+      "threshold": [
+        1.0,
+        0.4854125518609016,
+        0.0
+      ],
+      "exact_observed": [
+        0.6125302989491666,
+        0.3099450302575179,
+        0.07752467079331612
+      ],
+      "threshold_observed": [
+        0.6225431255995182,
+        0.3058463868971654,
+        0.07161048750331701
+      ],
+      "exact_support": 0.7675028140779255,
+      "threshold_support": 0.7754663190481009,
+      "support_difference": 0.007963504970175395,
+      "frozen_threshold_radius_iid": 0.00453735267283276,
+      "frozen_threshold_radius_exchangeable": 0.10453617517121452
+    },
+    "Reddit/reserved/fold0": {
+      "coverage": 0.614842256551688,
+      "threshold": [
+        1.0,
+        0.48500188442517134,
+        0.0
+      ],
+      "exact_observed": [
+        0.772664880823257,
+        0.18990163114112296,
+        0.037433488035619945
+      ],
+      "threshold_observed": [
+        0.7814426770395806,
+        0.1858590683942119,
+        0.032698254566207674
+      ],
+      "exact_support": 0.8676156963938185,
+      "threshold_support": 0.8743722112366865,
+      "support_difference": 0.006756514842867989,
+      "frozen_threshold_radius_iid": 0.004529501100995515,
+      "frozen_threshold_radius_exchangeable": 0.10437953785954321
+    },
+    "Reddit/reserved/fold1": {
+      "coverage": 0.6270522828671563,
+      "threshold": [
+        1.0,
+        0.49309892859908194,
+        0.0
+      ],
+      "exact_observed": [
+        0.769693878526281,
+        0.19347418926222917,
+        0.03683193221148993
+      ],
+      "threshold_observed": [
+        0.7764285903016063,
+        0.19135236831535257,
+        0.032219041383041214
+      ],
+      "exact_support": 0.8664309731573956,
+      "threshold_support": 0.8721047744592826,
+      "support_difference": 0.005673801301886994,
+      "frozen_threshold_radius_iid": 0.004683567394620591,
+      "frozen_threshold_radius_exchangeable": 0.10743919899980711
+    },
+    "SummEval-3/crowd-to-expert/fold1": {
+      "coverage": 0.8938679245283019,
+      "threshold": [
+        1.0,
+        0.4259259259259256,
+        0.0
+      ],
+      "exact_observed": [
+        0.7773526824978011,
+        0.1421284080914688,
+        0.08051890941072999
+      ],
+      "threshold_observed": [
+        0.7775171829701291,
+        0.14217075474771163,
+        0.08031206228215902
+      ],
+      "exact_support": 0.8484168865435355,
+      "threshold_support": 0.8486025603439848,
+      "support_difference": 0.00018567380044931525,
+      "frozen_threshold_radius_iid": 0.0033557290891208526,
+      "frozen_threshold_radius_exchangeable": 0.08008130081300799
+    },
+    "SummEval-4/crowd-to-expert/fold1": {
+      "coverage": 0.7102594339622642,
+      "threshold": [
+        1.0,
+        0.49022988505747156,
+        0.0
+      ],
+      "exact_observed": [
+        0.4170125629531243,
+        0.32442304499418884,
+        0.25856439205268683
+      ],
+      "threshold_observed": [
+        0.4221776294320051,
+        0.32238360868268057,
+        0.25543876188531445
+      ],
+      "exact_support": 0.5792240854502186,
+      "threshold_support": 0.5833694337733454,
+      "support_difference": 0.004145348323126741,
+      "frozen_threshold_radius_iid": 0.004629154753900032,
+      "frozen_threshold_radius_exchangeable": 0.10636194463828809
+    },
+    "SummEval-5/crowd-to-expert/fold1": {
+      "coverage": 0.6709905660377358,
+      "threshold": [
+        1.0,
+        0.5055555555555553,
+        0.0
+      ],
+      "exact_observed": [
+        0.5327475102519039,
+        0.2841241944932631,
+        0.18312829525483307
+      ],
+      "threshold_observed": [
+        0.5369784547288942,
+        0.2829134934583089,
+        0.180108051812797
+      ],
+      "exact_support": 0.6748096074985355,
+      "threshold_support": 0.6784352014580486,
+      "support_difference": 0.003625593959513118,
+      "frozen_threshold_radius_iid": 0.004917584226987749,
+      "frozen_threshold_radius_exchangeable": 0.11203090507726261
+    },
+    "Community/en": {
+      "coverage": 0.46741316667796956,
+      "threshold": [
+        1.0,
+        0.4924084535196998,
+        0.0
+      ],
+      "exact_observed": [
+        0.6233302349048828,
+        0.2955113888085463,
+        0.08115837628657009
+      ],
+      "threshold_observed": [
+        0.6341365634503767,
+        0.2905520698761817,
+        0.0753113666734409
+      ],
+      "exact_support": 0.771085929309156,
+      "threshold_support": 0.7794125983884675,
+      "support_difference": 0.008326669079311566,
+      "frozen_threshold_radius_iid": 0.004670489983923287,
+      "frozen_threshold_radius_exchangeable": 0.10718062681212828
+    },
+    "Community/fr": {
+      "coverage": 0.5472265621974927,
+      "threshold": [
+        1.0,
+        0.48843132831974234,
+        0.0
+      ],
+      "exact_observed": [
+        0.6674427095973398,
+        0.27813492695615977,
+        0.05442236344650013
+      ],
+      "threshold_observed": [
+        0.676927994344998,
+        0.2759291831746612,
+        0.047142822480340296
+      ],
+      "exact_support": 0.8065101730754196,
+      "threshold_support": 0.8148925859323286,
+      "support_difference": 0.008382412856908994,
+      "frozen_threshold_radius_iid": 0.004594945002157153,
+      "frozen_threshold_radius_exchangeable": 0.10568279563785449
+    },
+    "Community/hi": {
+      "coverage": 0.6691398878898881,
+      "threshold": [
+        1.0,
+        0.44977092862714635,
+        0.0
+      ],
+      "exact_observed": [
+        0.786973207882982,
+        0.1890433460338853,
+        0.023983446083132447
+      ],
+      "threshold_observed": [
+        0.7915246594489939,
+        0.18764207766604776,
+        0.020833262884958056
+      ],
+      "exact_support": 0.8814948808999247,
+      "threshold_support": 0.8853456982820177,
+      "support_difference": 0.0038508173820930303,
+      "frozen_threshold_radius_iid": 0.003840411851701911,
+      "frozen_threshold_radius_exchangeable": 0.09033010081044292
+    },
+    "Community/it": {
+      "coverage": 0.5717484458282005,
+      "threshold": [
+        1.0,
+        0.47366339019770515,
+        0.0
+      ],
+      "exact_observed": [
+        0.6951663981460625,
+        0.2649129017728186,
+        0.03992070008111874
+      ],
+      "threshold_observed": [
+        0.7039300180733521,
+        0.2586744361080025,
+        0.03739554581864533
+      ],
+      "exact_support": 0.8276228490324719,
+      "threshold_support": 0.8332672361273533,
+      "support_difference": 0.0056443870948814645,
+      "frozen_threshold_radius_iid": 0.004311107248106969,
+      "frozen_threshold_radius_exchangeable": 0.09999183007332274
+    },
+    "Community/pt": {
+      "coverage": 0.5778449373207439,
+      "threshold": [
+        1.0,
+        0.4685046285473214,
+        0.0
+      ],
+      "exact_observed": [
+        0.6436321830497874,
+        0.30681812706600625,
+        0.04954968988420631
+      ],
+      "threshold_observed": [
+        0.6518264287663783,
+        0.30445300460755587,
+        0.04372056662606584
+      ],
+      "exact_support": 0.7970412465827905,
+      "threshold_support": 0.8040529310701563,
+      "support_difference": 0.007011684487365777,
+      "frozen_threshold_radius_iid": 0.004210698276550755,
+      "frozen_threshold_radius_exchangeable": 0.09795444835741139
+    },
+    "Reddit/official/validation": {
+      "coverage": 0.5883118207867831,
+      "threshold": [
+        1.0,
+        0.4923453867866314,
+        0.0
+      ],
+      "exact_observed": [
+        0.7421004571755686,
+        0.21533826145247476,
+        0.042561281371956465
+      ],
+      "threshold_observed": [
+        0.7494324885736439,
+        0.21386408057841613,
+        0.03670343084794008
+      ],
+      "exact_support": 0.849769587901806,
+      "threshold_support": 0.856364528862852,
+      "support_difference": 0.006594940961045959,
+      "frozen_threshold_radius_iid": 0.004669294957444624,
+      "frozen_threshold_radius_exchangeable": 0.10715698774648653,
+      "support_difference_95": [
+        0.004094684290475098,
+        0.009064400893955578
+      ],
+      "two_object_difference_95": [
+        -0.007830986512003982,
+        -0.003919203885969079
+      ]
+    },
+    "Wikimedia/all": {
+      "coverage": 0.7779359790914783,
+      "threshold": [
+        1.0,
+        0.4564073266683907,
+        0.0
+      ],
+      "exact_observed": [
+        0.879192170377836,
+        0.10599421465589057,
+        0.014813614966291515
+      ],
+      "threshold_observed": [
+        0.883155478926132,
+        0.10401341094196197,
+        0.012831110131923664
+      ],
+      "exact_support": 0.9321892777057813,
+      "threshold_support": 0.935162184397113,
+      "support_difference": 0.002972906691331656,
+      "frozen_threshold_radius_iid": 0.003972615140330938,
+      "frozen_threshold_radius_exchangeable": 0.09307239262359325,
+      "support_difference_95": [
+        0.0028277036118992877,
+        0.003118179285636785
+      ],
+      "two_object_difference_95": [
+        -0.002104016283806617,
+        -0.0018678424770297547
+      ]
+    },
+    "Wikimedia/blocked": {
+      "coverage": 0.6971098135353356,
+      "threshold": [
+        1.0,
+        0.46532096037877346,
+        0.0
+      ],
+      "exact_observed": [
+        0.8224744004262332,
+        0.15291846029538694,
+        0.024607139278360165
+      ],
+      "threshold_observed": [
+        0.8282934916308458,
+        0.1501983742904628,
+        0.021508134078671182
+      ],
+      "exact_support": 0.8989336305739267,
+      "threshold_support": 0.9033926787760771,
+      "support_difference": 0.004459048202150373,
+      "frozen_threshold_radius_iid": 0.004148400718237431,
+      "frozen_threshold_radius_exchangeable": 0.09668396881157143
+    },
+    "Wikimedia/random": {
+      "coverage": 0.9054531396015627,
+      "threshold": [
+        1.0,
+        0.42508842710001826,
+        0.0
+      ],
+      "exact_observed": [
+        0.9480845239419959,
+        0.04899758513238593,
+        0.0029178909256146295
+      ],
+      "threshold_observed": [
+        0.9490019522697748,
+        0.0485245837003412,
+        0.0024734640298805406
+      ],
+      "exact_support": 0.9725833165081889,
+      "threshold_support": 0.9732642441199454,
+      "support_difference": 0.0006809276117565322,
+      "frozen_threshold_radius_iid": 0.0033384232383559228,
+      "frozen_threshold_radius_exchangeable": 0.07970962127607205
+    }
+  }
+}

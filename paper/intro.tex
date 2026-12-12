@@ -1,0 +1,52 @@
+\begin{abstract}
+A preference dataset reports a majority choice from five voters. How often would two new voters both reject that choice? On Reddit summaries, squaring the observed single-voter rejection rate gives 5.48 percent. The observed joint rejection rate is 9.39 percent. We show what can be inferred about joint dissent from just three counts of vote margins. With conditionally independent and identically distributed votes, the sharp worst-case population error for the full distribution of dissent is 0.586 percentage points in total variation. Allowing arbitrary dependence consistent with exchangeability raises it to 8.57 points. Under either model, keeping all unanimous panels, 40 percent of four-to-one panels and 10 percent of three-to-two panels identifies the distribution exactly at maximum coverage. We characterize the tradeoff between coverage and error and test it against held-out people. The exact rule had empirical errors of 0.32 points on 19,995 Wikipedia comments and 1.97 points on 806 Reddit comparisons. Changing from crowdworkers to experts led to much larger errors.
+\end{abstract}
+
+\section{Introduction}
+Suppose a team audits preference labels for a summarization benchmark. It sends each pair of summaries to two more readers and revisits the label if both object. How much work should the team expect? In the OpenAI Reddit comparisons \citep{reddit}, we weight posts equally, then summary pairs equally within each post. A held-out reader disagreed with the five-person majority 23.41\% of the time. Squaring this number suggests about 55 reviews per thousand pairs. Two held-out readers actually objected together in 9.39\% of cases, about 94 per thousand. Three counts from the original panels predict 9.41\% (Figure~\ref{fig:opening}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/rejection.pdf}
+\caption{Joint objections at full coverage. Squared mean uses the observed one-person rejection rate, including held-out votes. The margin forecast uses only five-vote panels. Observed rates average distinct pairs of held-out people. This comparison is retrospective.}\label{fig:opening}
+\end{figure}
+
+The gap can arise even if readers decide independently given a comparison. Let $u$ be the chance that a new reader rejects the observed winner. Across comparisons and panels, the chance of two objections is $\E[u^2]$. Squaring the average rejection rate misses $\operatorname{Var}(u)$. Knowing the mean alone cannot tell a dataset user whether objections are concentrated on the same examples.
+
+We study what a publisher can learn from the frequencies of 5--0, 4--1 and 3--2 votes. The publisher may keep every comparison or flag a subset for audit, always preserving the original winner. We predict the distribution of how many of two new people will oppose that winner across the chosen set. Both a split and two objections matter for comparing annotation protocols. The forecasts need only the margin counts.
+
+We establish three results. First, hiding two votes gives an exact audit when the other three agree. Every margin rule that identifies two-person dissent for all populations is a scalar multiple of this rule and can only reduce coverage. We characterize the limit for any odd panel. Second, retaining everything introduces a small, irreducible ambiguity under independent sampling. We derive the entire optimal coverage curve between these two decisions. Third, expanding the model to all exchangeable seven-vote populations preserves the exact rule but raises the full-coverage minimax error by a factor of 14.6.
+
+The two main tests use disjoint sets of source and held-out workers. A held-out test on Wikipedia comments measures transfer to a second kind of language annotation. Summary preferences, dialogue choices and a crowd-to-expert comparison show where the forecasts break down. We also test how much error arises when a publisher observes only one panel per item.
+
+\section{What can a publisher observe?}\label{sec:setting}
+An item is a prompt with two candidate responses, A and B. For binary annotation tasks, A and B are the two possible judgments. Let $n=2m+1\geq3$ people vote, let $K$ count B votes and let $J=\min(K,n-K)$ count dissenters. The published answer is always the majority of all $n$ votes. The available input is the population histogram $q_j=\Prb(J=j)$, estimated in practice by weighted frequencies. For five votes we also write $(q_{50},q_{41},q_{32})=(q_0,q_1,q_2)$.
+
+\paragraph{Selection and target.}
+A publisher specifies retention probabilities $s_j$ in advance. Given $J=j$, a separate random draw selects the comparison with probability $s_j$. Let $S$ denote selection, $D_s=s^\top q>0$ the expected coverage and $q^*_j=s_jq_j/D_s$ the margins among selected records. Let $H_d$ count how many of $d$ additional voters oppose the original majority. Our target is
+\begin{equation}
+ P_s(h)=\Prb(H_d=h\mid S=1).
+ \label{eq:target}
+\end{equation}
+A different selection rule generally changes $P_s$. A publisher can flag records for this calculation and still distribute every original judgment. The target describes a population and gives no confidence score for a particular item.
+
+\paragraph{Two sampling models.}
+Under \emph{conditional iid voting}, each item has a probability $p$ of a B vote. All votes for that item are independent Bernoulli draws at $p$. The distribution of $p$ across items is unrestricted. Under \emph{finite exchangeability}, the $n+d$ votes have the same law under every permutation. For example, one may draw people without replacement from a finite group. Both models treat source and additional voters symmetrically. Neither licenses extrapolation to a different workforce.
+
+\paragraph{Identification and error.}
+We call $P_s$ identified if any two populations giving the same $q$ also give the same $P_s$. Otherwise we measure the smallest worst-case error attainable by any forecast $f$,
+\begin{equation}
+ r(s)=\inf_f\,\sup_{\mathcal P:D_s>0}
+       \operatorname{TV}\big(f(q),P_s\big).
+ \label{eq:risk}
+\end{equation}
+Here $\mathcal P$ ranges over one of the two models and TV is half the sum of absolute differences. For three outcomes TV equals the largest absolute category error. The radius in Eq.~\ref{eq:risk} assumes exact population frequencies. A finite audit can have larger error even when the model holds.
+
+\section{Related work}
+\paragraph{Disagreement in language annotation.}
+Majority labels obscure differences across people \citep{annotatorrelease,dsouza,xu2026}. Filters can change the distribution of expressed preferences \citep{spam}, and the target of calibration can change with aggregation \citep{cal}. HelpSteer2-Preference aggregates the three most similar ordinal ratings and provides the original ratings \citep{help}. In a binary analogue with five ballots, choosing the closest three always displays unanimity. Retaining the original margin distinguishes this case from genuine unanimity. Disagreement deconvolution estimates underlying annotator preferences after accounting for response noise \citep{gordon2021}. Our target includes that noise, since an auditor observes actual votes.
+
+\paragraph{Reliability and held-out votes.}
+Prior work measures reliability across replications \citep{xrr}, reliability of aggregate judgments \citep{krr}, and higher-order calibration with multiple labels \citep{mimori}. AlpacaEval holds out one of four votes to evaluate the other three \citep{alpacaeval}. Related constructions appear in visual question answering \citep{vqa} and cross-validation \citep{stone}. In our problem the winner has already been chosen from the entire panel. The remaining question is which records admit an equivalent held-out evaluation using only their margins. Selective classification trades coverage against prediction error \citep{selective}. We constrain the uncertainty in estimating a distribution of human votes.
+
+\paragraph{Extrapolation from repeated samples.}
+Finite binomial mixtures expose only finitely many moments \citep{wood,hoeffding}. Polynomial approximation and moment matching give sharp bounds for otherwise unobserved functionals \citep{wu}. Recent work studies majority accuracy under repeated model calls \citep{liu2026vote} and extrapolation of pass@$k$ \citep{singh2026rollout}. Those settings count successes against a fixed reference. Here the same votes determine the reference, the margin and selection. We use this dependence to design selection rules that eliminate the missing moments.

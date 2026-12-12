@@ -1,8 +1,8 @@
 """Forecast aggregate dissent from a publisher's pre-selection counts.
 
 Example: python3 theory/forecast.py 60 30 10 --budget-pp 0.25
-Uses the uniform TV bound for a mixture of iid votes. This is a bound on
-population identification error, excluding finite sample uncertainty and shift.
+By default assume a mixture of iid votes. Use --exchangeable for arbitrary
+exchangeable seven-vote populations. Both bounds exclude sampling error and shift.
 """
 import argparse
 import json
@@ -10,8 +10,10 @@ import math
 import numpy as np
 if __package__:
     from .curve_decoder import decoder
+    from . import exchangeable
 else:
     from curve_decoder import decoder
+    import exchangeable
 
 
 def policy(t):
@@ -56,22 +58,28 @@ def project(v):
     return np.maximum(0,v-tau)
 
 
-def estimate(hist,budget_pp):
+def estimate(hist,budget_pp,*,finite=False):
     q=np.asarray(hist,dtype=float)
     if q.shape!=(3,) or not np.isfinite(q).all() or min(q)<0 or not 0<sum(q)<math.inf:
         raise ValueError("Supply three finite nonnegative counts with positive sum")
     q=q/q.sum()
-    s=policy(for_budget(budget_pp/100))
-    raw=q@decoder(s)/(q@s)
+    if finite:
+        s=exchangeable.maximin_policy(budget_pp/100)
+        matrix,bound=exchangeable.decoder(s),exchangeable.radius(s)
+        scope="Maximize minimum coverage under seven exchangeable votes. "
+    else:
+        s=policy(for_budget(budget_pp/100))
+        matrix,bound=decoder(s),radius(s)
+        scope="Maximize coverage under conditionally iid votes. "
+    raw=q@matrix/(q@s)
     m1=.2*q[1]+.3*q[2]
     m2=.1*q[2]
     return dict(policy_50_41_32=s, expected_coverage=float(q@s),
                 forecast_0_1_2_opponents=project(raw).tolist(),
                 simplex_adjusted=bool(min(raw)<-1e-12),
                 empirical_histogram_compatible_with_iid=bool(m1*m1-1e-12<=m2<=.25*m1+1e-12),
-                worst_population_tv_pp=100*radius(s),
-                scope="Population approximation under conditionally iid voters. "
-                      "The bound excludes sampling error and population shift. "
+                worst_population_tv_pp=100*bound,
+                scope=scope+"The bound excludes sampling error and population shift. "
                       "Forecast over retained items only, never per example.")
 
 
@@ -79,7 +87,9 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("histogram",type=float,nargs=3,metavar="count",
                     help="Original 5-0, 4-1, 3-2 panel counts in that order")
-    ap.add_argument("--budget-pp",type=float,default=300/512,
+    ap.add_argument("--budget-pp",type=float,default=100,
                     help="TV budget in percentage points, 0 for exact, default keeps all")
+    ap.add_argument("--exchangeable",action="store_true",
+                    help="Maximize worst-case coverage with exchangeable voters")
     args=ap.parse_args()
-    print(json.dumps(estimate(args.histogram,args.budget_pp),indent=2))
+    print(json.dumps(estimate(args.histogram,args.budget_pp,finite=args.exchangeable),indent=2))

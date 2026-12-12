@@ -1,18 +1,30 @@
-# Predicting Future Disagreement from Preference Vote Margins
+# How Often Will Two New Raters Reject the Majority Choice?
 
 This is a research manuscript for ACL review. No submission has been made. Given the frequencies of 5–0, 4–1 and 3–2 votes, we estimate how often two new people will split or both oppose the original winner. The result is a population forecast over retained items. A close vote is never by itself an estimate of the label quality of one item.
 
-- [Manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex)
+- [Manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex). The [expanded evidence file](paper/all_evidence.pdf) retains additional one-person forecasts, training diagnostics and exploratory studies. The [reviewer guide](paper/reviewer_guide.md) indexes the submission materials.
 - [Two-person results and reproduction guide](study/panel_results.md), [frozen protocol](study/panel_protocol.md), [sealed Wikimedia predictions](results/wiki_predictions.json) and [reserved-worker audit](results/wiki_audit.json)
 - [Optimal coverage proof](paper/frontier.tex), [seven-voter counterexample](paper/exchangeable_two.tex), [119 policy evaluations](results/curve_replay.json) and [single-release simulations](results/finite_two.json)
 - [Run the forecast](theory/forecast.py) with Python 3 and NumPy. The following example uses 60 unanimous comparisons, 30 with a 4–1 split and 10 with a 3–2 split. The budget is in percentage points and assumes conditional iid voting.
 
 ~~~bash
 python3 theory/forecast.py 60 30 10 --budget-pp 0.25
+python3 theory/forecast.py 60 30 10 --budget-pp 2 --exchangeable
 python3 study/check_panels.py
 ~~~
 
 The maximum-coverage rule for exact identification of two-voter disagreement retains 100%, 40% and 10% of the three margins. The observed TV error under this rule was 0.32 percentage points on Wikimedia and 1.97 on Reddit validation. The same policy reached 44.14 points when changing from crowd to expert judgments on SummEval. Keeping everything has a worst-case population radius of 0.586 points under iid mixing and 8.57 under finite exchangeability. Sampling and shifts in rater population are outside those guarantees.
+
+The [joint rejection diagnostic](results/opposition.json) quantifies why the average rejection rate alone is inadequate. On full Reddit validation the single-voter rate was 23.41%. Squaring it gives 5.48%, versus 9.39% observed joint objections and 9.41% predicted from the original margins. The [matched-coverage comparison](results/threshold_two.json) shows the loss in single-voter endorsement from requiring exact two-person identification.
+
+## Build the paper
+
+~~~bash
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/main.tex
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/all_evidence.tex
+~~~
+
+The long-paper manuscript and the extended study share the same main text. The latter adds historical experiments that are outside the core paper.
 
 ## Earlier single-person studies
 
@@ -59,7 +71,7 @@ The quota audit has six cohort designs spanning DICES-350, DICES-990 and MultiPr
 
 On Community Alignment, four responses were shown for each prompt. We picked two texts per menu by hash before reading choices. Only people who chose one of those texts revealed their relative preference. Across 373 held-out English prompts, the five-voter rule kept 79.05% of eligible comparisons in expectation. It forecast 72.87% outside endorsement, and separate people gave 73.00%. Counting the original five votes gave 83.47%, ordinary leave-one-out gave 78.17% and a beta-binomial fitted on separate prompts gave 73.44%. The hidden-ballot signed error was −0.13 percentage points. Its 95% interval was [−2.73, +2.48] over prompts and [−3.20, +3.06] when both prompts and outside workers varied. The primary ±3-point equivalence test failed. All four secondary languages also had crossed intervals extending beyond the band. The [protocol](study/community_protocol.md) was fixed at `f68ea29`. The [forecasts](results/community_forecasts.json) were sealed at `8f4276d` before [grading](results/community_audit.json). The [raw-ballot cross-check](results/community_crosscheck.json) reconstructs the hidden voter directly.
 
-English test menus had 4,213 reserved exposures, of which 2,431 supplied a direction between the focal answers. If those choices persist when other options are removed, support by **all** reserved respondents for the original source majorities can range from 45.07% to 83.10%. The data identify the conditional four-option result. Native forced comparisons with a new source panel would require a different experiment. [Dataset and attribution](https://huggingface.co/datasets/facebook/community-alignment-dataset) · [Paper, Appendix E](paper/manuscript.pdf)
+English test menus had 4,213 reserved exposures, of which 2,431 supplied a direction between the focal answers. If those choices persist when other options are removed, support by **all** reserved respondents for the original source majorities can range from 45.07% to 83.10%. The data identify the conditional four-option result. Native forced comparisons with a new source panel would require a different experiment. [Dataset and attribution](https://huggingface.co/datasets/facebook/community-alignment-dataset) · [Expanded evidence, dialogue transfer](paper/all_evidence.pdf)
 
 To reproduce this extension, the packet builder downloads about 0.97 GB of pinned Community Alignment shards and verifies their SHA-256 hashes. The optional PRISM check reads the [pinned public conversations file](https://huggingface.co/datasets/HannahRoseKirk/prism-alignment/resolve/18ab5cfb37456f4ec8cbc00212ce54cf7b1239f6/conversations.jsonl) and checks exact repeats by distinct people. Among 42,146 distinct first-turn pairs, the largest count was three people, below the six needed here.
 

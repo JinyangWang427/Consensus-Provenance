@@ -1,0 +1,43 @@
+\section{Additional one-vote calculations}
+\paragraph{Coarsening to one bit.}
+For the close-split bit $q_{32}=10\E[z^2]$. At a single value of $z$, the difference between $1-8z^2$ and $A_5(z)$ is $z(1-3z)(1-4z)$. It is zero at both endpoints and reaches its maximum at $z_*=(7-\sqrt{13})/36$. Subtracting half this maximum from $1-(4/5)q_{32}$ gives radius 0.02106. A point mass at $z_*$ and an endpoint mixture with the same second moment see the same bit frequency and have targets separated by twice the radius.
+
+For the unanimity bit let $s=\E[1-5z+5z^2]$. The chord $(7+8s)/15$ joins the endpoints. The remaining pointwise gap above the chord is $(5z-11z^2-36z^3)/3$, maximized at $(\sqrt{661}-11)/108$. Adding half this maximum to the chord gives radius 0.06433 and the same endpoint-mixture construction proves sharpness. For the 4--1 bit, $z=1/12$ and $z=1/4$ both have the same 4--1 probability, but target values $65/72$ and $1/2$. The resulting radius lower bound exceeds 0.20. A constant bit loses at least 0.25. The result applies to deterministic functions invariant to both swapping the two answers and permuting voter identities, with no external per-item features.
+
+\paragraph{Truthful randomized encoding.}\label{sec:encoder}
+Let $a_0>a_1>a_2$ be the three coefficients of Eq.~\ref{eq:forecast} for the 5--0, 4--1 and 3--2 margins. For each record independently, ask whether all five agree with probability $(a_0-a_1)/(a_0-a_2)=74/463$, and otherwise ask whether at least four agree. Publish the truthful answer $Z$. The simple decoder reads the bit and returns $a_2+(a_0-a_2)Z$. It recovers $a_j$ in expectation at every margin. The unanimity and close-split cases decode deterministically; only a 4--1 record contributes additional variance. For batch weights $w_i$ summing to one, the additional conditional variance is
+\[
+ (a_0-a_1)(a_1-a_2)\sum_{i:J_i=1}w_i^2 .
+\]
+Among two-level decoders with a fixed score for each transmitted binary answer that match all three expectations, the minimum and maximum decoded values must bracket $[a_2,a_0]$. Choosing these endpoints minimizes the conditional variance $(a_j-L)(H-a_j)$ for each margin simultaneously. This statement allows the encoder to randomize and uses a decoder that reads only the bit. It does not establish optimality for an arbitrary richer transcript, including side information at the decoder. An independently generated seed saved alongside the release allows users to reconstruct the question. A deterministic hash correlated with item difficulty need not have the stated guarantee. When one fixed panel per item was realized on the Reddit worker split, the additional standard deviation from random encoding was 0.45 points. Anonymity of individual ballots does not imply differential privacy and no privacy guarantee is claimed.
+
+\paragraph{Quality of the majority versus displayed unanimity.}
+On a single binary item let $u=p^3+(1-p)^3$ and $U_3$ be expected support conditional on the original three agreeing. Binomial expansion gives
+\begin{align*}
+ A_5-A_3 &=3z^2(2p-1)^2,\\
+ u(U_3-A_5)&=9z^3(2p-1)^2.
+\end{align*}
+For mixed items the unconditional difference averages the first expression. For the conditional comparison, the numerator of the aggregate difference is $\E[u(U_3-A_5)]+\mathrm{Cov}(u,A_5)$. The covariance is nonnegative since both arguments increase with $|2p-1|$. A closest triple from a five-vote binary panel always displays the majority direction. Native ordinal ratings need not have this property. In Figure~\ref{fig:reversal}, the closest ordinal triple minimizes the range, equally likely ties are integrated, and a neutral outside vote endorses neither answer. For the all-pair directional decision, an equal signed vote is broken at random. The modeling conditions of this section are unnecessary for the paired finite-pool empirical contrasts.
+
+\section{A fixed finite electorate}\label{sec:finite}
+Suppose instead that there are exactly $N$ known, fixed individuals per item, $t$ of whom would choose B. Draw $n$ without replacement and score the majority against a different member of these $N$. Let $Q_{tj}$ be the probability of minority count $j$ and $g_t$ the expected agreement. For source count $k$, the mass and the probability that an outside voter chooses B are
+\[
+ \frac{\binom{t}{k}\binom{N-t}{n-k}}{\binom{N}{n}},
+ \qquad\frac{t-k}{N-n}.
+\]
+The exact design-based population radius follows by minimizing $e$ over $a,e$ such that $|(Qa)_t-g_t|\leq e$ for every $t$. The signed-measure argument in Appendix~\ref{sec:proof}, equivalently finite linear-program duality, gives matching priors over compositions and establishes sharpness for arbitrary estimators. Symmetry reduces the rows to $t\leq\lfloor N/2\rfloor$.
+
+For $N=6,n=5$, the minimizing weights are $(13/16,17/16,3/16)$ for the three margins. The four-vector $(-1,6,-15,10)/32$ annihilates $Q$ and has unit $\ell_1$ norm. Its inner product with $g$ has magnitude $3/16$, matching the maximum residual of these weights. The 18.75-point radius for a fixed electorate of six far exceeds the iid radius.
+
+\section{Additional predictive tests and audit designs}
+\paragraph{Other predictive tests.} We tested whether vote metadata adds information to an order-balanced Qwen2.5-7B-Instruct judge and a Skywork Reward V2 Llama-3.2-1B reward model \citep{skywork}. In the prespecified binned prediction test, the additional all-five indicator improved individual Brier score by 0.00160 and 0.00186 respectively on CoVal. With continuous text margins the respective improvements were 0.00107 and 0.00059, and both test-prompt intervals included zero. An earlier attempt to substantiate a generic failure of automatic acceptance at 80\% did not pass its primary test. The frozen Qwen accepted 25 of 336 AlpacaFarm test pairs \citep{alpacafarm,alpacaeval} under selected-label calibration, with 79\% raw vote agreement. We make no claim about gains from preference optimization or stable changes in model rankings.
+
+\paragraph{Audit variance.}
+For $N$ evaluation prompts let $\mu_g$ be the probability that a randomly chosen eligible item and external human from prompt $g$ endorses its fixed realized source winner. We fix one five-person panel per item by an item-keyed seed. Under simple random sampling of $b$ prompts without replacement, followed by independent within-prompt item and voter draws, the conditional design variance equals
+\[
+ \frac{1-b/N}{b}S^2(\mu_g-h_g)
+ +\frac{1}{Nb}\sum_g\mu_g(1-\mu_g),
+\]
+where $S^2$ is the finite-population variance with denominator $N-1$. This variance conditions on the archive. Repeated workers in a new study could require further clustering. An optional HelpSteer2 study has 360 pairs prepared across three margins and both display orders. There are no newly collected outcomes.
+\paragraph{Checking native five-vote margins.}
+On 1,647 naturally recorded five-vote HelpSteer2 prompts, the observed 5--0, 4--1 and 3--2 counts are 225, 664 and 758. Their plug-in value of $m_2-m_1^2$ is $-0.00181$, outside the iid moment region. On the 1,266 records eligible for the prospective study it is $-0.00229$. Negative sample values alone do not reject the population model. An exploratory two-fold check fits a nonnegative factor $1-\lambda W$ on one fold, takes its product on the other, then averages the two directions following the cross-fitting principle of \citet{universal}. Here $W$ estimates either $(z-a)^2$ or $z(1/4-z)$ from the margin, and $\lambda\geq0$ keeps all factors nonnegative. Each factor has conditional mean at most one under the model. The resulting e-values, assuming independent prompts, are 3.13 and 4.19, below the 5\% threshold of 20. Selection by panel size or release policy may have shaped these margins. This check cannot establish that the iid radius applies to this frame.

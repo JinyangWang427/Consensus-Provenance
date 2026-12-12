@@ -1,10 +1,15 @@
-\section{Testing predictions against other people}\label{sec:human-tests}
-All outcomes come from published human judgments. We integrate uniformly over source panels, release coins and distinct reserved people. Each forecast and its reference use the same selection rule. The resulting target is the ratio of expected counts. We report TV in percentage points, equal to the largest absolute category error for three outcomes.
+\section{Testing the forecasts}\label{sec:human-tests}
 
-\paragraph{A sealed two-person test.}
-After exploratory work on summary comparisons, we fixed the two-vote protocol on an unused task, Wikipedia Talk Labels, Personal Attacks v6 \citep{wulczyn,detox}. Each person judged whether a comment contains a personal attack. This tests binary language annotation outside response preferences. The public test split includes a random sample and a sample enriched for moderation events. We study their archive mixture and report both strata.
+\subsection{Design}
+We compare source-only forecasts against published judgments from other people. For each eligible item, we draw five distinct source voters and two distinct held-out voters. Our main calculations average over all such draws and selection coins by hypergeometric probabilities before computing TV. This estimates the ratio of expected counts. We separately simulate publishers who see only one five-person panel. We evaluate competing estimators on identical selected records and weights within each policy.
 
-We partitioned workers globally by hashing their identifiers. Of 23,178 test comments, 19,995 had at least five source and two reserved workers. In total 2,661 source workers supplied 208,815 votes and 1,368 other workers supplied 110,892 votes. We fixed the protocol locally before inspecting target directions, then saved predictions from source ballots before processing reserved labels. This was an archival test with local version history. Weights give each eligible comment equal mass before selection.
+\paragraph{Summary preferences.}
+We reconstructed pairs of summaries for identical posts in the OpenAI comparison archive \citep{reddit}. We canonicalized response order, counted each worker once per pair and discarded conflicts by the same worker. Hashing worker identifiers globally ensured that a person could never supply both source and held-out ballots. Of 835 eligible validation pairs with at least one held-out voter, 806 from 189 posts had at least two. We give posts equal weight and pairs equal weight within each post before selection. We had explored this archive before fixing the two-person test, so these results are retrospective.
+
+\paragraph{A held-out test on a second task.}
+We chose Wikipedia Talk Labels, Personal Attacks v6 \citep{wulczyn,detox} to test the same formula on binary language judgments outside response preferences. The archive contains randomly sampled comments and comments sampled near moderation events. We estimate rates for this mixture, weighting comments equally. We do not estimate the prevalence of attacks on Wikipedia.
+
+We fixed the rule, eligibility criteria, comparisons and stability criterion in local version history before examining vote directions on this corpus. We saved the forecasts before reading the held-out labels. Of 23,178 test comments, 19,995 had at least five source and two held-out workers. The 2,661 source workers supplied 208,815 judgments. The 1,368 held-out workers supplied 110,892. No worker belonged to both groups. This was a test on public data with a local record of the analysis order.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.2pt}
@@ -12,29 +17,36 @@ We partitioned workers globally by hashing their identifiers. Of 23,178 test com
 \toprule
  & & &\multicolumn{3}{c}{Predicted (\%)} &\multicolumn{3}{c}{Observed (\%)} & \multicolumn{4}{c}{TV (points)}\\
 \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-13}
-Cohort & Items & $D$ & 0 & 1 & 2 & 0 & 1 & 2 & Share & Panel & Beta & Eq.~\ref{eq:two}\\
+Cohort & Items & $D$ & 0 & 1 & 2 & 0 & 1 & 2 & Share & Panel & Beta & Ours\\
 \midrule
-Wiki.\ all &19,995&77.79&88.24&10.31&1.45&87.92&10.60&1.48&7.44&6.94&0.99&0.32\\
+Wikipedia &19,995&77.79&88.24&10.31&1.45&87.92&10.60&1.48&7.44&6.94&0.99&0.32\\
 \quad Blocked &12,238&69.71&82.98&14.63&2.39&82.25&15.29&2.46&10.96&10.23&2.04&0.73\\
 \quad Random &7,757&90.55&94.62&5.06&0.32&94.81&4.90&0.29&3.17&2.95&0.95&0.18\\
 \midrule
 Reddit &806&58.83&75.93&19.56&4.52&74.21&21.53&4.26&15.86&14.81&4.72&1.97\\
 \bottomrule
 \end{tabular*}
-\caption{How many of two reserved people oppose the selected winner? $D$ is expected coverage (\%). Share and Panel sample two of the original votes with and without replacement. Beta fits a symmetric beta-binomial on separate training prompts. The first row is the prespecified external test. The final row is a secondary analysis on the official summary validation set.}\label{tab:two}
+\caption{How many of two held-out people oppose the winner under Eq.~\ref{eq:two}? $D$ is expected coverage (\%). Share and Panel sample two of the original votes with and without replacement. Beta fits a symmetric beta-binomial on separate training prompts. The first row is the prespecified external test. The final row is a secondary analysis on the official summary validation set.}\label{tab:two}
 \end{table*}
 
-\paragraph{Stability and comparators.}
-The prespecified criterion required both point TV and the 95th percentile over resamples below two points, for each of two procedures. With coverage of 77.79\%, TV was 0.32 points (Table~\ref{tab:two}). Its 95th percentile was 0.61 when resampling comments and 0.76 when reweighting comments and reserved workers together, with 2,000 replicates each. Both strata also passed. These are stability checks conditional on the archive. In 200 further global worker partitions, median TV was 0.36 points and the 97.5th percentile was 1.20.
+\paragraph{Comparators and uncertainty.}
+We compare the exact rule with three estimates of future dissent. Share samples from the five votes with replacement. Panel draws two distinct votes from the five. Beta fits a symmetric beta-binomial prior to training margins and integrates over the posterior for each test margin. Each method averages its predictions over the same retained histogram. We also evaluate always predicting zero dissent and, after the primary test, estimate conditional distributions using extra training labels.
 
-Simply drawing two votes from the source panel underestimates disagreement because those votes helped determine selection. Even the fitted beta-binomial had larger TV here, with paired difference for Eq.~\ref{eq:two} minus Beta of $-0.67$ points (central 95\% crossed range $[-0.83,-0.35]$). A stronger post hoc baseline learned the conditional two-vote distribution by margin and winning direction using training items with at least seven source votes. Its TV was 0.35 points. The difference was unresolved ($[-0.22,0.17]$). The formula needs no fitting ballots (Appendix~\ref{sec:two-experiments}).
+For the primary Wikipedia test we required both TV and its 95th resampling percentile to fall below two percentage points in two procedures. We resampled comments and, separately, jointly reweighted comments and held-out workers, with 2,000 replicates each. These measure stability conditional on the archive. In the other corpora, we resample prompts 3,000 times, fixing workers. Appendix~\ref{sec:two-experiments} gives the sampling details.
 
-\paragraph{Preference comparisons.}
-We reconstructed identical summary pairs in the OpenAI Reddit comparison archive \citep{reddit}. We give posts equal weight, then pairs equal weight within post. The official validation split had 806 eligible comparisons across 189 posts. The point error of 1.97 points had a 95th prompt-resampling percentile of 4.93. Two disjoint prompt folds, each overlapping the official validation set, gave TV of 0.63 and 2.80 points, versus 1.42 and 1.53 for Beta. The fitted prior can win. Across 14 retrospective comparisons Eq.~\ref{eq:two} beat both direct panel baselines in point error on every row, and Beta on nine. These rows reuse items and workers. On SummEval \citep{summ}, switching from crowd to expert relevance ratings gave 44.14 points of error at threshold four (Table~\ref{tab:panel-transfer}). Exchangeability is consequential.
+\subsection{Does the exact rule predict dissent?}
+\paragraph{Wikipedia.}
+At 77.79\% coverage, the forecast assigned 10.31\% to a split and 1.45\% to two objections. Held-out rates were 10.60\% and 1.48\% (Table~\ref{tab:two}). TV was 0.32 points. The two 95th percentiles were 0.61 and 0.76, meeting the criterion. Across 200 additional global worker partitions, median TV was 0.36 points and the 97.5th percentile was 1.20. These partitions reuse people and comments.
 
-\paragraph{Is exact identification worth discarding data?}
-As a post hoc test we applied Eq.~\ref{eq:all-two} at full coverage. The new target includes the closest contests. TV was 0.36 points on Wikimedia and 0.60 on Reddit validation, with respective 95th percentiles of 0.68 and 3.87 under item or prompt resampling. Beta scored 0.75 and 3.17. Both paired ranges included zero. Table~\ref{tab:full-panel} reports all cohorts. The small population radius makes full release attractive when approximate forecasts suffice. Observed error can exceed that radius under sampling variation or population shift.
+Both direct sampling estimates understated dissent here. Our TV was 0.67 points lower than Beta's (central 95\% paired range $[-0.83,-0.35]$ under joint reweighting). A more flexible post hoc comparator used 30,095 training comments with at least seven source votes. It learned rates of dissent conditional on margin and winning direction. Its TV was 0.35 points. The paired difference from our formula was unresolved ($[-0.22,0.17]$). The analytic forecast requires no fitting examples.
 
+\paragraph{Reddit.}
+At 58.83\% coverage, TV was 1.97 points. Most of the error came from predicting too few splits. The 95th prompt-resampling percentile was 4.93. Beta scored 4.72 points but the paired TV difference ranged from $-4.71$ to $+0.06$ points. On two disjoint prompt folds that each overlap official validation, our errors were 0.63 and 2.80 points, versus 1.42 and 1.53 for Beta. The fitted prior can be more accurate on a finite batch.
+
+\paragraph{Changing tasks and people.}
+Across 14 retrospective evaluations including summary preferences, dialogue choices and safety judgments, the formula had lower point TV than both direct panel comparators on all 14 and lower TV than Beta on nine. The rows reuse items and workers (Table~\ref{tab:panel-transfer}). The largest failure came from using crowd relevance judgments to predict expert votes on SummEval \citep{summ}. At a threshold of four out of five, TV reached 44.14 points. More accurate estimation of crowd margins cannot resolve a change of target population.
+
+\subsection{What changes when we keep more data?}
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{rrrrrrr}
@@ -51,11 +63,16 @@ Bound & $D$ & TV & Beta & $D$ & TV & Beta\\
 .586 &100&.36&.75&100&.60&3.17\\
 \bottomrule
 \end{tabular}
-\caption{Replaying the optimal coverage curve. Bound is the uniform population TV under the iid model. $D$ is coverage (\%). TV and Beta are empirical errors in points for the linear formula and the fitted prior on each row's selected population.}\label{tab:curve}
+\caption{Replaying the optimal coverage curve. Bound gives the iid population TV radius in points. $D$ is coverage (\%). TV and Beta are empirical errors in points for the linear formula and the fitted prior on each row's selected population.}\label{tab:curve}
 \end{table}
 
-\paragraph{Intermediate budgets.}
-Table~\ref{tab:curve} recomputes both the forecast and the reference for each policy. These comparisons are exploratory. On Wikimedia, retaining 93.51\% yielded 0.33 points of error. On Reddit, error actually fell as more items were included. At a 0.25-point budget, the 95th percentiles in 2,000 paired prompt resamples were 0.63 and 4.33 points respectively. All six paired differences from Beta on Reddit had intervals spanning zero. The coverage theorem optimizes ambiguity under a sampling model, and gives no ordering of empirical errors between different target populations.
+We next replayed the coverage curve on the same source and held-out people. We recomputed the reference distribution for each policy. All intermediate budgets and full-coverage two-person results are post hoc. On Reddit, moving from the exact rule to full coverage more than doubled the observed frequency of two objections, from 4.26\% to 9.39\%. Yet the full-coverage forecast had \emph{less} error, 0.60 points versus 1.97 (Table~\ref{tab:curve}). A population with less support for the labels can still be easier to forecast.
+
+\paragraph{How much does the second vote reveal?}
+At full coverage, the gap between joint rejection and the square of the single-voter rate in Figure~\ref{fig:opening} was 3.91 points on Reddit (95\% prompt range $[2.91,4.87]$) and 2.48 on Wikipedia ($[2.36,2.60]$). These diagnostics use 2,000 paired resamples. The discrepancy quantifies how much a single pooled rate misses. It can reflect both heterogeneous items and dependence among voters. On Reddit the joint rejection forecast of 9.41\% had a signed error range of $[-1.62,1.72]$ points. The close point match alone would overstate precision.
+
+\paragraph{Which assumptions help in practice?}
+Using the finite-exchangeability minimax estimator at full coverage gave 1.31 points of TV on Reddit and 3.85 on Wikipedia, compared with 0.60 and 0.36 for the iid estimator. Paired 95\% ranges for excess TV of the exchangeable linear formula were $[-1.30,1.63]$ and $[3.02,3.88]$ points, respectively. These comparisons concern the specified formulas. At exact identification both estimators agree.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.6pt}
@@ -73,21 +90,18 @@ Full &.38/.71&.77/1.05&1.43/3.20&3.26/5.30\\
 \caption{One panel and one outside pair per item. Cells show median and 95th percentile TV in points over 2,000 simulated releases from the fixed archives. Each entry scores a realized publication against its own realized outside votes.}\label{tab:single}
 \end{table}
 
-\paragraph{What if each item gets just five votes?}
-The preceding tests integrate over available ballots before computing TV. In practice a publisher might see just one five-person panel per item. We repeated the experiment 2,000 times with one panel, one release coin and one pair of reserved voters per item. We shared those draws across policies and used only realized retained margin counts for both forecasts. To do so, divide each row of the linear decoder by its positive inclusion probability, then average over the retained histogram. The exact rule directly returns this histogram.
+\paragraph{A single realized audit.}
+For each item we drew one source panel, one selection coin and one held-out pair. We repeated this procedure 2,000 times on the fixed archives, sharing draws across policies. Both estimators saw only the realized retained histogram. Under the exact policy the 95th percentile of TV reached 5.91 points on Reddit (Table~\ref{tab:single}). Even at full coverage, it reached 3.20. Integrating over the held-out pair alone reduced the latter to 1.77. The variation across these audits is separate from the population ambiguity in Theorem~2.
 
-Table~\ref{tab:single} shows that a single release can be less accurate. On Reddit, even full release had a 95th percentile error of 3.20 points. Averaging over all possible reserved pairs for the same realized panels reduced that value to 1.77 points. The remaining variability comes from drawing the panel and the finite archive. These simulations hold prompts, workers and fitted priors fixed. They describe variation across releases of the observed items.
+\section{Implications for preference data}\label{sec:practice}
+\paragraph{Publishing labels.}
+If the goal is to estimate the number of comparisons that will need a second review, keep all records and release counts of each original margin. A single agreement percentage cannot recover the joint objection rate. If a publisher needs an exactly identifiable target under exchangeability, it can instead flag a random subset and publish its histogram separately. Doing this after inspecting which examples a model gets wrong can violate the selection assumptions.
 
-\paragraph{The original one-vote preference test.}
-We also examined the 40\% rule for a single reserved person. In a locally sealed forecast on 867 Reddit comparisons (207 prompts), expected coverage was 85.68\%. We predicted 82.26\% support and observed 82.24\%. Uniform selection at this coverage yielded 78.85\%. The signed error range was $[-2.18,2.45]$ points when reweighting prompts and reserved workers. On 1,051 other pairs it was $[-1.16,3.52]$. A comparable test among English speakers choosing from LLM dialogue menus \citep{community} gave 72.87\% predicted versus 73.00\% observed, with range $[-3.20,3.06]$. Both latter ranges extend beyond the prespecified three-point band (Appendices~\ref{sec:community} and~\ref{sec:one-results}).
+\paragraph{Why retain any 3--2 panels?}
+A publisher interested only in support could fill the same number of slots with the widest victories first. Under iid mixing this maximizes single-voter endorsement at fixed coverage (Appendix~\ref{sec:equal-coverage}). In a post hoc comparison we matched expected coverage to the exact two-person rule. On Reddit the threshold kept 49.23\% of 4--1 outcomes and no 3--2 outcomes. It raised endorsement from 84.98\% to 85.64\% (paired change $+0.66$ points, 95\% range $[0.41,0.91]$). The Wikipedia gain was 0.30 points $[0.28,0.31]$. Neither threshold satisfies Theorem~1 for two people. The 3--2 records allow the audit to count cases where both hidden votes dissent.
 
-\section{What does selection do to model evaluation?}
-\paragraph{A judge that guides selection.}
-On 3--2 splits one could retain 80\% of victories agreeing with a fixed judge and none of the others. Under exchangeability, being opposed by the sixth voter on a close win implies a tied six-person panel. Either side is then equally likely to have won among the first five. Thus keeping all wide wins and any two close-win probabilities summing to .8 preserves the expected count of opposed releases. On one Reddit fold, guidance by Qwen2.5-7B-Instruct increased coverage from 85.53\% to 87.46\% (Appendix~\ref{sec:guided}).
+\paragraph{Training on selected labels.}
+A more strongly supported label need not be a better training example. As part of a 36-run direct preference optimization study \citep{dpo}, we tested the one-person selection rule against size-matched random sampling with Qwen2.5-0.5B-Instruct \citep{qwenmodel}. A post hoc audit of examples weighted by training exposure showed a 3.24-point increase in human endorsement of the labels. On 835 validation comparisons, weighting posts equally, the change in human support for the implicit reward's preferred answer was $-0.75$ points with a final-layer adapter and $-0.34$ with adapters in all 24 layers. Both 95\% prompt intervals included zero (Appendix~\ref{sec:dpo}). These results concern selection for one future voter. We did not train on the two-voter subset.
 
-There is a cost. To recover how often the judge itself agrees with a new person after selection, the two close-win probabilities must be equal, even if the publisher records the entire original histogram of votes for the judge. Thus the only jointly valid choice retaining all wide wins is .4 on each side. Under the guided rule two exchangeable populations with identical observed counts and 50\% majority support can yield 30\% and 70\% judge support (Appendix~\ref{sec:joint-audit}). This is an identification counterexample under finite exchangeability.
-
-\paragraph{Gradient and training checks.}
-Two fresh votes separate two terms in the squared gradient discrepancy of a logistic preference model. The chance both oppose the majority measures squared label error relative to population preference. Half the split probability measures individual vote variance. Weighting by the squared logit gradient tests this identity on Qwen2.5-0.5B-Instruct at initialization. The forecast errors for the two normalized terms were $+0.35$ and $-1.68$ points on Reddit. Correcting for selection did not reliably improve the aggregate gradient estimate over raw votes (Appendix~\ref{sec:gradient-test}).
-
-We also ran 36 direct preference optimization (DPO) fits \citep{dpo}. Relative to equal-size random retention the one-person policy increased human support for training labels by 3.24 points. On 835 validation comparisons, implicit reward agreement changed by $-0.75$ points with a final-layer adapter and $-0.34$ with adapters in all 24 layers. Both prompt intervals included zero (Appendix~\ref{sec:dpo}). The release theorem predicts agreement with labels. It gives no guarantee of improved training.
+\section{Conclusion}
+A five-vote histogram suffices to estimate the distribution of two future judgments with a sharp population guarantee. The value of selecting records depends on how voters are sampled. Under iid mixing, the uncertainty from keeping everything can be small relative to sampling error. When only exchangeability is credible, selecting a subset can remove a much larger ambiguity. In either case, a change in the rater population calls for direct validation with the intended readers.

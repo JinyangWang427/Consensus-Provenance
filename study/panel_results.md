@@ -1,6 +1,6 @@
 # Two-person disagreement study
 
-[Protocol](panel_protocol.md) · [Sealed source forecast](../results/wiki_predictions.json) · [Held-out audit](../results/wiki_audit.json) · [Independent recomputation](../results/wiki_crosscheck.json) · [Paper](../paper/manuscript.pdf)
+[Protocol](panel_protocol.md) · [Sealed source forecast](../results/wiki_predictions.json) · [Held-out audit](../results/wiki_audit.json) · [Independent recomputation](../results/wiki_crosscheck.json) · [Paper source](../paper/main.tex)
 
 ## What the publisher learns
 
@@ -39,6 +39,15 @@ Every policy targets its own retained population. The [119 cells](../results/cur
 
 A [fixed-gradient audit](../results/gradient_audit.json) uses a separate one-voter release and the same reference initialization as the [36 DPO fits](../downstream/README.md). At 40% close retention, the aggregate relative errors are 0.325 for raw fractions, 0.322 for the analytic correction, and 0.292 for the fitted prior. The paired difference between corrected and raw has a 95% prompt range of [−0.091, 0.093]. These are gradient measurements only. The training experiments show higher support for selected labels without reliable improvements in validation rankings.
 
+## Additional diagnostics for the manuscript
+
+All of the following checks were added after the primary Wikipedia results were known.
+
+- [The pooled-rate check](../results/opposition.json) compares the two-person rejection frequency with the square of the observed marginal rejection rate. Squaring the marginal misses 3.91 points on full Reddit and 2.48 on Wikipedia. Both statistics use held-out votes. The actual forecasting formulas see only the source margins.
+- [The finite-exchangeability rule](../theory/exchangeable.py) minimizes the worst-case population error at full coverage under a larger model class. At a fixed budget it maximizes minimum coverage across vote totals. Use the optional flag `--exchangeable` with theory/forecast.py. The iid and finite-exchangeability bounds correspond to different estimators. Using the iid estimator on an arbitrary exchangeable population does not give the 8.57-point guarantee.
+- [Deduplication](../results/wiki_duplicates.json) excludes every occurrence of duplicated text in the combined eligible train and test comments. The remaining 19,957 test examples still gave 0.32 points TV under the exact rule.
+- [The threshold analysis](../results/threshold_two.json) compares the exact two-voter rule to a widest-majority-first policy at matched expected coverage. The threshold increases single-voter support by 0.66 points on Reddit and 0.30 points on Wikipedia, with larger population ambiguity in two-voter dissent. The threshold is determined from source frequencies only.
+
 ## Reproduction
 
 From the repository root with Python 3.12 and the CPU requirements in [requirements.txt](../requirements.txt), the following commands work offline with the bundled results.
@@ -48,6 +57,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 study/check_panels.py
 python3 theory/check_panel_depth.py --check
 python3 theory/check_exchangeable_two.py
+python3 theory/exchangeable.py
 python3 theory/check_frontier.py --out /tmp/coverage_checks.json
 python3 theory/curve_decoder.py
 python3 theory/check_joint_audit.py --out /tmp/judge_checks.json

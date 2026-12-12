@@ -1,0 +1,33 @@
+\section{Proof of the identification radius}\label{sec:proof}
+Let $U_l=p^l+(1-p)^l$. The recursion $U_l=U_{l-1}-zU_{l-2}$ with $U_0=2,U_1=1$ shows $U_{2r+1}$ has degree at most $r$ in $z$. Thus $B_j(z)$ has degree at most $m$. Its lowest term is $\binom{n}{j}z^j$ because $U_{n-2j}(0)=1$. The coefficient matrix is triangular with a nonzero diagonal, so the $B_j$ are a basis. Observing their population means is equivalent to observing $\E[z^k]$ for $0\leq k\leq m$.
+
+Differentiating the binomial tail gives $W'_n(p)=n\binom{2m}{m}p^m(1-p)^m$. The highest-degree term of $W_n(p)$ as a polynomial in $p$ has coefficient $(-1)^m\binom{2m}{m}$. In $A_n$ the coefficient on $p^{2m+2}$ is twice that amount. Since $A_n(1-p)=A_n(p)$ it is a polynomial in $z$, and $z^{m+1}$ has leading term $(-1)^{m+1}p^{2m+2}$. The leading coefficient of $A_n$ as a polynomial in $z$ is therefore $-2\binom{2m}{m}$.
+
+Write $d=m+1$ and $b=1/4$. For $d\geq1$ the Chebyshev polynomial $T_d(2z/b-1)$ has leading coefficient $2^{2d-1}/b^d$ and maximum modulus one on $[0,b]$. Subtracting the appropriate multiple of this polynomial from $A_n$ leaves a degree-$m$ approximation whose maximum residual is $2\binom{2m}{m}b^d/2^{2d-1}=\epsilon_n$. Its expectation is computable in the $B_j$ basis.
+
+For the matching lower bound take $d+1$ consecutive extrema $z_i=b(1-\cos(i\pi/d))/2$, $i=0,\ldots,d$. The signed weights $v_i=1/\prod_{j\ne i}(z_i-z_j)$ annihilate all polynomials of degree $<d$ by comparing leading coefficients in Lagrange interpolation. They alternate in sign and sum to zero. Normalize their positive and negative parts separately to obtain two probability measures. These have identical expectations of every $B_j$ and concentrate on opposite signs of the Chebyshev residual. Their $R_n$ values differ by $2\epsilon_n$. For each $z$ either solution of $p(1-p)=z$ suffices. Choosing both with equal probability also makes the winner orientation uninformative across the pair of measures. No function of the population margin histogram can distinguish these two cases. This result concerns population bias. Finite-sample mean squared error also depends on variance.
+
+
+\section{Closed forms for five ballots}\label{sec:strata}
+Put $b=1/4$ and $m_k=\E[z^k]$. At five voters,
+\begin{align*}
+ A_5(z)&=1-z-z^2-12z^3,\\
+ m_2&=q_{32}/10,\quad m_1=q_{41}/5+3m_2.
+\end{align*}
+Projecting the cubic onto quadratics using Appendix~\ref{sec:proof} gives Eq.~\ref{eq:forecast}. An explicit least-favorable example puts masses $(2/3,1/3)$ at $z=(b/4,b)$ or $(1/3,2/3)$ at $z=(0,3b/4)$. Both give $m_1=b/2,m_2=3b^2/8$; their agreement differs by $3/256$. At three voters the corresponding estimator is $33/32-(2/3)\Prb(J=1)$.
+
+\paragraph{Conditional forecasts.}
+For an admissible histogram with $0<m_1<b$, the remaining moment satisfies $L\leq m_3\leq U$, where
+\begin{align*}
+ L&=m_2^2/m_1,\\
+ U&=bm_2-(bm_1-m_2)^2/(b-m_1).
+\end{align*}
+The lower inequality follows from $\E[z(z-m_2/m_1)^2]\geq0$, with equality for a mixture on $\{0,m_2/m_1\}$. The upper follows from $\E[(b-z)(z-(bm_1-m_2)/(b-m_1))^2]\geq0$, with equality for a mixture on $\{(bm_1-m_2)/(b-m_1),b\}$. Feasibility requires $m_1^2\leq m_2\leq bm_1$; boundary cases follow by continuity. Our software marks empirical histograms outside this region rather than projecting them invisibly.
+
+For the three split types, the joint probabilities of the split and an outside voter agreeing are respectively
+\begin{align*}
+ J_{50}&=1-6m_1+9m_2-2m_3,\\
+ J_{41}&=5m_1-20m_2+10m_3,\\
+ J_{32}&=10m_2-20m_3 .
+\end{align*}
+They follow by multiplying each binomial outcome probability by its winner's future support. Dividing by the corresponding positive split probability gives conditional agreement. The three forecasts depend on the same $m_3$, so their interval endpoints cannot be chosen independently. For the reserved Reddit source, the plug-in batch interval is $[78.37,79.53]\%$. It omits the audit point estimate of $78.01\%$. Identification intervals for a hypothesized population histogram are not statistical confidence intervals for an external cohort.

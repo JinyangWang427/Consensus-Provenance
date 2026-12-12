@@ -1,0 +1,15 @@
+\section{Preference gradient decomposition}
+\paragraph{What a second ballot measures for DPO.}
+Fix a model independently of the panel. For a given pair let $u=\sigma(z)$ with $z$ the DPO logit for B over A, $\phi=\nabla_\theta z$, and $w=\|\phi\|^2$. The logistic loss gradient with target $t$ is $g_t=(u-t)\phi$. Let $M$ indicate a B majority, $Y$ a new ballot for B, and $g_p$ the gradient averaged over voters conditional on the item. Use the five-voter two-ballot rule above. All expectations below condition on release. For iid ballots given the item,
+\begin{align*}
+ \E\|g_M-g_p\|^2 &= \E[w\mathbf{1}\{J=2\}],\\
+ \E\|g_Y-g_p\|^2 &= \tfrac12\E[w\mathbf{1}\{J=1\}].
+\end{align*}
+Indeed, $(M-p)^2$ is the probability that two new people both reject the observed label. The variance $p(1-p)$ is half their probability of disagreeing. The two errors sum to $\E\|g_M-g_Y\|^2$ by conditional centering. A single future ballot suffices for this sum but cannot in general separate its parts.
+
+For either hidden-panel construction, let $\eta$ be the mean choice of B for a uniformly sampled hidden voter, conditional on release, winner and margin. Under the two-ballot rule, $\eta=1-J/2$ for a B win and $J/2$ otherwise. Under the one-ballot rule use the weights from Eq.~\ref{eq:exactrelease} and their complements. Swapping one hidden voter with a future voter gives
+\[
+ \E\langle g_M,g_p\rangle
+ =\E\langle g_M,g_\eta\rangle .
+\]
+These are aggregate identities. A particular 3--2 label need not be wrong. Weighting requires pairing each observed margin with its own model features. For derivatives with respect to the scalar logit, $w=1$. The calculations give no guarantee for a model already adapted to the same ballots, for a changed voter population, or for optimization gains after multiple updates.

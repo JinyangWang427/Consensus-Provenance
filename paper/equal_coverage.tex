@@ -23,8 +23,14 @@ Consequently the conditional law of $t$ given $J=i$ stochastically dominates its
 \end{align*}
 At fixed $D=\sum_j q_js_j$, moving retained mass from $j$ to $i<j$ therefore never decreases $\sum_j q_js_jr_j/D$. Filling bins in this order proves the claim.
 
-\paragraph{Where identification enters.}
-At $D=1-(1-m/n)q_m$, this threshold is exactly the release in Section~\ref{sec:retention}. The identification argument determines how far into the closest bin the publisher can go. Uniform random retention at the same coverage has support $R_n$. When $q_m>0$, the difference is
+\paragraph{Two-person comparison.}
+For the exact two-person audit, coverage is $D=q_{50}+.4q_{41}+.1q_{32}$. The width threshold with the same coverage keeps all unanimous panels and the fraction $.4+.1 q_{32}/q_{41}$ of 4--1 panels whenever the latter probability is defined and at most one. This held in every cohort in the replay. We match the coverage again in each paired prompt resample. Neither the choice of threshold nor the retention probabilities use held-out votes.
+
+The Reddit threshold kept 49.23\% of 4--1 panels. At 58.83\% coverage, joint objections fell from 4.26\% to 3.67\%. The Wikipedia threshold kept 45.64\% of 4--1 panels. At 77.79\% coverage joint objections fell from 1.48\% to 1.28\%. These retrospective comparisons evaluate two different selected populations. The threshold policies cannot identify $P_s$ in general. Holding the two observed threshold policies fixed, their uniform iid radii are 0.47 and 0.40 points, respectively. These values give no guarantee for a policy chosen after seeing an empirical histogram.
+
+\ifdefined\AllStudies
+\paragraph{Where identification enters for one voter.}
+At $D=1-(1-m/n)q_m$, this threshold is exactly the release in Eq.~\ref{eq:exactrelease}. The identification argument determines how far into the closest bin the publisher can go. Uniform random retention at the same coverage has support $R_n$. When $q_m>0$, the difference is
 \[
  R_{\mathrm{kept}}-R_n=(1-D)(R_{\mathrm{kept}}-r_m),
 \]
@@ -67,3 +73,4 @@ Portuguese    & 207 & 85.24 & 84.36 & 75.75 & 54.39 & 74.07 & 77.48 & 3.41 & $[2
 Table~\ref{tab:equal-coverage} averages uniformly over prompts and then eligible items, integrating over five-person panels, release coins and reserved ballots. We give the oracle the measured support in each bin and score it on those same votes. Its advantage bounds the possible improvement on these archives from reordering bins. It does not estimate performance on new data.
 
 Every cohort with three observed bins had the lowest support at 3--2. That alone suffices for a zero oracle gap at this coverage, since both wider bins are kept in full. The stronger ordering fails empirically on SummEval-4 and SummEval-5, where experts supported 4--1 majorities more often than unanimous crowd judgments. As a diagnostic, at coverage $q_0$ a publisher accepting only unanimous panels would fall 3.34 and 0.80 points behind the respective oracles. Agreement at one operating point cannot establish the iid model or forecast calibration.
+\fi

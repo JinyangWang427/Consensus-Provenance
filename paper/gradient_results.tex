@@ -1,0 +1,29 @@
+\section{Checking preference gradients}\label{sec:gradient-test}
+We use the official Reddit split, model and adapter initialization in Appendix~\ref{sec:dpo}. Before optimization the policy equals the reference, so each B-over-A logit is zero. Its gradient $\phi_i$ is $0.1$ times the gradient of the log probability contrast, with a fixed reference. We compute gradients on the 835 validation pairs independently of vote values. The 806 pairs with at least two reserved judgments support the decomposition in Appendix~\ref{sec:panel-depth}.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$\rho$ & $D$ (\%) & Hard & Share & Corrected & Beta \\
+\midrule
+1.0 &100.00&.597&.359&.359&.340\\
+.8 &94.76&.559&.346&.338&.323\\
+.4 &84.28&.486&.325&.322&.292\\
+.2 &79.04&.452&.319&.332&.281\\
+\bottomrule
+\end{tabular}
+\caption{Relative Euclidean error of the mean gradient, averaged over three seeds. Each row uses its own reserved-vote reference after retention. Hard uses the majority, Share the five-vote fraction. Corrected uses the identity in Appendix~\ref{sec:joint-audit}. Beta uses the symmetric fitted prior.}\label{tab:g}
+\end{table}
+
+\paragraph{Comparing gradients.}
+For release probability $\rho$ on both directions of a 3--2 split, keep all wider wins. For a B majority the corrected target on a close split is $1-.4/\rho$, otherwise use its complement for an A majority. On wider wins use the fraction supporting B. For $\rho=.2$ a signed coefficient falls outside $[0,1]$. We only evaluate fixed gradients with it. We compute the mean vector $G$ of $(.5-t_i)\phi_i$ integrating source panels and release, weighting posts equally then pairs equally before selection. Reference $G_*$ uses the proportion of reserved people choosing B on each comparison. We report $\|G-G_*\|/\|G_*\|$ using the pairwise Gram matrix of the gradients.
+
+At $\rho=.4$ the corrected-minus-Share change is $-.003$ with a 3,000-resample paired prompt interval $[-.091,.093]$. The two vectors have norm ratios to reference of 1.002 and 1.101, and cosines of .948 and .957, respectively. Beta has smaller relative error (Table~\ref{tab:g}). At initialization this prior merely scales the Share vector by $5/(5+2\alpha)$, preserving its direction. The evidence supports no stable improvement in gradient estimation.
+
+\paragraph{Gradient-weighted forecasts.}
+For the two-voter policy, we average the squared norm for each item across the three seeds. Dividing the two expected squared errors in Appendix~\ref{sec:panel-depth} by the mean squared logit gradient norm on that release gives 4.48\% label error and 9.37\% vote variance. The reserved two-person proxies are 4.13\% and 11.05\%. TV of the weighted three-component distribution is 3.36 points. These ratios concern expected squared errors on individual pairs, distinct from the error of the mean vector.
+
+\paragraph{Implementation checks.}
+The zero-initialized LoRA factor makes the other factor's gradient zero. We used shared backpropagation and per-example outer products in 24 layers. We checked three individual losses at each of three initializations and eight batch sums for the last initialization against ordinary automatic differentiation. Relative discrepancies were below 0.17\% with cosine above .99999. We used bfloat16 model operations and accumulated the Gram matrix on CPU in double precision because shared summaries produce linear dependencies. Two forward/backward runs changed mean relative errors and cosines by less than $10^{-4}$. The supplementary matrices permit CPU verification of the metric calculations.

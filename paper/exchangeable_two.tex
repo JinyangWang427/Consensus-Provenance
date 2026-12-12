@@ -1,6 +1,6 @@
 \section{Two future votes under finite exchangeability}\label{sec:exchangeable-two}
 
-Suppose only that the $n+d$ binary votes are jointly exchangeable. Given the total number of B votes, all arrangements have the same probability. This includes drawing people without replacement as in Appendix~\ref{sec:finite}.
+Suppose only that the $n+d$ binary votes are jointly exchangeable. Given the total number of B votes, all arrangements have the same probability. This includes drawing people without replacement from a fixed electorate.
 
 \paragraph{Exact identification.}
 Equation~\ref{eq:depth} remains necessary and sufficient for identification from the original population histogram over this larger class. Necessity follows because every conditionally iid mixture is exchangeable. For sufficiency take any rule satisfying the degree condition. For each $h$, the proof in Appendix~\ref{sec:panel-depth} gives coefficients $a_{hj}$ such that
@@ -16,27 +16,86 @@ The Bernstein basis is linearly independent, so every $\Delta_k$ vanishes. Mixin
 
 Thus $d=m$ remains the largest possible depth for $n=2m+1$, with the same unique maximum-coverage rule at that depth. Every other nonzero identifying rule at this depth scales its release probabilities by one common factor below one. The iid lower bound $2^{-m}$ on coverage need not hold. With three B votes among seven people, the probability that three visible votes agree is $1/7$. This argument makes no coverage comparison at smaller depths.
 
-\paragraph{Sharp error with full release.}
-Take $n=5$ and $d=2$. Write $\pi_t$ for the probability of $t$ minority votes among all seven people, $t=0,1,2,3$. Label symmetry allows us to use these four totals. The source histogram is $q=Q\pi$ and the future dissent distribution is $G\pi$, with rows indexed by $0,1,2$.
+\paragraph{Sharp error for every five-vote release.}
+Take $n=5$, $d=2$ and any fixed nonzero $s=(x,y,w)^\top\in[0,1]^3$. Index populations by the total number $i=0,1,2,3$ of minority votes among the seven people. We can merge the two orientations since the margin, release and opposition count are unchanged on interchanging the answers. Let $\pi_i$ be the probabilities of these four totals. The original histogram is $q=Q\pi$ and the joint masses of release and opposition count are $G_s\pi$, with
 \begin{align*}
  21Q&=\begin{pmatrix}
  21&6&1&0\\
  0&15&10&3\\
  0&0&10&18
  \end{pmatrix},\\
- 21G&=\begin{pmatrix}
- 21&15&10&0\\
- 0&6&10&12\\
- 0&0&1&9
+ 21G_s&=\begin{pmatrix}
+ 21x&15y&10w&0\\
+ 0&6x&10y&12w\\
+ 0&0&x&3y+6w
  \end{pmatrix}.
 \end{align*}
-Each column counts the $\binom72$ possible future pairs. For instance, when $t=3$, six pairs consist of two voters for the seven-person majority. Removing them reverses the winner, so both oppose the five-person majority.
+Each column enumerates the $\binom72$ choices of the two future voters. For example, at $i=3$ the six pairs drawn from the seven-person majority reverse the winner when removed. Both people then oppose the five-person winner, and the 3--2 margin releases with probability $w$.
 
-The kernel of $Q$ is spanned by $v=(-1,5,-9,5)^\top$, with $Gv=(-12,0,12)^\top/7$. For any feasible $q$, the probability vectors satisfying $Q\pi=q$ form a segment, possibly a point. Two such vectors differ by $\lambda v$, where $|\lambda|\leq 1/10$ because their $\ell_1$ distance is at most two. Thus their future laws are at most $6/35$ apart in TV. The midpoint of the two endpoint laws has error at most $3/35$.
+Define the worst-case TV radius over all seven-person exchangeable laws with $D_s=s^\top q>0$, allowing any function of the original population histogram. Put
+\begin{align*}
+ v&=(-1,5,-9,5)^\top,\quad W=x+3y+3w,\\
+ T&=7G_s v=\begin{pmatrix}
+ -7x+25y-30w\\
+ 10x-30y+20w\\
+ -3x+5y+10w
+ \end{pmatrix}.
+\end{align*}
+The sharp radius is
+\begin{equation}
+ r_{\rm ex}(s)=\frac{\|T\|_\infty}{20W}.
+ \label{eq:ex-radius}
+\end{equation}
+In fact $T$ is the same vector of cubic coefficients that controls iid uncertainty in Appendix~\ref{sec:frontier-proof}. The multiplier differs between population models.
 
-For sharpness take the two distributions
+\paragraph{Lower bound.}
+The kernel of $Q$ is spanned by $v$. Its normalized positive and negative parts are
 \[
  \pi_+=(0,5,0,5)^\top/10,\quad
  \pi_-=(1,0,9,0)^\top/10 .
 \]
-Both give $q=(1,3,3)^\top/7$ and attain the TV separation $6/35$. No forecast at this histogram can have smaller maximum error than half that distance. The sharp uniform radius is therefore $3/35$ (8.57 percentage points), compared with $3/512$ under iid mixing. The script \texttt{check\_exchangeable\_two.py} checks the matrices by enumerating all binary arrangements and the identification criterion by exact linear algebra.
+Both yield $q=(1,3,3)^\top/7$ with coverage $W/7$. Their conditional distributions differ by $T/(10W)$. In three categories TV is the largest absolute coordinate difference. Half this separation lower bounds the worst-case error of any estimator.
+
+\paragraph{A matching linear construction.}
+Let $b_i=\operatorname{sign}(v_i)(s^\top Q)_i$ and set
+\[
+ G'=G_s-\frac{Tb^\top}{20W}.
+\]
+Since $b^\top v=20W/7$, we have $G'v=0$. There is a unique matrix $C$ with $CQ=G'$. Compute it by multiplying the first three columns of $G'$ by the inverse of the first three columns of $Q$. Forecast $Cq/D_s$ and project onto the probability simplex in Euclidean distance. Before projection the signed error is
+\[
+ -\frac{T}{20W}\frac{b^\top\pi}{D_s}.
+\]
+Its coordinates sum to zero and $|b^\top\pi|\leq D_s$. Thus its half-$\ell_1$ norm is at most Eq.~\ref{eq:ex-radius}. Simplex projection cannot increase this error (Appendix~\ref{sec:frontier-proof}). Under full release this gives $3/35$ (8.57 points), whereas the one-voter rule $(1,1,.4)$ gives $3/26$ (11.54 points). The two-voter rule $(1,.4,.1)$ has zero radius.
+
+\paragraph{Maximizing guaranteed coverage.}
+Choose the release rule before observing the histogram. Fix an error budget $0\leq\epsilon\leq 3/35$ and put $\lambda=20\epsilon$. Larger budgets allow full release. We maximize the minimum coverage over all exchangeable populations. Define
+\begin{align*}
+ y_- &=\frac{16-\lambda}{40-15\lambda},\\
+ y_+ &=\min\left(1,\frac{160+9\lambda}{400-165\lambda}\right),\\
+ g_\lambda(x,y)&=\frac{(3+\lambda)x+(3\lambda-5)y}{10-3\lambda}.
+\end{align*}
+An optimal release is $(1,y,g_\lambda(1,y))$ with
+\begin{equation}
+ y=\begin{cases}
+ y_- &\lambda<4/3,\\
+ y_+ &\lambda\geq4/3 .
+ \end{cases}\label{eq:ex-opt}
+\end{equation}
+Its minimum coverage is $(y+6g_\lambda(1,y))/7$.
+
+To prove this, the budget requires $\|T\|_\infty\leq\lambda W$. Writing $T_1,T_2,T_3$ in the order above, the inequalities for $T_3,-T_1,-T_2$ respectively imply
+\begin{align*}
+ w&\leq g_\lambda(x,y),\\
+ (30-3\lambda)w&\leq(\lambda-7)x+(25+3\lambda)y,\\
+ (20+3\lambda)w&\geq(30-3\lambda)y-(10+\lambda)x.
+\end{align*}
+Combining the first and last gives $y\leq y_+$ since $x\leq1$. The first two upper bounds intersect at $y=xy_-$. If $\lambda<5/3$, one bound decreases in $y$ and the other increases. Hence $w\leq x g_\lambda(1,y_-)$, and for $y<y_-$ the lower endpoint policy dominates coordinatewise. If $\lambda\geq5/3$, $g_\lambda$ is nondecreasing in both arguments and the upper endpoint dominates all policies. It remains to optimize along $x=1$, $w=g_\lambda(1,y)$, $y_-\leq y\leq y_+$. The whole segment is feasible by substitution, with $1\geq y\geq w\geq0$, $T_3=\lambda W$ and $T_1,T_2\leq0$.
+
+Along this segment the smallest component of $s^\top Q$ occurs at $i=3$, giving $(y+6w)/7$. Its slope in $y$ has the sign of $3\lambda-4$, proving Eq.~\ref{eq:ex-opt}. At equality the entire segment is optimal. If one compares these uniformly valid rules at a specified population histogram, the coverage-maximizing endpoint is $y_+$ when
+\[
+ (10-3\lambda)q_{41}\geq(5-3\lambda)q_{32},
+\]
+and $y_-$ otherwise, by maximizing $s^\top q$ along the segment. At $0<\lambda<4/3$ populations concentrated at $i=1$ and $i=3$ favor opposite endpoints. Unlike the iid curve, no single policy then maximizes coverage for every population.
+
+\paragraph{Checks.}
+The accompanying script enumerates all 128 ballot arrangements, verifies lower and upper error certificates for 215 policies and checks coverage optima at 42 budgets by rational vertex enumeration. It also compares the exact identification constraints against the degree criterion in 44 combinations of panel size and number of future votes.

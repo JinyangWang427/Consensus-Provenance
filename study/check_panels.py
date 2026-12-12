@@ -14,7 +14,7 @@ import numpy as np
 SEALED="39a840e2df3c189a9cb2c80017d9e51b96d168e44327d838277690da52541b54"
 FILES=("frontier","joint_audit","wiki_predictions","wiki_audit","wiki_crosscheck",
        "wiki_calibration","panel_transfer","full_panel","coverage_curve",
-       "curve_replay","finite_two","gradient_audit")
+       "curve_replay","finite_two","gradient_audit","opposition","wiki_duplicates","threshold_two")
 
 
 def read(path):
@@ -76,9 +76,29 @@ def verify(directory):
                 check(forecast["forecast_0_1_2_opponents"],row["predicted"])
             n+=1
     check(n,119)
+    post=record("opposition")
+    for key,cohort in post["cohorts"].items():
+        q=tests["cohorts"][key]["histogram"]
+        for name,row in cohort.items():
+            if name in ("exact","full"):
+                check(row["observed"],tests["cohorts"][key]["rules"][name]["observed"])
+            pool=row["observed"][2]+.5*row["observed"][1]
+            check(pool**2,row["squared_mean"])
+            check(row["excess_joint_opposition"],row["observed"][2]-pool**2)
+            b={"exact":0,"finite_2pp":2,"finite_5pp":5,"full":100}[name]
+            calc=estimate(q,b,finite=True)
+            check(calc["forecast_0_1_2_opponents"],row["exchangeable"]["predicted"])
+            check(calc["worst_population_tv_pp"],100*row["finite_radius"])
+    check(record("wiki_duplicates")["analyses"]["drop_all_repeated"]["test"],19957)
     for key,cohort in record("finite_two")["cohorts"].items():
         for policy,row in cohort["rules"].items():
             check(row["integrated_tv"],tests["cohorts"][key]["rules"][policy]["tv"])
+    for key,row in record("threshold_two")["cohorts"].items():
+        q=tests["cohorts"][key]["histogram"]
+        check(np.dot(q,row["threshold"]),row["coverage"])
+        check(row["coverage"],tests["cohorts"][key]["rules"]["exact"]["coverage"])
+        check(np.dot(row["threshold_observed"],[1,.5,0]),row["threshold_support"])
+        check(row["threshold_support"]-row["exact_support"],row["support_difference"])
     g=record("gradient_audit")
     checks=g["meta"]["per_example_seed_index_relative_error_cosine"]
     check(len(checks),9)
@@ -89,7 +109,7 @@ def verify(directory):
             for measure,value in row["mean"][k].items():
                 check(value,np.mean([s[k][measure] for s in row["by_seed"]]))
     print("Verified seal, masking, three independent human audit strata, "
-          "119 policy evaluations, single draws and gradient checks.")
+          "119 policy evaluations, joint opposition, duplicate sensitivity, single draws and gradient checks.")
 
 
 if __name__=="__main__":

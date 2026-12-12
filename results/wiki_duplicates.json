@@ -1,0 +1,87 @@
+{
+  "scope": "Post hoc, eligible train and test revisions only. Compare original comment field bytes without normalization. The cross-split check drops all occurrences of any text shared by train and test. The strict check drops all occurrences of every repeated text in the combined eligible sample. Refit the symmetric beta prior on remaining training-source votes in each analysis.",
+  "units": "Coverage, probabilities and TV use the unit interval. Point estimates only.",
+  "order": "Zero, one, two reserved opponents of the original majority.",
+  "policy": [
+    1.0,
+    0.4,
+    0.1
+  ],
+  "verified_tsv_rows": 115864,
+  "unique_train_texts": 54963,
+  "unique_test_texts": 19984,
+  "shared_texts": 23,
+  "train_revisions_shared": 33,
+  "test_revisions_shared": 30,
+  "analyses": {
+    "original": {
+      "train": 55001,
+      "test": 19995,
+      "coverage": 0.7779359790914788,
+      "beta_alpha": 0.22837620863254332,
+      "predicted": [
+        0.8823808199993014,
+        0.10308263967563908,
+        0.014536540325059499
+      ],
+      "beta_predicted": [
+        0.8858608853296476,
+        0.09613665450304733,
+        0.018002460167305077
+      ],
+      "observed": [
+        0.8791921703778455,
+        0.10599421465589132,
+        0.014813614966291555
+      ],
+      "tv": 0.003188649621470113,
+      "beta_tv": 0.009857560152829806
+    },
+    "drop_cross_split": {
+      "train": 54968,
+      "test": 19965,
+      "coverage": 0.7778396758033823,
+      "beta_alpha": 0.22847456412034667,
+      "predicted": [
+        0.8823410273480116,
+        0.10310917083163068,
+        0.014549801820357785
+      ],
+      "beta_predicted": [
+        0.8858182155991491,
+        0.0961712649643459,
+        0.01801051943650478
+      ],
+      "observed": [
+        0.8791445836459729,
+        0.10603630474576418,
+        0.014819111608291077
+      ],
+      "tv": 0.003196443702052719,
+      "beta_tv": 0.009865039781404074
+    },
+    "drop_all_repeated": {
+      "train": 54917,
+      "test": 19957,
+      "coverage": 0.7777506202041654,
+      "beta_alpha": 0.22843671823315637,
+      "predicted": [
+        0.8822803845242423,
+        0.10316231451574415,
+        0.014557300960013533
+      ],
+      "beta_predicted": [
+        0.8858090673719787,
+        0.09617662396955501,
+        0.018014308658466437
+      ],
+      "observed": [
+        0.8790822933373774,
+        0.10609095710925931,
+        0.014826749553391416
+      ],
+      "tv": 0.0031980911868789586,
+      "beta_tv": 0.009914333139690317
+    }
+  }
+}

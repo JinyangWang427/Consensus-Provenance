@@ -57,7 +57,7 @@ where $f=(x+5y+10w)/16$ is coverage at $p=1/2$. At fixed $u$, the maximum of $v(
  \frac{t}{128\big(h+\sqrt{h^2-B/16}\big)^2}.
  \label{eq:uniformtv}
 \end{equation}
-For $x=0$ and nonzero policy take the limit $u\downarrow0$. All policies on our curve have $x=1$. The upper bound is attained by the two moment-matching endpoint distributions in Appendix~\ref{sec:strata}. This is a uniform identification bound for a fixed policy using the original histogram. Optimizing an empirical policy on an observed sample introduces additional uncertainty.
+For $x=0$ and nonzero policy take the limit $u\downarrow0$. All policies on our curve have $x=1$. For $x>0$ the upper bound is attained by the two moment-matching endpoint distributions in Appendix~\ref{sec:strata}. This is a uniform identification bound for a fixed policy using the original histogram. Optimizing an empirical policy on an observed sample introduces additional uncertainty.
 
 \paragraph{A linear implementation for empirical histograms.}
 The moment midpoint decoder for a given $q$ need not be defined outside the feasible set. We give a single linear approximation attaining the uniform bound for every policy on the curve. Write $k=\sqrt{h^2-B/16}$, $C=1/[128(h+k)^2]$, $u_*=\sqrt{x}/h$ and $v_*=k/(h+k)$. Put

@@ -1,13 +1,13 @@
-\section{Which comparisons to keep}\label{sec:retention}
+\section{The one-voter construction}\label{sec:retention-supp}
 A publisher can also decide which records to release while preserving the original majority winner. Let $s_j$ be the probability of retaining an item with minority count $j$, with a separate random coin independent of the ballots. Coverage is $D_s=\sum_j s_j q_j$. Our target in this section is the future voter's agreement \emph{among retained records}. It can differ from agreement over the original batch.
 
 \paragraph{Which items should a publisher keep?}
 For any odd $n=2m+1\geq3$, accept every record except those decided by one vote. Accept a one-vote majority with probability $m/n$. The resulting agreement is determined exactly by the retained margin histogram. Among all margin-dependent rules with this identification property for every mixture of independent binary voters, this rule attains the greatest expected coverage for every such mixture. The competing rules may have arbitrary, even nonmonotone retention probabilities (Appendix~\ref{sec:designproof}).
 
 For five ballots this keeps all 5--0 and 4--1 records and 40\% of 3--2 records. We write $q_j^*=s_jq_j/D_s$. If $q^*_{50}$ and $q^*_{41}$ are the proportions \emph{among retained records}, the population agreement is
-\begin{equation}
- R_{\mathrm{kept}}=q^*_{50}+0.8q^*_{41}.\label{eq:exactrelease}
-\end{equation}
+\[
+ R_{\mathrm{kept}}=q^*_{50}+0.8q^*_{41}.
+\]
 The zero weight on a close split is an accounting identity across the batch. For example, fair coin voters support either winner with probability one half. Their retained margins are 10\% unanimous, 50\% 4--1, and 40\% 3--2, giving exactly one half in Eq.~\ref{eq:exactrelease}.
 
 \paragraph{Why holding out one person works.}
