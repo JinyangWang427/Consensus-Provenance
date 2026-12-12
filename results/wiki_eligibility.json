@@ -1,0 +1,35 @@
+{
+  "input_sha256": {
+    "attack_annotated_comments.tsv": "35348ef473842424f78bee54e83125064eddfbc250ebe49b4258a462a2509126",
+    "attack_annotations.tsv": "eb97decf252083d359273fe358d7b212614ead2119310c10601fd575fb91b5cf"
+  },
+  "source_sha256": "7ad66e1f44fe0e6a7505b2149149a72632a208228d20231e038dcf249fd7ac3a",
+  "splits": {
+    "test": {
+      "blocked": 12238,
+      "comments": 23178,
+      "eligible": 19995,
+      "held_votes": 110892,
+      "held_workers": 1368,
+      "overlap": 0,
+      "random": 7757,
+      "source_votes": 208815,
+      "source_workers": 2661
+    },
+    "train": {
+      "blocked": 37147,
+      "comments": 69526,
+      "eligible": 55001,
+      "held_votes": 213236,
+      "held_workers": 1375,
+      "overlap": 0,
+      "random": 17854,
+      "source_votes": 413366,
+      "source_workers": 2667
+    }
+  },
+  "total_comments": 115864,
+  "total_reserved_workers": 1380,
+  "total_votes": 1365217,
+  "total_workers": 4053
+}
