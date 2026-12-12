@@ -1,0 +1,1277 @@
+{
+  "scope": "Sharp maxima for the fixed K, no audits, uniform random ordering. Unscaled scores in [0,1] before completion correction. Every partition of every valid count from zero to K is checked. The remaining slots abstain. Binary grades can disagree within classes except under consistent_variance. The early score uses the first representative except under first_d_mean_variance, which averages the first d hit-class grades (d=4 for four).",
+  "witnesses": "All nonleading classes have grade one. Of the leading slots in class order, assign one to the first indicated number and zero to the rest. All abstentions have grade zero. score.panel rechecks each maximum.",
+  "rules": {
+    "veto2": {
+      "16": {
+        "histograms": 915,
+        "no_completion": 92,
+        "nonwinner_hit_possible": 670,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "59/195",
+            "value": 0.30256410256410254,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          },
+          "abs_completion_correction": {
+            "exact": "59/56",
+            "value": 1.0535714285714286,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          },
+          "variance": {
+            "exact": "1357/2184",
+            "value": 0.6213369963369964,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          },
+          "consistent_variance": {
+            "exact": "1357/2184",
+            "value": 0.6213369963369964,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          },
+          "raw_mse": {
+            "exact": "59/195",
+            "value": 0.30256410256410254,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          },
+          "first_d_mean_variance": {
+            "exact": "1357/2184",
+            "value": 0.6213369963369964,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "56/195",
+            "nonwinner_hit_probability": "59/195"
+          }
+        }
+      },
+      "32": {
+        "histograms": 43820,
+        "no_completion": 436,
+        "nonwinner_hit_possible": 42591,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "19898/56637",
+            "value": 0.35132510549640694,
+            "valid_class_sizes": [
+              11,
+              10,
+              10
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "24320/56637",
+            "nonwinner_hit_probability": "19898/56637"
+          },
+          "abs_completion_correction": {
+            "exact": "307/240",
+            "value": 1.2791666666666666,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "240/899",
+            "nonwinner_hit_probability": "307/899"
+          },
+          "variance": {
+            "exact": "167929/215760",
+            "value": 0.7783138672599185,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "240/899",
+            "nonwinner_hit_probability": "307/899"
+          },
+          "consistent_variance": {
+            "exact": "167929/215760",
+            "value": 0.7783138672599185,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "240/899",
+            "nonwinner_hit_probability": "307/899"
+          },
+          "raw_mse": {
+            "exact": "19898/56637",
+            "value": 0.35132510549640694,
+            "valid_class_sizes": [
+              11,
+              10,
+              10
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "24320/56637",
+            "nonwinner_hit_probability": "19898/56637"
+          },
+          "first_d_mean_variance": {
+            "exact": "167929/215760",
+            "value": 0.7783138672599185,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "240/899",
+            "nonwinner_hit_probability": "307/899"
+          }
+        }
+      },
+      "40": {
+        "histograms": 215308,
+        "no_completion": 704,
+        "nonwinner_hit_possible": 213246,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "4601/12654",
+            "value": 0.363600442547811,
+            "valid_class_sizes": [
+              14,
+              13,
+              13
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "2665/6327",
+            "nonwinner_hit_probability": "4601/12654"
+          },
+          "abs_completion_correction": {
+            "exact": "503/380",
+            "value": 1.3236842105263158,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "380/1443",
+            "nonwinner_hit_probability": "503/1443"
+          },
+          "variance": {
+            "exact": "444149/548340",
+            "value": 0.8099883284093811,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "380/1443",
+            "nonwinner_hit_probability": "503/1443"
+          },
+          "consistent_variance": {
+            "exact": "444149/548340",
+            "value": 0.8099883284093811,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "380/1443",
+            "nonwinner_hit_probability": "503/1443"
+          },
+          "raw_mse": {
+            "exact": "4601/12654",
+            "value": 0.363600442547811,
+            "valid_class_sizes": [
+              14,
+              13,
+              13
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "2665/6327",
+            "nonwinner_hit_probability": "4601/12654"
+          },
+          "first_d_mean_variance": {
+            "exact": "444149/548340",
+            "value": 0.8099883284093811,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "380/1443",
+            "nonwinner_hit_probability": "503/1443"
+          }
+        }
+      }
+    },
+    "veto3": {
+      "16": {
+        "histograms": 915,
+        "no_completion": 174,
+        "nonwinner_hit_possible": 392,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "123/715",
+            "value": 0.17202797202797201,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "378/715",
+            "nonwinner_hit_probability": "123/715"
+          },
+          "abs_completion_correction": {
+            "exact": "41/126",
+            "value": 0.3253968253968254,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "378/715",
+            "nonwinner_hit_probability": "123/715"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              4
+            ],
+            "abstentions": 12,
+            "positive_slots_in_leading_classes": 2,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "6847/30030",
+            "value": 0.228005328005328,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "378/715",
+            "nonwinner_hit_probability": "123/715"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              4
+            ],
+            "abstentions": 12,
+            "positive_slots_in_leading_classes": 2,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "6847/30030",
+            "value": 0.228005328005328,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "378/715",
+            "nonwinner_hit_probability": "123/715"
+          }
+        }
+      },
+      "32": {
+        "histograms": 43820,
+        "no_completion": 1954,
+        "nonwinner_hit_possible": 38767,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "3197/13485",
+            "value": 0.2370782350760104,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "420/899",
+            "nonwinner_hit_probability": "3197/13485"
+          },
+          "abs_completion_correction": {
+            "exact": "3197/6300",
+            "value": 0.5074603174603175,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "420/899",
+            "nonwinner_hit_probability": "3197/13485"
+          },
+          "variance": {
+            "exact": "30361909/84955500",
+            "value": 0.3573860315106144,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "420/899",
+            "nonwinner_hit_probability": "3197/13485"
+          },
+          "consistent_variance": {
+            "exact": "30361909/84955500",
+            "value": 0.3573860315106144,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "420/899",
+            "nonwinner_hit_probability": "3197/13485"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              4
+            ],
+            "abstentions": 28,
+            "positive_slots_in_leading_classes": 2,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "30361909/84955500",
+            "value": 0.3573860315106144,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "420/899",
+            "nonwinner_hit_probability": "3197/13485"
+          }
+        }
+      },
+      "40": {
+        "histograms": 215308,
+        "no_completion": 4084,
+        "nonwinner_hit_possible": 204706,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "9199/37037",
+            "value": 0.24837324837324837,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1539/3367",
+            "nonwinner_hit_probability": "9199/37037"
+          },
+          "abs_completion_correction": {
+            "exact": "9199/16929",
+            "value": 0.5433870872467363,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1539/3367",
+            "nonwinner_hit_probability": "9199/37037"
+          },
+          "variance": {
+            "exact": "240351472/626999373",
+            "value": 0.383336064356798,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1539/3367",
+            "nonwinner_hit_probability": "9199/37037"
+          },
+          "consistent_variance": {
+            "exact": "240351472/626999373",
+            "value": 0.383336064356798,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1539/3367",
+            "nonwinner_hit_probability": "9199/37037"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              4
+            ],
+            "abstentions": 36,
+            "positive_slots_in_leading_classes": 2,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "240351472/626999373",
+            "value": 0.383336064356798,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1539/3367",
+            "nonwinner_hit_probability": "9199/37037"
+          }
+        }
+      }
+    },
+    "veto4": {
+      "16": {
+        "histograms": 915,
+        "no_completion": 178,
+        "nonwinner_hit_possible": 176,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "7/99",
+            "value": 0.0707070707070707,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "956/1287",
+            "nonwinner_hit_probability": "7/99"
+          },
+          "abs_completion_correction": {
+            "exact": "91/956",
+            "value": 0.09518828451882845,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "956/1287",
+            "nonwinner_hit_probability": "7/99"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 10,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "2443/31548",
+            "value": 0.07743755547102828,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "956/1287",
+            "nonwinner_hit_probability": "7/99"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 10,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "2443/31548",
+            "value": 0.07743755547102828,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "956/1287",
+            "nonwinner_hit_probability": "7/99"
+          }
+        }
+      },
+      "32": {
+        "histograms": 43820,
+        "no_completion": 4435,
+        "nonwinner_hit_possible": 31652,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "9767/62031",
+            "value": 0.1574535312988667,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "581672/930465",
+            "nonwinner_hit_probability": "9767/62031"
+          },
+          "abs_completion_correction": {
+            "exact": "146505/581672",
+            "value": 0.25186875077363186,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "581672/930465",
+            "nonwinner_hit_probability": "9767/62031"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 26,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "7112104759/36081695832",
+            "value": 0.1971111555320092,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "581672/930465",
+            "nonwinner_hit_probability": "9767/62031"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 26,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "7112104759/36081695832",
+            "value": 0.1971111555320092,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "581672/930465",
+            "nonwinner_hit_probability": "9767/62031"
+          }
+        }
+      },
+      "40": {
+        "histograms": 215308,
+        "no_completion": 11934,
+        "nonwinner_hit_possible": 184140,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "15251/88319",
+            "value": 0.17268085010020495,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "53618/88319",
+            "nonwinner_hit_probability": "15251/88319"
+          },
+          "abs_completion_correction": {
+            "exact": "15251/53618",
+            "value": 0.28443806184490283,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "53618/88319",
+            "nonwinner_hit_probability": "15251/88319"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 34,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "1050321119/4735488142",
+            "value": 0.22179785642043742,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "53618/88319",
+            "nonwinner_hit_probability": "15251/88319"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 34,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "1050321119/4735488142",
+            "value": 0.22179785642043742,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "53618/88319",
+            "nonwinner_hit_probability": "15251/88319"
+          }
+        }
+      }
+    },
+    "veto5": {
+      "16": {
+        "histograms": 915,
+        "no_completion": 138,
+        "nonwinner_hit_possible": 62,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "7/429",
+            "value": 0.016317016317016316,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1175/1287",
+            "nonwinner_hit_probability": "7/429"
+          },
+          "abs_completion_correction": {
+            "exact": "21/1175",
+            "value": 0.017872340425531916,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1175/1287",
+            "nonwinner_hit_probability": "7/429"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 10,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "28/1287",
+            "value": 0.021756021756021756,
+            "valid_class_sizes": [
+              8,
+              8
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 8,
+            "target": "1/2",
+            "completion_probability": "1175/1287",
+            "nonwinner_hit_probability": "0"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 10,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "11/300",
+            "value": 0.03666666666666667,
+            "valid_class_sizes": [
+              16
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 8,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          }
+        }
+      },
+      "32": {
+        "histograms": 43820,
+        "no_completion": 6484,
+        "nonwinner_hit_possible": 22881,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "343103/3535767",
+            "value": 0.09703778557806553,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "139750/186093",
+            "nonwinner_hit_probability": "343103/3535767"
+          },
+          "abs_completion_correction": {
+            "exact": "343103/2655250",
+            "value": 0.12921683457301572,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "139750/186093",
+            "nonwinner_hit_probability": "343103/3535767"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 26,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "342914636453/3129448442250",
+            "value": 0.10957670106443819,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "139750/186093",
+            "nonwinner_hit_probability": "343103/3535767"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 26,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "342914636453/3129448442250",
+            "value": 0.10957670106443819,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "139750/186093",
+            "nonwinner_hit_probability": "343103/3535767"
+          }
+        }
+      },
+      "40": {
+        "histograms": 215308,
+        "no_completion": 22026,
+        "nonwinner_hit_possible": 151736,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "5304347/46102518",
+            "value": 0.11505547267504998,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1857250/2561251",
+            "nonwinner_hit_probability": "5304347/46102518"
+          },
+          "abs_completion_correction": {
+            "exact": "5304347/33430500",
+            "value": 0.15866789309163787,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1857250/2561251",
+            "nonwinner_hit_probability": "5304347/46102518"
+          },
+          "variance": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 34,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "consistent_variance": {
+            "exact": "205463069479909/1541230227999000",
+            "value": 0.13331108211306267,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1857250/2561251",
+            "nonwinner_hit_probability": "5304347/46102518"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              6
+            ],
+            "abstentions": 34,
+            "positive_slots_in_leading_classes": 3,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "205463069479909/1541230227999000",
+            "value": 0.13331108211306267,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "1857250/2561251",
+            "nonwinner_hit_probability": "5304347/46102518"
+          }
+        }
+      }
+    },
+    "four": {
+      "16": {
+        "histograms": 915,
+        "no_completion": 7,
+        "nonwinner_hit_possible": 176,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "2/11",
+            "value": 0.18181818181818182,
+            "valid_class_sizes": [
+              8,
+              7
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "147/286",
+            "nonwinner_hit_probability": "2/11"
+          },
+          "abs_completion_correction": {
+            "exact": "52/105",
+            "value": 0.49523809523809526,
+            "valid_class_sizes": [
+              9,
+              7
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "105/286",
+            "nonwinner_hit_probability": "2/11"
+          },
+          "variance": {
+            "exact": "314/1155",
+            "value": 0.27186147186147186,
+            "valid_class_sizes": [
+              9,
+              7
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "105/286",
+            "nonwinner_hit_probability": "2/11"
+          },
+          "consistent_variance": {
+            "exact": "314/1155",
+            "value": 0.27186147186147186,
+            "valid_class_sizes": [
+              9,
+              7
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "105/286",
+            "nonwinner_hit_probability": "2/11"
+          },
+          "raw_mse": {
+            "exact": "1/4",
+            "value": 0.25,
+            "valid_class_sizes": [
+              14
+            ],
+            "abstentions": 2,
+            "positive_slots_in_leading_classes": 7,
+            "target": "1/2",
+            "completion_probability": "0",
+            "nonwinner_hit_probability": "0"
+          },
+          "first_d_mean_variance": {
+            "exact": "314/1155",
+            "value": 0.27186147186147186,
+            "valid_class_sizes": [
+              9,
+              7
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "105/286",
+            "nonwinner_hit_probability": "2/11"
+          }
+        }
+      },
+      "32": {
+        "histograms": 43820,
+        "no_completion": 7,
+        "nonwinner_hit_possible": 31652,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "2158/8091",
+            "value": 0.2667161043134347,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "6575/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          },
+          "abs_completion_correction": {
+            "exact": "332/425",
+            "value": 0.7811764705882352,
+            "valid_class_sizes": [
+              17,
+              15
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "5525/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          },
+          "variance": {
+            "exact": "1633606/3438675",
+            "value": 0.47506844933004716,
+            "valid_class_sizes": [
+              17,
+              15
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "5525/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          },
+          "consistent_variance": {
+            "exact": "1633606/3438675",
+            "value": 0.47506844933004716,
+            "valid_class_sizes": [
+              17,
+              15
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "5525/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          },
+          "raw_mse": {
+            "exact": "2158/8091",
+            "value": 0.2667161043134347,
+            "valid_class_sizes": [
+              16,
+              15
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "6575/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          },
+          "first_d_mean_variance": {
+            "exact": "1633606/3438675",
+            "value": 0.47506844933004716,
+            "valid_class_sizes": [
+              17,
+              15
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "5525/16182",
+            "nonwinner_hit_probability": "2158/8091"
+          }
+        }
+      },
+      "40": {
+        "histograms": 215308,
+        "no_completion": 7,
+        "nonwinner_hit_possible": 184140,
+        "maxima": {
+          "abs_raw_bias": {
+            "exact": "136/481",
+            "value": 0.28274428274428276,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "2603/6734",
+            "nonwinner_hit_probability": "136/481"
+          },
+          "abs_completion_correction": {
+            "exact": "16/19",
+            "value": 0.8421052631578947,
+            "valid_class_sizes": [
+              21,
+              19
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "323/962",
+            "nonwinner_hit_probability": "136/481"
+          },
+          "variance": {
+            "exact": "4760/9139",
+            "value": 0.5208447313710471,
+            "valid_class_sizes": [
+              21,
+              19
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "323/962",
+            "nonwinner_hit_probability": "136/481"
+          },
+          "consistent_variance": {
+            "exact": "4760/9139",
+            "value": 0.5208447313710471,
+            "valid_class_sizes": [
+              21,
+              19
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "323/962",
+            "nonwinner_hit_probability": "136/481"
+          },
+          "raw_mse": {
+            "exact": "136/481",
+            "value": 0.28274428274428276,
+            "valid_class_sizes": [
+              20,
+              19
+            ],
+            "abstentions": 1,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "2603/6734",
+            "nonwinner_hit_probability": "136/481"
+          },
+          "first_d_mean_variance": {
+            "exact": "4760/9139",
+            "value": 0.5208447313710471,
+            "valid_class_sizes": [
+              21,
+              19
+            ],
+            "abstentions": 0,
+            "positive_slots_in_leading_classes": 0,
+            "target": "0",
+            "completion_probability": "323/962",
+            "nonwinner_hit_probability": "136/481"
+          }
+        }
+      }
+    }
+  }
+}

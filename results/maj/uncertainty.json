@@ -1,0 +1,219 @@
+{
+  "condition": "Fixed archived slots. Random reorderings and independent audits per prompt. No newly generated, task-population or worker uncertainty.",
+  "procedure": "Unclipped pointwise Wald intervals. Completed observations contribute V/q and exits contribute zero to the variance numerator. Divide by N squared. Only the variance estimate is unbiased. Coverage is evaluated empirically.",
+  "simulation": "Exact three-outcome law per prompt, independent RNG reset for every source/rule. Only completed value and V/q enter on completed paths. The oracle SD interval is a retrospective diagnostic. Wilson intervals indicate Monte Carlo noise only, without correction for multiple comparisons.",
+  "seed": 95817,
+  "repeats": 5000,
+  "K": 32,
+  "audit": 0.1,
+  "nominal": 0.95,
+  "sources": {
+    "qwen": {
+      "n": 500,
+      "sha256": "ff0f97ca9b05e2f784913ecb0c1e2b39a9a2815728e8cfaf7c0d9455e6bafbe0",
+      "rules": {
+        "asc95": {
+          "true_conditional_sd_pp": 0.11826005041876808,
+          "empirical_bias_pp": 0.001537292918753028,
+          "empirical_sd_pp": 0.11773489954984685,
+          "true_variance_pp2": 0.01398543952504957,
+          "mean_observed_variance_pp2": 0.013987195196902601,
+          "mcse_observed_variance_mean_pp2": 3.117934311187698e-05,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.23106049530980904,
+          "wald_coverage": 0.9272,
+          "coverage_mc_wilson95": [
+            0.9196659595047655,
+            0.9340781159533779
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.9328,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 40
+          }
+        },
+        "asc90": {
+          "true_conditional_sd_pp": 0.2918986087414577,
+          "empirical_bias_pp": 0.004345759771940325,
+          "empirical_sd_pp": 0.2966349930926052,
+          "true_variance_pp2": 0.08520479778519861,
+          "mean_observed_variance_pp2": 0.08515768418727018,
+          "mcse_observed_variance_mean_pp2": 0.00023862889981920434,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.5691198675104718,
+          "wald_coverage": 0.9326,
+          "coverage_mc_wilson95": [
+            0.9253133309704897,
+            0.9392224533066469
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.9408,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 44
+          }
+        },
+        "f2r": {
+          "true_conditional_sd_pp": 2.5748787577703443,
+          "empirical_bias_pp": 0.02988200309535559,
+          "empirical_sd_pp": 2.6011482690426857,
+          "true_variance_pp2": 6.630000617216951,
+          "mean_observed_variance_pp2": 6.633627347558963,
+          "mcse_observed_variance_mean_pp2": 0.0295173870088518,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 4.983732325858771,
+          "wald_coverage": 0.9366,
+          "coverage_mc_wilson95": [
+            0.9295047307968795,
+            0.9430249118646968
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.949,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 60
+          }
+        }
+      }
+    },
+    "llama": {
+      "n": 500,
+      "sha256": "9f7d4f03bf26ceb4a5e62c872f605067a83958c5dfcf73eab0b9e4084ab6c55c",
+      "rules": {
+        "asc95": {
+          "true_conditional_sd_pp": 0.12939111060996838,
+          "empirical_bias_pp": 0.0013835735781533298,
+          "empirical_sd_pp": 0.12989532082943073,
+          "true_variance_pp2": 0.016742059504881075,
+          "mean_observed_variance_pp2": 0.016744148648704375,
+          "mcse_observed_variance_mean_pp2": 3.237542576761086e-05,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.2530005850312479,
+          "wald_coverage": 0.9472,
+          "coverage_mc_wilson95": [
+            0.9406508558971115,
+            0.9530625114832295
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.949,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 35
+          }
+        },
+        "asc90": {
+          "true_conditional_sd_pp": 0.28182934784415015,
+          "empirical_bias_pp": 0.004807519783507508,
+          "empirical_sd_pp": 0.28055683807885623,
+          "true_variance_pp2": 0.07942778130625898,
+          "mean_observed_variance_pp2": 0.07953620852430485,
+          "mcse_observed_variance_mean_pp2": 0.00023071146086391976,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.5498017800299478,
+          "wald_coverage": 0.9394,
+          "coverage_mc_wilson95": [
+            0.9324432117954192,
+            0.9456821317352647
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.9474,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 41
+          }
+        },
+        "f2r": {
+          "true_conditional_sd_pp": 2.36049694515471,
+          "empirical_bias_pp": 0.0002315321364396561,
+          "empirical_sd_pp": 2.395118820095874,
+          "true_variance_pp2": 5.571945828084719,
+          "mean_observed_variance_pp2": 5.562288125668028,
+          "mcse_observed_variance_mean_pp2": 0.025571902020179983,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 4.558943936796575,
+          "wald_coverage": 0.9374,
+          "coverage_mc_wilson95": [
+            0.9303439051736698,
+            0.9437845091647944
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.9492,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 59
+          }
+        }
+      }
+    },
+    "hard": {
+      "n": 2275,
+      "sha256": "173378738fc28301c3dbaf48ac7b0e53c7a7ced0377cd64a0b60454cbd0cc7b4",
+      "rules": {
+        "asc95": {
+          "true_conditional_sd_pp": 0.04716838445175835,
+          "empirical_bias_pp": 6.455818234032406e-06,
+          "empirical_sd_pp": 0.04729268007003555,
+          "true_variance_pp2": 0.0022248564917888786,
+          "mean_observed_variance_pp2": 0.0022205451381826498,
+          "mcse_observed_variance_mean_pp2": 1.3425122892973858e-05,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.09061334419981015,
+          "wald_coverage": 0.931,
+          "coverage_mc_wilson95": [
+            0.9236387658107825,
+            0.9376994751125785
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.95,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 11
+          }
+        },
+        "asc90": {
+          "true_conditional_sd_pp": 0.10599844428900297,
+          "empirical_bias_pp": 0.0007321674767171093,
+          "empirical_sd_pp": 0.10794258503680002,
+          "true_variance_pp2": 0.011235670191688866,
+          "mean_observed_variance_pp2": 0.011227265299436424,
+          "mcse_observed_variance_mean_pp2": 1.863598658954707e-05,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 0.2073262359762664,
+          "wald_coverage": 0.9448,
+          "coverage_mc_wilson95": [
+            0.9381217657086575,
+            0.9507952866410198
+          ],
+          "below_nominal": true,
+          "oracle_sd_coverage": 0.9454,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 14
+          }
+        },
+        "f2r": {
+          "true_conditional_sd_pp": 1.0655390648155258,
+          "empirical_bias_pp": 0.0038268454057181936,
+          "empirical_sd_pp": 1.050692690797784,
+          "true_variance_pp2": 1.1353734986479451,
+          "mean_observed_variance_pp2": 1.1359842559681974,
+          "mcse_observed_variance_mean_pp2": 0.0024375723747912647,
+          "zero_variance_draws": 0,
+          "wald_mean_half_width_pp": 2.082930920812148,
+          "wald_coverage": 0.9502,
+          "coverage_mc_wilson95": [
+            0.9438172390328634,
+            0.9558915221358073
+          ],
+          "below_nominal": false,
+          "oracle_sd_coverage": 0.9524,
+          "callback_checks": {
+            "checked": 64,
+            "incomplete": 46
+          }
+        }
+      }
+    }
+  }
+}

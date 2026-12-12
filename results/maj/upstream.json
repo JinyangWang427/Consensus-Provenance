@@ -1,0 +1,179 @@
+{
+  "scope": "Upstream stopping and early choice on already parsed classes. Exclude nonanswers from voting, bill every position. A hit at K is a completion. Early scores use the first representative. Complete scores average tied classes and all within-class grades, replacing upstream answer-selection defaults.",
+  "asc": {
+    "repository": "Pranjal2041/AdaptiveConsistency",
+    "revision": "899ab565ebc561c8c16a2217b98224031f1ff1c0",
+    "sha256": {
+      "adaptive_consistency/stopping_criterias.py": "18fbcf3c5657cbc3cfbb53bd5f8b721690e5b5f3fb943edeb30111df7bb19680",
+      "adaptive_consistency/main.py": "8a8e3ef5faa47f95f6e87085e08838d0ebb8cc82e18ec21014c416c056ea8620",
+      "adaptive_consistency/__init__.py": "114ea41aac2bec864f90d884d664012a09a1e0c1a41178abd4f9ed02d44e001d",
+      "scripts/eval_outputs.py": "9454a6afc8926965e1f6efa2d9d4f47be2a30c1262804871aadc0625bca66f92"
+    },
+    "calls": "AC.should_stop with BetaStoppingCriteria on valid answers"
+  },
+  "f2r": {
+    "repository": "Bar-A-94/F2R",
+    "revision": "74c9bfb8a5b9126e6c28f1879cd1cf8bade5d9cc",
+    "sha256": {
+      "src/f2r/decide.py": "54cc01b8bbe17c433532c4f5b0a046609916aec7c53a2570155929348433fd75"
+    },
+    "calls": "decide.f2r with None for nonanswers"
+  },
+  "pairs": {
+    "feasible_pairs_per_rule": {
+      "asc80": 440,
+      "asc85": 440,
+      "asc90": 440,
+      "asc95": 440,
+      "asc99": 440,
+      "f2r": 440
+    },
+    "positive": {
+      "asc80": 355,
+      "asc85": 338,
+      "asc90": 316,
+      "asc95": 286,
+      "asc99": 228,
+      "f2r": 438
+    },
+    "comparisons": 2640
+  },
+  "seed": 903541,
+  "sources": {
+    "qwen": {
+      "K": 32,
+      "sampled_rows": 128,
+      "source_sha256": "ff0f97ca9b05e2f784913ecb0c1e2b39a9a2815728e8cfaf7c0d9455e6bafbe0",
+      "invalid_slots": 243,
+      "early_by_rule": {
+        "asc80": 113,
+        "asc85": 103,
+        "asc90": 97,
+        "asc95": 89,
+        "asc99": 69,
+        "f2r": 128
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 7,
+        "asc85": 7,
+        "asc90": 8,
+        "asc95": 8,
+        "asc99": 8,
+        "f2r": 0
+      }
+    },
+    "llama": {
+      "K": 32,
+      "sampled_rows": 128,
+      "source_sha256": "9f7d4f03bf26ceb4a5e62c872f605067a83958c5dfcf73eab0b9e4084ab6c55c",
+      "invalid_slots": 477,
+      "early_by_rule": {
+        "asc80": 100,
+        "asc85": 92,
+        "asc90": 82,
+        "asc95": 71,
+        "asc99": 57,
+        "f2r": 126
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 8,
+        "asc85": 10,
+        "asc90": 12,
+        "asc95": 12,
+        "asc99": 12,
+        "f2r": 1
+      }
+    },
+    "hard": {
+      "K": 32,
+      "sampled_rows": 128,
+      "source_sha256": "173378738fc28301c3dbaf48ac7b0e53c7a7ced0377cd64a0b60454cbd0cc7b4",
+      "invalid_slots": 1246,
+      "early_by_rule": {
+        "asc80": 100,
+        "asc85": 92,
+        "asc90": 80,
+        "asc95": 68,
+        "asc99": 48,
+        "f2r": 118
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 13,
+        "asc85": 14,
+        "asc90": 14,
+        "asc95": 14,
+        "asc99": 14,
+        "f2r": 9
+      }
+    },
+    "gsm": {
+      "K": 32,
+      "sampled_rows": 128,
+      "source_sha256": "481b12666221cb64aa889e9855839a704645a1131870252fb37087d5c14dffda",
+      "invalid_slots": 260,
+      "early_by_rule": {
+        "asc80": 69,
+        "asc85": 53,
+        "asc90": 42,
+        "asc95": 28,
+        "asc99": 15,
+        "f2r": 127
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 35,
+        "asc85": 40,
+        "asc90": 40,
+        "asc95": 40,
+        "asc99": 40,
+        "f2r": 1
+      }
+    },
+    "asc-codex": {
+      "K": 40,
+      "sampled_rows": 128,
+      "source_sha256": "bae4d47af8d519e05c2b03935aa7dca08095d2b241f72b799716805d09126257",
+      "invalid_slots": 119,
+      "early_by_rule": {
+        "asc80": 126,
+        "asc85": 125,
+        "asc90": 120,
+        "asc95": 116,
+        "asc99": 100,
+        "f2r": 128
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 0,
+        "asc85": 0,
+        "asc90": 0,
+        "asc95": 0,
+        "asc99": 0,
+        "f2r": 0
+      }
+    },
+    "asc-vicuna": {
+      "K": 40,
+      "sampled_rows": 128,
+      "source_sha256": "5dae8a8ed2c8eba48349f6be33bbf1c646b084f171b13d16a81c6d96d83a87dd",
+      "invalid_slots": 1511,
+      "early_by_rule": {
+        "asc80": 121,
+        "asc85": 116,
+        "asc90": 107,
+        "asc95": 95,
+        "asc99": 85,
+        "f2r": 125
+      },
+      "terminal_ties_by_rule": {
+        "asc80": 3,
+        "asc85": 4,
+        "asc90": 6,
+        "asc95": 6,
+        "asc99": 6,
+        "f2r": 0
+      }
+    }
+  },
+  "archive_stream_comparisons": 4608,
+  "synthetic_stream_comparisons": 96,
+  "mismatches": 0
+}

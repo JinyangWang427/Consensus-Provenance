@@ -1,0 +1,157 @@
+{
+  "scope": "Exploratory two-sided fixed-benchmark intervals. Random independent permutations only. Use first three observed grades of the hit class, no audits, no within-class grade assumption. Costs exclude grading. Widths and RMSE integrate over orders, with logarithms evaluated numerically. The coverage simulation samples the five possible terminal events per panel.",
+  "K": 32,
+  "rule": "veto3",
+  "tilt": 1.0,
+  "alpha": 0.05,
+  "early_penalties": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.04565126088155247,
+      0.07213177477483101
+    ],
+    [
+      0.07213177477483101,
+      0.04565126088155247
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "simulation_repeats": 5000,
+  "simulation_seed": 171931,
+  "callback_seed": 6465,
+  "certificate": {
+    "histograms": 43820,
+    "rho": "3197/6300",
+    "conditional_laws": 555,
+    "callbacks": 1751,
+    "negative_penalty_cases": 1
+  },
+  "sources": {
+    "qwen": {
+      "n": 500,
+      "mixed": 0,
+      "target_pp": 65.85,
+      "expected_mixed_exit_chance": 0.0,
+      "mean_unclipped_half_width_pp": 1.455275162389577,
+      "mean_unclipped_width_pp": 2.910550324779154,
+      "expected_lower_and_upper_radii_pp": [
+        1.3296886041834988,
+        1.5808617205956552
+      ],
+      "rmse_pp": 0.47942410088432047,
+      "first_representative_rmse_pp": 0.47942410088432047,
+      "expected_cost_pct": 54.01501961239615,
+      "empirical_coverage": 0.9944,
+      "coverage_mcse": 0.0010554386719075779,
+      "first_live_score_pp": 65.52080239267798,
+      "first_live_interval_pp": [
+        64.17540525340868,
+        66.99611776984415
+      ],
+      "first_live_completions": 151,
+      "first_live_cost_pct": 54.20395333427805
+    },
+    "llama": {
+      "n": 500,
+      "mixed": 0,
+      "target_pp": 60.7831182795699,
+      "expected_mixed_exit_chance": 0.0,
+      "mean_unclipped_half_width_pp": 1.3379580616431068,
+      "mean_unclipped_width_pp": 2.6759161232862136,
+      "expected_lower_and_upper_radii_pp": [
+        1.35682882143023,
+        1.3190873018559837
+      ],
+      "rmse_pp": 0.43239158889742624,
+      "first_representative_rmse_pp": 0.43239158889742624,
+      "expected_cost_pct": 61.24271091156769,
+      "empirical_coverage": 0.996,
+      "coverage_mcse": 0.0008927258212230538,
+      "first_live_score_pp": 61.177188328675946,
+      "first_live_interval_pp": [
+        59.919312495165435,
+        62.4125866074863
+      ],
+      "first_live_completions": 178,
+      "first_live_cost_pct": 60.39872581936698
+    },
+    "hard": {
+      "n": 2275,
+      "mixed": 5,
+      "target_pp": 64.72539026104671,
+      "expected_mixed_exit_chance": 0.0005513826001807264,
+      "mean_unclipped_half_width_pp": 0.5879381949297531,
+      "mean_unclipped_width_pp": 1.1758763898595062,
+      "expected_lower_and_upper_radii_pp": [
+        0.5461240909858992,
+        0.6297522988736071
+      ],
+      "rmse_pp": 0.17573750848276948,
+      "first_representative_rmse_pp": 0.17726325888400865,
+      "expected_cost_pct": 61.238272421599625,
+      "empirical_coverage": 0.9972,
+      "coverage_mcse": 0.0007473578184121367,
+      "first_live_score_pp": 64.82806604535595,
+      "first_live_interval_pp": [
+        64.3150181927171,
+        65.45709659734807
+      ],
+      "first_live_completions": 815,
+      "first_live_cost_pct": 60.98538239999297
+    },
+    "gsm": {
+      "n": 726,
+      "mixed": 0,
+      "target_pp": 44.97737111373475,
+      "expected_mixed_exit_chance": 0.0,
+      "mean_unclipped_half_width_pp": 0.8317350748127846,
+      "mean_unclipped_width_pp": 1.6634701496255693,
+      "expected_lower_and_upper_radii_pp": [
+        0.8051110858803543,
+        0.858359063745215
+      ],
+      "rmse_pp": 0.2768505497427903,
+      "first_representative_rmse_pp": 0.2768505497427903,
+      "expected_cost_pct": 81.67151871332709,
+      "empirical_coverage": 0.9944,
+      "coverage_mcse": 0.0010554386719075779,
+      "first_live_score_pp": 45.08227819456269,
+      "first_live_interval_pp": [
+        44.278397794814474,
+        45.98203707362269
+      ],
+      "first_live_completions": 479,
+      "first_live_cost_pct": 83.14542442979578
+    },
+    "gsm_new": {
+      "n": 483,
+      "mixed": 0,
+      "target_pp": 41.40441683919945,
+      "expected_mixed_exit_chance": 0.0,
+      "mean_unclipped_half_width_pp": 1.028908908712721,
+      "mean_unclipped_width_pp": 2.057817817425442,
+      "expected_lower_and_upper_radii_pp": [
+        1.024281921658805,
+        1.0335358957666367
+      ],
+      "rmse_pp": 0.31220019640347013,
+      "first_representative_rmse_pp": 0.31220019640347013,
+      "expected_cost_pct": 80.74653169581346,
+      "empirical_coverage": 0.9972,
+      "coverage_mcse": 0.0007473578184121368,
+      "first_live_score_pp": 41.27327067186465,
+      "first_live_interval_pp": [
+        40.24622010063819,
+        42.28166620979323
+      ],
+      "first_live_completions": 293,
+      "first_live_cost_pct": 81.58870874264073
+    }
+  }
+}

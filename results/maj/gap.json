@@ -1,0 +1,596 @@
+{
+  "scope": "Post hoc three-vote margin comparison. First 32 slots of every row. Uniform random reveal order. Invalid slots are paid. Both rules elect the first representative before slot 32 or average tied class means after full evaluation.",
+  "gap3": "Exit on a lead of at least three over the runner-up.",
+  "veto3": "Same criterion with the additional condition that the runner-up has fewer than three.",
+  "uncorrectable": "Exact count of e=1 and b!=0. No completion-only correction is possible at zero voluntary audits on these panels with this early score.",
+  "costs": "Percent of full retokenized cost for GSM or supplied completion token counts elsewhere. Raw uses no audits. All audit_10pct estimates share a 10% audit schedule.",
+  "exhaustive_orders": 173088,
+  "K": 32,
+  "sources": {
+    "qwen": {
+      "n": 500,
+      "gap3": {
+        "target_pct": 65.85,
+        "always_early": 353,
+        "uncorrectable": 143,
+        "raw": {
+          "bias_pp": -0.3323078695487949,
+          "sd_pp": 0.4797332107730502,
+          "rmse_pp": 0.583585875156929,
+          "mean_calls": 13.155522455148521,
+          "cost_pct": 49.44293511809084,
+          "mean_tokens": 8827.43780582019
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.6195093877249498,
+            "rmse_pp": 0.6195093877249498,
+            "mean_calls": 15.039970209633669,
+            "cost_pct": 54.49864160628175,
+            "mean_tokens": 9730.07302523817,
+            "completion_min": -1.003149522451902,
+            "completion_max": 3.2448824648252503,
+            "mean_outside_chance": 0.08490995773265039,
+            "completion_chance": 0.26759316642795866
+          },
+          "naive": {
+            "bias_pp": -0.29907708259391547,
+            "sd_pp": 0.45832909563456975,
+            "rmse_pp": 0.5472774992981991,
+            "mean_calls": 15.039970209633669,
+            "cost_pct": 54.49864160628175,
+            "mean_tokens": 9730.07302523817
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 1.5378217567429773,
+            "rmse_pp": 1.5378217567429773,
+            "mean_calls": 15.039970209633669,
+            "cost_pct": 54.49864160628175,
+            "mean_tokens": 9730.07302523817
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.7076225915071088,
+            "rmse_pp": 0.7076225915071088,
+            "mean_calls": 15.039970209633669,
+            "cost_pct": 54.49864160628175,
+            "mean_tokens": 9730.07302523817
+          }
+        }
+      },
+      "veto3": {
+        "target_pct": 65.85,
+        "always_early": 173,
+        "uncorrectable": 0,
+        "raw": {
+          "bias_pp": -0.28552020283966745,
+          "sd_pp": 0.4298669429231245,
+          "rmse_pp": 0.5160497794279905,
+          "mean_calls": 14.564816067361019,
+          "cost_pct": 54.01501961239615,
+          "mean_tokens": 9643.728170056023
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.44931447565189064,
+            "rmse_pp": 0.44931447565189064,
+            "mean_calls": 16.30833446062492,
+            "cost_pct": 58.613517651156535,
+            "mean_tokens": 10464.73435305042,
+            "completion_min": -0.20048330806544606,
+            "completion_max": 1.38604464930317,
+            "mean_outside_chance": 0.15948169415064423,
+            "completion_chance": 0.3725009264042374
+          },
+          "naive": {
+            "bias_pp": -0.25696818255570075,
+            "sd_pp": 0.40949927335062075,
+            "rmse_pp": 0.48344834441816675,
+            "mean_calls": 16.30833446062492,
+            "cost_pct": 58.613517651156535,
+            "mean_tokens": 10464.73435305042
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 1.3421374033252875,
+            "rmse_pp": 1.3421374033252875,
+            "mean_calls": 16.30833446062492,
+            "cost_pct": 58.613517651156535,
+            "mean_tokens": 10464.73435305042
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.551878194530601,
+            "rmse_pp": 0.551878194530601,
+            "mean_calls": 16.30833446062492,
+            "cost_pct": 58.613517651156535,
+            "mean_tokens": 10464.73435305042
+          }
+        },
+        "no_audit_pooled": {
+          "bias_pp": 0.0,
+          "sd_pp": 0.4794241008843205,
+          "rmse_pp": 0.4794241008843205,
+          "mean_calls": 14.564816067361019,
+          "cost_pct": 54.01501961239615,
+          "mean_tokens": 9643.728170056023,
+          "completion_min": -0.2363287331113385,
+          "completion_max": 1.4753185667938966,
+          "mean_outside_chance": 0.1334241046118269,
+          "completion_chance": 0.3027788071158193
+        }
+      }
+    },
+    "llama": {
+      "n": 500,
+      "gap3": {
+        "target_pct": 60.78311827956989,
+        "always_early": 322,
+        "uncorrectable": 118,
+        "raw": {
+          "bias_pp": -0.08410119923142297,
+          "sd_pp": 0.42952913940031434,
+          "rmse_pp": 0.43768515317079026,
+          "mean_calls": 14.743883294931255,
+          "cost_pct": 57.62606728517151,
+          "mean_tokens": 10501.11064975453
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.5819931217615032,
+            "rmse_pp": 0.5819931217615032,
+            "mean_calls": 16.469494965438127,
+            "cost_pct": 61.86346055665435,
+            "mean_tokens": 11273.284384779077,
+            "completion_min": -2.3063101329992266,
+            "completion_max": 2.2711947562465804,
+            "mean_outside_chance": 0.061643211710508156,
+            "completion_chance": 0.3159137242083424
+          },
+          "naive": {
+            "bias_pp": -0.07569107930828067,
+            "sd_pp": 0.4107976621145173,
+            "rmse_pp": 0.4177126508565494,
+            "mean_calls": 16.469494965438127,
+            "cost_pct": 61.86346055665435,
+            "mean_tokens": 11273.284384779077
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 1.3897316686192906,
+            "rmse_pp": 1.3897316686192906,
+            "mean_calls": 16.469494965438127,
+            "cost_pct": 61.86346055665435,
+            "mean_tokens": 11273.284384779077
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.6610161343357387,
+            "rmse_pp": 0.6610161343357387,
+            "mean_calls": 16.469494965438127,
+            "cost_pct": 61.86346055665435,
+            "mean_tokens": 11273.284384779077
+          }
+        }
+      },
+      "veto3": {
+        "target_pct": 60.78311827956989,
+        "always_early": 175,
+        "uncorrectable": 0,
+        "raw": {
+          "bias_pp": -0.11497141625159996,
+          "sd_pp": 0.3812136368803302,
+          "rmse_pp": 0.3981736599756781,
+          "mean_calls": 15.963590994013368,
+          "cost_pct": 61.24271091156769,
+          "mean_tokens": 11160.166120494396
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.4044765674354125,
+            "rmse_pp": 0.4044765674354125,
+            "mean_calls": 17.56723189461203,
+            "cost_pct": 65.11843982041093,
+            "mean_tokens": 11866.434308444954,
+            "completion_min": -0.34472594479257157,
+            "completion_max": 1.2375343305132998,
+            "mean_outside_chance": 0.12781641531061008,
+            "completion_chance": 0.41268225617707843
+          },
+          "naive": {
+            "bias_pp": -0.10347427462643996,
+            "sd_pp": 0.36338450635070374,
+            "rmse_pp": 0.3778296242557121,
+            "mean_calls": 17.56723189461203,
+            "cost_pct": 65.11843982041093,
+            "mean_tokens": 11866.434308444954
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 1.1973300101261444,
+            "rmse_pp": 1.1973300101261444,
+            "mean_calls": 17.56723189461203,
+            "cost_pct": 65.11843982041093,
+            "mean_tokens": 11866.434308444954
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.5064346689417045,
+            "rmse_pp": 0.5064346689417045,
+            "mean_calls": 17.56723189461203,
+            "cost_pct": 65.11843982041093,
+            "mean_tokens": 11866.434308444954
+          }
+        },
+        "no_audit_pooled": {
+          "bias_pp": 0.0,
+          "sd_pp": 0.43239158889742624,
+          "rmse_pp": 0.43239158889742624,
+          "mean_calls": 15.963590994013368,
+          "cost_pct": 61.24271091156769,
+          "mean_tokens": 11160.166120494396,
+          "completion_min": -0.42535069097569095,
+          "completion_max": 1.2830675386359047,
+          "mean_outside_chance": 0.10579601701178899,
+          "completion_chance": 0.34742472908564276
+        }
+      }
+    },
+    "hard": {
+      "n": 2275,
+      "gap3": {
+        "target_pct": 64.72539026104671,
+        "always_early": 1378,
+        "uncorrectable": 411,
+        "raw": {
+          "bias_pp": -0.1791469275389623,
+          "sd_pp": 0.17747152453697668,
+          "rmse_pp": 0.2521701085936415,
+          "mean_calls": 17.022813737718455,
+          "cost_pct": 59.126004357671164,
+          "mean_tokens": 27939.745939630044
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.21446777934287592,
+            "rmse_pp": 0.21446777934287592,
+            "mean_calls": 18.520532363946614,
+            "cost_pct": 63.21340392190406,
+            "mean_tokens": 29871.2294995132,
+            "completion_min": -2.311745806303849,
+            "completion_max": 3.311745806303849,
+            "mean_outside_chance": 0.059352310483707565,
+            "completion_chance": 0.35236478916512504
+          },
+          "naive": {
+            "bias_pp": -0.16123223478506607,
+            "sd_pp": 0.1693253341307195,
+            "rmse_pp": 0.23380954281693994,
+            "mean_calls": 18.520532363946614,
+            "cost_pct": 63.21340392190406,
+            "mean_tokens": 29871.2294995132
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.56206705481482,
+            "rmse_pp": 0.56206705481482,
+            "mean_calls": 18.520532363946614,
+            "cost_pct": 63.21340392190406,
+            "mean_tokens": 29871.2294995132
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.246577824903677,
+            "rmse_pp": 0.246577824903677,
+            "mean_calls": 18.520532363946614,
+            "cost_pct": 63.21340392190406,
+            "mean_tokens": 29871.2294995132
+          }
+        }
+      },
+      "veto3": {
+        "target_pct": 64.72539026104671,
+        "always_early": 851,
+        "uncorrectable": 0,
+        "raw": {
+          "bias_pp": -0.16661401618965122,
+          "sd_pp": 0.1616198362408391,
+          "rmse_pp": 0.23212324712824653,
+          "mean_calls": 17.882269842778687,
+          "cost_pct": 61.238272421599625,
+          "mean_tokens": 28937.889374210004
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.1665111326753826,
+            "rmse_pp": 0.1665111326753826,
+            "mean_calls": 19.294042858500816,
+            "cost_pct": 65.11444517943966,
+            "mean_tokens": 30769.55859063515,
+            "completion_min": -0.3478672243436148,
+            "completion_max": 1.3478672243436147,
+            "mean_outside_chance": 0.11019424528755303,
+            "completion_chance": 0.4256097937110647
+          },
+          "naive": {
+            "bias_pp": -0.1499526145706861,
+            "sd_pp": 0.1538694259823319,
+            "rmse_pp": 0.21485247698995016,
+            "mean_calls": 19.294042858500816,
+            "cost_pct": 65.11444517943966,
+            "mean_tokens": 30769.55859063515
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.5017781745208376,
+            "rmse_pp": 0.5017781745208376,
+            "mean_calls": 19.294042858500816,
+            "cost_pct": 65.11444517943966,
+            "mean_tokens": 30769.55859063515
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.20050303625303886,
+            "rmse_pp": 0.20050303625303886,
+            "mean_calls": 19.294042858500816,
+            "cost_pct": 65.11444517943966,
+            "mean_tokens": 30769.55859063515
+          }
+        },
+        "no_audit_pooled": {
+          "bias_pp": 0.0,
+          "sd_pp": 0.17726325888400865,
+          "rmse_pp": 0.17726325888400865,
+          "mean_calls": 17.882269842778687,
+          "cost_pct": 61.238272421599625,
+          "mean_tokens": 28937.889374210004,
+          "completion_min": -0.42961969592404375,
+          "completion_max": 1.4296196959240437,
+          "mean_outside_chance": 0.09332938121083426,
+          "completion_chance": 0.3617886596789608
+        }
+      }
+    },
+    "gsm": {
+      "n": 726,
+      "gap3": {
+        "target_pct": 44.97737111373475,
+        "always_early": 211,
+        "uncorrectable": 109,
+        "raw": {
+          "bias_pp": -0.12067414635955999,
+          "sd_pp": 0.2706169995316971,
+          "rmse_pp": 0.2963035774929945,
+          "mean_calls": 24.900573776443167,
+          "cost_pct": 80.13267283605485,
+          "mean_tokens": 13721.30410445196
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.2962890682264074,
+            "rmse_pp": 0.2962890682264074,
+            "mean_calls": 25.610516398798847,
+            "cost_pct": 82.11940555244936,
+            "mean_tokens": 14061.496972243678,
+            "completion_min": -0.5456126771924826,
+            "completion_max": 1.7878439721705413,
+            "mean_outside_chance": 0.12244855654154276,
+            "completion_chance": 0.6103219062556248
+          },
+          "naive": {
+            "bias_pp": -0.108606731723604,
+            "sd_pp": 0.2577946575697518,
+            "rmse_pp": 0.2797382842000509,
+            "mean_calls": 25.610516398798847,
+            "cost_pct": 82.11940555244936,
+            "mean_tokens": 14061.496972243678
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.8449202044405959,
+            "rmse_pp": 0.8449202044405959,
+            "mean_calls": 25.610516398798847,
+            "cost_pct": 82.11940555244936,
+            "mean_tokens": 14061.496972243678
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.3474166264646473,
+            "rmse_pp": 0.3474166264646473,
+            "mean_calls": 25.610516398798847,
+            "cost_pct": 82.11940555244936,
+            "mean_tokens": 14061.496972243678
+          }
+        }
+      },
+      "veto3": {
+        "target_pct": 44.97737111373475,
+        "always_early": 90,
+        "uncorrectable": 0,
+        "raw": {
+          "bias_pp": -0.11620177230044643,
+          "sd_pp": 0.25795394742517924,
+          "rmse_pp": 0.2829188768498789,
+          "mean_calls": 25.45057491724299,
+          "cost_pct": 81.67151871332709,
+          "mean_tokens": 13984.804266179175
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.26086546625271434,
+            "rmse_pp": 0.26086546625271434,
+            "mean_calls": 26.10551742551869,
+            "cost_pct": 83.50436684199438,
+            "mean_tokens": 14298.647117798173,
+            "completion_min": -0.22894154584802787,
+            "completion_max": 1.2736418065055002,
+            "mean_outside_chance": 0.17651079852300813,
+            "completion_chance": 0.6753559626822604
+          },
+          "naive": {
+            "bias_pp": -0.10458159507040178,
+            "sd_pp": 0.24540499296561183,
+            "rmse_pp": 0.26676004310976087,
+            "mean_calls": 26.10551742551869,
+            "cost_pct": 83.50436684199438,
+            "mean_tokens": 14298.647117798173
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.795362620993969,
+            "rmse_pp": 0.795362620993969,
+            "mean_calls": 26.10551742551869,
+            "cost_pct": 83.50436684199438,
+            "mean_tokens": 14298.647117798173
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.3059832724795848,
+            "rmse_pp": 0.3059832724795848,
+            "mean_calls": 26.10551742551869,
+            "cost_pct": 83.50436684199438,
+            "mean_tokens": 14298.647117798173
+          }
+        },
+        "no_audit_pooled": {
+          "bias_pp": 0.0,
+          "sd_pp": 0.2768505497427903,
+          "rmse_pp": 0.2768505497427903,
+          "mean_calls": 25.45057491724299,
+          "cost_pct": 81.67151871332709,
+          "mean_tokens": 13984.804266179175,
+          "completion_min": -0.2730502976168989,
+          "completion_max": 1.329535261936665,
+          "mean_outside_chance": 0.16000434607851838,
+          "completion_chance": 0.6392844029802894
+        }
+      }
+    },
+    "gsm_new": {
+      "n": 483,
+      "gap3": {
+        "target_pct": 41.40441683919945,
+        "always_early": 151,
+        "uncorrectable": 64,
+        "raw": {
+          "bias_pp": -0.024554630209461664,
+          "sd_pp": 0.3103749794892737,
+          "rmse_pp": 0.31134475707435716,
+          "mean_calls": 24.566227583496957,
+          "cost_pct": 79.32574243898993,
+          "mean_tokens": 13616.326099139427
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.32660414549352307,
+            "rmse_pp": 0.32660414549352307,
+            "mean_calls": 25.30960482514726,
+            "cost_pct": 81.39316819509095,
+            "mean_tokens": 13971.20135672031,
+            "completion_min": -0.6832441798563966,
+            "completion_max": 1.767655741092103,
+            "mean_outside_chance": 0.1218069502621022,
+            "completion_chance": 0.5936602682472626
+          },
+          "naive": {
+            "bias_pp": -0.022099167188515508,
+            "sd_pp": 0.2950844599057308,
+            "rmse_pp": 0.29591081708562594,
+            "mean_calls": 25.30960482514726,
+            "cost_pct": 81.39316819509095,
+            "mean_tokens": 13971.20135672031
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.9510735978121521,
+            "rmse_pp": 0.9510735978121521,
+            "mean_calls": 25.30960482514726,
+            "cost_pct": 81.39316819509095,
+            "mean_tokens": 13971.20135672031
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.3524864572183135,
+            "rmse_pp": 0.3524864572183135,
+            "mean_calls": 25.30960482514726,
+            "cost_pct": 81.39316819509095,
+            "mean_tokens": 13971.20135672031
+          }
+        }
+      },
+      "veto3": {
+        "target_pct": 41.40441683919945,
+        "always_early": 81,
+        "uncorrectable": 0,
+        "raw": {
+          "bias_pp": -0.02262907079611196,
+          "sd_pp": 0.29710939118096846,
+          "rmse_pp": 0.2979699064889292,
+          "mean_calls": 25.084249117383404,
+          "cost_pct": 80.74653169581346,
+          "mean_tokens": 13860.205692878399
+        },
+        "audit_10pct": {
+          "pooled": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.2946696325057484,
+            "rmse_pp": 0.2946696325057484,
+            "mean_calls": 25.775824205645065,
+            "cost_pct": 82.6718785262321,
+            "mean_tokens": 14190.692991085381,
+            "completion_min": -0.12493760547645648,
+            "completion_max": 1.1523789150471337,
+            "mean_outside_chance": 0.17158254038739415,
+            "completion_chance": 0.6555402106151911
+          },
+          "naive": {
+            "bias_pp": -0.020366163716500765,
+            "sd_pp": 0.2823908705398254,
+            "rmse_pp": 0.28312432673433013,
+            "mean_calls": 25.775824205645065,
+            "cost_pct": 82.6718785262321,
+            "mean_tokens": 14190.692991085381
+          },
+          "ipw": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.9078916013831487,
+            "rmse_pp": 0.9078916013831487,
+            "mean_calls": 25.775824205645065,
+            "cost_pct": 82.6718785262321,
+            "mean_tokens": 14190.692991085381
+          },
+          "independent": {
+            "bias_pp": 0.0,
+            "sd_pp": 0.33052660740984185,
+            "rmse_pp": 0.33052660740984185,
+            "mean_calls": 25.775824205645065,
+            "cost_pct": 82.6718785262321,
+            "mean_tokens": 14190.692991085381
+          }
+        },
+        "no_audit_pooled": {
+          "bias_pp": 0.0,
+          "sd_pp": 0.3122001964034701,
+          "rmse_pp": 0.3122001964034701,
+          "mean_calls": 25.084249117383404,
+          "cost_pct": 80.74653169581346,
+          "mean_tokens": 13860.205692878399,
+          "completion_min": -0.1494979995828514,
+          "completion_max": 1.1843878294265544,
+          "mean_outside_chance": 0.15683084197633168,
+          "completion_chance": 0.6172669006835457
+        }
+      }
+    }
+  }
+}

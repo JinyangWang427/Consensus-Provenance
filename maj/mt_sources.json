@@ -1,0 +1,203 @@
+{
+  "mt-control": {
+    "repo": "reasoning-cues/rollouts-mt-control",
+    "revision": "86b2504ced414e9c4aa4672a270abe8a52feded5",
+    "license": "cc-by-4.0",
+    "files": {
+      "README.md": [
+        629,
+        "087c8909353dd5a356f3e815382be62656cc454473695ede92cf1e32dc935232"
+      ],
+      "boxed/aime2024/summary/none.json": [
+        83755,
+        "c2f8c987288ae18be0bb4424ed41df8886d71347fc5e9ced7a5e75d6e6bf1301"
+      ],
+      "boxed/aime2025/summary/none.json": [
+        83735,
+        "b6fee3fc8124d84df37ccebb3c58d50e42b5a39f7c778e6da5554ae4eab5becc"
+      ],
+      "boxed/amc23/summary/none.json": [
+        110869,
+        "9c0c5febd97b1f4a3eb6189768c01c7d8e4cdce475b492a028ef25e991f744fb"
+      ],
+      "boxed/gpqa_diamond/summary/none.json": [
+        500104,
+        "67cb8b589dab7e77f52fa3c872ad07b62365cba37866d8c196b74f73447bb27a"
+      ],
+      "boxed/gsm8k/summary/none.json": [
+        3353117,
+        "cfa75387cbe3d261708ce431ae876786a3588478bcb293a9fae758c75065c702"
+      ],
+      "boxed/math500/summary/none.json": [
+        1349353,
+        "ce145b9da51023a6e2a7530f05de6cd45c3270c02c9011c74a1cb18e5fd55c4c"
+      ],
+      "boxed/olympiadbench/summary/none.json": [
+        819873,
+        "f03ab63354c268e490876f942beee02a74b4c51e3811bb6351b176f8bdb8d78e"
+      ],
+      "rlzero/aime2024/summary/none.json": [
+        84443,
+        "9d60c2e7a15f44fe873e81f52db495f62fe00366e8a9ec0a6cf8c237cec61485"
+      ],
+      "rlzero/aime2025/summary/none.json": [
+        85382,
+        "2d8c080c67a6e1f31ebcf69fa47f8813f1a25622b23d6ad074a352f8471403ec"
+      ],
+      "rlzero/amc23/summary/none.json": [
+        113422,
+        "6c04635fded1ddf3f2f07afa2b84467a3d7c663935681730187a9e5e13462e28"
+      ],
+      "rlzero/gpqa_diamond/summary/none.json": [
+        532606,
+        "7f508584ec1a21bb009a2ecf9ed31e9621e71df8ffad3800bd1310cdc66d3f94"
+      ],
+      "rlzero/gsm8k/summary/none.json": [
+        3688031,
+        "5c26ecc35f7068b64929ebaad64c2db00f77471387492a32e8d5110a4c452e0f"
+      ],
+      "rlzero/math500/summary/none.json": [
+        1385632,
+        "bf30209965dea0f88148fbbb33db4988a847fb7eb3279a7d2b6700c7d3cdfb1a"
+      ],
+      "rlzero/olympiadbench/summary/none.json": [
+        822752,
+        "6355bfa55bfd64dd77245f97b0495f8b91ec89e7d0575a52f2d1c91d53d8ce20"
+      ]
+    }
+  },
+  "mt-chicken-all": {
+    "repo": "reasoning-cues/rollouts-mt-chicken-all",
+    "revision": "f3775b28710a2707e1d463db85835b65b09dd876",
+    "license": "cc-by-4.0",
+    "files": {
+      "README.md": [
+        641,
+        "d2dc69971fa7cbb2371f4829ff46b6c7f67a2459db415af0002bbd120e524011"
+      ],
+      "boxed/aime2024/summary/none.json": [
+        81831,
+        "1099f379c28b60bcf3e9064898c4217e7e1aba3a9d9dc4fb2eddba3c9740b360"
+      ],
+      "boxed/aime2025/summary/none.json": [
+        82017,
+        "cde73957ae78f068cfa0e2af4bea56e87453689db069a8e0d7924a6a08be8540"
+      ],
+      "boxed/amc23/summary/none.json": [
+        108017,
+        "f8e3c7206483a3e674fee5dcf25028ca283d54b5acc3febb5ec55939bd0a5c1c"
+      ],
+      "boxed/gpqa_diamond/summary/none.json": [
+        505559,
+        "fc782917e4cc594e298e604378f013eab9e274f8a0102dabf7f5208e48f07325"
+      ],
+      "boxed/gsm8k/summary/none.json": [
+        3317179,
+        "7d6754922964aa407a1669165aa1530583050c680851a43cc6bf463425988d94"
+      ],
+      "boxed/math500/summary/none.json": [
+        1310013,
+        "cbc8c52178878db906dee2b34c42e091e8b080feb064106e255f0d23ec6bd6dd"
+      ],
+      "boxed/olympiadbench/summary/none.json": [
+        799615,
+        "aea11812a2fe9d826670129071ffe2b1e64dd40e3b4d29ace586725379c2f4e2"
+      ],
+      "rlzero/aime2024/summary/none.json": [
+        84994,
+        "9454e00065a92cee41dde25b1aec518588fcde78c2c2ad1e5b8737b11446c1f1"
+      ],
+      "rlzero/aime2025/summary/none.json": [
+        84744,
+        "bacf1f43ff13a9f100af64a10a89b716f0713f1ad6258dde22dd471eec511087"
+      ],
+      "rlzero/amc23/summary/none.json": [
+        113765,
+        "b22fe642a0d4c1ce015786acdc45a378c8b2ae50c7a7eda78f0c5266c823b0be"
+      ],
+      "rlzero/gpqa_diamond/summary/none.json": [
+        537721,
+        "48a7ecd8975baa52da5d23af05f86fe90f2def77fe4ddafe10924aa52c2ce941"
+      ],
+      "rlzero/gsm8k/summary/none.json": [
+        3663285,
+        "c8f1adc70b1f9dad1fea0acfa542303bf08dc80cfeeeacb7c4a07a0425af4e56"
+      ],
+      "rlzero/math500/summary/none.json": [
+        1398607,
+        "b49c22b904a9e9b001cb13b4c38f9bb95cdc5dfabe57ce76733f34cb0d1df38d"
+      ],
+      "rlzero/olympiadbench/summary/none.json": [
+        835984,
+        "146edb9a5e05b129cbd14bced10ef352fd7c0559d911bf8ec8c198e78f1ccc51"
+      ]
+    }
+  },
+  "mt-question-okay": {
+    "repo": "reasoning-cues/rollouts-mt-question-okay",
+    "revision": "02613a6fe62e5ed0039588b9cb61e1ccbb6a4d73",
+    "license": "cc-by-4.0",
+    "files": {
+      "README.md": [
+        1057,
+        "0980931325fb04f57dbcb35b523c62bdf186089e0c47fe76b4bdf312abc096d3"
+      ],
+      "boxed/aime2024/summary/none.json": [
+        84277,
+        "d65815f1a476f91939b974e025d48fc3f5e41ded485de3c8c0dbced0c5f03114"
+      ],
+      "boxed/aime2025/summary/none.json": [
+        84644,
+        "7dcb15b970f61869320e7bdd271200f1017286d59015b78d96c4c66113666364"
+      ],
+      "boxed/amc23/summary/none.json": [
+        112577,
+        "7abbf6452c7a0adf164b3fadc2a8a7c1a76ff1da4ad63cad6c9d40532af730cb"
+      ],
+      "boxed/gpqa_diamond/summary/none.json": [
+        514078,
+        "4cefe52847fc1c95f32ff9f5583ec99177ae123c698445841f38e4a8bc1b5fc9"
+      ],
+      "boxed/gsm8k/summary/none.json": [
+        3410751,
+        "021d7c521aff285f6a1ab9ed1a3b45f1a06eb123009df55ae2666997d53b7e7c"
+      ],
+      "boxed/math500/summary/none.json": [
+        1368152,
+        "1a7b1a94db1ff89ce4e41ac35a9c532bf648f9cfec21ebb6f2126082d5ec8edd"
+      ],
+      "boxed/olympiadbench/summary/none.json": [
+        831813,
+        "3a4dc29d0dec50a047b0e8fcea0e0252a0cd6de6bf120fbd21d0b021984a96e0"
+      ],
+      "rlzero/aime2024/summary/none.json": [
+        85154,
+        "ad68483d015a7da09f820152ec45cfdf154608f5242ef5c262a108da612991ab"
+      ],
+      "rlzero/aime2025/summary/none.json": [
+        85607,
+        "e58c2f51d5cdb883d8529d320db9797b6473177c79f27af2d5ab85aa31b35969"
+      ],
+      "rlzero/amc23/summary/none.json": [
+        114434,
+        "e3f5c3423d7c42f9ea11d86a2b0b0f002b8be6d3938ccb459c09f6a231d1410e"
+      ],
+      "rlzero/gpqa_diamond/summary/none.json": [
+        542177,
+        "b3038134f2788e7d766110ff3fc53024d9a0c857ee7ff36d28b7c5bcbdf2efe3"
+      ],
+      "rlzero/gsm8k/summary/none.json": [
+        3672745,
+        "0166ed60c33d1aa213d4ef0000ebf1224ef611f3b25d1dbc0989b4e99df96b70"
+      ],
+      "rlzero/math500/summary/none.json": [
+        1398267,
+        "cc7dbaf8c3349dd22991b510cba4b2f0da85904c652befc612e611baa78f99bd"
+      ],
+      "rlzero/olympiadbench/summary/none.json": [
+        837550,
+        "23afae16b92bca5770409b0abea5f718ff7de1e9e150f0cdc69a92604cc35330"
+      ]
+    }
+  }
+}

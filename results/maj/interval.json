@@ -1,0 +1,115 @@
+{
+  "scope": "Post hoc uncertainty analysis, pointwise two-sided 95% coverage for a fixed panel collection with independent permutation and audit draws. Homogeneous mode requires ex ante deterministic class grades. Do not select a mode by inspecting an early sample.",
+  "simulation_repeats": 5000,
+  "certificate": {
+    "histograms": 43820,
+    "rho": "3197/6300",
+    "tilts": [
+      1.0,
+      0.85
+    ]
+  },
+  "sources": {
+    "qwen": {
+      "n": 500,
+      "mixed": 0,
+      "all_grades": {
+        "mean_unclipped_half_width_pp": 1.3533517278416225,
+        "empirical_coverage": 0.9952,
+        "expected_cost_pct": 58.61351765115647,
+        "first_live_interval_pp": [
+          64.19141413093624,
+          66.98665397391632
+        ]
+      },
+      "homogeneous": {
+        "mean_unclipped_half_width_pp": 1.455275162389577,
+        "empirical_coverage": 0.9944,
+        "expected_cost_pct": 54.015019612396095,
+        "first_live_interval_pp": [
+          64.17540525340868,
+          66.99611776984415
+        ]
+      }
+    },
+    "llama": {
+      "n": 500,
+      "mixed": 0,
+      "all_grades": {
+        "mean_unclipped_half_width_pp": 1.2672162862729688,
+        "empirical_coverage": 0.9968,
+        "expected_cost_pct": 65.11843982041096,
+        "first_live_interval_pp": [
+          59.91896903356264,
+          62.44781364521602
+        ]
+      },
+      "homogeneous": {
+        "mean_unclipped_half_width_pp": 1.3379580616431066,
+        "empirical_coverage": 0.996,
+        "expected_cost_pct": 61.24271091156765,
+        "first_live_interval_pp": [
+          59.919312495165435,
+          62.4125866074863
+        ]
+      }
+    },
+    "hard": {
+      "n": 2275,
+      "mixed": 5,
+      "all_grades": {
+        "mean_unclipped_half_width_pp": 0.49132781107478496,
+        "empirical_coverage": 0.9944,
+        "expected_cost_pct": 65.11444517943974,
+        "first_live_interval_pp": [
+          64.31461439666593,
+          65.30266944462501
+        ]
+      }
+    },
+    "gsm": {
+      "n": 726,
+      "mixed": 0,
+      "all_grades": {
+        "mean_unclipped_half_width_pp": 0.8282431453009769,
+        "empirical_coverage": 0.9984,
+        "expected_cost_pct": 83.50436684199445,
+        "first_live_interval_pp": [
+          44.2604307782377,
+          45.925600691582765
+        ]
+      },
+      "homogeneous": {
+        "mean_unclipped_half_width_pp": 0.8317350748127849,
+        "empirical_coverage": 0.9944,
+        "expected_cost_pct": 81.67151871332702,
+        "first_live_interval_pp": [
+          44.278397794814474,
+          45.98203707362269
+        ]
+      }
+    },
+    "gsm_new": {
+      "n": 483,
+      "mixed": 0,
+      "all_grades": {
+        "mean_unclipped_half_width_pp": 1.0911625802477904,
+        "empirical_coverage": 0.999,
+        "expected_cost_pct": 82.67187852623218,
+        "first_live_interval_pp": [
+          40.211613380780356,
+          42.37039025426038
+        ]
+      },
+      "homogeneous": {
+        "mean_unclipped_half_width_pp": 1.0289089087127208,
+        "empirical_coverage": 0.9972,
+        "expected_cost_pct": 80.7465316958135,
+        "first_live_interval_pp": [
+          40.24622010063819,
+          42.28166620979323
+        ]
+      }
+    }
+  }
+}

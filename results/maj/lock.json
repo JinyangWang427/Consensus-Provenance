@@ -1,0 +1,204 @@
+{
+  "seed_per_source": 217591,
+  "orders_per_prompt": 64,
+  "exhaustive_orders": 21733,
+  "scope": "First K archived slots each. Invalid attempts are billed. Expected costs over uniform random permutations, no prompt encoding or wall-clock timing. GSM uses retokenized outputs. Both ASC archives count calls only.",
+  "oracle": "The full grade mean becomes known when a valid class first appears. This favorable assumption can reveal information unavailable in deployment. Unseen classes may have arbitrary grades. At K, average tied class means.",
+  "strict_lock": "Stop when first minus second class count exceeds remaining slots.",
+  "score_lock": "Stop when first count exceeds remaining slots plus the largest count of any seen class with a different grade mean, using zero if absent.",
+  "uncertainty": "Sample standard deviation of 64 complete benchmark repetitions divided by sqrt(64). Paired orders for both rules. Monte Carlo error only.",
+  "sources": {
+    "qwen": {
+      "n": 500,
+      "K": 32,
+      "source_sha256": "ff0f97ca9b05e2f784913ecb0c1e2b39a9a2815728e8cfaf7c0d9455e6bafbe0",
+      "rows_with_conflicting_grades": 0,
+      "unit": "completion tokens",
+      "full_cost": 8926895,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 25.015718749999998,
+          "mcse": 0.0045985391027977725
+        },
+        "cost_pct": {
+          "mean": 82.67748980048493,
+          "mcse": 0.020153154171862774
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 24.428625,
+          "mcse": 0.004401450653721202
+        },
+        "cost_pct": {
+          "mean": 80.19549298076205,
+          "mcse": 0.020879706603165467
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 2.4819968197228715,
+        "mcse": 0.009977701481783391
+      }
+    },
+    "llama": {
+      "n": 500,
+      "K": 32,
+      "source_sha256": "9f7d4f03bf26ceb4a5e62c872f605067a83958c5dfcf73eab0b9e4084ab6c55c",
+      "rows_with_conflicting_grades": 0,
+      "unit": "completion tokens",
+      "full_cost": 9111424,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 25.6188125,
+          "mcse": 0.00413145088422095
+        },
+        "cost_pct": {
+          "mean": 85.59985262045757,
+          "mcse": 0.01852096286754008
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 24.98109375,
+          "mcse": 0.0041257345876699976
+        },
+        "cost_pct": {
+          "mean": 83.03029166324606,
+          "mcse": 0.022287288463520943
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 2.569560957211518,
+        "mcse": 0.010647526784717315
+      }
+    },
+    "hard": {
+      "n": 2275,
+      "K": 32,
+      "source_sha256": "173378738fc28301c3dbaf48ac7b0e53c7a7ced0377cd64a0b60454cbd0cc7b4",
+      "rows_with_conflicting_grades": 5,
+      "unit": "completion tokens",
+      "full_cost": 107504173,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 27.100817307692306,
+          "mcse": 0.0014991925605477325
+        },
+        "cost_pct": {
+          "mean": 87.18603426620007,
+          "mcse": 0.012142755323839434
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 26.62576923076923,
+          "mcse": 0.001481156588290634
+        },
+        "cost_pct": {
+          "mean": 85.89664075761041,
+          "mcse": 0.012684576868035745
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 1.289393508589662,
+        "mcse": 0.003787638759783407
+      }
+    },
+    "gsm": {
+      "n": 726,
+      "K": 32,
+      "source_sha256": "481b12666221cb64aa889e9855839a704645a1131870252fb37087d5c14dffda",
+      "rows_with_conflicting_grades": 0,
+      "unit": "completion tokens",
+      "full_cost": 12431467,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 30.08966081267218,
+          "mcse": 0.0024031795809449624
+        },
+        "cost_pct": {
+          "mean": 94.70658837971415,
+          "mcse": 0.03053146988581585
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 29.565814393939394,
+          "mcse": 0.0025036321100365346
+        },
+        "cost_pct": {
+          "mean": 92.98584667239997,
+          "mcse": 0.03412858295872457
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 1.720741707314189,
+        "mcse": 0.014204045096680154
+      }
+    },
+    "asc-codex": {
+      "n": 24065,
+      "K": 40,
+      "source_sha256": "bae4d47af8d519e05c2b03935aa7dca08095d2b241f72b799716805d09126257",
+      "rows_with_conflicting_grades": 0,
+      "unit": "calls",
+      "full_cost": 962600,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 26.0237832432994,
+          "mcse": 0.0008683407755126271
+        },
+        "cost_pct": {
+          "mean": 65.05945810824849,
+          "mcse": 0.002170851938781473
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 25.843551968626635,
+          "mcse": 0.0008518868475291415
+        },
+        "cost_pct": {
+          "mean": 64.6088799215666,
+          "mcse": 0.0021297171188228528
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 0.4505781866819032,
+        "mcse": 0.00046727338980067816
+      }
+    },
+    "asc-vicuna": {
+      "n": 25845,
+      "K": 40,
+      "source_sha256": "5dae8a8ed2c8eba48349f6be33bbf1c646b084f171b13d16a81c6d96d83a87dd",
+      "rows_with_conflicting_grades": 0,
+      "unit": "calls",
+      "full_cost": 1033800,
+      "strict_lock": {
+        "calls_per_prompt": {
+          "mean": 30.57477812439543,
+          "mcse": 0.0007858262408947762
+        },
+        "cost_pct": {
+          "mean": 76.43694531098859,
+          "mcse": 0.0019645656022369566
+        }
+      },
+      "score_lock": {
+        "calls_per_prompt": {
+          "mean": 30.132968780228286,
+          "mcse": 0.0007721065386912244
+        },
+        "cost_pct": {
+          "mean": 75.33242195057072,
+          "mcse": 0.0019302663467281322
+        }
+      },
+      "strict_minus_score_cost_pp": {
+        "mean": 1.104523360417876,
+        "mcse": 0.0006295703740526829
+      }
+    }
+  }
+}

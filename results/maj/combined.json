@@ -1,0 +1,653 @@
+{
+  "scope": "Post hoc stronger comparator. Rates and mixtures selected on full data are hindsight. The final replay trains on initial questions using the already known test size.",
+  "frontier": {
+    "gsm": {
+      "at_half_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 5.517315589292539e-17,
+            "asc99": 5.99062128431925e-17,
+            "four": 1.061885277916356e-16,
+            "veto2": 2.6985049178087977e-16,
+            "veto3": 0.5250926805217464,
+            "veto4": 2.2139849494566997e-17,
+            "veto5": 1.3290675386313307e-16,
+            "asc80": 0.3506310494744322,
+            "asc85": 4.607690635609324e-16,
+            "asc90": 1.409963736761456e-16
+          },
+          "full": 0.12427627000382035,
+          "cost_gap_pp": 4.8778844852215286e-08,
+          "calibration": {
+            "rmse_pp": 0.4999999999999864,
+            "per_item_mse": 0.018149999999999014,
+            "cost_pct": 79.46258928495345
+          },
+          "limit": 0.01815
+        },
+        "independent_mix_cost": 79.60278376272181,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.49999999999999983,
+          "audit_only": 0.49430777815711147,
+          "pooled": 0.4371600105697883
+        }
+      },
+      "at_veto3_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 1.1809151579912138e-15,
+            "asc99": 3.9587233312468627e-16,
+            "four": 5.466282647657617e-16,
+            "veto2": 3.5382005918153486e-16,
+            "veto3": 0.7607678007132781,
+            "veto4": 0.12825323684916015,
+            "veto5": 2.8101898126313004e-15,
+            "asc80": 9.461785934070687e-16,
+            "asc85": 1.5469200289899992e-15,
+            "asc90": 1.7059637926380232e-15
+          },
+          "full": 0.11097896243755223,
+          "cost_gap_pp": 3.0051794386309894e-09,
+          "calibration": {
+            "rmse_pp": 0.2768505497424456,
+            "per_item_mse": 0.005564516072409611,
+            "cost_pct": 84.40931285746883
+          },
+          "limit": 0.005564516072423465
+        },
+        "independent_mix_cost": 84.42878708645094,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.2768505497427901,
+          "audit_only": 0.2762846835503512,
+          "pooled": 0.24301474774891915
+        }
+      },
+      "at_half_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 1.0467031641918691e-16,
+            "f2r": 9.734773454751054e-18,
+            "asc80": 0.16170687375238874,
+            "asc85": 0.7017866610818227
+          },
+          "full": 0.13650646516578835,
+          "cost_gap_pp": 3.0452251831292187e-09,
+          "calibration": {
+            "rmse_pp": 0.499999999999944,
+            "per_item_mse": 0.01814999999999593,
+            "cost_pct": 79.9085310066886
+          },
+          "limit": 0.01815
+        },
+        "independent_mix_cost": 79.9523424233249,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.4983655678391845,
+          "pooled": 0.45175278820017906
+        }
+      },
+      "at_veto3_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "f2r": 6.4086878768445055e-18,
+            "asc85": 0.26309133736201973,
+            "asc90": 0.6689884193242183
+          },
+          "full": 0.06792024331376201,
+          "cost_gap_pp": 4.792277685794488e-11,
+          "calibration": {
+            "rmse_pp": 0.2768505497427857,
+            "per_item_mse": 0.005564516072423283,
+            "cost_pct": 85.71342542532244
+          },
+          "limit": 0.005564516072423465
+        },
+        "independent_mix_cost": 85.78163332874354,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.27685054974279033,
+          "audit_only": 0.2735672494978073,
+          "pooled": 0.24025074686661935
+        }
+      }
+    },
+    "gsm_new": {
+      "at_half_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 6.884899717469841e-17,
+            "asc99": 1.5076615325815376e-16,
+            "f2r": 6.047297210397748e-17,
+            "four": 6.526556519995846e-17,
+            "veto3": 0.7137223447916673,
+            "asc80": 0.20133415430614135
+          },
+          "full": 0.08494350090219105,
+          "cost_gap_pp": 4.718447854656915e-13,
+          "calibration": {
+            "rmse_pp": 0.49999999999999567,
+            "per_item_mse": 0.01207499999999979,
+            "cost_pct": 79.76172071459958
+          },
+          "limit": 0.012075
+        },
+        "independent_mix_cost": 79.89240346005313,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.49271973601620245,
+          "pooled": 0.42788658677328717
+        }
+      },
+      "at_veto3_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 2.9874025990271616e-17,
+            "f2r": 7.855549819423844e-17,
+            "four": 3.0441075210986955e-17,
+            "veto2": 2.273209047166344e-17,
+            "veto3": 0.7847484807969138,
+            "veto4": 0.12433676201162236,
+            "veto5": 4.482204390782248e-16,
+            "asc80": 2.5307410268998826e-16
+          },
+          "full": 0.09091475719146302,
+          "cost_gap_pp": 1.887379141862766e-13,
+          "calibration": {
+            "rmse_pp": 0.31220019640346847,
+            "per_item_mse": 0.004707750895239795,
+            "cost_pct": 83.22062255460078
+          },
+          "limit": 0.004707750895239844
+        },
+        "independent_mix_cost": 83.23045184311793,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.31220019640347013,
+          "audit_only": 0.311873722491861,
+          "pooled": 0.27800943746769025
+        }
+      },
+      "at_transfer_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 1.0753264133984196e-16,
+            "four": 9.133536175659587e-17,
+            "veto2": 9.241183634307554e-17,
+            "veto3": 0.8532230775239305,
+            "veto4": 1.6183912172465104e-16,
+            "asc80": 0.07742216241930587,
+            "asc85": 1.6843853786428013e-15
+          },
+          "full": 0.06935476005676156,
+          "cost_gap_pp": 3.762268274698499e-11,
+          "calibration": {
+            "rmse_pp": 0.42178285394309445,
+            "per_item_mse": 0.008592607475022438,
+            "cost_pct": 81.07423885618819
+          },
+          "limit": 0.008592607475022471
+        },
+        "independent_mix_cost": 81.14897632956834,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.4217828539430952,
+          "audit_only": 0.4170426293901029,
+          "pooled": 0.35142335438292516
+        }
+      },
+      "at_half_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 1.2770836500066157e-16,
+            "asc80": 8.42971547411241e-16,
+            "asc85": 0.8716839848180107,
+            "asc90": 0.0037711649894664203
+          },
+          "full": 0.12454485019252193,
+          "cost_gap_pp": 6.831618604152823e-10,
+          "calibration": {
+            "rmse_pp": 0.4999999999999955,
+            "per_item_mse": 0.012074999999999782,
+            "cost_pct": 80.48227339141654
+          },
+          "limit": 0.012075
+        },
+        "independent_mix_cost": 80.4824286813206,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.5,
+          "pooled": 0.4631562981396897
+        }
+      },
+      "at_veto3_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 9.449321159783125e-16,
+            "f2r": 4.0412249314635114e-17,
+            "asc85": 0.2718226439609729,
+            "asc90": 0.6747878371789078
+          },
+          "full": 0.053389518860118335,
+          "cost_gap_pp": 2.90878432451791e-11,
+          "calibration": {
+            "rmse_pp": 0.3122001964034559,
+            "per_item_mse": 0.0047077508952394174,
+            "cost_pct": 84.84299532039682
+          },
+          "limit": 0.004707750895239844
+        },
+        "independent_mix_cost": 84.8872369612636,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.31220019640347013,
+          "audit_only": 0.3097811130030497,
+          "pooled": 0.27731581268392697
+        }
+      },
+      "at_transfer_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "f2r": 1.5451427181132112e-16,
+            "asc80": 6.218528228732556e-17,
+            "asc85": 0.5884290373899776,
+            "asc90": 0.3209022038610479
+          },
+          "full": 0.09066875874897429,
+          "cost_gap_pp": 1.266958760126613e-08,
+          "calibration": {
+            "rmse_pp": 0.42178285393988274,
+            "per_item_mse": 0.00859260747489158,
+            "cost_pct": 82.5376861658381
+          },
+          "limit": 0.008592607475022471
+        },
+        "independent_mix_cost": 82.5645172249129,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.4217828539430952,
+          "audit_only": 0.42068792598922866,
+          "pooled": 0.3838331494998423
+        }
+      }
+    },
+    "qwen": {
+      "at_half_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 4.367346104594944e-17,
+            "four": 4.8425245121836804e-17,
+            "veto3": 0.3536689616846734,
+            "veto4": 3.480589590306751e-16,
+            "asc80": 1.7859135385356e-17,
+            "asc90": 0.5957230447328447
+          },
+          "full": 0.05060799358248147,
+          "cost_gap_pp": 1.0264011862659572e-11,
+          "calibration": {
+            "rmse_pp": 0.49999999999998407,
+            "per_item_mse": 0.012499999999999201,
+            "cost_pct": 59.01744677380165
+          },
+          "limit": 0.0125
+        },
+        "independent_mix_cost": 59.07258077545314,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.4962595277222601,
+          "pooled": 0.3666178394522089
+        }
+      },
+      "at_veto3_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 2.994838469791602e-17,
+            "asc99": 4.981235941995823e-17,
+            "f2r": 3.832461231504002e-17,
+            "four": 3.3942069333512985e-17,
+            "veto2": 8.88451846085751e-17,
+            "veto3": 0.2608944733643388,
+            "veto5": 7.868722159336462e-17,
+            "asc80": 4.58064907222103e-17,
+            "asc85": 1.2077166411966615e-16,
+            "asc90": 0.6913199685306217
+          },
+          "full": 0.04778555810503904,
+          "cost_gap_pp": 1.5142720410921129e-09,
+          "calibration": {
+            "rmse_pp": 0.47942410088431203,
+            "per_item_mse": 0.011492373425436547,
+            "cost_pct": 59.31695521703326
+          },
+          "limit": 0.011492373425436953
+        },
+        "independent_mix_cost": 59.367168456845356,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.47942410088432036,
+          "audit_only": 0.47593074373316163,
+          "pooled": 0.35006361313678
+        }
+      },
+      "at_half_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 7.569663032289277e-17,
+            "f2r": 1.345136545479244e-16,
+            "asc85": 0.1312954049984523,
+            "asc90": 0.820342208169336
+          },
+          "full": 0.0483623868322115,
+          "cost_gap_pp": 2.7200464103316335e-13,
+          "calibration": {
+            "rmse_pp": 0.49999999999998984,
+            "per_item_mse": 0.012499999999999494,
+            "cost_pct": 59.05199240014846
+          },
+          "limit": 0.0125
+        },
+        "independent_mix_cost": 59.12104335628388,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.4952276994892106,
+          "pooled": 0.38349379147946977
+        }
+      },
+      "at_veto3_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc99": 3.361605210813919e-17,
+            "asc85": 0.09529014641758395,
+            "asc90": 0.8589083735934442
+          },
+          "full": 0.04580147998897188,
+          "cost_gap_pp": 8.268941087408166e-11,
+          "calibration": {
+            "rmse_pp": 0.47942410088427245,
+            "per_item_mse": 0.011492373425434653,
+            "cost_pct": 59.34624351682521
+          },
+          "limit": 0.011492373425436953
+        },
+        "independent_mix_cost": 59.401398876661226,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.4794241008843204,
+          "audit_only": 0.4755280158229332,
+          "pooled": 0.36331937752865656
+        }
+      }
+    },
+    "llama": {
+      "at_half_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 5.800620641132876e-17,
+            "four": 1.3018145779141583e-16,
+            "veto2": 6.764724517111743e-17,
+            "veto3": 0.7688661399647563,
+            "veto4": 3.8032227372635756e-16,
+            "asc80": 1.802848128460923e-17,
+            "asc90": 0.14477619977402026
+          },
+          "full": 0.08635766026122282,
+          "cost_gap_pp": 1.1007861289158427e-11,
+          "calibration": {
+            "rmse_pp": 0.4999999999999972,
+            "per_item_mse": 0.01249999999999986,
+            "cost_pct": 65.23808607383114
+          },
+          "limit": 0.0125
+        },
+        "independent_mix_cost": 65.25386416802772,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.4993503918978329,
+          "pooled": 0.3921096313299171
+        }
+      },
+      "at_veto3_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 3.923983447803539e-16,
+            "asc99": 4.657862857672294e-17,
+            "veto2": 1.3347733067817341e-17,
+            "veto3": 0.31949752170184353,
+            "veto4": 1.4726886871015514e-16,
+            "veto5": 1.6971514739203244e-16,
+            "asc80": 9.840985754858498e-17,
+            "asc85": 1.2366809727416487e-16,
+            "asc90": 0.6118990559514225
+          },
+          "full": 0.068603422346733,
+          "cost_gap_pp": 8.51864134787661e-09,
+          "calibration": {
+            "rmse_pp": 0.43239158889742263,
+            "per_item_mse": 0.009348124307461885,
+            "cost_pct": 66.64200948990468
+          },
+          "limit": 0.009348124307462043
+        },
+        "independent_mix_cost": 66.68048963738651,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.4323915888974262,
+          "audit_only": 0.4304440986114937,
+          "pooled": 0.3328998435236472
+        }
+      },
+      "at_half_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 1.9183170245581118e-16,
+            "asc99": 1.7527078647531526e-17,
+            "asc80": 0.12472899383029858,
+            "asc90": 0.8093669876800874
+          },
+          "full": 0.0659040184896138,
+          "cost_gap_pp": 5.260236690673992e-11,
+          "calibration": {
+            "rmse_pp": 0.4999999999999967,
+            "per_item_mse": 0.012499999999999836,
+            "cost_pct": 65.70561264735437
+          },
+          "limit": 0.0125
+        },
+        "independent_mix_cost": 65.84567425139628,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.491881092779673,
+          "pooled": 0.3907378938605443
+        }
+      },
+      "at_veto3_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 1.753387327698388e-17,
+            "asc99": 2.710177705436511e-16,
+            "asc80": 0.043594939549857506,
+            "asc85": 3.847382042564844e-16,
+            "asc90": 0.9010092619704014
+          },
+          "full": 0.05539579847974041,
+          "cost_gap_pp": 6.770251026466667e-10,
+          "calibration": {
+            "rmse_pp": 0.4323915888974023,
+            "per_item_mse": 0.009348124307461009,
+            "cost_pct": 66.82508820818174
+          },
+          "limit": 0.009348124307462043
+        },
+        "independent_mix_cost": 66.88823554670891,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.43239158889742624,
+          "audit_only": 0.4285596963508691,
+          "pooled": 0.3251569630303276
+        }
+      }
+    },
+    "hard": {
+      "at_half_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 5.917901038838245e-16,
+            "f2r": 0.02499769550465958,
+            "four": 4.2572159074195765e-16,
+            "veto2": 3.885780586187092e-16,
+            "veto3": 2.7755575615622085e-16,
+            "veto4": 3.447147261570708e-16,
+            "veto5": 4.446698637693136e-16,
+            "asc80": 0.8864628403343495,
+            "asc85": 2.7755575615622085e-16,
+            "asc90": 2.2204460492497668e-16
+          },
+          "full": 0.08853946416098801,
+          "cost_gap_pp": 1.1970202551392362e-06,
+          "calibration": {
+            "rmse_pp": 0.4999999999996066,
+            "per_item_mse": 0.0568749999999105,
+            "cost_pct": 51.78442493878423
+          },
+          "limit": 0.056875
+        },
+        "independent_mix_cost": 51.80382415081727,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.5000000000000001,
+          "pooled": 0.41593025367202147
+        }
+      },
+      "at_veto3_all": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 7.043846311131331e-17,
+            "asc99": 1.6781350643029807e-16,
+            "veto2": 9.145516188266374e-17,
+            "veto3": 0.4120434435363836,
+            "veto4": 4.526134409296141e-16,
+            "veto5": 3.1157606889366325e-16,
+            "asc80": 1.544659841025388e-16,
+            "asc85": 1.8238096386696245e-16,
+            "asc90": 0.5295827513277559
+          },
+          "full": 0.0583738051358591,
+          "cost_gap_pp": 9.526818223193345e-09,
+          "calibration": {
+            "rmse_pp": 0.17726325888400674,
+            "per_item_mse": 0.007148564821165585,
+            "cost_pct": 66.0811370453528
+          },
+          "limit": 0.007148564821165739
+        },
+        "independent_mix_cost": 66.1245828754826,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.17726325888400865,
+          "audit_only": 0.17631021766641972,
+          "pooled": 0.13819208005081718
+        }
+      },
+      "at_half_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "asc95": 6.106226635438307e-16,
+            "asc99": 3.7103875385709115e-17,
+            "f2r": 0.024996940113294258,
+            "asc80": 0.8864638412954962,
+            "asc85": 2.2204460492502934e-16,
+            "asc90": 1.66533453693772e-16
+          },
+          "full": 0.08853921859120861,
+          "cost_gap_pp": 1.5687451337953462e-11,
+          "calibration": {
+            "rmse_pp": 0.4999999999999856,
+            "per_item_mse": 0.05687499999999673,
+            "cost_pct": 51.78442493875628
+          },
+          "limit": 0.056875
+        },
+        "independent_mix_cost": 51.80382415081732,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.5,
+          "audit_only": 0.5000000000000001,
+          "pooled": 0.41593025367202147
+        }
+      },
+      "at_veto3_existing": {
+        "audit_only": {
+          "method": "pooled",
+          "weights": {
+            "f2r": 6.363768914167073e-17,
+            "asc85": 0.1285469710709073,
+            "asc90": 0.8226162371805453
+          },
+          "full": 0.04883679174854727,
+          "cost_gap_pp": 6.628714244172329e-09,
+          "calibration": {
+            "rmse_pp": 0.17726325888394323,
+            "per_item_mse": 0.007148564821160463,
+            "cost_pct": 66.27458756070641
+          },
+          "limit": 0.007148564821165739
+        },
+        "independent_mix_cost": 66.34563338903213,
+        "rmse_pp_on_independent_schedule": {
+          "independent": 0.17726325888400865,
+          "audit_only": 0.17544523447270655,
+          "pooled": 0.1397005886631006
+        }
+      }
+    }
+  },
+  "transfer": {
+    "audit_only_calibration": {
+      "method": "pooled",
+      "weights": {
+        "asc99": 1.63891774189772e-17,
+        "f2r": 3.587549617009704e-17,
+        "four": 4.565852504964797e-17,
+        "veto3": 0.8402644037944252,
+        "asc80": 0.0730780474950542
+      },
+      "full": 0.08665754871052045,
+      "cost_gap_pp": 7.502673482484568e-09,
+      "calibration": {
+        "rmse_pp": 0.3670436954636868,
+        "per_item_mse": 0.00978074999996184,
+        "cost_pct": 82.32470289646231
+      },
+      "limit": 0.00978075
+    },
+    "audit_only_test": {
+      "rmse_pp": 0.4007144519655314,
+      "per_item_mse": 0.007755631078277948,
+      "cost_pct": 81.46391413273774
+    },
+    "pooled_same_schedule": {
+      "rmse_pp": 0.35105823780059553,
+      "per_item_mse": 0.005952583109625952,
+      "cost_pct": 81.46391413273774
+    },
+    "original_independent_mix_audit_only": {
+      "rmse_pp": 0.39559663818288116,
+      "per_item_mse": 0.007558790616839154,
+      "cost_pct": 81.5323913581991
+    },
+    "original_independent_mix_pooled": {
+      "rmse_pp": 0.34504556328903696,
+      "per_item_mse": 0.005750426088005178,
+      "cost_pct": 81.5323913581991
+    }
+  }
+}

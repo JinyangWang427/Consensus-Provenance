@@ -1,0 +1,516 @@
+{
+  "scope": "Post hoc diagnostics on two disjoint slot blocks from the same 483 test questions, one checkpoint, and one archive. No claim of independent generations, prompts, new training runs, or population coverage.",
+  "protocol": "Original and strict use slots 1\u201332. Second and second_strict use slots 33\u201364. Strict keeps only numeric box or #### answers, billing all calls. Costs are percentages of retokenized completion tokens on each block. Calibration is shared and excluded. The complete score can change by panel.",
+  "schedule": "Frozen independent-control arm weights and audit probabilities for all methods except raw_no_audit, which switches off audits. Audited_naive uses the full grade on every completion. Audit_only averages over arms when a voluntary audit is selected. Pooled also uses natural completions. No refit or selection on these test questions.",
+  "frozen_sha256": "c93c5be8b55de92b01b17e95411b2a3e6a04baa6e4dd9d6454ffded9049c0eba",
+  "panel_sha256": "35359afbe9ecac1ec567c54bbf7bd48213d03fa7a2e70e43df3f0fd8626d473c",
+  "n": 483,
+  "K": 32,
+  "mix": [
+    {
+      "rule": "asc80",
+      "audit": 0.2020883459617912,
+      "weight": 0.07997325651555955
+    },
+    {
+      "rule": "veto3",
+      "audit": 0.07368130997835413,
+      "weight": 0.9200267434844405
+    }
+  ],
+  "variants": {
+    "original": {
+      "target_pct": 41.404416839199456,
+      "explicit_pct": 42.01604554865425,
+      "invalid_pct": 6.256469979296066,
+      "raw_no_audit": {
+        "bias_pp": -0.09060841854632004,
+        "rmse_pp": 0.3623655518753591,
+        "cost_pct": 79.70571790888002
+      },
+      "audited_naive": {
+        "bias_pp": -0.07497086417682566,
+        "rmse_pp": 0.33856628909196385,
+        "cost_pct": 81.53239135819909
+      },
+      "ipw": {
+        "bias_pp": 0.0,
+        "rmse_pp": 1.109367285529878,
+        "cost_pct": 81.53239135819909
+      },
+      "independent": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.39949338960175823,
+        "cost_pct": 81.53239135819909
+      },
+      "audit_only": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.3955966381828811,
+        "cost_pct": 81.53239135819909
+      },
+      "pooled": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.3450455632890369,
+        "cost_pct": 81.53239135819909
+      },
+      "variance_gain_concentration": {
+        "independent": {
+          "rows_gain_above_1e_10": 276,
+          "fraction_from_largest": {
+            "1": 0.10302293592689428,
+            "5": 0.3881095842674658,
+            "10": 0.5965165143026151,
+            "25": 0.847749693751655
+          }
+        },
+        "audit_only": {
+          "rows_gain_above_1e_10": 212,
+          "fraction_from_largest": {
+            "1": 0.10998040785173871,
+            "5": 0.4147154639934437,
+            "10": 0.6392243442470937,
+            "25": 0.9048684143428716
+          }
+        }
+      }
+    },
+    "strict": {
+      "target_pct": 43.17739139167711,
+      "explicit_pct": 42.01604554865425,
+      "invalid_pct": 57.98395445134575,
+      "raw_no_audit": {
+        "bias_pp": -0.06939177385289429,
+        "rmse_pp": 0.2120284620252358,
+        "cost_pct": 86.90294391763148
+      },
+      "audited_naive": {
+        "bias_pp": -0.05885727907308908,
+        "rmse_pp": 0.19596416653755305,
+        "cost_pct": 88.09689307289833
+      },
+      "ipw": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.6000626713582521,
+        "cost_pct": 88.09689307289833
+      },
+      "independent": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.23029191972168184,
+        "cost_pct": 88.09689307289833
+      },
+      "audit_only": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.22668869247831322,
+        "cost_pct": 88.09689307289833
+      },
+      "pooled": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.1955277288648171,
+        "cost_pct": 88.09689307289833
+      },
+      "variance_gain_concentration": {
+        "independent": {
+          "rows_gain_above_1e_10": 127,
+          "fraction_from_largest": {
+            "1": 0.278529834094512,
+            "5": 0.7053719798777183,
+            "10": 0.8599731945798428,
+            "25": 0.9714389614119706
+          }
+        },
+        "audit_only": {
+          "rows_gain_above_1e_10": 98,
+          "fraction_from_largest": {
+            "1": 0.3104619860375021,
+            "5": 0.7865829847638138,
+            "10": 0.9464165859278959,
+            "25": 0.9934401412522503
+          }
+        }
+      }
+    },
+    "second": {
+      "target_pct": 42.1125321692895,
+      "explicit_pct": 33.98680124223603,
+      "invalid_pct": 6.6770186335403725,
+      "raw_no_audit": {
+        "bias_pp": -0.28544383152717023,
+        "rmse_pp": 0.4356726216065057,
+        "cost_pct": 82.63512909936482
+      },
+      "audited_naive": {
+        "bias_pp": -0.2500046367895548,
+        "rmse_pp": 0.39755433989465466,
+        "cost_pct": 84.21469251564243
+      },
+      "ipw": {
+        "bias_pp": 0.0,
+        "rmse_pp": 1.0327711520840201,
+        "cost_pct": 84.21469251564243
+      },
+      "independent": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.3980648168747629,
+        "cost_pct": 84.21469251564243
+      },
+      "audit_only": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.3937127346313736,
+        "cost_pct": 84.21469251564243
+      },
+      "pooled": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.32881810995385174,
+        "cost_pct": 84.21469251564243
+      },
+      "variance_gain_concentration": {
+        "independent": {
+          "rows_gain_above_1e_10": 279,
+          "fraction_from_largest": {
+            "1": 0.2293239153281552,
+            "5": 0.5634218591989527,
+            "10": 0.7600869024497694,
+            "25": 0.8937536390528765
+          }
+        },
+        "audit_only": {
+          "rows_gain_above_1e_10": 230,
+          "fraction_from_largest": {
+            "1": 0.23844882450088187,
+            "5": 0.5911853529079972,
+            "10": 0.801049386209072,
+            "25": 0.9417205965196848
+          }
+        }
+      }
+    },
+    "second_strict": {
+      "target_pct": 39.408032731014096,
+      "explicit_pct": 33.98680124223603,
+      "invalid_pct": 66.01319875776397,
+      "raw_no_audit": {
+        "bias_pp": -0.06651349900698947,
+        "rmse_pp": 0.1733286516027977,
+        "cost_pct": 92.30276182036384
+      },
+      "audited_naive": {
+        "bias_pp": -0.058302398203097745,
+        "rmse_pp": 0.15930937494632272,
+        "cost_pct": 93.03701258944237
+      },
+      "ipw": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.4569203613768632,
+        "cost_pct": 93.03701258944237
+      },
+      "independent": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.18436556451320654,
+        "cost_pct": 93.03701258944237
+      },
+      "audit_only": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.1805071269678116,
+        "cost_pct": 93.03701258944237
+      },
+      "pooled": {
+        "bias_pp": 0.0,
+        "rmse_pp": 0.15534361567268773,
+        "cost_pct": 93.03701258944237
+      },
+      "variance_gain_concentration": {
+        "independent": {
+          "rows_gain_above_1e_10": 84,
+          "fraction_from_largest": {
+            "1": 0.4855282337709303,
+            "5": 0.8450599052286605,
+            "10": 0.9307914606115799,
+            "25": 0.9852745861454407
+          }
+        },
+        "audit_only": {
+          "rows_gain_above_1e_10": 68,
+          "fraction_from_largest": {
+            "1": 0.5608831687608523,
+            "5": 0.9440786964603071,
+            "10": 0.9770191452983777,
+            "25": 0.9981028239366541
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "repeats": 10000,
+    "seed": 347129,
+    "percentiles": [
+      2.5,
+      50.0,
+      97.5
+    ],
+    "resampling": "Resample 483 whole questions with replacement. The same frequency vector applies to all methods, both blocks and both parsers. Compute the exact order-integrated risk within each resample, assigning fresh independent audit and permutation coins to duplicates. Descriptive only.",
+    "by_panel": {
+      "original": {
+        "independent_minus_pooled_pp": [
+          0.03817947694130238,
+          0.05404707625753832,
+          0.07056637777736283
+        ],
+        "audit_only_minus_pooled_pp": [
+          0.033949452692813506,
+          0.05009897503284952,
+          0.06683099990316163
+        ],
+        "audited_naive_minus_pooled_pp": [
+          -0.01753411370643813,
+          -0.005578354995927348,
+          0.03760500735337457
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          0.0037091047160287467,
+          0.018163026427125473,
+          0.07045854756873704
+        ],
+        "pooled_rmse_pp": [
+          0.30209687515234235,
+          0.34453858220360023,
+          0.38652471962209384
+        ],
+        "independent_rmse_pp": [
+          0.34375640741251895,
+          0.39873052273516796,
+          0.45270495031158603
+        ],
+        "pooled_cost_pct": [
+          79.50897477781493,
+          81.52939882871917,
+          83.46752105417964
+        ]
+      },
+      "strict": {
+        "independent_minus_pooled_pp": [
+          0.01758297911847427,
+          0.03390262030510649,
+          0.051607293758248754
+        ],
+        "audit_only_minus_pooled_pp": [
+          0.013228653658948682,
+          0.030280681517900143,
+          0.04843435730027525
+        ],
+        "audited_naive_minus_pooled_pp": [
+          -0.009604680491596154,
+          0.0012435284679317427,
+          0.0278096091726826
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          0.004296223124163353,
+          0.017171620683496827,
+          0.050012387346217255
+        ],
+        "pooled_rmse_pp": [
+          0.15279901064001866,
+          0.19406407243806495,
+          0.23632820701343124
+        ],
+        "independent_rmse_pp": [
+          0.1716146572812865,
+          0.22811185232389924,
+          0.286257749971519
+        ],
+        "pooled_cost_pct": [
+          86.42115886251138,
+          88.09988392928298,
+          89.68295634248562
+        ]
+      },
+      "second": {
+        "independent_minus_pooled_pp": [
+          0.04053985945914448,
+          0.06770102523219074,
+          0.09977029392945454
+        ],
+        "audit_only_minus_pooled_pp": [
+          0.03615231722689361,
+          0.06339288365402401,
+          0.09513544206316345
+        ],
+        "audited_naive_minus_pooled_pp": [
+          0.0043261242749544114,
+          0.0692651451415359,
+          0.15378823308109962
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          0.03056476569480118,
+          0.10734299563572147,
+          0.20587003805079215
+        ],
+        "pooled_rmse_pp": [
+          0.28128227126531513,
+          0.32751800816758403,
+          0.37644168159806357
+        ],
+        "independent_rmse_pp": [
+          0.3244674759416767,
+          0.39566535841279454,
+          0.4731752979516312
+        ],
+        "pooled_cost_pct": [
+          82.35601465361898,
+          84.21811851188441,
+          85.92901425195778
+        ]
+      },
+      "second_strict": {
+        "independent_minus_pooled_pp": [
+          0.008292688976943904,
+          0.027478903044818134,
+          0.050795833365073234
+        ],
+        "audit_only_minus_pooled_pp": [
+          0.00281956187059533,
+          0.023529733281990886,
+          0.04770401577322386
+        ],
+        "audited_naive_minus_pooled_pp": [
+          -0.0021138154698408483,
+          0.003952043698721146,
+          0.02386602828050055
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          0.009777540234885527,
+          0.017885520187838053,
+          0.043096482510004516
+        ],
+        "pooled_rmse_pp": [
+          0.11340273627132827,
+          0.15350993910692387,
+          0.19942323012099186
+        ],
+        "independent_rmse_pp": [
+          0.12287165411218359,
+          0.18133881763576176,
+          0.24854521566440524
+        ],
+        "pooled_cost_pct": [
+          91.77717682447407,
+          93.05276403443963,
+          94.19383230147999
+        ]
+      }
+    },
+    "paired_shifts": {
+      "strict_minus_original": {
+        "independent_minus_pooled_pp": [
+          -0.042527517652179846,
+          -0.02031492254532545,
+          0.003756549457065624
+        ],
+        "audit_only_minus_pooled_pp": [
+          -0.04281280194933933,
+          -0.020012950188357442,
+          0.00450092825818285
+        ],
+        "audited_naive_minus_pooled_pp": [
+          -0.030536341327192663,
+          0.006263274476628902,
+          0.03267884171471293
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          -0.04636135752062723,
+          -0.0013321336659144756,
+          0.03064622074481358
+        ],
+        "pooled_rmse_pp": [
+          -0.19134229427022753,
+          -0.14985756115611715,
+          -0.11035224319186084
+        ],
+        "independent_rmse_pp": [
+          -0.2304419590454722,
+          -0.169648160133403,
+          -0.11077131004611245
+        ],
+        "pooled_cost_pct": [
+          5.495752733210616,
+          6.560245555997881,
+          7.67746644619942
+        ]
+      },
+      "second_minus_original": {
+        "independent_minus_pooled_pp": [
+          -0.016349883474639476,
+          0.013607339092045562,
+          0.04817897917876191
+        ],
+        "audit_only_minus_pooled_pp": [
+          -0.01669360019250809,
+          0.013238949384155818,
+          0.047332667877392105
+        ],
+        "audited_naive_minus_pooled_pp": [
+          0.0026911054237371483,
+          0.07038974699016062,
+          0.15639589083525873
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          0.0031168296296894887,
+          0.08393331460230039,
+          0.18356441762882672
+        ],
+        "pooled_rmse_pp": [
+          -0.06651322786056686,
+          -0.016292542085333178,
+          0.03277080033424088
+        ],
+        "independent_rmse_pp": [
+          -0.0777505788254108,
+          -0.002718781598018166,
+          0.07309107663887547
+        ],
+        "pooled_cost_pct": [
+          1.0977022880449447,
+          2.6847620492753848,
+          4.217521462853582
+        ]
+      },
+      "second_strict_minus_original": {
+        "independent_minus_pooled_pp": [
+          -0.052948895828311505,
+          -0.026600633500151488,
+          0.0022971245589669246
+        ],
+        "audit_only_minus_pooled_pp": [
+          -0.05376412641430447,
+          -0.02668148732402413,
+          0.0032312534105980134
+        ],
+        "audited_naive_minus_pooled_pp": [
+          -0.032578120527006885,
+          0.010216135022238934,
+          0.03192068600378867
+        ],
+        "raw_no_audit_minus_pooled_pp": [
+          -0.05158125282883325,
+          0.0006511040836869875,
+          0.02786485578998522
+        ],
+        "pooled_rmse_pp": [
+          -0.2462191696029556,
+          -0.19099297416455457,
+          -0.13120895591119872
+        ],
+        "independent_rmse_pp": [
+          -0.294838445458265,
+          -0.21779331277564373,
+          -0.1306600493854824
+        ],
+        "pooled_cost_pct": [
+          9.840802539021844,
+          11.504344835689366,
+          13.2385333533603
+        ]
+      }
+    }
+  }
+}

@@ -4,12 +4,16 @@ from pathlib import Path
 import json
 import numpy as np
 
-from score import panel, words, profile
+if __package__:
+    from .score import panel, words, profile
+else:
+    from score import panel, words, profile
 
 ROOT=Path(__file__).resolve().parents[1]
 RATES=(.01,.05,.1,.25)
 RULES=('asc95','asc99','f2r','four','veto2','veto3','veto4','veto5','asc80','asc85','asc90')
-FILES=('qwen','llama','hard','gsm','asc-vicuna','asc-codex')
+FILES=('qwen','llama','hard','asc-codex','asc-vicuna','gsm','gsm-explicit',
+       'qwen@32','qwen@64','qwen@96','llama@32','llama@64','llama@96','hard@32')
 
 
 def load(data,source,K):
@@ -58,8 +62,8 @@ def summarize(rows,K,rule):
             assert max(v)<=s*(1-s)/(1-2*s)+1.e-10
             assert max(abs(adj))<=1.1+1.e-10
         pooled=score(zero,v,calls,fees)
-        pooled.update(completion_min=float(min((Y+adj)[q>0])),
-                      completion_max=float(max((Y+adj)[q>0])),
+        pooled.update(completion_min=float(min((Y+adj)[q>0])) if (q>0).any() else None,
+                      completion_max=float(max((Y+adj)[q>0])) if (q>0).any() else None,
                       mean_outside_chance=float(np.mean(q*((Y+adj < -1.e-12)|(Y+adj > 1+1.e-12)))),
                       completion_chance=float(np.mean(q)))
         cell=dict(pooled=pooled,naive=score(u*b,u*R-u*u*b*b,calls,fees))
@@ -120,6 +124,8 @@ def run(data,sources,out):
     print('DP',words.cache_info(),profile.cache_info())
     out.mkdir(parents=True,exist_ok=True)
     for tag,result in [('scores',main),('tasks',subset)]:
+        if tag == "tasks" and not result:
+            continue
         (out/(tag+'.json')).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
 
 

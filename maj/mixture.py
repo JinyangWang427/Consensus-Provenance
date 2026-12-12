@@ -11,8 +11,12 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import minimize
 
-from evaluate import RULES, ROOT, load
-from score import panel, run
+if __package__:
+    from .evaluate import RULES, ROOT, load
+    from .score import panel, run
+else:
+    from evaluate import RULES, ROOT, load
+    from score import panel, run
 
 METHODS=('pooled','independent','ipw')
 FLOOR=.001
