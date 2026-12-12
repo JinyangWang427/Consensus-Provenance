@@ -1,0 +1,399 @@
+{
+  "cohort": "Reddit/official/validation",
+  "scope": "Post hoc sensitivity on an existing archive. No new labels, independent trial, or confidence guarantee.",
+  "units": "TV and paired differences in percentage points. Coverage and outcome vectors in [0,1]. Outcome vectors count 0, 1, 2 votes opposing the five-vote majority in that order.",
+  "sampling": "Equal posts then equal eligible answer pairs. Average over all five-person source panels, release coins, and pairs of distinct reserved workers exactly. Fit on pre-release train source margins only, with >=5 source and >=1 reserved ballot. Evaluate on validation pairs with >=5 source and >=2 reserved ballots.",
+  "policies": {
+    "exact": [
+      1.0,
+      0.4,
+      0.1
+    ],
+    "full": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "verified": {
+    "train_pairs_verified": 1083,
+    "validation_pairs_verified_before_two_vote_filter": 835,
+    "validation_pairs_verified": 806
+  },
+  "sample": {
+    "train_pairs": 1083,
+    "train_prompts": 255,
+    "validation_pairs": 806,
+    "validation_prompts": 189,
+    "validation_source_workers": 34,
+    "validation_reserved_workers": 25,
+    "validation_source_votes": 5897,
+    "validation_reserved_votes": 4330,
+    "validation_pairs_with_only_two_reserved": 65
+  },
+  "train_fit": {
+    "train_histogram": [
+      0.518997357036573,
+      0.2577525270662525,
+      0.22325011589717472
+    ],
+    "beta_alpha": 0.44932080784999584,
+    "mixture5": {
+      "components": 5,
+      "steps": 82,
+      "p": [
+        0.03490800601608718,
+        0.26250340152338897,
+        0.5,
+        0.7374965984766111,
+        0.9650919939839128
+      ],
+      "weights": [
+        0.26231306999311166,
+        0.1594929601923677,
+        0.15638793962904154,
+        0.1594929601923677,
+        0.26231306999311166
+      ],
+      "fitted_margins": [
+        0.5189973570275666,
+        0.2577525270969006,
+        0.22325011587553326
+      ]
+    }
+  },
+  "point": {
+    "exact": {
+      "coverage": 0.5883118207867838,
+      "observed": [
+        0.7421004571755676,
+        0.21533826145247448,
+        0.042561281371956416
+      ],
+      "outside_simplex": false,
+      "decoder_forecast": [
+        0.759254520993447,
+        0.19559072591524881,
+        0.04515475309130397
+      ],
+      "decoder_tv_pp": 1.9747535537226322,
+      "beta_forecast": [
+        0.7893030169581564,
+        0.1721091009069429,
+        0.03858788213490071
+      ],
+      "beta_tv_pp": 4.7202559782588045,
+      "mixture5_forecast": [
+        0.7904628271172057,
+        0.17005424408504533,
+        0.03948292879774917
+      ],
+      "mixture5_tv_pp": 4.836236994163726,
+      "decoder_minus_beta_pp": -2.7455024245361725,
+      "decoder_minus_mixture5_pp": -2.861483440441094
+    },
+    "full": {
+      "coverage": 1.0,
+      "observed": [
+        0.6256727301428947,
+        0.28043984397599914,
+        0.09388742588110607
+      ],
+      "outside_simplex": false,
+      "decoder_forecast": [
+        0.6314675765139396,
+        0.2744587861421447,
+        0.09407363734391574
+      ],
+      "decoder_tv_pp": 0.5981057833854497,
+      "beta_forecast": [
+        0.6573682683014591,
+        0.25523457509464986,
+        0.08739715660389255
+      ],
+      "beta_tv_pp": 3.1695538158563603,
+      "mixture5_forecast": [
+        0.6537084646851962,
+        0.25589468372335217,
+        0.09039685159145334
+      ],
+      "mixture5_tv_pp": 2.803573454230058,
+      "decoder_minus_beta_pp": -2.5714480324709106,
+      "decoder_minus_mixture5_pp": -2.2054676708446084
+    }
+  },
+  "crossed": {
+    "seed": 792881,
+    "draws": 2000,
+    "batch_size": 25,
+    "design": "Fixed source, eligibility, and train fits. Independent unit exponential weights per post and per reserved worker, shared across items and methods. Weight unordered distinct worker pairs by the product, normalized within item.",
+    "rules": {
+      "exact": {
+        "coverage": {
+          "central95": [
+            0.5534249072557847,
+            0.6225219388782092
+          ],
+          "median": 0.5879291852634341,
+          "q95": 0.6175494406883701
+        },
+        "decoder_tv_pp": {
+          "central95": [
+            0.431280522849303,
+            6.1310114506670965
+          ],
+          "median": 2.190166055849798,
+          "q95": 5.570170486726593
+        },
+        "beta_tv_pp": {
+          "central95": [
+            1.3787958198875037,
+            8.67272216366326
+          ],
+          "median": 4.602719260046081,
+          "q95": 7.996006330630883
+        },
+        "mixture5_tv_pp": {
+          "central95": [
+            1.5492800346561646,
+            8.792028075172283
+          ],
+          "median": 4.7540088528070665,
+          "q95": 8.107482193076677
+        },
+        "decoder_minus_beta_pp": {
+          "central95": [
+            -4.699298913369272,
+            0.8545440813756361
+          ],
+          "median": -2.264100388392085,
+          "q95": 0.04044526714674905,
+          "negative_draws": 1898
+        },
+        "decoder_minus_mixture5_pp": {
+          "central95": [
+            -4.801317164665818,
+            0.6921968918507154
+          ],
+          "median": -2.4179113370186975,
+          "q95": -0.1498738737383362,
+          "negative_draws": 1911
+        },
+        "outside_simplex_draws": 0
+      },
+      "full": {
+        "coverage": {
+          "central95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "q95": 1.0
+        },
+        "decoder_tv_pp": {
+          "central95": [
+            0.3380445059002649,
+            4.999458218764892
+          ],
+          "median": 1.7209460566062416,
+          "q95": 4.2779663579377045
+        },
+        "beta_tv_pp": {
+          "central95": [
+            0.5726337214528542,
+            6.827290525477533
+          ],
+          "median": 3.2485409193582244,
+          "q95": 6.1849801502385615
+        },
+        "mixture5_tv_pp": {
+          "central95": [
+            0.5535638972886491,
+            6.491201932045484
+          ],
+          "median": 2.981142586440736,
+          "q95": 5.844682648031346
+        },
+        "decoder_minus_beta_pp": {
+          "central95": [
+            -3.6545488163350353,
+            2.7694713076451976
+          ],
+          "median": -1.6993757784437193,
+          "q95": 2.0869583321289418,
+          "negative_draws": 1668
+        },
+        "decoder_minus_mixture5_pp": {
+          "central95": [
+            -3.2438709231844247,
+            2.5912143851729725
+          ],
+          "median": -1.4606163565896804,
+          "q95": 2.064891599601164,
+          "negative_draws": 1631
+        },
+        "outside_simplex_draws": 0
+      }
+    }
+  },
+  "repartitions": {
+    "seed": 792942,
+    "draws": 200,
+    "design": "Reassign each worker globally across train and validation with independent Bernoulli(1/3) reserve probability. Recompute eligibility on the entire archive and refit both baselines per partition. Eligible populations can change.",
+    "sample": {
+      "train_pairs": {
+        "min": 883,
+        "median": 1255.0,
+        "max": 1396
+      },
+      "train_prompts": {
+        "min": 212,
+        "median": 291.0,
+        "max": 317
+      },
+      "validation_pairs": {
+        "min": 375,
+        "median": 797.0,
+        "max": 923
+      },
+      "validation_prompts": {
+        "min": 105,
+        "median": 183.0,
+        "max": 212
+      },
+      "validation_source_workers": {
+        "min": 28,
+        "median": 39.0,
+        "max": 48
+      },
+      "validation_reserved_workers": {
+        "min": 7,
+        "median": 20.0,
+        "max": 29
+      },
+      "validation_source_votes": {
+        "min": 3088,
+        "median": 6833.0,
+        "max": 8031
+      },
+      "validation_reserved_votes": {
+        "min": 1138,
+        "median": 3450.5,
+        "max": 4637
+      },
+      "validation_pairs_with_only_two_reserved": {
+        "min": 3,
+        "median": 159.5,
+        "max": 451
+      }
+    },
+    "rules": {
+      "exact": {
+        "coverage": {
+          "central95": [
+            0.5693514576518707,
+            0.608210007229039
+          ],
+          "median": 0.5891588745546932,
+          "q95": 0.6046143853201199
+        },
+        "decoder_tv_pp": {
+          "central95": [
+            0.19302584592358435,
+            4.538989677006753
+          ],
+          "median": 1.412968317941946,
+          "q95": 3.9293663716734324
+        },
+        "beta_tv_pp": {
+          "central95": [
+            0.6193324749069047,
+            6.149332573519927
+          ],
+          "median": 2.758189047425467,
+          "q95": 5.7851809695629495
+        },
+        "mixture5_tv_pp": {
+          "central95": [
+            0.5319832457807917,
+            6.138298153330684
+          ],
+          "median": 2.7402768284273087,
+          "q95": 5.6976759625269064
+        },
+        "decoder_minus_beta_pp": {
+          "central95": [
+            -3.62773338641985,
+            3.2341209461220353
+          ],
+          "median": -1.6957392049767321,
+          "q95": 2.638846005007047,
+          "negative_draws": 153
+        },
+        "decoder_minus_mixture5_pp": {
+          "central95": [
+            -3.5372357690716147,
+            3.126494870874531
+          ],
+          "median": -1.6209101792990395,
+          "q95": 2.684339122123649,
+          "negative_draws": 151
+        },
+        "outside_simplex_draws": 0
+      },
+      "full": {
+        "coverage": {
+          "central95": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0,
+          "q95": 1.0
+        },
+        "decoder_tv_pp": {
+          "central95": [
+            0.1335605571096571,
+            4.793280458054386
+          ],
+          "median": 1.5287194744090948,
+          "q95": 3.9845315856092807
+        },
+        "beta_tv_pp": {
+          "central95": [
+            0.381405610863584,
+            4.916983631667403
+          ],
+          "median": 2.014388838338283,
+          "q95": 4.309912743583874
+        },
+        "mixture5_tv_pp": {
+          "central95": [
+            0.3525862179496248,
+            5.077590863622961
+          ],
+          "median": 2.1180263810343716,
+          "q95": 4.310473961216055
+        },
+        "decoder_minus_beta_pp": {
+          "central95": [
+            -2.4673633440857348,
+            2.794081229609192
+          ],
+          "median": -1.01373123548627,
+          "q95": 2.515313168392487,
+          "negative_draws": 142
+        },
+        "decoder_minus_mixture5_pp": {
+          "central95": [
+            -2.5903658809538377,
+            2.8027276621191315
+          ],
+          "median": -1.0684341953528989,
+          "q95": 2.577143021220317,
+          "negative_draws": 141
+        },
+        "outside_simplex_draws": 0
+      }
+    }
+  }
+}

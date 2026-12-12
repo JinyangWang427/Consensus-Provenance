@@ -48,6 +48,16 @@ All of the following checks were added after the primary Wikipedia results were 
 - [Deduplication](../results/wiki_duplicates.json) excludes every occurrence of duplicated text in the combined eligible train and test comments. The remaining 19,957 test examples still gave 0.32 points TV under the exact rule.
 - [The threshold analysis](../results/threshold_two.json) compares the exact two-voter rule to a widest-majority-first policy at matched expected coverage. The threshold increases single-voter support by 0.66 points on Reddit and 0.30 points on Wikipedia, with larger population ambiguity in two-voter dissent. The threshold is determined from source frequencies only.
 
+## Retrospective comparisons added after the primary study
+
+[Design notes](revision_design.md) record the size and mixture comparisons. The point estimates of the pilot mixtures for the exact rule were already known. These are exploratory checks with overlapping cohorts.
+
+- [Mixtures and analytic alternatives](../results/mixture_replay.json) adapt the EM fitting stage of [Liu et al. 2019, model M](https://doi.org/10.1609/hcomp.v7i1.5286). The five-component model had TV 0.04 points on Wikipedia and 4.84 on Reddit under the exact rule. This file includes every three-, five- and nine-component result, both fixed-histogram midpoints, prompt subsets, and the exact scalar audit. TV and ranges here use probability units.
+- [Post and worker reweighting](../results/reddit_two_workers.json) uses percentage points for TV. The paired Reddit difference from EM5 had a central 95% range from −4.80 to +0.69 points. The raw public comparison files support a separate reconstruction of voter counts and 200 worker repartitions.
+- [Operational audit](../results/operational_audit.json) reports two directions of transfer between validation workers who appear in the official training file and those who do not. On 35 common posts both paired difference ranges span zero. The same output reports what share of objections fall inside each release. The exact distribution rule kept 26.67% of joint objections on Reddit.
+- [Score groups](../results/reddit_score_groups.json) reuse the frozen Qwen and Skywork predictions in the data archive. The full-release Reddit TV of 0.60 points contrasts with a weighted 4.34 by Qwen score gap and 0.64 by Skywork gap. All predictions pooled linearly without projection. These analyses do not estimate individual item reliability.
+- [Exchangeability diagnostic](../results/panel_diagnostic.json) checks five constraints using held-out labels. Joint-table residual TV is measured at fixed seven-voter totals. The script checks the exact-policy error decomposition across 17 rows and 8,000 additional resamples. The rows overlap.
+
 ## Reproduction
 
 From the repository root with Python 3.12 and the CPU requirements in [requirements.txt](../requirements.txt), the following commands work offline with the bundled results.
@@ -63,17 +73,17 @@ python3 theory/curve_decoder.py
 python3 theory/check_joint_audit.py --out /tmp/judge_checks.json
 ~~~
 
-For the full CPU replay, prepare the archives in the following order. Public data downloads may take time and need the original publishers' endpoints. Do not distribute the contents of the data directory. The local driver takes paths for the base study, DPO inputs, Community packets, raw Wikipedia TSVs and replay output, in that order. All paths have defaults as below.
+For the full CPU replay, prepare the archives in the following order. Public data downloads may take time and need the original publishers' endpoints. Do not distribute the contents of the data directory. The local driver takes paths for the base study, DPO inputs, Community packets, raw Wikipedia TSVs, replay output and raw public comparison files, in that order. All paths have defaults as below.
 
 ~~~bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 study/community_packets.py --data data/community-transfer --out data/community-replay
 python3 study/run.py --data data/public --packets data/community-replay --out data/reproduction
 python3 downstream/prepare.py --public data/public --data data/reproduction --out data/dpo --seeds 17 43 89
-bash study/replay_panels.sh data/reproduction data/dpo data/community-replay data/wiki-public data/two-replay
+bash study/replay_panels.sh data/reproduction data/dpo data/community-replay data/wiki-public data/two-replay data/public
 ~~~
 
-The driver checks source and reserved separation, the original prediction digest, both endpoints, 119 policy cells and agreement with the archived values. It reconstructs the gradient analysis with the supplied Gram matrices. To recompute the matrices on one accelerator, use the [DPO environment](../downstream/README.md) and the pinned checkpoint.
+The driver checks source and reserved separation, the original prediction digest, both endpoints, 119 policy cells, 51 mixture fits, the worker, group and objection capture results, and agreement with the archived values. It reconstructs the gradient analysis with the supplied Gram matrices. To recompute the matrices on one accelerator, use the [DPO environment](../downstream/README.md) and the pinned checkpoint.
 
 ~~~bash
 python3 downstream/download.py data/dpo/model

@@ -1,0 +1,148 @@
+\section{What aggregate accuracy can hide}\label{sec:robust}
+All analyses in this appendix are retrospective. We keep the primary Wikipedia forecasts and evaluation rule fixed. Ranges describe sensitivity to the specified resampling scheme. We have no multiplicity-adjusted tests or external registration.
+
+\subsection{An alternative fitted distribution}
+We adapt the fitting stage of model M of \citet[Section 3.2]{liu2019}. Their work learns population label distributions. We use its multinomial mixture with binary labels and add a two-vote posterior forecast. We do not use a text classifier. The input for fitting is the pre-selection training histogram of five-vote margins, weighted like test. Training and test prompt IDs are disjoint within each comparison. Wikipedia IDs index revisions. Thirty test comments repeat training text (Appendix~\ref{sec:two-experiments}). For example, Reddit uses 1,083 training pairs on 255 posts and Wikipedia uses 55,001 training comments. We average over possible source panels in both.
+
+Randomize answer orientation so the frequencies of $j$ and $5-j$ positive votes both equal $q_j^{\rm train}/2$ for $0\leq j\leq2$. For $K\in\{3,5,9\}$ initialize weights $1/K$ and probabilities $(k-.5)/K$, $1\leq k\leq K$. Iterate the binomial mixture EM updates until all parameters change by less than $10^{-11}$, explicitly restoring reflection symmetry after each update. For a test panel with $j$ minority votes, orient that answer as positive. Reweight each component by the likelihood of $j$ successes in five trials and integrate a two-trial binomial under this posterior. Finally average over retained margins. Table~\ref{tab:mixture} reports all sizes in the two main archives. We report the middle size in the main text, with no selection by cohort. The whole comparison was developed after the original results were known.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Archive & Rule & EM3 & EM5 & EM9 & Beta & Ours\\
+\midrule
+Wikipedia & Exact &.03&.04&.04&.99&.32\\
+ & Full &.50&.12&.10&.75&.36\\
+Reddit & Exact &4.94&4.84&4.83&4.72&1.97\\
+ & Full &2.50&2.80&2.84&3.17&.60\\
+\bottomrule
+\end{tabular}
+\caption{TV in points against the same reserved pairs. EM and Beta see other training prompts. Our formula uses only test margin counts.}\label{tab:mixture}
+\end{table}
+
+Across the 17 overlapping rows, all 51 fits reproduced their training margins to within $4\times10^{-10}$ per coordinate. This does not identify the mixing distribution. At full coverage different choices can predict different joint rejection rates even with perfect fit. Under exact selection a posterior predictor evaluated on its \emph{own} fitted histogram must recover the retained distribution by Eq.~\ref{eq:two}. We verified this for every fit. EM5 scored 0.04 points overall on Wikipedia while scoring 1.23 and 0.31 in separate fits to the two strata. Fitting separately changes the model, so this comparison alone does not measure cancellation within a fixed model.
+
+\subsection{Matching the test histogram directly}
+For a second comparison, assume that the empirical histogram equals a feasible population histogram. Keep all records. The split probability $b$ is known, so the interval of possible joint rejection rates $c$ determines the TV radius. Under iid mixing, $c=m_2+12m_3$ and $m_3\in[L,U]$. Under exchangeability let $v$ be the probability of three minority votes among seven. Solving $Q\pi=q$ with $\pi\geq0$ gives
+\begin{align*}
+ \ell &=\max(0,1.4(q_{32}-q_{41})),\\
+ u&=\min(7q_{32}/6,5-7q_{41}-3.5q_{32}),\\
+ c&=q_{32}/10+12v/35,\qquad \ell\leq v\leq u.
+\end{align*}
+Both endpoints are attainable. We checked each endpoint by constructing a population that reproduces the input histogram and evaluating it directly. The empirical histograms of all 17 rows were feasible under both models. Table~\ref{tab:fixed-q} distinguishes ambiguity conditional on these inputs from empirical errors against the reserved votes.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Archive & Model & $c$ range (\%) & Radius & TV\\
+\midrule
+Wikipedia & iid &3.20--4.17&.48&.36\\
+ & Exch. &1.13--5.65&2.26&.65\\
+Reddit & iid &8.83--9.99&.58&.60\\
+ & Exch. &2.66--13.28&5.31&2.02\\
+\bottomrule
+\end{tabular}
+\caption{At full coverage the midpoint gives the conditional radius in TV points. The final column compares the midpoint forecast with the archive. The ranges are identification intervals without sampling uncertainty.}\label{tab:fixed-q}
+\end{table}
+
+\subsection{Varying the number of prompts}
+Following the concern about sample size in annotation audits \citep{klie2024}, we draw 25 or 100 distinct prompts without replacement, repeating 2,000 times per size. The sizes fit both archives. Each draw retains all eligible comparisons from those prompts, integrates over panels, pairs and selection, then computes TV. The forecasts share subsets and use the original training fits. Unlike the single-panel experiment, this varies prompt composition while integrating ballot draws. The samples overlap across repetitions. Table~\ref{tab:small-batches} describes the fixed archives. With 100 posts the formula has lower exact-policy error than EM5 in 98.2\% of Reddit draws versus 40.0\% on Wikipedia. The latter result illustrates how training information can stabilize a noisy estimate.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+&&\multicolumn{3}{c}{Exact}&\multicolumn{3}{c}{Full}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Archive & $N$ & Beta & EM5 & Ours & Beta & EM5 & Ours\\
+\midrule
+Wiki &25&3.97&3.95&4.36&4.65&4.56&4.76\\
+ &100&2.11&1.96&2.22&2.42&2.28&2.47\\
+Reddit &25&5.38&5.49&4.37&4.67&4.53&4.36\\
+ &100&4.72&4.86&2.28&3.23&2.95&1.65\\
+\bottomrule
+\end{tabular}
+\caption{Mean TV in points over subsets of $N$ prompts. Fitting and worker assignments stay fixed.}\label{tab:small-batches}
+\end{table}
+
+\subsection{Worker sensitivity on summary pairs}
+We reconstructed the official split from the raw comparison records, verifying all 1,083 training and 835 validation vote counts before the two-vote filter. The eligible 806 validation pairs involve 34 source and 25 held-out workers. As in the Wikipedia analysis, we apply independent unit-mean exponential weights to each post and each held-out worker, normalizing the products for distinct worker pairs within each comparison. Source panels, training fits and eligibility remain fixed. This procedure leaves the reference pair unchanged on the 65 comparisons with exactly two held-out workers. Table~\ref{tab:workers} gives the paired differences from 2,000 draws.
+
+We also reassigned every worker globally across training and validation 200 times, each time reserving people independently with probability $1/3$. Each assignment recomputes eligibility and refits both baselines. Between 375 and 923 validation pairs on 105 to 212 posts qualify. The median formula error was 1.41 points under exact selection and 1.53 under full retention. The comparison mixes changes in eligibility, worker pools and training data. Neither analysis establishes performance on independently recruited readers.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Rule & Fitted & Diff. & Crossed 95\% & Lower\\
+\midrule
+Exact & Beta &$-2.75$&$[-4.70,0.85]$&153/200\\
+ & EM5 &$-2.86$&$[-4.80,0.69]$&151/200\\
+Full & Beta &$-2.57$&$[-3.65,2.77]$&142/200\\
+ & EM5 &$-2.21$&$[-3.24,2.59]$&141/200\\
+\bottomrule
+\end{tabular}
+\caption{Reddit TV difference in points, formula minus fitted model, with central post and worker reweighting ranges. Lower counts the separate global worker assignments where the formula had lower TV.}\label{tab:workers}
+\end{table}
+
+\paragraph{A split based on archive membership.}
+For a nonrandom comparison we use all worker IDs appearing anywhere in the official Reddit training file, ignoring choice values. Denote these people by A and other validation workers by B. On validation we rebuild pairs from the raw records, allowing only one group to supply the source panel. No label model is fitted. The two directions can share people and comparisons with the other tests. Absence from the training file implies neither recent recruitment nor inexperience.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Roles & Pairs & Posts & Exact TV & Full TV\\
+\midrule
+A to B &170&53&2.06&6.27\\
+B to A &184&62&5.64&6.58\\
+\midrule
+A to B &100&35&2.56&2.84\\
+B to A &100&35&6.19&7.19\\
+\bottomrule
+\end{tabular}
+\caption{Changing worker roles in the same summary task. The first rows require five source and two reserved votes. The bottom rows use their intersection. Full uses the iid linear forecast. TV in points.}\label{tab:membership}
+\end{table}
+
+Table~\ref{tab:membership} gives both the full eligible sets and the common roster with at least five people per side. The latter comprises 16 A and 13 B workers. Central ranges from 2,000 post resamples for the exact-policy TV on this roster were $[0.43,10.07]$ and $[1.64,15.11]$ points respectively. We subtracted TV values within each paired draw. The change from A-to-B to B-to-A on the common roster was $+3.63$ points for the exact rule ($[-6.23,12.84]$) and $+4.35$ at full retention ($[-1.25,7.78]$). Both ranges include zero. Different source panels can give different winners and selection probabilities even on the same items. These results are descriptive and cannot isolate a causal effect of worker membership.
+
+\subsection{Checking implications of exchangeability}
+Let $R_{jh}$ be the observed joint probability of source minority $j$ and reserved opposition $h$, before selection. Each cell implies a seven-vote minority $i=\min(j+h,7-j-h)$. Under exchangeability, conditional on $i$, the cells are distributed according to the following counts out of 21.
+\[
+\begin{array}{ccl}
+ i & (j,h)\text{ cells} & \text{counts}\\
+ 0 &(0,0)&21\\
+ 1 &(0,1),(1,0)&6,15\\
+ 2 &(0,2),(1,1),(2,0)&1,10,10\\
+ 3 &(1,2),(2,1),(2,2)&3,12,6
+\end{array}
+\]
+This gives five constraints beyond the group totals. Redistribute the observed probability of each $i$ in these proportions to get $R^0$. Write $E=R-R^0$. For $s=(1,.4,.1)$, the exact rule implies
+\[
+ D_s(P_{\rm obs}-q^*)=E^\top s-s\odot(E\mathbf1).
+\]
+Here $P_{\rm obs}$ is the selected empirical distribution as a column vector and $\odot$ denotes componentwise multiplication. The identity follows by cancellation of the two contributions from $R^0$. It shows which deviations can cancel even in a perfect aggregate forecast. We verified it on all 17 point estimates and 2,000 prompt resamples in each of the four focal cohorts.
+
+The distance $\operatorname{TV}(R,R^0)$ holds totals fixed. On Wikipedia it was 0.24 points overall, 0.52 on blocked comments and 0.25 on random comments. The residual $E_{01}$ was $+0.33$ and $-0.10$ points in the two strata. The corresponding distances were 1.54 on Reddit and 28.61 on the crowd-to-expert test at threshold four. These are descriptive diagnostics requiring reserved labels. Passing them cannot establish the complete seven-person model.
+
+\subsection{Groups defined by text scores}
+Motivated by work on calibration against human votes \citep{xu2024split} and stratification by disagreement \citep{orlikowski2025}, we study aggregate dissent within groups defined without the test ballots. On each Reddit pair we take the absolute difference of Skywork Reward V2 Llama-3.2-1B scores \citep{skywork} or the absolute order-balanced logit gap of Qwen2.5-7B-Instruct \citep{qwenmodel}. For Qwen we take half the difference between B-minus-A logit gaps under the two answer orders. Cutoffs are the unweighted medians over all 1,083 training pairs, 2.373046875 and 11.125 respectively. Low includes ties. Neither scorer enters the margin forecast. Both models may have encountered the public texts.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Scorer & Gap & Pairs & $\hat c$ & $c_{\rm obs}$ & TV\\
+\midrule
+Qwen & Low &478&11.92&11.28&3.19\\
+ & High &328&5.78&6.67&6.01\\
+Skywork & Low &434&11.10&11.19&.24\\
+ & High &372&7.51&7.37&1.10\\
+\bottomrule
+\end{tabular}
+\caption{Reddit at full coverage. Forecast and held-out joint objections are percentages. TV scores all three outcomes in points. Each scorer partitions the same 806 pairs.}\label{tab:gaps}
+\end{table}
+
+We retain the original weights before conditioning on group. Posts can contribute to both groups. The pooled forecast and reference distribution here are averages of their group counterparts weighted by retained mass. We checked these identities and verified that no projection was needed in any draw. Convexity then bounds pooled TV by the weighted average of group TVs. Nonlinear projection can invalidate this comparison elsewhere. Its excess measures cancellation, without providing a significance test. Under exact retention the weighted errors were 3.22 points for Qwen and 1.97 for Skywork. At full retention, observed joint objections were more common in the low-gap group by 4.61 points for Qwen and 3.82 for Skywork (Table~\ref{tab:gaps}). The contrast between low and high groups in \emph{signed split error} (forecast minus observed) was 7.67 points for Qwen and 0.94 for Skywork, with central paired ranges $[2.09,13.63]$ and $[-4.08,6.30]$. These 2,000 post resamples share draws across both partitions and fix all workers. Votes that are exchangeable in the aggregate need not be exchangeable within each group.

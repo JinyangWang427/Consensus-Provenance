@@ -21,11 +21,12 @@ The three input counts are the numbers of original 5–0, 4–1 and 3–2 panels
 ~~~bash
 python3 theory/forecast.py 600 300 100
 python3 theory/forecast.py 600 300 100 --budget-pp 0
+python3 theory/forecast.py 600 300 100 --joint-only
 python3 theory/forecast.py 600 300 100 --budget-pp 0.25
 python3 theory/forecast.py 600 300 100 --budget-pp 2 --exchangeable
 ~~~
 
-With zero budget the forecast for Table 1 is the normalized vector (600, 120, 10). The nonzero bounds apply to exact population frequencies. Empirical errors can exceed the printed bound.
+With zero budget the forecast for Table 1 is the normalized vector (600, 120, 10). For joint objections alone the alternative rule uses the original counts, keeps 780 in expectation and predicts 10/780 joint objections. It does not estimate splits. The nonzero bounds apply to exact population frequencies. Empirical errors can exceed the printed bound.
 
 ## Evidence by claim
 
@@ -40,6 +41,11 @@ With zero budget the forecast for Table 1 is the normalized vector (600, 120, 10
 | What if we sample only one panel? | results/finite_two.json |
 | Why keep any 3–2 panels? | results/threshold_two.json |
 | How do the two policies compare across archives? | results/panel_transfer.json and results/full_panel.json |
+| Can fitted mixtures or fixed-histogram midpoints do better? | results/mixture_replay.json, including all 51 mixture fits and 25/100-prompt batches |
+| How sensitive are the comparisons to workers? | results/reddit_two_workers.json and results/operational_audit.json |
+| What if a release should capture disputed labels? | results/operational_audit.json gives event coverage and the excluded population |
+| What happens within score groups? | results/reddit_score_groups.json |
+| Are there observable departures from exchangeability? | results/panel_diagnostic.json |
 | Does filtering improve training? | downstream/README.md and results/dpo_traces.json |
 
 See [the full replay guide](study/panel_results.md) for the public archive preparation, analysis driver, interpretation and data terms. The verification scripts distinguish internal consistency of frozen results from a full replay of the public data. The primary Wikipedia audit and subsequent checks used previously published ballots. All authoring stages used AI assistance as disclosed in the manuscript.

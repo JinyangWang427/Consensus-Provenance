@@ -58,11 +58,31 @@ def project(v):
     return np.maximum(0,v-tau)
 
 
-def estimate(hist,budget_pp,*,finite=False):
+def histogram(hist):
     q=np.asarray(hist,dtype=float)
     if q.shape!=(3,) or not np.isfinite(q).all() or min(q)<0 or not 0<sum(q)<math.inf:
         raise ValueError("Supply three finite nonnegative counts with positive sum")
-    q=q/q.sum()
+    return q/q.sum()
+
+
+def only_joint(hist):
+    """Predict only joint rejection for the iid maximum-coverage exact rule."""
+    q = histogram(hist)
+    s = (1., .6, 0.)
+    d = float(q@s)
+    if d<=0:
+        raise ValueError("The selected population is empty for the supplied histogram")
+    raw = float(q[2]/(10*d))
+    return dict(policy_50_41_32=s, expected_coverage=d,
+                forecast_joint_objections=min(1.,raw), clipped=raw>1.,
+                scope="Joint objections on retained records only. This requires the original "
+                      "3-2 count and gives no split prediction. Identification holds with "
+                      "exchangeability. Coverage is maximal under conditional iid voting. "
+                      "Empirical error can arise from sampling and shifts.")
+
+
+def estimate(hist,budget_pp,*,finite=False):
+    q = histogram(hist)
     if finite:
         s=exchangeable.maximin_policy(budget_pp/100)
         matrix,bound=exchangeable.decoder(s),exchangeable.radius(s)
@@ -87,9 +107,18 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("histogram",type=float,nargs=3,metavar="count",
                     help="Original 5-0, 4-1, 3-2 panel counts in that order")
-    ap.add_argument("--budget-pp",type=float,default=100,
+    ap.add_argument("--budget-pp",type=float,default=None,
                     help="TV budget in percentage points, 0 for exact, default keeps all")
     ap.add_argument("--exchangeable",action="store_true",
                     help="Maximize worst-case coverage with exchangeable voters")
+    ap.add_argument("--joint-only",action="store_true",
+                    help="Use the exact joint-objection policy (1, .6, 0), with original counts")
     args=ap.parse_args()
+    if args.joint_only:
+        if args.budget_pp is not None or args.exchangeable:
+            ap.error("Use --joint-only alone. Other flags control the full distribution.")
+        print(json.dumps(only_joint(args.histogram),indent=2))
+        raise SystemExit
+    if args.budget_pp is None:
+        args.budget_pp=100
     print(json.dumps(estimate(args.histogram,args.budget_pp,finite=args.exchangeable),indent=2))

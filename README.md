@@ -5,15 +5,19 @@ This is a research manuscript for ACL review. No submission has been made. Given
 - [Manuscript](paper/manuscript.pdf) and [LaTeX source](paper/main.tex). The [expanded evidence file](paper/all_evidence.pdf) retains additional one-person forecasts, training diagnostics and exploratory studies. The [reviewer guide](paper/reviewer_guide.md) indexes the submission materials.
 - [Two-person results and reproduction guide](study/panel_results.md), [frozen protocol](study/panel_protocol.md), [sealed Wikimedia predictions](results/wiki_predictions.json) and [reserved-worker audit](results/wiki_audit.json)
 - [Optimal coverage proof](paper/frontier.tex), [seven-voter counterexample](paper/exchangeable_two.tex), [119 policy evaluations](results/curve_replay.json) and [single-release simulations](results/finite_two.json)
+- [Mixture and finite-batch comparisons](results/mixture_replay.json), [worker uncertainty](results/reddit_two_workers.json), [text-score groups](results/reddit_score_groups.json), [exchangeability checks](results/panel_diagnostic.json) and [capture of contested labels](results/operational_audit.json)
 - [Run the forecast](theory/forecast.py) with Python 3 and NumPy. The following example uses 60 unanimous comparisons, 30 with a 4–1 split and 10 with a 3–2 split. The budget is in percentage points and assumes conditional iid voting.
 
 ~~~bash
 python3 theory/forecast.py 60 30 10 --budget-pp 0.25
 python3 theory/forecast.py 60 30 10 --budget-pp 2 --exchangeable
+python3 theory/forecast.py 60 30 10 --joint-only
 python3 study/check_panels.py
 ~~~
 
-The maximum-coverage rule for exact identification of two-voter disagreement retains 100%, 40% and 10% of the three margins. The observed TV error under this rule was 0.32 percentage points on Wikimedia and 1.97 on Reddit validation. The same policy reached 44.14 points when changing from crowd to expert judgments on SummEval. Keeping everything has a worst-case population radius of 0.586 points under iid mixing and 8.57 under finite exchangeability. Sampling and shifts in rater population are outside those guarantees.
+The maximum-coverage rule for exact identification of the entire distribution of two-voter disagreement retains 100%, 40% and 10% of the three margins. The observed TV error under this rule was 0.32 percentage points on Wikimedia and 1.97 on Reddit validation. The same policy reached 44.14 points when changing from crowd to expert judgments on SummEval. Keeping everything has a worst-case population radius of 0.586 points under iid mixing and 8.57 under finite exchangeability. Sampling and shifts in rater population are outside those guarantees.
+
+A five-component mixture fitted on disjoint training IDs scored 0.04 and 4.84 points on the two exact-policy evaluations. On Reddit, differences from this baseline were sensitive to the worker partition. For joint objections alone, the rule (1, 0.6, 0) maximizes exact coverage under conditional iid voting and requires the pre-selection count of 3–2 panels. Neither policy is intended to find the greatest number of disputes. At 58.83% coverage the exact distribution rule included only 26.67% of joint objections in the Reddit replay.
 
 The [joint rejection diagnostic](results/opposition.json) quantifies why the average rejection rate alone is inadequate. On full Reddit validation the single-voter rate was 23.41%. Squaring it gives 5.48%, versus 9.39% observed joint objections and 9.41% predicted from the original margins. The [matched-coverage comparison](results/threshold_two.json) shows the loss in single-voter endorsement from requiring exact two-person identification.
 

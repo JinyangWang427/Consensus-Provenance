@@ -20,10 +20,10 @@ We identify frequencies over a selected population. The same observed margin can
 
 Our worst-case radii concern population probabilities. The iid model can fail under dependence or fixed quotas. Exchangeability can also fail if workers are assigned by expertise or if held-out people follow different instructions. Repeated workers create dependencies across items. Reweighting cannot establish transport to a newly recruited workforce.
 
-The primary held-out test concerns personal-attack judgments. The direct summary results condition on having enough repeated ratings and may not generalize to less frequently annotated items. The full-coverage comparisons, dependence diagnostics and flexible training baselines are retrospective. Our training study compares supplied completions. We did not collect evaluations of newly generated summaries.
+The primary held-out test concerns personal-attack judgments. The direct summary results condition on having enough repeated ratings and may not generalize to less frequently annotated items. The full-coverage, subgroup, small-batch, Reddit worker sensitivity and mixture analyses are retrospective. The frozen text models may have seen public evaluations in training. We do not know whether these groups generalize. Our training study compares supplied completions. We did not collect evaluations of newly generated summaries.
 
 \section*{Ethical considerations}
-A majority label can hide meaningful differences among readers. The selection rules disproportionately exclude close outcomes. We recommend preserving the original votes where permitted, reporting the inclusion probabilities and making clear which population each estimate describes. The estimates do not establish factual correctness or representativeness across groups.
+A majority label can hide meaningful differences among readers. The exact distribution rule disproportionately excludes close outcomes and can miss most joint objections. We recommend preserving the original votes where permitted, reporting the inclusion probabilities and making clear which population each estimate describes. The estimates do not establish factual correctness or representativeness across groups.
 
 The analysis uses existing public annotations, some of which concern offensive content. We process identifiers to separate workers and report aggregate results. The accompanying materials omit raw comment text and original worker identifiers. Derived scores with hashed keys may still be linkable to the source data. We did not recruit participants or independently verify the consent and compensation practices of the original studies.
 
@@ -39,6 +39,7 @@ OpenAI Codex and additional AI agents contributed to idea development, literatur
 \input{exchangeable_two}
 \input{equal_coverage}
 \input{panel_experiments}
+\input{robustness}
 \input{data_notes}
 \input{downstream}
 \ifdefined\AllStudies

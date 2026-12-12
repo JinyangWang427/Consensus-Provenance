@@ -32,6 +32,11 @@ def check(path,data):
             pages=text.split(b'\f')
             if not any(b'Conclusion' in page for page in pages[:8]):
                 raise ValueError("Body extends past the eighth page")
+            if len(pages)>8 and b'Limitations' not in b''.join(pages[:8]):
+                # If the body fills page 8, the next page must open with Limitations.
+                layout=subprocess.check_output(['pdftotext','-f','9','-l','9','-layout',str(path),'-'])
+                if not re.match(rb'\s*(?:[0-9]+\s+)?Limitations\b',layout):
+                    raise ValueError("Check that the conclusion ends by page eight")
             if b'Limitations' not in text:
                 raise ValueError("Limitations missing")
     elif path.suffix=='.gz':

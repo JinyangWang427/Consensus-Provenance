@@ -78,3 +78,10 @@ It follows that $|P(z)|\leq CD(z)$ on the whole interval. Thus the error after d
 
 \paragraph{Independent checks.}
 We verified the mass formulas by enumerating all 128 binary sequences of seven voters, the coverage inequalities at the vertices of the feasible polytope and conditional optima by rational linear programming. A separate check evaluated the uniform linear formula at 10,001 values of $p$ for each of 105 rules, including rules off the curve. The tests supplement the proofs.
+
+\paragraph{Budgeting for joint rejection alone.}\label{sec:scalar}
+If $c$ alone is the target, the sharp absolute error follows from the same two endpoint populations with $t$ replaced by $|-3x+5y+10w|$ in Eqs.~\ref{eq:riid} and~\ref{eq:rex}. Take only the last coordinate of the linear estimates before projection and clip it to $[0,1]$. Exact identification therefore requires $w=.3x-.5y$. The last row of $G_s$ in Appendix~\ref{sec:exchangeable-two} then equals $x/10$ times the last row of $Q$, giving $D_sc=xq_{32}/10$ for either sampling model. For fixed $x$,
+\[
+ D_s=x(q_{50}+.3q_{32})+y(q_{41}-.5q_{32}).
+\]
+Under iid mixing the last coefficient is nonnegative. Taking $x=1,y=.6$ maximizes coverage. Under exchangeability alone the sign may reverse. If all panels have a seven-person minority of three, $y=0,w=.3$ with $x=1$ does better. Neither the iid coverage claim nor the scalar identity recovers the split rate on that subset.

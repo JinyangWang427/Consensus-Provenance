@@ -49,7 +49,7 @@ def main():
         y=[v['coverage'][k]*100 for v in vals]
         ax.plot(r,y,color=color,ls=style,lw=1.65)
         ax.scatter([r[i] for i in (0,160,240)],[y[i] for i in (0,160,240)],s=12,color=color,zorder=3)
-        ax.text(.027,y[0]+(7 if k=='Wikimedia' else -2),k,color=color,weight='bold')
+        ax.text(.027,y[0]+(7 if k=='Wikimedia' else -2),'Wikipedia' if k=='Wikimedia' else k,color=color,weight='bold')
     fig.savefig(args.figure,metadata={'CreationDate':None})
     plt.close(fig)
 

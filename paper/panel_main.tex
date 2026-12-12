@@ -6,7 +6,7 @@ Hide two source ballots uniformly at random. Select the item if the three visibl
 \]
 A 4--1 panel passes when the sole dissenter is hidden. A 3--2 panel passes in just one of the ten possible ways of hiding a pair. Whenever the item passes, all dissenters are hidden.
 
-Under exchangeability, swapping the hidden pair and the future pair leaves the law unchanged. It also leaves the decision to select and the winner unchanged. Thus the number of hidden dissenters has exactly the distribution we seek,
+Under exchangeability, swapping the hidden pair and the future pair leaves the law unchanged. The visible votes determine selection. On selected panels they also determine the winner after the swap. Thus the number of hidden dissenters has exactly the distribution we seek,
 \begin{equation}
  \Prb(H_2=j\mid S=1)=q^*_j.
  \label{eq:two}
@@ -17,7 +17,7 @@ The publisher can apply the three probabilities directly to stored margins. Tabl
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \toprule
-Margin & Original & Expected kept & Predicted event\\
+Margin & Original & Expected kept & Contributes to\\
 \midrule
 5--0 &600&600&Both agree\\
 4--1 &300&120&Split\\
@@ -129,6 +129,9 @@ Write $b$ for the split probability and $c$ for joint rejection. Under either sa
        +\tfrac{149}{350}q_{32}.
 \end{align*}
 Return $(1-b-\widehat c,b,\widehat c)$, with Euclidean projection onto the probability simplex if any entry is negative. At the Reddit validation margins $(44.67,28.77,26.57)\%$ the formulas predict 9.41\% and 10.70\% joint rejection, respectively. The second formula protects against a larger set of possible voting patterns.
+
+\paragraph{If only joint objections matter.}
+Identifying $c$ alone requires only the last entry of $T$ to vanish, so $y+2w=.6x$. The rule $(1,.6,0)$ gives $c=q_{32}/(10D_s)$ in both models. This requires the \emph{original} count of 3--2 panels, even though none is retained. Under iid mixing it maximizes coverage for this target (Appendix~\ref{sec:scalar}). In the example of Table~\ref{tab:worked}, expected retention rises from 730 to 780. Both rules predict ten joint objections.
 
 \subsection{Maximizing coverage at an error budget}
 \begin{figure}[t]

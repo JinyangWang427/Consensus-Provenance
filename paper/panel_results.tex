@@ -4,54 +4,57 @@
 We compare source-only forecasts against published judgments from other people. For each eligible item, we draw five distinct source voters and two distinct held-out voters. Our main calculations average over all such draws and selection coins by hypergeometric probabilities before computing TV. This estimates the ratio of expected counts. We separately simulate publishers who see only one five-person panel. We evaluate competing estimators on identical selected records and weights within each policy.
 
 \paragraph{Summary preferences.}
-We reconstructed pairs of summaries for identical posts in the OpenAI comparison archive \citep{reddit}. We canonicalized response order, counted each worker once per pair and discarded conflicts by the same worker. Hashing worker identifiers globally ensured that a person could never supply both source and held-out ballots. Of 835 eligible validation pairs with at least one held-out voter, 806 from 189 posts had at least two. We give posts equal weight and pairs equal weight within each post before selection. We had explored this archive before fixing the two-person test, so these results are retrospective.
+We reconstructed pairs of summaries for identical posts in the OpenAI comparison archive \citep{reddit}. We canonicalized response order, counted each worker once per pair and discarded conflicts by the same worker. Hashing worker identifiers globally ensured that a person could never supply both source and held-out ballots. Of 835 eligible validation pairs with at least one held-out voter, 806 from 189 posts had at least two. We give posts equal weight and pairs equal weight within each post before selection. We explored the archive before fixing this test. No pair had sufficient later-batch judgments to test temporal transfer.
 
 \paragraph{A held-out test on a second task.}
 We chose Wikipedia Talk Labels, Personal Attacks v6 \citep{wulczyn,detox} to test the same formula on binary language judgments outside response preferences. The archive contains randomly sampled comments and comments sampled near moderation events. We estimate rates for this mixture, weighting comments equally. We do not estimate the prevalence of attacks on Wikipedia.
 
-We fixed the rule, eligibility criteria, comparisons and stability criterion in local version history before examining vote directions on this corpus. We saved the forecasts before reading the held-out labels. Of 23,178 test comments, 19,995 had at least five source and two held-out workers. The 2,661 source workers supplied 208,815 judgments. The 1,368 held-out workers supplied 110,892. No worker belonged to both groups. This was a test on public data with a local record of the analysis order.
+We fixed the rule, eligibility criteria, comparisons and stability criterion in local version history before examining vote directions on this corpus. We saved the forecasts before reading the held-out labels. Of 23,178 test comments, 19,995 had at least five source and two held-out workers. The 2,661 source workers supplied 208,815 judgments. The 1,368 held-out workers supplied 110,892. No worker belonged to both groups. For any one eligible item, averaging over random worker partitions makes the source and reserved positions symmetric by design. A fixed partition tests finite-archive stability. It cannot validate transport to newly recruited readers.
 
 \begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{3.2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr rrr rrr rrrr@{}}
+\centering\small\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr rrr rrr rrrrr@{}}
 \toprule
- & & &\multicolumn{3}{c}{Predicted (\%)} &\multicolumn{3}{c}{Observed (\%)} & \multicolumn{4}{c}{TV (points)}\\
-\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-13}
-Cohort & Items & $D$ & 0 & 1 & 2 & 0 & 1 & 2 & Share & Panel & Beta & Ours\\
+ & & &\multicolumn{3}{c}{Predicted (\%)} &\multicolumn{3}{c}{Observed (\%)} & \multicolumn{5}{c}{TV (points)}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-14}
+Cohort & Items & $D$ & 0 & 1 & 2 & 0 & 1 & 2 & Share & Panel & Beta & EM5 & Ours\\
 \midrule
-Wikipedia &19,995&77.79&88.24&10.31&1.45&87.92&10.60&1.48&7.44&6.94&0.99&0.32\\
-\quad Blocked &12,238&69.71&82.98&14.63&2.39&82.25&15.29&2.46&10.96&10.23&2.04&0.73\\
-\quad Random &7,757&90.55&94.62&5.06&0.32&94.81&4.90&0.29&3.17&2.95&0.95&0.18\\
+Wikipedia &19,995&77.79&88.24&10.31&1.45&87.92&10.60&1.48&7.44&6.94&0.99&0.04&0.32\\
+\quad Blocked &12,238&69.71&82.98&14.63&2.39&82.25&15.29&2.46&10.96&10.23&2.04&1.23&0.73\\
+\quad Random &7,757&90.55&94.62&5.06&0.32&94.81&4.90&0.29&3.17&2.95&0.95&0.31&0.18\\
 \midrule
-Reddit &806&58.83&75.93&19.56&4.52&74.21&21.53&4.26&15.86&14.81&4.72&1.97\\
+Reddit &806&58.83&75.93&19.56&4.52&74.21&21.53&4.26&15.86&14.81&4.72&4.84&1.97\\
 \bottomrule
 \end{tabular*}
-\caption{How many of two held-out people oppose the winner under Eq.~\ref{eq:two}? $D$ is expected coverage (\%). Share and Panel sample two of the original votes with and without replacement. Beta fits a symmetric beta-binomial on separate training prompts. The first row is the prespecified external test. The final row is a secondary analysis on the official summary validation set.}\label{tab:two}
+\caption{How many of two held-out people oppose the winner under Eq.~\ref{eq:two}? $D$ is expected coverage (\%). Share and Panel sample two of the original votes with and without replacement. Beta and EM5 use separate training prompts. Wikipedia was the prespecified external test. The EM5 column and Reddit analysis were added retrospectively.}\label{tab:two}
 \end{table*}
 
 \paragraph{Comparators and uncertainty.}
-We compare the exact rule with three estimates of future dissent. Share samples from the five votes with replacement. Panel draws two distinct votes from the five. Beta fits a symmetric beta-binomial prior to training margins and integrates over the posterior for each test margin. Each method averages its predictions over the same retained histogram. We also evaluate always predicting zero dissent and, after the primary test, estimate conditional distributions using extra training labels.
+We compare forecasts under identical selection. Share samples from the five votes with replacement. Panel draws two distinct votes from the five. Beta fits a symmetric beta-binomial prior to training margins and integrates over the posterior for each test margin. EM5 adapts the multinomial mixture of \citet{liu2019} to binary votes with five components. It fits training margins by expectation maximization and averages posterior predictions over retained test margins. Any mixture matching the \emph{test} histogram exactly must recover Eq.~\ref{eq:two} under this policy. The fitted comparisons measure how well training information transfers (Appendix~\ref{sec:robust}).
 
-For the primary Wikipedia test we required both TV and its 95th resampling percentile to fall below two percentage points in two procedures. We resampled comments and, separately, jointly reweighted comments and held-out workers, with 2,000 replicates each. These measure stability conditional on the archive. In the other corpora, we resample prompts 3,000 times, fixing workers. Appendix~\ref{sec:two-experiments} gives the sampling details.
+For the primary Wikipedia test we required both TV and its 95th resampling percentile to fall below two percentage points in two procedures. We resampled comments and, separately, jointly reweighted comments and held-out workers, with 2,000 replicates each. These measure stability conditional on the archive. The original transfer tests use 3,000 prompt resamples with fixed workers. Additional comparisons use 2,000 paired draws. Appendix~\ref{sec:two-experiments} gives the sampling details.
 
 \subsection{Does the exact rule predict dissent?}
 \paragraph{Wikipedia.}
 At 77.79\% coverage, the forecast assigned 10.31\% to a split and 1.45\% to two objections. Held-out rates were 10.60\% and 1.48\% (Table~\ref{tab:two}). TV was 0.32 points. The two 95th percentiles were 0.61 and 0.76, meeting the criterion. Across 200 additional global worker partitions, median TV was 0.36 points and the 97.5th percentile was 1.20. These partitions reuse people and comments.
 
-Both direct sampling estimates understated dissent here. Our TV was 0.67 points lower than Beta's (central 95\% paired range $[-0.83,-0.35]$ under joint reweighting). A more flexible post hoc comparator used 30,095 training comments with at least seven source votes. It learned rates of dissent conditional on margin and winning direction. Its TV was 0.35 points. The paired difference from our formula was unresolved ($[-0.22,0.17]$). The analytic forecast requires no fitting examples.
+Both direct sampling estimates understated dissent here. Our TV was 0.67 points lower than Beta's (central 95\% paired range $[-0.83,-0.35]$ under joint reweighting). A more flexible post hoc comparator used 30,095 training comments with at least seven source votes. It learned rates of dissent conditional on margin and winning direction. Its TV was 0.35 points. The paired difference from our formula was unresolved ($[-0.22,0.17]$). EM5 gave the smallest error in Table~\ref{tab:two}, 0.04 points. The paired prompt range for our error minus EM5's was $[-0.26,0.47]$.
 
 \paragraph{Reddit.}
-At 58.83\% coverage, TV was 1.97 points. Most of the error came from predicting too few splits. The 95th prompt-resampling percentile was 4.93. Beta scored 4.72 points but the paired TV difference ranged from $-4.71$ to $+0.06$ points. On two disjoint prompt folds that each overlap official validation, our errors were 0.63 and 2.80 points, versus 1.42 and 1.53 for Beta. The fitted prior can be more accurate on a finite batch.
+At 58.83\% coverage, TV was 1.97 points. Most of the error came from predicting too few splits. The 95th percentile over 3,000 post resamples was 4.93. Only 25 people supplied all 4,330 held-out ballots. With workers fixed, the paired range for our TV minus EM5's was $[-4.78,-0.11]$ points. Jointly reweighting posts and held-out workers gave $[-4.80,0.69]$ against EM5 and $[-4.70,0.85]$ against Beta. These ranges do not establish a reliable advantage.
+
+\paragraph{A nonrandom worker split.}
+We separated validation workers by whether their ID occurred in the official training file. On the same 100 pairs with five or more workers on each side, using those present in training to forecast those absent gave 2.56 points of TV under exact selection. Reversing roles gave 6.19. On these 35 posts the paired range for the change was $[-6.23,12.84]$ points. The reference pool and majority can both change (Appendix~\ref{sec:robust}).
 
 \paragraph{Changing tasks and people.}
-Across 14 retrospective evaluations including summary preferences, dialogue choices and safety judgments, the formula had lower point TV than both direct panel comparators on all 14 and lower TV than Beta on nine. The rows reuse items and workers (Table~\ref{tab:panel-transfer}). The largest failure came from using crowd relevance judgments to predict expert votes on SummEval \citep{summ}. At a threshold of four out of five, TV reached 44.14 points. More accurate estimation of crowd margins cannot resolve a change of target population.
+Across 14 evaluations of preferences and safety judgments, the formula had lower point TV than both direct panel comparators on all 14 and lower TV than Beta on nine. Rows share items or workers (Table~\ref{tab:panel-transfer}). The largest failure came from using crowd relevance judgments to predict expert votes on SummEval \citep{summ}. At a threshold of four out of five, TV reached 44.14 points. We also checked five observable constraints implied by permuting the seven ballots. Holding seven-voter totals fixed, the joint table of $(J,H_2)$ differed from its exchangeable counterpart by 28.61 TV points here, versus 1.54 on Reddit and 0.24 on Wikipedia (Appendix~\ref{sec:robust}).
 
 \subsection{What changes when we keep more data?}
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{rrrrrrr}
 \toprule
-&\multicolumn{3}{c}{Wikimedia}&\multicolumn{3}{c}{Reddit}\\
+&\multicolumn{3}{c}{Wikipedia}&\multicolumn{3}{c}{Reddit}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Bound & $D$ & TV & Beta & $D$ & TV & Beta\\
 \midrule
@@ -71,14 +74,14 @@ We next replayed the coverage curve on the same source and held-out people. We r
 \paragraph{How much does the second vote reveal?}
 At full coverage, the gap between joint rejection and the square of the single-voter rate in Figure~\ref{fig:opening} was 3.91 points on Reddit (95\% prompt range $[2.91,4.87]$) and 2.48 on Wikipedia ($[2.36,2.60]$). These diagnostics use 2,000 paired resamples. The discrepancy quantifies how much a single pooled rate misses. It can reflect both heterogeneous items and dependence among voters. On Reddit the joint rejection forecast of 9.41\% had a signed error range of $[-1.62,1.72]$ points. The close point match alone would overstate precision.
 
-\paragraph{Which assumptions help in practice?}
-Using the finite-exchangeability minimax estimator at full coverage gave 1.31 points of TV on Reddit and 3.85 on Wikipedia, compared with 0.60 and 0.36 for the iid estimator. Paired 95\% ranges for excess TV of the exchangeable linear formula were $[-1.30,1.63]$ and $[3.02,3.88]$ points, respectively. These comparisons concern the specified formulas. At exact identification both estimators agree.
+\paragraph{Does the estimator matter?}
+Using the finite-exchangeability minimax estimator at full coverage gave 1.31 points of TV on Reddit and 3.85 on Wikipedia, compared with 0.60 and 0.36 for the iid estimator. Both linear formulas optimize worst-case error across histograms. At the observed histograms, taking the midpoint of the exchangeable identification interval gave 2.02 and 0.65 points. The gap between two linear formulas cannot isolate the effect of dependence.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{lrrrr}
 \toprule
-&\multicolumn{2}{c}{Wikimedia}&\multicolumn{2}{c}{Reddit}\\
+&\multicolumn{2}{c}{Wikipedia}&\multicolumn{2}{c}{Reddit}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Policy & Formula & Beta & Formula & Beta\\
 \midrule
@@ -91,17 +94,22 @@ Full &.38/.71&.77/1.05&1.43/3.20&3.26/5.30\\
 \end{table}
 
 \paragraph{A single realized audit.}
-For each item we drew one source panel, one selection coin and one held-out pair. We repeated this procedure 2,000 times on the fixed archives, sharing draws across policies. Both estimators saw only the realized retained histogram. Under the exact policy the 95th percentile of TV reached 5.91 points on Reddit (Table~\ref{tab:single}). Even at full coverage, it reached 3.20. Integrating over the held-out pair alone reduced the latter to 1.77. The variation across these audits is separate from the population ambiguity in Theorem~2.
+For each item we drew one source panel, one selection coin and one held-out pair. We repeated this procedure 2,000 times on the fixed archives, sharing draws across policies. Both estimators saw only the realized retained histogram. Under the exact policy the 95th percentile of TV reached 5.91 points on Reddit (Table~\ref{tab:single}). Even at full coverage, it reached 3.20. Integrating over the held-out pair alone reduced the latter to 1.77. Smaller batches can favor fitting. At 100 randomly selected Wikipedia comments, averaging over ballot draws, mean TV under the exact policy was 2.22 points for our formula and 1.96 for EM5. On 100 Reddit posts the corresponding errors were 2.28 and 4.86 (Appendix~\ref{sec:robust}).
 
 \section{Implications for preference data}\label{sec:practice}
-\paragraph{Publishing labels.}
-If the goal is to estimate the number of comparisons that will need a second review, keep all records and release counts of each original margin. A single agreement percentage cannot recover the joint objection rate. If a publisher needs an exactly identifiable target under exchangeability, it can instead flag a random subset and publish its histogram separately. Doing this after inspecting which examples a model gets wrong can violate the selection assumptions.
+\paragraph{Can errors cancel across texts?}
+We divided Reddit comparisons by the absolute score gap of each of two frozen text models, using the training median as cutoff. At full coverage, TV was 0.60 points overall. The weighted average of group TVs was 4.34 with Qwen and 0.64 with Skywork. In the high-gap Qwen group, the forecast assigned 20.11\% to a split versus 25.23\% observed. The signed split error differed between low and high groups by 7.67 points for Qwen (95\% range $[2.09,13.63]$) and 0.94 for Skywork ($[-4.08,6.30]$). These exploratory ranges fix workers. Both models of voting identify the split probability exactly in the population. This discrepancy cannot be explained by the missing third moment. Group forecasts require the assumptions to hold within each group. Sampling noise and changes in worker composition remain possible explanations.
+
+\paragraph{Choosing the target.}
+If only joint objections trigger review, $(1,.6,0)$ raises coverage on Reddit from 58.83\% to 61.93\%, predicting 4.29\% joint objections against 3.95\% observed. On Wikipedia coverage reaches 80.67\%, with 1.40\% predicted and 1.43\% observed. Both exact rules predict the same number of joint objections per original record, $q_{32}/10$.
+
+\paragraph{Which disputes would be missed?}
+On Reddit, the exact distribution rule retained 58.83\% of comparisons but only 26.67\% of joint objections. Per thousand comparisons with posts weighted equally, we expect about 25 joint objections inside the release and 69 outside. Uniform sampling at the same coverage would retain 58.83\% of objections in expectation. On Wikipedia the rule retained 77.79\% of comments and 30.67\% of joint objections. It estimates dissent on the release but misses most disputes in the archive.
 
 \paragraph{Why retain any 3--2 panels?}
-A publisher interested only in support could fill the same number of slots with the widest victories first. Under iid mixing this maximizes single-voter endorsement at fixed coverage (Appendix~\ref{sec:equal-coverage}). In a post hoc comparison we matched expected coverage to the exact two-person rule. On Reddit the threshold kept 49.23\% of 4--1 outcomes and no 3--2 outcomes. It raised endorsement from 84.98\% to 85.64\% (paired change $+0.66$ points, 95\% range $[0.41,0.91]$). The Wikipedia gain was 0.30 points $[0.28,0.31]$. Neither threshold satisfies Theorem~1 for two people. The 3--2 records allow the audit to count cases where both hidden votes dissent.
+A publisher interested only in support could fill the same number of slots with the widest victories first. Under iid mixing this maximizes single-voter endorsement at fixed coverage (Appendix~\ref{sec:equal-coverage}). In a post hoc comparison we matched expected coverage to the exact two-person rule. On Reddit the threshold kept 49.23\% of 4--1 outcomes and no 3--2 outcomes. It raised endorsement from 84.98\% to 85.64\% (paired change $+0.66$ points, 95\% range $[0.41,0.91]$). The Wikipedia gain was 0.30 points $[0.28,0.31]$. Neither threshold satisfies Theorem~1 for two people. The 3--2 records count cases where both hidden votes dissent.
 
-\paragraph{Training on selected labels.}
-A more strongly supported label need not be a better training example. As part of a 36-run direct preference optimization study \citep{dpo}, we tested the one-person selection rule against size-matched random sampling with Qwen2.5-0.5B-Instruct \citep{qwenmodel}. A post hoc audit of examples weighted by training exposure showed a 3.24-point increase in human endorsement of the labels. On 835 validation comparisons, weighting posts equally, the change in human support for the implicit reward's preferred answer was $-0.75$ points with a final-layer adapter and $-0.34$ with adapters in all 24 layers. Both 95\% prompt intervals included zero (Appendix~\ref{sec:dpo}). These results concern selection for one future voter. We did not train on the two-voter subset.
+In a separate one-voter experiment, 36 direct preference optimization runs \citep{dpo} showed no reliable training gain (Appendix~\ref{sec:dpo}).
 
 \section{Conclusion}
 A five-vote histogram suffices to estimate the distribution of two future judgments with a sharp population guarantee. The value of selecting records depends on how voters are sampled. Under iid mixing, the uncertainty from keeping everything can be small relative to sampling error. When only exchangeability is credible, selecting a subset can remove a much larger ambiguity. In either case, a change in the rater population calls for direct validation with the intended readers.

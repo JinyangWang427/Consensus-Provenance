@@ -7,6 +7,7 @@ dpo=${2:-data/dpo}
 packets=${3:-data/community-replay}
 wiki_raw=${4:-data/wiki-public}
 target=${5:-data/two-replay}
+public=${6:-data/public}
 wiki="$target/wiki"
 for f in "$data/independent-source.jsonl" "$data/retention_audit.json" "$dpo/held.json" "$packets/reserved.json"; do
     if [[ ! -s "$f" ]]; then
@@ -37,5 +38,10 @@ python3 -B study/opposition.py "${common[@]}" --wiki "$wiki" --results "$target"
 python3 -B study/threshold_two.py "${common[@]}" --wiki "$wiki" --results "$target" --out "$target/threshold_two.json"
 python3 -B paper/opening_figure.py --input "$target/opposition.json" --figure "$target/rejection.pdf"
 python3 -B study/finite_two.py "${common[@]}" --wiki "$wiki" --results "$target" --out "$target/finite_two.json"
+python3 -B study/mixture_replay.py "${common[@]}" --wiki "$wiki" --results "$target" --out "$target/mixture_replay.json"
+python3 -B study/panel_diagnostic.py "${common[@]}" --wiki "$wiki" --results "$target" --out "$target/panel_diagnostic.json"
+python3 -B study/reddit_score_groups.py --data "$data" --dpo "$dpo" --curve "$target/curve_replay.json" --out "$target/reddit_score_groups.json"
+python3 -B study/reddit_two_workers.py --public "$public" --data "$data" --dpo "$dpo" --replay "$target/curve_replay.json" --out "$target/reddit_two_workers.json"
+python3 -B study/operational_audit.py --public "$public" --results "$target" --out "$target/operational_audit.json"
 python3 -B downstream/gradient_audit.py --data "$dpo" --source "$data/independent-source.jsonl" --gram results/dpo_jacobians.npz --transfer "$target/panel_transfer.json" --out "$target/gradient_audit.json"
 python3 -B study/check_panels.py --replay "$target"

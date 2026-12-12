@@ -8,13 +8,14 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from theory.forecast import estimate
+from theory.forecast import estimate, only_joint
 import numpy as np
 
 SEALED="39a840e2df3c189a9cb2c80017d9e51b96d168e44327d838277690da52541b54"
 FILES=("frontier","joint_audit","wiki_predictions","wiki_audit","wiki_crosscheck",
        "wiki_calibration","panel_transfer","full_panel","coverage_curve",
-       "curve_replay","finite_two","gradient_audit","opposition","wiki_duplicates","threshold_two")
+       "curve_replay","finite_two","gradient_audit","opposition","wiki_duplicates","threshold_two",
+       "mixture_replay","panel_diagnostic","reddit_score_groups","reddit_two_workers","operational_audit")
 
 
 def read(path):
@@ -99,6 +100,73 @@ def verify(directory):
         check(row["coverage"],tests["cohorts"][key]["rules"]["exact"]["coverage"])
         check(np.dot(row["threshold_observed"],[1,.5,0]),row["threshold_support"])
         check(row["threshold_support"]-row["exact_support"],row["support_difference"])
+    mixture = record("mixture_replay")["cohorts"]
+    diagnostics = record("panel_diagnostic")["cohorts"]
+    if set(mixture)!=set(tests["cohorts"]) or set(mixture)!=set(diagnostics):
+        raise ValueError("Cohort mismatch")
+    for key,row in mixture.items():
+        base = tests["cohorts"][key]
+        q = np.asarray(base["histogram"])
+        diag = diagnostics[key]
+        law = np.asarray(diag["joint"])
+        check(law.sum(1),q)
+        residual = law-np.asarray(diag["exchangeable_same_totals"])
+        check(diag["tv"],np.abs(residual).sum()/2)
+        check(diag["exact_policy"]["identity_max_abs_error"],0)
+        for fit in row["fitted"].values():
+            check(fit["fitted_margins"],row["train_hist"],1e-8)
+        for k,methods in row["policies"].items():
+            ref = base["rules"][k]
+            check(methods["formula"]["tv"],ref["tv"])
+            check(methods["beta"]["tv"],ref["beta_tv"])
+            for pred in methods.values():
+                check(sum(pred["predicted"]),1)
+                check(pred["tv"],np.abs(np.subtract(pred["predicted"],ref["observed"])).sum()/2)
+        for midpoint in row["full_conditional"].values():
+            l,u = midpoint["c_interval"]
+            check(midpoint["radius"],(u-l)/2)
+            check(midpoint["predicted"][2],(l+u)/2)
+        scalar = row["only_joint"]
+        d = q@[1,.6,0]
+        check(scalar["coverage"],d)
+        check(scalar["predicted"],q[2]/10/d)
+        check(scalar["observed"],law[:,2]@[1,.6,0]/d)
+        check(scalar["predicted"],only_joint(q)["forecast_joint_objections"])
+    operation = record("operational_audit")
+    for key,audit in operation["objection_capture"].items():
+        reference = tests["cohorts"][key]["rules"]
+        check(audit["full_joint"],reference["full"]["observed"][2])
+        for name,rule in audit["rules"].items():
+            d=rule["coverage"]
+            check(rule["observed_kept_c"],reference["exact"]["observed"][2] if name=="exact"
+                  else mixture[key]["only_joint"]["observed"])
+            check(d*rule["observed_kept_c"]+(1-d)*rule["observed_excluded_c"],audit["full_joint"])
+            check(rule["share_events_kept"]*audit["full_joint"],d*rule["observed_kept_c"])
+            check(rule["predicted_retained_events_per_1000"],100*tests["cohorts"][key]["histogram"][2])
+    matched=operation["worker_transfer"]["matched"]
+    for row in matched.values():
+        check([row["pairs"],row["posts"]],[100,35])
+        for method in row["rules"].values():
+            check(method["tv"],np.abs(np.subtract(method["predicted"],method["observed"])).sum()/2)
+    check(sum(row["rules"]["full"]["signed"][1] for row in matched.values()),0)
+    workers = record("reddit_two_workers")
+    groups = record("reddit_score_groups")
+    reddit = mixture[workers["cohort"]]
+    for name,methods in reddit["policies"].items():
+        check(groups["pooled"][name]["tv"]["point"],methods["formula"]["tv"])
+        for k,label in (("formula","decoder"),("EM5","mixture5"),("beta","beta")):
+            check(workers["point"][name][label+"_tv_pp"],100*methods[k]["tv"],1e-7)
+        for model in groups["models"].values():
+            rule = model["rules"][name]
+            check(sum(rule[g]["tv"]["point"]*rule[g]["retained_weight"]["point"]
+                      for g in ("low","high")),rule["weighted_group_tv"]["point"])
+            check(rule["weighted_group_tv"]["point"]-methods["formula"]["tv"],
+                  rule["weighted_minus_pooled_tv"]["point"])
+    print("Verified mixtures, fixed-histogram bounds, scalar audit, exchangeability "
+          "diagnostics, worker analyses, event capture and score groups.")
+    for name,row in operation["matched_tv_absent_to_seen_minus_seen_to_absent"].items():
+        check(row["tv_difference"],matched["absent_to_seen"]["rules"][name]["tv"]-
+              matched["seen_to_absent"]["rules"][name]["tv"])
     g=record("gradient_audit")
     checks=g["meta"]["per_example_seed_index_relative_error_cosine"]
     check(len(checks),9)
@@ -108,7 +176,7 @@ def verify(directory):
         for k in row["mean"]:
             for measure,value in row["mean"][k].items():
                 check(value,np.mean([s[k][measure] for s in row["by_seed"]]))
-    print("Verified seal, masking, three independent human audit strata, "
+    print("Verified seal, masking, independent recomputation of three overlapping Wikipedia rows, "
           "119 policy evaluations, joint opposition, duplicate sensitivity, single draws and gradient checks.")
 
 
