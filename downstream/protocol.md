@@ -19,6 +19,8 @@ For each seed (17, 43, 89), sample the same five source ballots per pair across 
 * qwen and sky keep wide wins and 80% of 3–2 outcomes matching the respective frozen judge, zero opposed and 40% for ties. Use the shared coin. Their candidate sets need not exactly match symmetric in size.
 * soft uses all comparisons with the observed vote fraction as a soft DPO target. This equals the average binary loss across the five votes.
 
+After a six-step engineering run on 64 training examples and before the full runs, we added two secondary controls. For each judge, keep every wide victory and the same number of close wins as that judge, choosing the smallest independent release coins within the close bin. This matches size and vote margins exactly. The primary comparison is unchanged.
+
 Use Qwen2.5-0.5B-Instruct, frozen reference, beta 0.1, 68 updates of 16 pairs (1,088 draws), AdamW, max gradient norm 1, five warmup updates and cosine decay to 10% of peak. First run a compact single-card screen using an actual rank-16 LoRA update on the final MLP down projection (alpha 32, peak 0.0003). Cache frozen activations for exact reuse. Loss uses all answer tokens through the end-of-turn token, summed without length normalization. Never optimize a classifier on top of text scores. If resources permit, check generalization to ordinary all-layer Q/V LoRA separately (rank 8, alpha 16, peak 0.00005). No selection between settings based on test scores. Short engineering smoke tests have separate output directories and cannot be counted as outcomes.
 
 ## Evaluation and decisions
