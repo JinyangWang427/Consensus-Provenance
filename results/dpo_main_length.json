@@ -1,0 +1,527 @@
+{
+  "all": {
+    "prompts": 195,
+    "longer_baseline": 0.6003033848867178,
+    "shorter_baseline": 0.3996966151132816,
+    "base_sum": {
+      "support": 0.4576472663139327,
+      "picks_shorter_on_unequal": 0.6708200693433984
+    },
+    "base_per_token": {
+      "support": 0.5276931216931213,
+      "picks_shorter_on_unequal": 0.4238948793056347
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.4672515714737934,
+        "picks_shorter_on_unequal": 0.6681513863384613
+      },
+      "policy_per_token": {
+        "support": 0.5337080601154672,
+        "picks_shorter_on_unequal": 0.4111049689041956
+      },
+      "implicit_sum": {
+        "support": 0.5061138621323804,
+        "picks_shorter_on_unequal": 0.47824635050539116
+      },
+      "implicit_per_token": {
+        "support": 0.5278081897526339,
+        "picks_shorter_on_unequal": 0.38487774537234176
+      }
+    },
+    "match_qwen": {
+      "policy_sum": {
+        "support": 0.4675364717586937,
+        "picks_shorter_on_unequal": 0.6671432172032629
+      },
+      "policy_per_token": {
+        "support": 0.5345838646949755,
+        "picks_shorter_on_unequal": 0.41286432288522823
+      },
+      "implicit_sum": {
+        "support": 0.504737793756312,
+        "picks_shorter_on_unequal": 0.4821385328879885
+      },
+      "implicit_per_token": {
+        "support": 0.5270822517674366,
+        "picks_shorter_on_unequal": 0.3790137027694298
+      }
+    },
+    "match_sky": {
+      "policy_sum": {
+        "support": 0.4669666711888931,
+        "picks_shorter_on_unequal": 0.6659571358677354
+      },
+      "policy_per_token": {
+        "support": 0.5353203846907547,
+        "picks_shorter_on_unequal": 0.41070960845901966
+      },
+      "implicit_sum": {
+        "support": 0.5007077963189072,
+        "picks_shorter_on_unequal": 0.4864394897308659
+      },
+      "implicit_per_token": {
+        "support": 0.529865576810021,
+        "picks_shorter_on_unequal": 0.3823792085589894
+      }
+    },
+    "qwen": {
+      "policy_sum": {
+        "support": 0.4674161805272914,
+        "picks_shorter_on_unequal": 0.6689816432733307
+      },
+      "policy_per_token": {
+        "support": 0.5364747584377211,
+        "picks_shorter_on_unequal": 0.41495973324466023
+      },
+      "implicit_sum": {
+        "support": 0.5020647884351584,
+        "picks_shorter_on_unequal": 0.48854831410540217
+      },
+      "implicit_per_token": {
+        "support": 0.5259150198224269,
+        "picks_shorter_on_unequal": 0.3788760326144132
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.4645861710306152,
+        "picks_shorter_on_unequal": 0.6680130101826499
+      },
+      "policy_per_token": {
+        "support": 0.5330348512941102,
+        "picks_shorter_on_unequal": 0.4148015890665899
+      },
+      "implicit_sum": {
+        "support": 0.5042081580970467,
+        "picks_shorter_on_unequal": 0.49752299621089424
+      },
+      "implicit_per_token": {
+        "support": 0.527066054658647,
+        "picks_shorter_on_unequal": 0.4013593339306105
+      }
+    },
+    "sky": {
+      "policy_sum": {
+        "support": 0.467460498349387,
+        "picks_shorter_on_unequal": 0.6650675748660896
+      },
+      "policy_per_token": {
+        "support": 0.5334843606325084,
+        "picks_shorter_on_unequal": 0.4089304864557284
+      },
+      "implicit_sum": {
+        "support": 0.5101109528331748,
+        "picks_shorter_on_unequal": 0.47339259504006254
+      },
+      "implicit_per_token": {
+        "support": 0.5318717421124826,
+        "picks_shorter_on_unequal": 0.37572726906890547
+      }
+    },
+    "soft": {
+      "policy_sum": {
+        "support": 0.46795432550988086,
+        "picks_shorter_on_unequal": 0.6674199695148859
+      },
+      "policy_per_token": {
+        "support": 0.5358121014787679,
+        "picks_shorter_on_unequal": 0.4120340659503589
+      },
+      "implicit_sum": {
+        "support": 0.5154881894511522,
+        "picks_shorter_on_unequal": 0.4683030353092182
+      },
+      "implicit_per_token": {
+        "support": 0.5364109422813124,
+        "picks_shorter_on_unequal": 0.36793372629337634
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.4665488174377061,
+        "picks_shorter_on_unequal": 0.6666687846690517
+      },
+      "policy_per_token": {
+        "support": 0.53576145253923,
+        "picks_shorter_on_unequal": 0.41452483675496676
+      },
+      "implicit_sum": {
+        "support": 0.4967161021420277,
+        "picks_shorter_on_unequal": 0.49702385364885965
+      },
+      "implicit_per_token": {
+        "support": 0.5257192224784814,
+        "picks_shorter_on_unequal": 0.3895062865840792
+      }
+    },
+    "wide": {
+      "policy_sum": {
+        "support": 0.4672515714737934,
+        "picks_shorter_on_unequal": 0.6678548660045793
+      },
+      "policy_per_token": {
+        "support": 0.538156725304873,
+        "picks_shorter_on_unequal": 0.41237012232875836
+      },
+      "implicit_sum": {
+        "support": 0.5021208037504331,
+        "picks_shorter_on_unequal": 0.4903196700999491
+      },
+      "implicit_per_token": {
+        "support": 0.5319998492591081,
+        "picks_shorter_on_unequal": 0.3728609058413805
+      }
+    }
+  },
+  "valid1": {
+    "prompts": 91,
+    "longer_baseline": 0.5683066602709459,
+    "shorter_baseline": 0.431693339729054,
+    "base_sum": {
+      "support": 0.465324728181871,
+      "picks_shorter_on_unequal": 0.6953029627327236
+    },
+    "base_per_token": {
+      "support": 0.5173451944880516,
+      "picks_shorter_on_unequal": 0.4359501060853823
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.46172955792003406,
+        "picks_shorter_on_unequal": 0.7009788685126876
+      },
+      "policy_per_token": {
+        "support": 0.5231874269175856,
+        "picks_shorter_on_unequal": 0.4148021015867014
+      },
+      "implicit_sum": {
+        "support": 0.5198282684393796,
+        "picks_shorter_on_unequal": 0.5070866236318894
+      },
+      "implicit_per_token": {
+        "support": 0.5327996298234393,
+        "picks_shorter_on_unequal": 0.42498719918074795
+      }
+    },
+    "match_qwen": {
+      "policy_sum": {
+        "support": 0.4633575595480357,
+        "picks_shorter_on_unequal": 0.7009788685126876
+      },
+      "policy_per_token": {
+        "support": 0.52323264918503,
+        "picks_shorter_on_unequal": 0.41412940164240936
+      },
+      "implicit_sum": {
+        "support": 0.5311646833472229,
+        "picks_shorter_on_unequal": 0.5108870780046643
+      },
+      "implicit_per_token": {
+        "support": 0.532515052554735,
+        "picks_shorter_on_unequal": 0.4155423718378977
+      }
+    },
+    "match_sky": {
+      "policy_sum": {
+        "support": 0.4639680601585363,
+        "picks_shorter_on_unequal": 0.7003482123149137
+      },
+      "policy_per_token": {
+        "support": 0.5224910039989404,
+        "picks_shorter_on_unequal": 0.41219538930256966
+      },
+      "implicit_sum": {
+        "support": 0.5274199565866232,
+        "picks_shorter_on_unequal": 0.5089350469163167
+      },
+      "implicit_per_token": {
+        "support": 0.5344552493362017,
+        "picks_shorter_on_unequal": 0.4214390072870826
+      }
+    },
+    "qwen": {
+      "policy_sum": {
+        "support": 0.462000891524701,
+        "picks_shorter_on_unequal": 0.7009788685126876
+      },
+      "policy_per_token": {
+        "support": 0.5272845643480563,
+        "picks_shorter_on_unequal": 0.41858603877334405
+      },
+      "implicit_sum": {
+        "support": 0.523450652815732,
+        "picks_shorter_on_unequal": 0.5159428385234841
+      },
+      "implicit_per_token": {
+        "support": 0.5270578554308712,
+        "picks_shorter_on_unequal": 0.42269131030837626
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.462000891524701,
+        "picks_shorter_on_unequal": 0.6992971186519575
+      },
+      "policy_per_token": {
+        "support": 0.5240647389060088,
+        "picks_shorter_on_unequal": 0.41497027657277435
+      },
+      "implicit_sum": {
+        "support": 0.5177040331802236,
+        "picks_shorter_on_unequal": 0.5304899748187993
+      },
+      "implicit_per_token": {
+        "support": 0.5302383536510519,
+        "picks_shorter_on_unequal": 0.4416890774851237
+      }
+    },
+    "sky": {
+      "policy_sum": {
+        "support": 0.4637645599550361,
+        "picks_shorter_on_unequal": 0.6997175561171401
+      },
+      "policy_per_token": {
+        "support": 0.5197776679522711,
+        "picks_shorter_on_unequal": 0.4096727645114746
+      },
+      "implicit_sum": {
+        "support": 0.5273672403434307,
+        "picks_shorter_on_unequal": 0.5217373677311247
+      },
+      "implicit_per_token": {
+        "support": 0.5333620010207311,
+        "picks_shorter_on_unequal": 0.41908455748206047
+      }
+    },
+    "soft": {
+      "policy_sum": {
+        "support": 0.4633575595480357,
+        "picks_shorter_on_unequal": 0.6992971186519575
+      },
+      "policy_per_token": {
+        "support": 0.5265971858829,
+        "picks_shorter_on_unequal": 0.41816560130816155
+      },
+      "implicit_sum": {
+        "support": 0.5288648887855236,
+        "picks_shorter_on_unequal": 0.5089575703519517
+      },
+      "implicit_per_token": {
+        "support": 0.5361715958938179,
+        "picks_shorter_on_unequal": 0.411590259665182
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.4619330581235343,
+        "picks_shorter_on_unequal": 0.7016095247104616
+      },
+      "policy_per_token": {
+        "support": 0.5262444521968331,
+        "picks_shorter_on_unequal": 0.41816560130816155
+      },
+      "implicit_sum": {
+        "support": 0.5172790246202944,
+        "picks_shorter_on_unequal": 0.5299328951774326
+      },
+      "implicit_per_token": {
+        "support": 0.5373993804549358,
+        "picks_shorter_on_unequal": 0.42795728955978735
+      }
+    },
+    "wide": {
+      "policy_sum": {
+        "support": 0.4637645599550361,
+        "picks_shorter_on_unequal": 0.7022401809082353
+      },
+      "policy_per_token": {
+        "support": 0.5262489744235775,
+        "picks_shorter_on_unequal": 0.41585319524965764
+      },
+      "implicit_sum": {
+        "support": 0.5211246131881052,
+        "picks_shorter_on_unequal": 0.5241248519084111
+      },
+      "implicit_per_token": {
+        "support": 0.5284286554127823,
+        "picks_shorter_on_unequal": 0.4219435322453016
+      }
+    }
+  },
+  "valid2": {
+    "prompts": 104,
+    "longer_baseline": 0.628300518925519,
+    "shorter_baseline": 0.37169948107448103,
+    "base_sum": {
+      "support": 0.4509294871794872,
+      "picks_shorter_on_unequal": 0.6490933512424446
+    },
+    "base_per_token": {
+      "support": 0.536747557997558,
+      "picks_shorter_on_unequal": 0.41319677635997315
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.47208333333333324,
+        "picks_shorter_on_unequal": 0.6390194761584956
+      },
+      "policy_per_token": {
+        "support": 0.5429136141636142,
+        "picks_shorter_on_unequal": 0.4078240429818671
+      },
+      "implicit_sum": {
+        "support": 0.49411375661375656,
+        "picks_shorter_on_unequal": 0.45265278710543994
+      },
+      "implicit_per_token": {
+        "support": 0.5234406796906798,
+        "picks_shorter_on_unequal": 0.34928363554958586
+      }
+    },
+    "match_qwen": {
+      "policy_sum": {
+        "support": 0.47119301994301993,
+        "picks_shorter_on_unequal": 0.6371166330870831
+      },
+      "policy_per_token": {
+        "support": 0.5445161782661783,
+        "picks_shorter_on_unequal": 0.4117416610700695
+      },
+      "implicit_sum": {
+        "support": 0.4816142653642654,
+        "picks_shorter_on_unequal": 0.456626371166331
+      },
+      "implicit_per_token": {
+        "support": 0.522328551078551,
+        "picks_shorter_on_unequal": 0.34659726886053277
+      }
+    },
+    "match_sky": {
+      "policy_sum": {
+        "support": 0.4695904558404558,
+        "picks_shorter_on_unequal": 0.6354376539064249
+      },
+      "policy_per_token": {
+        "support": 0.5465460927960928,
+        "picks_shorter_on_unequal": 0.40939109021714803
+      },
+      "implicit_sum": {
+        "support": 0.4773346560846561,
+        "picks_shorter_on_unequal": 0.4664763823595255
+      },
+      "implicit_per_token": {
+        "support": 0.5258496133496133,
+        "picks_shorter_on_unequal": 0.34771658831430496
+      }
+    },
+    "qwen": {
+      "policy_sum": {
+        "support": 0.47215455840455833,
+        "picks_shorter_on_unequal": 0.6405865233937766
+      },
+      "policy_per_token": {
+        "support": 0.5445161782661783,
+        "picks_shorter_on_unequal": 0.4117416610700695
+      },
+      "implicit_sum": {
+        "support": 0.4833521571021571,
+        "picks_shorter_on_unequal": 0.46423774345198127
+      },
+      "implicit_per_token": {
+        "support": 0.5249150386650387,
+        "picks_shorter_on_unequal": 0.3399932840832774
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.46684829059829064,
+        "picks_shorter_on_unequal": 0.6402507275576449
+      },
+      "policy_per_token": {
+        "support": 0.5408836996336996,
+        "picks_shorter_on_unequal": 0.4146518916498769
+      },
+      "implicit_sum": {
+        "support": 0.4923992673992674,
+        "picks_shorter_on_unequal": 0.4682672934855608
+      },
+      "implicit_per_token": {
+        "support": 0.5242902930402931,
+        "picks_shorter_on_unequal": 0.36556973360197004
+      }
+    },
+    "sky": {
+      "policy_sum": {
+        "support": 0.47069444444444447,
+        "picks_shorter_on_unequal": 0.6343183344526528
+      },
+      "policy_per_token": {
+        "support": 0.5454777167277167,
+        "picks_shorter_on_unequal": 0.4082717707633759
+      },
+      "implicit_sum": {
+        "support": 0.49501170126170124,
+        "picks_shorter_on_unequal": 0.43049026192075224
+      },
+      "implicit_per_token": {
+        "support": 0.5305677655677655,
+        "picks_shorter_on_unequal": 0.33725095142153566
+      }
+    },
+    "soft": {
+      "policy_sum": {
+        "support": 0.47197649572649575,
+        "picks_shorter_on_unequal": 0.6391314081038729
+      },
+      "policy_per_token": {
+        "support": 0.5438751526251526,
+        "picks_shorter_on_unequal": 0.4065927915827178
+      },
+      "implicit_sum": {
+        "support": 0.5037835775335776,
+        "picks_shorter_on_unequal": 0.432225207074099
+      },
+      "implicit_per_token": {
+        "support": 0.5366203703703705,
+        "picks_shorter_on_unequal": 0.32919185135437656
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.47058760683760675,
+        "picks_shorter_on_unequal": 0.6356615177971793
+      },
+      "policy_per_token": {
+        "support": 0.5440888278388278,
+        "picks_shorter_on_unequal": 0.4112939332885606
+      },
+      "implicit_sum": {
+        "support": 0.47872354497354497,
+        "picks_shorter_on_unequal": 0.46781956570405203
+      },
+      "implicit_per_token": {
+        "support": 0.5154990842490843,
+        "picks_shorter_on_unequal": 0.3553839265726439
+      }
+    },
+    "wide": {
+      "policy_sum": {
+        "support": 0.4703027065527065,
+        "picks_shorter_on_unequal": 0.6373404969778375
+      },
+      "policy_per_token": {
+        "support": 0.5485760073260073,
+        "picks_shorter_on_unequal": 0.4092791582717708
+      },
+      "implicit_sum": {
+        "support": 0.4854924704924705,
+        "picks_shorter_on_unequal": 0.4603201253637789
+      },
+      "implicit_per_token": {
+        "support": 0.5351246438746439,
+        "picks_shorter_on_unequal": 0.3293037832997538
+      }
+    }
+  }
+}

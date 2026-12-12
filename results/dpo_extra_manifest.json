@@ -1,0 +1,41 @@
+{
+  "cohorts": {
+    "cnn_dm": {
+      "eligible_pairs": 961,
+      "eligible_prompts": 280,
+      "empty_or_equal_answer_rows": 12,
+      "existing_prompt_rows": 113,
+      "held_votes": 286,
+      "held_workers": 8,
+      "original_rows": 2284,
+      "prompts": 280
+    },
+    "reddit_extra": {
+      "eligible_pairs": 16540,
+      "eligible_prompts": 2631,
+      "existing_prompt_rows": 9276,
+      "held_votes": 2641,
+      "held_workers": 23,
+      "normalized_duplicate_prompt": 1,
+      "original_rows": 50719,
+      "prompts": 2630
+    }
+  },
+  "dedup": "Exclude historical and pilot prompt IDs, normalized prompts and bodies, plus normalized pilot answers. Exclude five-word body Jaccard >= 0.8.",
+  "excluded_pilot_prompts": 450,
+  "excluded_unique_prompts": 801,
+  "historical_prompts_by_dataset": {
+    "CNN-DM": 8,
+    "Reddit": 793
+  },
+  "history_sha256": "2c8e21e39dcd0a39ea9e6da3b63b906be86a5318f60e81dfe0148a76c6ec65ec",
+  "items": 2910,
+  "output_sha256": {
+    "held.json": "93740574c3479a13fcf2b9e35b6fd3d22aab2530964f521aae125a726cc65a07",
+    "test.jsonl": "95bf5449317467461d1dfea9009b3d54a646b262418ab059f4961bb34190ffd6",
+    "test_splits.json": "3e5e28c469834ae76f4d768a3014ff31cb4e8df33b80c58a7d05905dc641615d"
+  },
+  "scope": "Additional valid2 prompts, same archive and reserved workers. One hash-ranked comparison per prompt.",
+  "selection": "Eligible pairs require a reserved ballot. Panel size and target direction do not rank them.",
+  "worker_overlap_between_extra_cohorts": 8
+}

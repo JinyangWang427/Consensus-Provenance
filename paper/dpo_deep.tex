@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/dpo.pdf}
+\caption{The same sampling comparison evaluated on two outcomes. The diamond measures endorsement of labels actually seen during training. Circles measure endorsement of the model's implicit reward choice on unseen prompts. Additional Reddit and news results use the final MLP update. Bars are paired 95\% prompt intervals.}
+\label{fig:dpo}
+\end{figure}
+
+\paragraph{Did the training labels improve?}
+After fitting all policies, we reconstructed the exact 1,088 draws in each run, including repetitions, and scored their five-person majorities against previously reserved votes on the training comparisons. The 40\% rule raised agreement from 78.65\% to 81.89\% relative to matched random selection, a difference of 3.24 points $[2.60,3.93]$ over 3,000 paired resamples of the 255 training prompts. Counting each distinct pair once gave a similar 3.26 points. This diagnostic uses training items and separate people. It gives no information to the optimizer.
+
+\paragraph{All-layer sensitivity.}
+The model's reward ordering improved with the second configuration (Figure~\ref{fig:dpo}). On main validation, full, random and selected training gave 57.30\%, 57.78\% and 57.43\% support. The selected-minus-random change was $-0.34$ points $[-1.77,1.17]$, with a crossed prompt and worker range of $[-1.90,1.36]$. More agreement on training labels did not yield a detectable ranking gain. All 36 fits used one accelerator, with a peak allocation below 25\,GiB.

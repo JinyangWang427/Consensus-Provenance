@@ -10,7 +10,9 @@ Research manuscript and reproducible experiments for an ACL main-conference subm
 
 ## Which decisions do the experiments support?
 
-This paper studies how to release and evaluate existing preference labels. It introduces no new human preference corpus. The desired outcome is the next person's endorsement of a majority label. It does not measure factual accuracy or model improvement after training.
+This paper studies how to release and evaluate existing preference labels. It introduces no new human preference corpus. The desired outcome is the next person's endorsement of a majority label. A separate [single-card DPO pilot](downstream/README.md) evaluates how well trained policies rank supplied summaries. Human preferences for new generations and factual accuracy remain unmeasured.
+
+The DPO pilot used 1,083 training pairs, 835 validation pairs and 2,910 additional comparisons. The main last-layer contrast of the 40% rule against a random subset of the same size was −0.75 percentage points in implicit reward agreement (paired 95% interval −1.78 to +0.27). On additional Reddit posts it was +0.43 points (−0.28 to +1.10). We found no reliable evidence of a training benefit. [Protocol](downstream/protocol.md) · [Dataset and benchmark review](downstream/research.md) · [Main results](results/dpo_main.json) · [Extra tests](results/dpo_extra.json) · [All-layer comparison](results/dpo_deep.json)
 
 | Question | Comparison | Result and scope |
 | --- | --- | --- |

@@ -69,7 +69,7 @@ def padded(batch,pad):
 
 
 def tokens_to_pairs(values,lengths):
-    # Avoid atomic floating-point accumulation and preserve within-answer sums.
+    # Accumulate token scores in FP64, then convert each answer sum to FP32.
     idx=torch.arange(len(lengths),device=values.device).repeat_interleave(lengths,output_size=len(values))
     sums=torch.zeros(len(lengths),device=values.device,dtype=torch.float64)
     return sums.index_add_(0,idx,values.double()).reshape(-1,2).float()

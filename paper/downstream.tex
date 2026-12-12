@@ -1,0 +1,48 @@
+\section{Does screening improve DPO training?}\label{sec:dpo}
+
+The 40\% inclusion probability comes from identifying next-voter agreement. Removing close comparisons could also remove useful learning signals. We ran a small downstream experiment to separate the two questions. The training protocol was specified before downstream scores were computed. The labels had been used in earlier analyses.
+
+\paragraph{Data.}
+We recombined the historical prompt folds and used the original train and validation partitions of the summary preference archive \citep{reddit}. Requiring at least five source votes and a reserved pool yielded 1,083 training comparisons on 255 posts. No reserved outcome entered training. The validation set had 835 comparisons on 195 posts with 4,359 votes from 25 globally reserved people. No normalized post, prompt or answer matched across train and validation. We scored both validation splits without using either to tune hyperparameters.
+
+Separately we excluded all 801 historical prompt hashes and filtered duplicates. We selected a single pair by hash per eligible additional prompt from the second validation split. This gave 2,630 Reddit posts and 280 CNN/DailyMail articles. Among these 2,910 pairs, 2,893 have just one reserved vote. The test measures agreement with individual people in the original archive. It does not supply an independent workforce.
+
+\paragraph{Training.}
+For each seed (17, 43, 89), we sampled a common five-person panel per training pair without replacement. Each arm used 68 updates on 16 pairs, reshuffling and cycling shorter lists. This matches the number of pairs seen, allowing response lengths to vary. All methods keep the human labels. The judge controls match the exact number of close splits selected by each judge, using separate random priorities. An initial implementation reused the judge selection coin. We replaced those two controls before scoring, since conditioning on the selected count would otherwise affect their random order.
+
+We applied LoRA \citep{lora} to Qwen2.5-0.5B-Instruct \citep{qwenmodel}. We first trained a rank-16 update from the final MLP down-projection input to the residual stream (92,160 parameters). We cached frozen activations and checked scores against full forward passes. As a sensitivity check we trained rank-8 query and value adapters in all 24 layers (540,672 parameters) for the primary comparison and full-data control. Both used a scale of two, AdamW, gradient clipping at one, five warmup updates and cosine decay to a tenth of peak. Peak rates were $3\times10^{-4}$ and $5\times10^{-5}$, respectively. The different configurations test robustness, without isolating a pure effect of depth.
+
+\paragraph{Objective and evaluation.}
+Define $r(y)=0.1\log[\pi_\theta(y\mid x)/\pi_0(y\mid x)]$ with the initial model fixed. We sum answer-token log probabilities through the end-of-turn token. For $z=r(B)-r(A)$, DPO minimizes binary cross entropy on $\sigma(z)$ against the five-person majority. The soft control uses the observed fraction preferring B, equivalent to averaging over all five ballots. With a unanimous, 4--1 or 3--2 vote, the soft loss has initial gradient magnitudes in ratio $1:0.6:0.2$, distinct from the inclusion probabilities $1:1:0.4$.
+
+The primary outcome scores the sign of $z$ against reserved ballots. A tie receives half credit. We average within comparisons, within prompts, across prompts and then across seeds. The primary contrast compares the 40\% rule to random selection at the same training-set size. Intervals use 3,000 paired prompt resamples, holding fitted runs fixed. Worker reweighting on the main set gives $[-2.02,0.61]$ points for the primary last-layer contrast. No secondary comparison is adjusted for multiplicity.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training subset & Main & Reddit+ & News\\
+\midrule
+Full & 50.61 & 53.56 & 48.69\\
+Random & 50.42 & 53.21 & 49.88\\
+40\% rule & 49.67 & 53.64 & 49.17\\
+Wide only & 50.21 & 53.61 & 49.64\\
+All, soft votes & 51.55 & 53.81 & 47.86\\
+Qwen guided & 50.21 & 53.94 & 48.81\\
+Qwen size control & 50.47 & 53.94 & 47.38\\
+Skywork guided & 51.01 & 54.31 & 47.38\\
+Skywork size control & 50.07 & 53.95 & 47.50\\
+\midrule
+Longer answer & 60.03 & 58.54 & 66.07\\
+\bottomrule
+\end{tabular}
+\caption{Human support (\%) for the answer preferred by the learned implicit reward with the last-layer adapter. Reddit+ and News are additional prompts. The final row is a post hoc diagnostic using only token counts.}
+\label{tab:dpo}
+\end{table}
+
+\paragraph{Interpretation.}
+In Table~\ref{tab:dpo}, the primary contrast is negative in all three main-set runs and changes sign across sets. Soft votes improve over full hard labels by 0.94 points on the main set, with one negative seed. The extra Reddit improvement is 0.25 points. These comparisons provide little evidence for choosing a training subset solely by identifiability.
+
+\input{dpo_deep}
+
+Length is informative. The untrained policy's total log probability favors the shorter answer on 67.08\% of unequal-length main pairs and obtains 45.76\% support overall. Averaging log probabilities per token gives 52.77\%. For the 40\% rule and random control, the corresponding totals give 46.65\% and 46.46\%, and per-token scoring gives 53.58\% and 53.30\%. The preference for longer answers in this archive need not reflect a causal effect of length. All scores concern supplied summaries. None evaluates the quality of fresh generations.

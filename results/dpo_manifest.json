@@ -1,0 +1,124 @@
+{
+  "dataset": "openai/summarize_from_feedback, comparisons, Reddit only",
+  "excluded_training_prompts": 0,
+  "input_sha256": {
+    "independent-source.jsonl": "8c35eb3b8021af5e425edcc8c3d1534f972ec05f0c2e6ba5fff1e33997817372",
+    "reddit-train.parquet": "8520dcdbd838ec0d03a850a661a07a410450eafdcdd6c862d868510e82f8f1fb",
+    "reddit-validation.parquet": "e38618270bbc24d35da7b03671a6a701d20efbd4c96a6a853e0096ab85b8e4de"
+  },
+  "labels": "Responses sorted lexicographically. Positive votes and positive judge scores favor b.",
+  "near_duplicate_check": {
+    "above_or_equal_to_0.8": 0,
+    "max_normalized_post_fivegram_jaccard": 0.010416666666666666,
+    "prompts_shorter_than_five_words": 0,
+    "train_test_prompt_pairs": 49725
+  },
+  "normalization": "NFKC, casefold, collapse whitespace",
+  "original_hash_folds": "Recombined before using official train and validation.",
+  "output_sha256": {
+    "held.json": "830671f9d392d6bb2ba7c98b00111b8f9a0efbd310fe2989733fac5dee967401",
+    "test.jsonl": "9e7c63e10a2b0eaa3aa3be3af3ff2403fb03532866c4208e49b9a66dd2922557",
+    "test_splits.json": "e73e74b0539a476a9265b96288694150446e32e3a3c97d92c853fb5d36056d6e",
+    "train_17.jsonl": "ec319140f7857ac33a038cef6b129a2ac6f3f166bf1183c3e9f1c6ce890fc0fb",
+    "train_43.jsonl": "d2c42266dd2886dfed9892583ab704f84f11a7dbf818d1391a7392554d6bb262",
+    "train_89.jsonl": "c7e568e58b857841c9268ffa5f4e35d83f8fb614b5b88c9c8cb81d986a8d8cd4"
+  },
+  "panels": "Uniform five-vote sample without replacement. One shared independent release coin per item and seed.",
+  "seeds": {
+    "17": {
+      "minority_counts": [
+        550,
+        282,
+        251
+      ],
+      "retained": {
+        "qwen": 961,
+        "sky": 950,
+        "symmetric": 943
+      }
+    },
+    "43": {
+      "minority_counts": [
+        550,
+        281,
+        252
+      ],
+      "retained": {
+        "qwen": 947,
+        "sky": 935,
+        "symmetric": 938
+      }
+    },
+    "89": {
+      "minority_counts": [
+        556,
+        279,
+        248
+      ],
+      "retained": {
+        "qwen": 952,
+        "sky": 949,
+        "symmetric": 936
+      }
+    }
+  },
+  "split_overlap_before_filter": {
+    "normalized_individual_response": 0,
+    "normalized_pair": 0,
+    "normalized_post": 0,
+    "normalized_prompt": 0,
+    "post": 0,
+    "post_id": 0,
+    "prompt_hash": 0
+  },
+  "test": {
+    "held_ballots": 4359,
+    "held_workers": 25,
+    "official": {
+      "valid1": {
+        "pairs": 465,
+        "prompts": 91
+      },
+      "valid2": {
+        "pairs": 370,
+        "prompts": 104
+      }
+    },
+    "original_hash_folds": {
+      "0": 360,
+      "1": 475
+    },
+    "pairs": 835,
+    "prompts": 195,
+    "source_workers": 34,
+    "worker_overlap": 0
+  },
+  "train": {
+    "official": {
+      "train": {
+        "pairs": 1083,
+        "prompts": 255
+      }
+    },
+    "original_hash_folds": {
+      "0": 507,
+      "1": 576
+    },
+    "pairs": 1083,
+    "prompts": 255
+  },
+  "train_before_filter": {
+    "official": {
+      "train": {
+        "pairs": 1083,
+        "prompts": 255
+      }
+    },
+    "original_hash_folds": {
+      "0": 507,
+      "1": 576
+    },
+    "pairs": 1083,
+    "prompts": 255
+  }
+}

@@ -27,7 +27,9 @@ def selected(rows,arm,seed):
         count=len(selected(rows,arm.removeprefix('match_'),seed))
         wide=selected(rows,'wide',seed)
         pool=[i for i,r in enumerate(rows) if r['k'] in (2,3)]
-        return sorted(wide+sorted(pool,key=lambda i:rows[i]['coin'])[:count-len(wide)])
+        # Independent priorities are essential after conditioning on the guided count.
+        priority=lambda i:digest(['matched-control-v2',seed,rows[i]['item']])
+        return sorted(wide+sorted(pool,key=priority)[:count-len(wide)])
     if arm=='random':
         n=len(selected(rows,'symmetric',seed))
         return sorted(random.Random(81377+seed).sample(range(len(rows)),n))

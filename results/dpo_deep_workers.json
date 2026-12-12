@@ -1,0 +1,134 @@
+{
+  "scope": "Support differences in probability units. Each value averages trained-seed decisions, then pairs within prompts, then prompts. Paired exponential reweighting of prompts and reserved workers, holding the fitted runs fixed. Worker weights are normalized within each item. Reweighting does not change a single-vote or unanimous panel. These sensitivity ranges cannot establish generalization to new workers.",
+  "checks": "Every raw held count and every included seed and pooled point contrast matched the frozen reports.",
+  "replicates": 3000,
+  "seed": 539711,
+  "main": {
+    "pairs": 835,
+    "prompts": 195,
+    "workers": 25,
+    "ballots": 4359,
+    "single_vote_pairs": 29,
+    "pairs_with_disagreeing_reserved_workers": 450,
+    "policy": {
+      "symmetric_minus_random": {
+        "estimate": -0.0028107448107448103,
+        "crossed_95": [
+          -0.007801580035671941,
+          0.0003483391304292569
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": 0.00158531180753403,
+        "crossed_95": [
+          -0.001690938065837641,
+          0.006737043127871418
+        ]
+      }
+    },
+    "implicit": {
+      "symmetric_minus_random": {
+        "estimate": -0.00343876904988016,
+        "crossed_95": [
+          -0.018990932441645385,
+          0.013647633926447135
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": 0.0013693151841299989,
+        "crossed_95": [
+          -0.013211515851765433,
+          0.015620793471302283
+        ]
+      }
+    },
+    "seeds": [
+      "17",
+      "43",
+      "89"
+    ],
+    "report_sha256": "7dcfebae58e62bed6fba512e9f02fe8f8e4dff0250a32ec4ed96d0124db768b2",
+    "by_split": {
+      "valid1": {
+        "pairs": 465,
+        "prompts": 91,
+        "workers": 23,
+        "ballots": 2677,
+        "single_vote_pairs": 11,
+        "pairs_with_disagreeing_reserved_workers": 277,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": -0.0014564800279085995,
+            "crossed_95": [
+              -0.004914235228345035,
+              0.0009297286221878479
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.0005833672500339166,
+            "crossed_95": [
+              -0.004119970295346096,
+              0.002068859418930235
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": -0.009287507025602266,
+            "crossed_95": [
+              -0.026797391640253798,
+              0.0062686537082763324
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.0062569852252391915,
+            "crossed_95": [
+              -0.022566456993401013,
+              0.00955857742762428
+            ]
+          }
+        }
+      },
+      "valid2": {
+        "pairs": 370,
+        "prompts": 104,
+        "workers": 21,
+        "ballots": 1682,
+        "single_vote_pairs": 18,
+        "pairs_with_disagreeing_reserved_workers": 173,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": -0.003995726495726496,
+            "crossed_95": [
+              -0.012637090784254956,
+              0.0011405751144031703
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.003482905982905983,
+            "crossed_95": [
+              -0.0019429777083041372,
+              0.011968441673454408
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": 0.0016788766788766781,
+            "crossed_95": [
+              -0.022913204321231718,
+              0.029269642935375664
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.00804232804232804,
+            "crossed_95": [
+              -0.014637424626686142,
+              0.030294548942838048
+            ]
+          }
+        }
+      }
+    }
+  }
+}

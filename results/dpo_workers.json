@@ -1,0 +1,430 @@
+{
+  "scope": "Support differences in probability units. Each value averages trained-seed decisions, then pairs within prompts, then prompts. Paired exponential reweighting of prompts and reserved workers, holding the fitted runs fixed. Worker weights are normalized within each item. Reweighting does not change a single-vote or unanimous panel. These sensitivity ranges cannot establish generalization to new workers.",
+  "checks": "Every raw held count and every included seed and pooled point contrast matched the frozen reports.",
+  "replicates": 3000,
+  "seed": 539711,
+  "main": {
+    "pairs": 835,
+    "prompts": 195,
+    "workers": 25,
+    "ballots": 4359,
+    "single_vote_pairs": 29,
+    "pairs_with_disagreeing_reserved_workers": 450,
+    "policy": {
+      "symmetric_minus_random": {
+        "estimate": 0.0019626464070908517,
+        "crossed_95": [
+          -0.0009576129093977398,
+          0.006983395675927713
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": -0.0007027540360873693,
+        "crossed_95": [
+          -0.003822256518631508,
+          0.0009768685002231675
+        ]
+      },
+      "sky_minus_match_sky": {
+        "estimate": 0.0004938271604938272,
+        "crossed_95": [
+          -0.0008741679716226624,
+          0.0023766362082547773
+        ]
+      },
+      "soft_minus_full": {
+        "estimate": 0.0007027540360873693,
+        "crossed_95": [
+          -0.0011109692719225618,
+          0.0033319186897654836
+        ]
+      }
+    },
+    "implicit": {
+      "symmetric_minus_random": {
+        "estimate": -0.0074920559550189225,
+        "crossed_95": [
+          -0.02015185395115347,
+          0.006091864256605983
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": -0.009397759990352585,
+        "crossed_95": [
+          -0.020552524637519425,
+          0.0016508500885128194
+        ]
+      },
+      "sky_minus_match_sky": {
+        "estimate": 0.009403156514267628,
+        "crossed_95": [
+          -0.0029128050060510573,
+          0.02189271179122562
+        ]
+      },
+      "soft_minus_full": {
+        "estimate": 0.009374327318771762,
+        "crossed_95": [
+          0.0005907091145022226,
+          0.019521502294987354
+        ]
+      }
+    },
+    "seeds": [
+      "17",
+      "43",
+      "89"
+    ],
+    "report_sha256": "562a09df58b643971e1123f49ac71b0332e87e9c00341a5671525195353be24a",
+    "by_split": {
+      "valid1": {
+        "pairs": 465,
+        "prompts": 91,
+        "workers": 23,
+        "ballots": 2677,
+        "single_vote_pairs": 11,
+        "pairs_with_disagreeing_reserved_workers": 277,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": -6.783340116673449e-05,
+            "crossed_95": [
+              -0.001972726796150042,
+              0.0016510152717965061
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.0002035002035002035,
+            "crossed_95": [
+              -0.00016842945654792663,
+              0.001177836507014946
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": -0.0002035002035002035,
+            "crossed_95": [
+              -0.00138548969535741,
+              0.0005390704723593363
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": 0.0016280016280016281,
+            "crossed_95": [
+              -0.0006537420018774324,
+              0.006308188243107104
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": -0.00042500855992919323,
+            "crossed_95": [
+              -0.020168951678488603,
+              0.020240961033685882
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.0025492438190850893,
+            "crossed_95": [
+              -0.020492742349030375,
+              0.015253165200944408
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": -5.2716243192433274e-05,
+            "crossed_95": [
+              -0.0127602154787931,
+              0.013695762025323452
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": 0.009036620346144157,
+            "crossed_95": [
+              -0.0037737906452814753,
+              0.022075250800607595
+            ]
+          }
+        }
+      },
+      "valid2": {
+        "pairs": 370,
+        "prompts": 104,
+        "workers": 21,
+        "ballots": 1682,
+        "single_vote_pairs": 18,
+        "pairs_with_disagreeing_reserved_workers": 173,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": 0.0037393162393162386,
+            "crossed_95": [
+              -0.0015118783648014793,
+              0.01191076594139967
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.001495726495726496,
+            "crossed_95": [
+              -0.007408228887690635,
+              0.0017005249114086193
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": 0.0011039886039886041,
+            "crossed_95": [
+              -0.0015524363947695015,
+              0.004755219382072909
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": -0.00010683760683760678,
+            "crossed_95": [
+              -0.00261713207013298,
+              0.002978916404103548
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": -0.013675722425722422,
+            "crossed_95": [
+              -0.030761366373729726,
+              0.0027155638298964288
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.015390211640211642,
+            "crossed_95": [
+              -0.030656527654632088,
+              -0.0010275672830782618
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": 0.01767704517704518,
+            "crossed_95": [
+              -0.0008012487819818888,
+              0.03710833694807765
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": 0.009669820919820918,
+            "crossed_95": [
+              -0.004085800926393413,
+              0.024809220656820508
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extra": {
+    "pairs": 2910,
+    "prompts": 2910,
+    "workers": 23,
+    "ballots": 2927,
+    "single_vote_pairs": 2893,
+    "pairs_with_disagreeing_reserved_workers": 6,
+    "policy": {
+      "symmetric_minus_random": {
+        "estimate": -8.131516293641283e-20,
+        "crossed_95": [
+          -0.0019318321913693274,
+          0.001897322276753277
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": -0.00011454753722794957,
+        "crossed_95": [
+          -0.0021830936196658365,
+          0.0018881835667043107
+        ]
+      },
+      "sky_minus_match_sky": {
+        "estimate": -0.0019473081328751434,
+        "crossed_95": [
+          -0.0038563965170926398,
+          -0.00017601316668072061
+        ]
+      },
+      "soft_minus_full": {
+        "estimate": -0.00022909507445589917,
+        "crossed_95": [
+          -0.00212897599990379,
+          0.001628508967046206
+        ]
+      }
+    },
+    "implicit": {
+      "symmetric_minus_random": {
+        "estimate": 0.003207331042382589,
+        "crossed_95": [
+          -0.003067967967597131,
+          0.009427056792823407
+        ]
+      },
+      "symmetric_minus_full": {
+        "estimate": 0.0011454753722794963,
+        "crossed_95": [
+          -0.00461006323236687,
+          0.007038426150219899
+        ]
+      },
+      "sky_minus_match_sky": {
+        "estimate": 0.00309278350515464,
+        "crossed_95": [
+          -0.002873425740262879,
+          0.00866844566138263
+        ]
+      },
+      "soft_minus_full": {
+        "estimate": 0.001489117983963345,
+        "crossed_95": [
+          -0.005589158472754716,
+          0.008677358420064682
+        ]
+      }
+    },
+    "seeds": [
+      "17",
+      "43",
+      "89"
+    ],
+    "report_sha256": "36788c54f3fbfa311cd24a290af957504b4118cb71efdc721cb14bf57107ce0a",
+    "by_split": {
+      "cnn_dm": {
+        "pairs": 280,
+        "prompts": 280,
+        "workers": 8,
+        "ballots": 286,
+        "single_vote_pairs": 274,
+        "pairs_with_disagreeing_reserved_workers": 2,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": -0.003571428571428571,
+            "crossed_95": [
+              -0.009866100541836178,
+              0.0024573712256781167
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": -0.003571428571428571,
+            "crossed_95": [
+              -0.012554012181094677,
+              0.0029734023402720354
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": -0.0047619047619047615,
+            "crossed_95": [
+              -0.010389126888600875,
+              -0.0012078721709788231
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": 0.0023809523809523803,
+            "crossed_95": [
+              -0.004921395442778583,
+              0.01182207425565067
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": -0.007142857142857144,
+            "crossed_95": [
+              -0.02738931949958307,
+              0.013205642347488502
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.004761904761904762,
+            "crossed_95": [
+              -0.017106973390026883,
+              0.025026280844730485
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": -0.001190476190476189,
+            "crossed_95": [
+              -0.01933083829186108,
+              0.017345193637723497
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": -0.008333333333333333,
+            "crossed_95": [
+              -0.029832593336493903,
+              0.012808418736138966
+            ]
+          }
+        }
+      },
+      "reddit_extra": {
+        "pairs": 2630,
+        "prompts": 2630,
+        "workers": 23,
+        "ballots": 2641,
+        "single_vote_pairs": 2619,
+        "pairs_with_disagreeing_reserved_workers": 4,
+        "policy": {
+          "symmetric_minus_random": {
+            "estimate": 0.00038022813688212925,
+            "crossed_95": [
+              -0.0016932839543848499,
+              0.002436422833489146
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.00025348542458808617,
+            "crossed_95": [
+              -0.001817334844087905,
+              0.0023773184775890263
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": -0.0016476552598225602,
+            "crossed_95": [
+              -0.0037333537524033527,
+              0.00031384172516049993
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": -0.0005069708491761723,
+            "crossed_95": [
+              -0.0023496871061958156,
+              0.0013178210662252038
+            ]
+          }
+        },
+        "implicit": {
+          "symmetric_minus_random": {
+            "estimate": 0.004309252217997468,
+            "crossed_95": [
+              -0.00244989186775522,
+              0.011081280372493538
+            ]
+          },
+          "symmetric_minus_full": {
+            "estimate": 0.0007604562737642594,
+            "crossed_95": [
+              -0.005101248902141411,
+              0.0067238517557828845
+            ]
+          },
+          "sky_minus_match_sky": {
+            "estimate": 0.0035487959442332077,
+            "crossed_95": [
+              -0.002348637058145544,
+              0.00921452868921772
+            ]
+          },
+          "soft_minus_full": {
+            "estimate": 0.0025348542458808634,
+            "crossed_95": [
+              -0.005112009282684707,
+              0.009664555216105241
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "all": {
+    "prompts": 195,
+    "longer_baseline": 0.6003033848867178,
+    "shorter_baseline": 0.3996966151132816,
+    "base_sum": {
+      "support": 0.4576472663139327,
+      "picks_shorter_on_unequal": 0.6708200693433984
+    },
+    "base_per_token": {
+      "support": 0.5276931216931213,
+      "picks_shorter_on_unequal": 0.4238948793056347
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.4637659295437071,
+        "picks_shorter_on_unequal": 0.6687740790396134
+      },
+      "policy_per_token": {
+        "support": 0.5361737288774323,
+        "picks_shorter_on_unequal": 0.4081743596043295
+      },
+      "implicit_sum": {
+        "support": 0.5729525543044057,
+        "picks_shorter_on_unequal": 0.39731394937550757
+      },
+      "implicit_per_token": {
+        "support": 0.591207954596843,
+        "picks_shorter_on_unequal": 0.3158033335945541
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.46816198616198595,
+        "picks_shorter_on_unequal": 0.6650082707993132
+      },
+      "policy_per_token": {
+        "support": 0.536596330966701,
+        "picks_shorter_on_unequal": 0.40830779375457643
+      },
+      "implicit_sum": {
+        "support": 0.577760638538416,
+        "picks_shorter_on_unequal": 0.3929176824253109
+      },
+      "implicit_per_token": {
+        "support": 0.5812776496480196,
+        "picks_shorter_on_unequal": 0.3580348891472857
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.4653512413512411,
+        "picks_shorter_on_unequal": 0.6653344431665833
+      },
+      "policy_per_token": {
+        "support": 0.5380013114457555,
+        "picks_shorter_on_unequal": 0.4077789991591536
+      },
+      "implicit_sum": {
+        "support": 0.5743218694885357,
+        "picks_shorter_on_unequal": 0.3957141515741352
+      },
+      "implicit_per_token": {
+        "support": 0.5885755814829885,
+        "picks_shorter_on_unequal": 0.34675017244069467
+      }
+    }
+  },
+  "valid1": {
+    "prompts": 91,
+    "longer_baseline": 0.5683066602709459,
+    "shorter_baseline": 0.431693339729054,
+    "base_sum": {
+      "support": 0.465324728181871,
+      "picks_shorter_on_unequal": 0.6953029627327236
+    },
+    "base_per_token": {
+      "support": 0.5173451944880516,
+      "picks_shorter_on_unequal": 0.4359501060853823
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.46612031707269796,
+        "picks_shorter_on_unequal": 0.6985193093413699
+      },
+      "policy_per_token": {
+        "support": 0.515284189649269,
+        "picks_shorter_on_unequal": 0.42168676507906516
+      },
+      "implicit_sum": {
+        "support": 0.5808579794690906,
+        "picks_shorter_on_unequal": 0.4118320112076619
+      },
+      "implicit_per_token": {
+        "support": 0.5832013004632052,
+        "picks_shorter_on_unequal": 0.33269066463655467
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.4669934298505727,
+        "picks_shorter_on_unequal": 0.6988346374402568
+      },
+      "policy_per_token": {
+        "support": 0.5168002661653456,
+        "picks_shorter_on_unequal": 0.4162946545880993
+      },
+      "implicit_sum": {
+        "support": 0.5838885012694536,
+        "picks_shorter_on_unequal": 0.4009051418000433
+      },
+      "implicit_per_token": {
+        "support": 0.5802934925157147,
+        "picks_shorter_on_unequal": 0.36707644303898235
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.4655369498226641,
+        "picks_shorter_on_unequal": 0.6971318657062676
+      },
+      "policy_per_token": {
+        "support": 0.5206656394751633,
+        "picks_shorter_on_unequal": 0.42084589014870016
+      },
+      "implicit_sum": {
+        "support": 0.5746009942438514,
+        "picks_shorter_on_unequal": 0.39285226277942237
+      },
+      "implicit_per_token": {
+        "support": 0.583239900898631,
+        "picks_shorter_on_unequal": 0.35171545993606373
+      }
+    }
+  },
+  "valid2": {
+    "prompts": 104,
+    "longer_baseline": 0.628300518925519,
+    "shorter_baseline": 0.37169948107448103,
+    "base_sum": {
+      "support": 0.4509294871794872,
+      "picks_shorter_on_unequal": 0.6490933512424446
+    },
+    "base_per_token": {
+      "support": 0.536747557997558,
+      "picks_shorter_on_unequal": 0.41319677635997315
+    },
+    "full": {
+      "policy_sum": {
+        "support": 0.4617058404558405,
+        "picks_shorter_on_unequal": 0.642377434519812
+      },
+      "policy_per_token": {
+        "support": 0.5544520757020757,
+        "picks_shorter_on_unequal": 0.3961831206626371
+      },
+      "implicit_sum": {
+        "support": 0.5660353072853073,
+        "picks_shorter_on_unequal": 0.3844302663980301
+      },
+      "implicit_per_token": {
+        "support": 0.5982137769637769,
+        "picks_shorter_on_unequal": 0.30081710320125365
+      }
+    },
+    "random": {
+      "policy_sum": {
+        "support": 0.46918447293447296,
+        "picks_shorter_on_unequal": 0.6349899261249161
+      },
+      "policy_per_token": {
+        "support": 0.5539178876678876,
+        "picks_shorter_on_unequal": 0.40122005820461165
+      },
+      "implicit_sum": {
+        "support": 0.5723987586487587,
+        "picks_shorter_on_unequal": 0.38582941571524526
+      },
+      "implicit_per_token": {
+        "support": 0.5821387871387872,
+        "picks_shorter_on_unequal": 0.3500111931945377
+      }
+    },
+    "symmetric": {
+      "policy_sum": {
+        "support": 0.46518874643874647,
+        "picks_shorter_on_unequal": 0.6371166330870831
+      },
+      "policy_per_token": {
+        "support": 0.5531700244200244,
+        "picks_shorter_on_unequal": 0.3961831206626371
+      },
+      "implicit_sum": {
+        "support": 0.5740776353276353,
+        "picks_shorter_on_unequal": 0.39825386165211557
+      },
+      "implicit_per_token": {
+        "support": 0.593244301994302,
+        "picks_shorter_on_unequal": 0.3423438549361988
+      }
+    }
+  }
+}
