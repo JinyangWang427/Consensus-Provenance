@@ -28,9 +28,13 @@ def coefficients(training):
     return methods
 
 
-def compare(rows, training, reserved, reference):
+def compare(rows, training, reserved, reference, extra_methods=None):
     accept, _ = rule(5)
     methods = coefficients(training)
+    if extra_methods:
+        if methods.keys() & extra_methods.keys():
+            raise ValueError('An extra method would overwrite a frozen baseline')
+        methods.update(extra_methods)
     w = np.stack(list(methods.values()))
     sizes = Counter(r['group'] for r in rows)
     bins = defaultdict(list)

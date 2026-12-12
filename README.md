@@ -8,6 +8,18 @@ Research manuscript and reproducible experiments for an ACL main-conference subm
 - [Fresh single-card fixed-judge test on Reddit](results/reddit_judges.json) and [its frozen protocol](study/judge_protocol.md)
 - [Optional HelpSteer2 follow-up](prospective/README.md) and [blinded packet hashes](results/prospective_manifest.json). This archived design would test a new group of people on the original answer pairs. Recruitment is outside the current study.
 
+## Which decisions do the experiments support?
+
+This paper studies how to release and evaluate existing preference labels. It introduces no new human preference corpus. The desired outcome is the next person's endorsement of a majority label. It does not measure factual accuracy or model improvement after training.
+
+| Question | Comparison | Result and scope |
+| --- | --- | --- |
+| Can a publisher select more reliable labels at a fixed release size? | [14 archival cohorts](results/equal_coverage.json) with random retention and the best observed ordering of the three vote margins | On the two Reddit folds the 40% rule gains 3.39 and 3.44 percentage points over uniform retention. An ordinary margin threshold at the same boundary selects exactly the same records in distribution. [Proof and counterexample](paper/equal_coverage.tex) |
+| Can a judge help decide which close votes to keep? | [Qwen and Skywork on two Reddit folds](results/guided_release.json), compared with both uniform close-split selection at matched coverage and the original rule | At equal coverage the Qwen gains are 0.38 and 0.88 points. Only the larger fold has an interval excluding zero. Against the original rule all four changes in support have intervals including zero. [Design](study/guided_protocol.md) and [derivation](paper/guided_release.tex) |
+| Which estimator predicts an actual finite batch? | [Four batch sizes, two policies, 14 archival cohorts](results/finite_archive.json), plus nine fixed-list replays | On 100 retained Reddit records, the worst-case optimized linear predictor has 4.12 and 4.62 points RMSE. The separately fitted beta-binomial scores 3.68 and 3.86. [Design](study/finite_protocol.md), [proof](paper/finite_batch.tex) and [rational certificates](results/finite_certificate.json) |
+
+These are retrospective analyses of overlapping archives. Prompt folds share workers. The signed-count linear program is an additional post hoc diagnostic. No new people were recruited. OpenAI Codex assisted with ideas, literature review, mathematics, coding, execution, checks and writing. Additional AI agents supplied computational cross-checks. Authors must verify the work and complete the relevant disclosures before submission.
+
 ## Results
 
 For every odd panel size of at least three, keep every majority wider than one vote and a random fraction of one-vote majorities. That fraction is two fifths for five voters. This rule maximizes expected coverage among all prespecified margin-dependent rules with exact identification for every conditional-iid mixture. Its agreement identity also holds for exchangeable voters drawn without replacement. See the [general proof](paper/retention_proof.tex), [independent numerical certificates](results/retention_certificates.json), and [native five-vote model check](results/native_margins.json).
@@ -55,6 +67,15 @@ python paper/figures.py
 cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
+
+The base run includes judge-guided selection and the finite-risk certificates. To check all 19 outputs of the integrated run, first create the Community Alignment packets as described above. From the repository root, run
+
+```bash
+python study/run.py --data data/public --packets data/community-replay --out data/selection-replay
+python study/finite_certificate.py --check
+```
+
+This also recomputes equal-coverage selection and finite-batch prediction. The detailed four-option transfer and group-quota replications use their separate commands. The frozen judge scores suffice for CPU replay.
 
 The independent enumeration checks and linear-program certificates can also be run alone with `python theory/check.py --out /tmp/consensus-theory.json`. The prior single-device model study can be replayed from frozen scores with `python confirmation/reproduce.py --out data/pilot-reproduction`. To regenerate the later judge-choice diagnostic, use `python confirmation/judge_choice.py --coval data/public/coval.jsonl --infinity data/public/infinity.parquet --scores confirmation --output data/judge-choice.json`. Weight and dataset revisions are recorded in [the pilot manifest](confirmation/manifest.json). Across both Reddit folds the inference scored 1,918 distinct eligible comparison pairs with Qwen and Skywork on one accelerator. Use --fold 0 for the 867-pair complementary fold and --fold 1 for the original 1,051 pairs. To regenerate these margins run study/reddit_judges.py with the pinned snapshots (see --help) and a new output path for each judge. Repeating either text inference requires one accelerator.
 

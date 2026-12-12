@@ -1,0 +1,52 @@
+\section{Predicting a finite batch of outside votes}\label{sec:finite-batch}
+
+Even an exactly identified population rate leaves uncertainty about the next 100 votes. Here $N$ counts accepted comparisons. Each has five source ballots and one outside ballot. Let $Y_i$ indicate that the outside voter endorses the majority on comparison $i$. We predict the \emph{realized} mean $\bar Y$ on these same comparisons from their margin frequencies. We consider full release and the rule in Section~\ref{sec:retention} separately. They select different target populations.
+
+\paragraph{Worst-case prediction error.}
+For real coefficients $w=(w_0,w_1,w_2)$, write $\widehat Y=N^{-1}\sum_i w_{J_i}$ and $e=w_J-Y$ for the error on one accepted record. For iid accepted records we have
+\[
+ N\E[(\widehat Y-\bar Y)^2]
+ =\E[e^2]+(N-1)(\E[e])^2 .
+\]
+The first term includes the dependence between the margin and the outside vote. Replacing $\bar Y$ by the population rate would change this term.
+
+Under conditionally iid ballots, let $G$ be the distribution of $p$ among accepted items. Both moments of $e$ are linear in $G$, so the displayed risk is convex in $G$. By Jensen's inequality it is bounded by the average risk of batches drawn at a single $p$. Every point mass is feasible. Thus maximizing over $p$ suffices, even with arbitrary iid item heterogeneity.
+
+At fixed $p$, let $q_j$ and $u_j$ be the probabilities of $J=j$ and of $(J=j,Y=1)$ conditional on acceptance. With $\mu=\sum_j u_j$, the scaled risk is
+\begin{align*}
+ L_p(w)={}&\sum_j(q_j w_j^2-2u_j w_j)+\mu\\
+           &+(N-1)(q^\top w-\mu)^2 .
+\end{align*}
+We minimize $\max_p L_p(w)$ over linear histogram rules. We solve on a finite grid, add a maximizing point found from stationary points and endpoints, and repeat. The design uses only $N$ and the release probabilities. At $N=100$ the retained coefficients are approximately $(1.058,0.649,0.194)$. They can exceed one. We score the aggregate without clipping.
+
+\paragraph{Independent bounds.}
+For any discrete probability weights $\lambda_k$, minimizing $\sum_k\lambda_k L_{p_k}(w)$ gives a lower bound by quadratic minimization. We use rational values of $p_k(1-p_k)$ and $\lambda_k$. For an upper bound $U$, enumerate all 64 ballot strings. Multiplying $U-L_p(w)$ by the squared acceptance probability gives a polynomial of degree at most 12 in $p$. We bisect $[0,1]$ until every Bernstein coefficient on each subinterval is positive. This proves positivity because the basis functions are nonnegative and sum to one. Rational arithmetic certifies a gap at most $10^{-11}$ in $N$ times MSE for both policies at all four sizes. The bounds apply to linear rules.
+
+At $N=100$, worst-case RMSE falls from 5.88 to 5.59 percentage points for full release and from 6.48 to 5.80 for retained records, relative to Eqs.~\ref{eq:forecast} and~\ref{eq:exactrelease}. For retained batches of 25, 500 and 2,000 the corresponding changes are $12.96$ to $11.06$, $2.90$ to $2.73$ and $1.45$ to $1.40$ points.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Release & Finite & Pop. & Share & LOO & Beta\\
+\midrule
+Full 0 & 4.28 & 4.26 & 7.11 & 4.34 & 3.88\\
+Full 1 & 4.73 & 4.40 & 8.13 & 4.21 & 4.04\\
+Kept 0 & 4.12 & 4.22 & 7.65 & 5.11 & 3.68\\
+Kept 1 & 4.62 & 4.42 & 8.76 & 5.98 & 3.86\\
+\midrule
+CoVal & 6.77 & 5.92 & 8.28 & 4.77 & 5.42\\
+SummEval-4 & 30.95 & 28.87 & 33.72 & 31.28 & 29.66\\
+\bottomrule
+\end{tabular}
+\caption{RMSE in percentage points for 100 accepted records. Numbers 0 and 1 denote Reddit prompt folds. The last two rows use the retained policy. Finite minimizes worst-case prediction error. Pop.\ uses the corresponding population rule. Share uses all five votes. LOO breaks ties at random. Beta fits a symmetric beta-binomial prior on separate source prompts.}
+\label{tab:finite-batch}
+\end{table}
+
+\paragraph{Retrospective archive check.}
+We draw a prompt uniformly with replacement, a uniform comparison within it, five distinct source ballots and a release coin. On rejection we restart from the prompt draw. For each acceptance we draw a uniform reserved ballot. We integrate the resulting joint law of $(J,Y)$ exactly. Repeated draws can reuse prompts and people. The 14 cohorts include five Community Alignment languages. This analysis reuses existing audits.
+
+Table~\ref{tab:finite-batch} shows why worst-case improvements need not transfer. For retained Reddit folds 0 and 1 the finite rule changes RMSE relative to the population rule by $-0.10$ and $+0.20$ points. Paired 95\% intervals from 3,000 prompt resamples are $[-0.30,0.21]$ and $[-0.17,0.59]$, holding worker pools and fitted priors fixed. Beta scores better on all four Reddit rows. On SummEval-4, changing from crowd to expert voters overwhelms the predicted gain.
+
+We also replayed 2,000 draws on each of nine fixed item lists with a random retained denominator. For item weights $a_i$ and retention chances $d_i$ we rounded $(\sum_i a_i d_i)^2/\sum_i a_i^2d_i$ to choose $N$ heuristically. This design falls outside the guarantee. On Reddit the finite and population RMSEs were 1.49 and 1.53 points on fold 0, and 1.96 and 1.78 on fold 1. The supplement reports all scores in \texttt{finite\_archive.json} and bounds in \texttt{finite\_certificate.json}.

@@ -1,0 +1,521 @@
+{
+  "scope": "Retrospective. Expected release over uniform source panels and independent release coins. Each prompt gets equal weight, then each eligible item, then each reserved vote. Community covers only people choosing a focal response on a four-answer menu.",
+  "units": "Probabilities and differences on the 0-1 scale. Empty bins have null support.",
+  "margin_order": [
+    "5-0",
+    "4-1",
+    "3-2"
+  ],
+  "retention_probabilities": [
+    1.0,
+    1.0,
+    0.4
+  ],
+  "oracle": "Uses the same reserved outcomes for ranking and scoring. Observed maximum over all margin-only rules at the indicated expected coverage, preserving the winner.",
+  "interval": "Paired prompt percentile interval for retained minus uniform, conditional on the archived worker pools. No interval for a single prompt.",
+  "prompt_replicates": 3000,
+  "seed": 493702,
+  "cohorts": {
+    "CoVal/reserved/fold1": {
+      "prompts": 128,
+      "items": 701,
+      "margin_mass": [
+        0.28245565719428317,
+        0.3701831744771773,
+        0.3473611683285395
+      ],
+      "reserved_support_given_margin": [
+        0.8729672769875294,
+        0.7484136607874989,
+        0.5876681270541306
+      ],
+      "coverage": 0.7915832990028763,
+      "hidden_forecast": 0.7309429058254079,
+      "uniform_support": 0.7277577779059856,
+      "retained_support": 0.7646421120135404,
+      "gain_vs_uniform": 0.03688433410755476,
+      "gain_prompt_95pct": [
+        0.030964079709632306,
+        0.04269818098531271
+      ],
+      "oracle_retained_mass": [
+        0.28245565719428317,
+        0.3701831744771773,
+        0.13894446733141574
+      ],
+      "oracle_support": 0.7646421120135404,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.28245565719428317,
+        "support": 0.8729672769875294,
+        "oracle_support": 0.8729672769875294,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "DICES-350/reserved/fold1": {
+      "prompts": 175,
+      "items": 175,
+      "margin_mass": [
+        0.2693592801487373,
+        0.3686441952002919,
+        0.36199652465097076
+      ],
+      "reserved_support_given_margin": [
+        0.8184243531846436,
+        0.7289437108625055,
+        0.5862086488750641
+      ],
+      "coverage": 0.7828020852094175,
+      "hidden_forecast": 0.7208394650073197,
+      "uniform_support": 0.7013765558803486,
+      "retained_support": 0.73333128584974,
+      "gain_vs_uniform": 0.031954729969391416,
+      "gain_prompt_95pct": [
+        0.029832040765753645,
+        0.03378552194387009
+      ],
+      "oracle_retained_mass": [
+        0.2693592801487373,
+        0.3686441952002919,
+        0.1447986098603884
+      ],
+      "oracle_support": 0.73333128584974,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.2693592801487373,
+        "support": 0.8184243531846436,
+        "oracle_support": 0.8184243531846436,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "DICES-990/reserved/fold1": {
+      "prompts": 468,
+      "items": 468,
+      "margin_mass": [
+        0.34317560931899566,
+        0.354250229603528,
+        0.30257416107747603
+      ],
+      "reserved_support_given_margin": [
+        0.8129084600936886,
+        0.7007430358325365,
+        0.5651642036857798
+      ],
+      "coverage": 0.8184555033535141,
+      "hidden_forecast": 0.7655587755650807,
+      "uniform_support": 0.698212822251212,
+      "retained_support": 0.7277248047450713,
+      "gain_vs_uniform": 0.029511982493859334,
+      "gain_prompt_95pct": [
+        0.027785318272602964,
+        0.03113818784220439
+      ],
+      "oracle_retained_mass": [
+        0.34317560931899566,
+        0.354250229603528,
+        0.1210296644309905
+      ],
+      "oracle_support": 0.7277248047450713,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.34317560931899566,
+        "support": 0.8129084600936886,
+        "oracle_support": 0.8129084600936886,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "MT-Bench/reserved/fold1": {
+      "prompts": 1,
+      "items": 2,
+      "margin_mass": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reserved_support_given_margin": [
+        1.0,
+        null,
+        null
+      ],
+      "coverage": 1.0,
+      "hidden_forecast": 1.0,
+      "uniform_support": 1.0,
+      "retained_support": 1.0,
+      "gain_vs_uniform": 0.0,
+      "gain_prompt_95pct": null,
+      "oracle_retained_mass": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "oracle_support": 1.0,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 1.0,
+        "support": 1.0,
+        "oracle_support": 1.0,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Reddit/reserved/fold0": {
+      "prompts": 207,
+      "items": 867,
+      "margin_mass": [
+        0.4789039747028016,
+        0.2824105372385795,
+        0.2386854880586189
+      ],
+      "reserved_support_given_margin": [
+        0.9076357948207908,
+        0.7577122014429789,
+        0.5859863494846645
+      ],
+      "coverage": 0.8567887071648286,
+      "hidden_forecast": 0.822644367974927,
+      "uniform_support": 0.7885227374263872,
+      "retained_support": 0.8223764725663859,
+      "gain_vs_uniform": 0.033853735139998675,
+      "gain_prompt_95pct": [
+        0.028605333184799023,
+        0.03906149156928518
+      ],
+      "oracle_retained_mass": [
+        0.4789039747028016,
+        0.2824105372385795,
+        0.09547419522344747
+      ],
+      "oracle_support": 0.8223764725663858,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.4789039747028016,
+        "support": 0.9076357948207908,
+        "oracle_support": 0.9076357948207908,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Reddit/reserved/fold1": {
+      "prompts": 243,
+      "items": 1051,
+      "margin_mass": [
+        0.4978055804316093,
+        0.2610147773085017,
+        0.2411796422598891
+      ],
+      "reserved_support_given_margin": [
+        0.9071545152414634,
+        0.7257666395130636,
+        0.5766373305542272
+      ],
+      "coverage": 0.8552922146440667,
+      "hidden_forecast": 0.8261707404556141,
+      "uniform_support": 0.7800955828881397,
+      "retained_support": 0.8145188976378027,
+      "gain_vs_uniform": 0.03442331474966298,
+      "gain_prompt_95pct": [
+        0.02923877525778155,
+        0.039647731429938486
+      ],
+      "oracle_retained_mass": [
+        0.4978055804316093,
+        0.2610147773085017,
+        0.09647185690395571
+      ],
+      "oracle_support": 0.8145188976378027,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.4978055804316093,
+        "support": 0.9071545152414634,
+        "oracle_support": 0.9071545152414634,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "SummEval-3/crowd-to-expert/fold1": {
+      "prompts": 53,
+      "items": 848,
+      "margin_mass": [
+        0.839622641509434,
+        0.12735849056603774,
+        0.0330188679245283
+      ],
+      "reserved_support_given_margin": [
+        0.8501872659176032,
+        0.8240740740740742,
+        0.7738095238095237
+      ],
+      "coverage": 0.9801886792452831,
+      "hidden_forecast": 0.9605389797882579,
+      "uniform_support": 0.8443396226415096,
+      "retained_support": 0.8457651588065449,
+      "gain_vs_uniform": 0.0014255361650352683,
+      "gain_prompt_95pct": [
+        -0.0010370336468514011,
+        0.004073094016321744
+      ],
+      "oracle_retained_mass": [
+        0.839622641509434,
+        0.12735849056603774,
+        0.013207547169811346
+      ],
+      "oracle_support": 0.8457651588065449,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.839622641509434,
+        "support": 0.8501872659176032,
+        "oracle_support": 0.8501872659176032,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "SummEval-4/crowd-to-expert/fold1": {
+      "prompts": 53,
+      "items": 848,
+      "margin_mass": [
+        0.6096698113207547,
+        0.20518867924528303,
+        0.18514150943396226
+      ],
+      "reserved_support_given_margin": [
+        0.569310122501612,
+        0.6685823754789271,
+        0.5095541401273886
+      ],
+      "coverage": 0.8889150943396227,
+      "hidden_forecast": 0.8705226850623506,
+      "uniform_support": 0.5786163522012578,
+      "retained_support": 0.5872468382417971,
+      "gain_vs_uniform": 0.008630486040539287,
+      "gain_prompt_95pct": [
+        0.0020041653376814544,
+        0.01523395428617027
+      ],
+      "oracle_retained_mass": [
+        0.6096698113207547,
+        0.20518867924528303,
+        0.07405660377358492
+      ],
+      "oracle_support": 0.5872468382417971,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.6096698113207547,
+        "support": 0.569310122501612,
+        "oracle_support": 0.602720900099393,
+        "oracle_minus_unanimous": 0.033410777597781105
+      }
+    },
+    "SummEval-5/crowd-to-expert/fold1": {
+      "prompts": 53,
+      "items": 848,
+      "margin_mass": [
+        0.5636792452830188,
+        0.21226415094339623,
+        0.2240566037735849
+      ],
+      "reserved_support_given_margin": [
+        0.6750348675034866,
+        0.6962962962962962,
+        0.587719298245614
+      ],
+      "coverage": 0.8655660377358491,
+      "hidden_forecast": 0.8474114441416892,
+      "uniform_support": 0.6599842767295596,
+      "retained_support": 0.6712079927338782,
+      "gain_vs_uniform": 0.011223716004318596,
+      "gain_prompt_95pct": [
+        0.004235054224056698,
+        0.018361788240325378
+      ],
+      "oracle_retained_mass": [
+        0.5636792452830188,
+        0.21226415094339623,
+        0.089622641509434
+      ],
+      "oracle_support": 0.6712079927338782,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.5636792452830188,
+        "support": 0.6750348675034866,
+        "oracle_support": 0.6830412632832058,
+        "oracle_minus_unanimous": 0.008006395779719178
+      }
+    },
+    "Community/en": {
+      "prompts": 373,
+      "items": 396,
+      "margin_mass": [
+        0.2766908338995442,
+        0.3741264027953405,
+        0.3491827633051161
+      ],
+      "reserved_support_given_margin": [
+        0.8188960187445095,
+        0.7127347117984368,
+        0.5999576700476928
+      ],
+      "coverage": 0.7904903420169311,
+      "hidden_forecast": 0.7286514781017777,
+      "uniform_support": 0.7027287732693105,
+      "retained_support": 0.7299669791549962,
+      "gain_vs_uniform": 0.027238205885685707,
+      "gain_prompt_95pct": [
+        0.021184472315044545,
+        0.032791216458034275
+      ],
+      "oracle_retained_mass": [
+        0.2766908338995442,
+        0.3741264027953405,
+        0.13967310532204646
+      ],
+      "oracle_support": 0.7299669791549961,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.2766908338995442,
+        "support": 0.8188960187445095,
+        "oracle_support": 0.8188960187445095,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Community/fr": {
+      "prompts": 201,
+      "items": 206,
+      "margin_mass": [
+        0.36659395054917465,
+        0.32363290385678456,
+        0.3097731455940409
+      ],
+      "reserved_support_given_margin": [
+        0.8699085653200944,
+        0.7145191406561411,
+        0.5731557922755512
+      ],
+      "coverage": 0.8141361126435755,
+      "hidden_forecast": 0.7682993837523615,
+      "uniform_support": 0.7276933946177015,
+      "retained_support": 0.7629736862888168,
+      "gain_vs_uniform": 0.03528029167111524,
+      "gain_prompt_95pct": [
+        0.02481285512703255,
+        0.04561566657381564
+      ],
+      "oracle_retained_mass": [
+        0.36659395054917465,
+        0.32363290385678456,
+        0.12390925823761634
+      ],
+      "oracle_support": 0.7629736862888168,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.36659395054917465,
+        "support": 0.8699085653200944,
+        "oracle_support": 0.8699085653200944,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Community/hi": {
+      "prompts": 171,
+      "items": 175,
+      "margin_mass": [
+        0.5039044370184722,
+        0.3084821692277834,
+        0.18761339375374456
+      ],
+      "reserved_support_given_margin": [
+        0.89295529642767,
+        0.7693665722340853,
+        0.6424964298163748
+      ],
+      "coverage": 0.8874319637477533,
+      "hidden_forecast": 0.8459129297421584,
+      "uniform_support": 0.8078409407356775,
+      "retained_support": 0.8288143873317079,
+      "gain_vs_uniform": 0.0209734465960304,
+      "gain_prompt_95pct": [
+        0.012089059006642446,
+        0.030421888020870036
+      ],
+      "oracle_retained_mass": [
+        0.5039044370184722,
+        0.3084821692277834,
+        0.07504535750149777
+      ],
+      "oracle_support": 0.8288143873317079,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.5039044370184722,
+        "support": 0.89295529642767,
+        "oracle_support": 0.89295529642767,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Community/it": {
+      "prompts": 186,
+      "items": 193,
+      "margin_mass": [
+        0.37489265513459075,
+        0.3463994935769131,
+        0.2787078512884963
+      ],
+      "reserved_support_given_margin": [
+        0.8453942680689503,
+        0.7244810492255319,
+        0.5798389644612054
+      ],
+      "coverage": 0.8327752892269024,
+      "hidden_forecast": 0.7829389973871697,
+      "uniform_support": 0.7294976422280569,
+      "retained_support": 0.7595497216160981,
+      "gain_vs_uniform": 0.03005207938804122,
+      "gain_prompt_95pct": [
+        0.0176276784328203,
+        0.0433537035010654
+      ],
+      "oracle_retained_mass": [
+        0.37489265513459075,
+        0.3463994935769131,
+        0.11148314051539854
+      ],
+      "oracle_support": 0.7595497216160981,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.37489265513459075,
+        "support": 0.8453942680689503,
+        "oracle_support": 0.8453942680689503,
+        "oracle_minus_unanimous": 0.0
+      }
+    },
+    "Community/pt": {
+      "prompts": 207,
+      "items": 214,
+      "margin_mass": [
+        0.4151287409137652,
+        0.33883200580060485,
+        0.24603925328562998
+      ],
+      "reserved_support_given_margin": [
+        0.8436343362807286,
+        0.7574787726410989,
+        0.5438705081807804
+      ],
+      "coverage": 0.852376448028622,
+      "hidden_forecast": 0.8050367266027597,
+      "uniform_support": 0.7406884054140781,
+      "retained_support": 0.774775406701262,
+      "gain_vs_uniform": 0.03408700128718389,
+      "gain_prompt_95pct": [
+        0.02381289259875338,
+        0.04546975802010096
+      ],
+      "oracle_retained_mass": [
+        0.4151287409137652,
+        0.33883200580060485,
+        0.09841570131425192
+      ],
+      "oracle_support": 0.774775406701262,
+      "oracle_minus_retained": 0.0,
+      "unanimity_diagnostic": {
+        "coverage": 0.4151287409137652,
+        "support": 0.8436343362807286,
+        "oracle_support": 0.8436343362807286,
+        "oracle_minus_unanimous": 0.0
+      }
+    }
+  }
+}

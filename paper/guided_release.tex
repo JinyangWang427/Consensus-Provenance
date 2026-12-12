@@ -1,0 +1,54 @@
+\section{When a fixed judge guides selection}\label{sec:guided}
+A model that reads the text can break the symmetry between two equally close votes. Fix its choice before seeing the panel and break a model tie with a fair coin. Let $K$ count the $n=2m+1$ people agreeing with the model, $J=\min(K,n-K)$, $h_k=\Prb(K=k)$ and $a=m/n$. The publisher always retains the original human winner as the label. The model changes which records are released.
+
+\paragraph{A family with constant disagreement mass.}
+Keep all wide majorities. When $K=m+1$ keep with probability $a+\delta$, and when $K=m$ keep with probability $a-\delta$, for $|\delta|\le a$. Write $D_\delta$ for coverage, $R_\delta$ for support among retained comparisons, and $L_\delta$ for the chance that an original comparison is both released and opposed by the next voter. Conditional on the judge's choice, suppose the $n+1$ human votes are exchangeable. Then
+\begin{align}
+ D_\delta-D_0&=\delta(h_{m+1}-h_m),\nonumber\\
+ L_\delta&=\E[J/n],\quad
+ R_\delta=1-\frac{\E[J/n]}{D_\delta}.\label{eq:guided}
+\end{align}
+The first line follows by subtraction, even without exchangeability. For the second, among one-vote victories, disagreement is possible only if the $n+1$ people split evenly. On this event it is equally likely that $K=m+1$ or $K=m$. Thus the two changes in retention cancel exactly in $L_\delta$. At $\delta=0$, the hidden voter dissents with joint probability $j/n$ on a wide margin given $J=j$, and with joint probability $a$ on a close margin. This proves the identity. The program checks it by rational arithmetic on 384 combinations of fixed vote totals and rules for odd $n$ from 3 to 17.
+
+The publisher can disclose the mean minority share on the original batch and coverage. Equivalently the retained unsigned histogram and coverage suffice, since every wide bin has original mass $D_\delta q_j^*$ and the remaining mass belongs to the closest bin. These are population identities. In particular, a close aligned record can still be wrong. The proportion of model matches \emph{among close majorities} matters for coverage. An otherwise accurate judge may disagree with most such majorities.
+
+\paragraph{Necessity and optimality.}
+Allow arbitrary retention probabilities $s_k$ based on the signed count $K$. Using the full signed histogram, the joint error is identifiable over all exchangeable laws exactly when
+\begin{equation}
+ \sum_{j=0}^m(-1)^j\binom nj(s_j+s_{n-j})=0 .
+ \label{eq:signed}
+\end{equation}
+To see this, let $\pi_t$ be the chance that $t$ of the $n+1$ humans favor the model. Then
+\[
+ h_k=\frac{(n+1-k)\pi_k+(k+1)\pi_{k+1}}{n+1}.
+\]
+The kernel is one-dimensional, spanned by $v_t=(-1)^t\binom{n+1}{t}$. The error functional adds $s_k(k+1)\pi_{k+1}/(n+1)$ for $k\le m$ and $s_k(n+1-k)\pi_k/(n+1)$ for $k>m$. It annihilates $v$ precisely under Eq.~\ref{eq:signed}. Otherwise small perturbations in both directions around an interior law preserve the histogram and change the error.
+
+If every wide majority must survive, the constraint reduces to $s_{m+1}+s_m=2a$. Consequently when $h_{m+1}\ge h_m$, choosing $\delta=a$ maximizes both coverage and support in this class. If the signed masses are reversed the other endpoint is optimal. As a post hoc check, we also maximized $h^\top s$ subject to Eq.~\ref{eq:signed} and $0\le s_k\le1$, allowing rejection of unanimous panels. On all four observed signed histograms the same endpoint reached the linear program's optimum. This last observation depends on the histograms.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Pairs & Judge & $D_\delta$ & $\Delta D$ & $\Delta L$ & Forecast & Observed & Matched & Gain vs.\ matched\\
+\midrule
+867 & Qwen & 86.36 & $0.68\,[-0.46,1.76]$ & $-0.04\,[-0.72,0.60]$ & 82.40 & 82.43 & 82.05 & $0.38\,[-0.23,0.97]$\\
+867 & Skywork & 86.20 & $0.52\,[-0.55,1.63]$ & $-0.07\,[-0.68,0.54]$ & 82.37 & 82.43 & 82.09 & $0.33\,[-0.20,0.85]$\\
+1,051 & Qwen & 87.46 & $1.93\,[1.09,2.87]$ & $0.05\,[-0.55,0.67]$ & 83.00 & 81.80 & 80.93 & $0.88\,[0.38,1.44]$\\
+1,051 & Skywork & 86.53 & $1.00\,[0.16,1.80]$ & $-0.04\,[-0.64,0.53]$ & 82.82 & 81.71 & 81.18 & $0.53\,[0.05,1.06]$\\
+\bottomrule
+\end{tabular}
+\caption{Retrospective judge-guided release on Reddit with $\delta=0.4$. Rates are percentages. Differences are percentage points calculated before rounding. Changes in coverage $D$ and joint disagreement $L$ are relative to the symmetric release. Matched keeps all wide margins and a random fraction of close margins chosen to match the guided coverage. The final column compares support at equal coverage. Ranges use 3,000 paired exponential reweightings of prompts and reserved workers, fixing the source pools.}
+\label{tab:guided}
+\end{table*}
+
+\paragraph{Why stop at 80\%?}
+Take six fair coins and condition their total number of heads to be even in one population and odd in another. Heads denotes voting for the judge's choice. Both populations are exchangeable, and in both, the first five votes are independent fair coins. Imagine keeping every wide victory and every aligned 3--2, with no opposed 3--2. Each population has coverage $22/32$. The sixth vote is determined by parity. In the even population it opposes the retained winner at $K=1,4$, and in the odd population at $K=0,3,5$. Support is therefore $12/22$ versus $10/22$ despite identical source data. Keeping only 80\% of aligned close victories gives $10/20$ in both. This illustrates the cost of identification under exchangeability. The parity examples do not have conditionally iid six-person ballots.
+
+\paragraph{Equal-coverage comparison.}
+Write $\gamma=(h_{m+1}-h_m)/(h_{m+1}+h_m)$ if the close bin is nonempty. Keeping a random fraction $a+\delta\gamma$ of all close splits matches guided coverage. The conditional support advantage of guidance under exchangeability is $\delta\gamma\,\pi_{m+1}/D_\delta$, since only an even split of all $n+1$ voters contributes to disagreement on the close bin. Under population shift the difference in joint disagreement from the original symmetric rule is $\delta(e_+-e_-)$, where $e_+$ and $e_-$ are the probabilities of an aligned and an opposed close majority, respectively, each jointly with a dissenting outside vote. These terms need not agree.
+
+\paragraph{Retrospective results.}
+We used the two archived order-balanced judges without further fitting, recomputing the coverage match for each resample. Table~\ref{tab:guided} shows gains against matched random selection within the close bin on the larger fold. On the smaller fold both intervals include zero. Against the original symmetric rule, all four support changes range from $+0.19$ to $+0.35$ points and all four intervals include zero. The joint error ranges allow small departures from the identity. The same pairs contributed to earlier tests, and neither the judges nor the folds are independent replications.
+
+Keeping every judge-aligned close victory raises coverage to 88.72--90.35\% but increases joint disagreement by 0.90--1.08 points relative to symmetric release. This heuristic violates Eq.~\ref{eq:signed}. For our guided release, ordinary vote share overpredicts support by 6.30--7.33 points and ordinary leave-one-out by 2.74--3.64. Cross-fitted beta-binomial errors range from $-0.08$ to $+0.54$ points and have smaller absolute value than Eq.~\ref{eq:guided} in three of four comparisons. Additional results appear in \texttt{guided\_release.json}.
