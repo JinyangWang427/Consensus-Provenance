@@ -34,6 +34,31 @@ def check(root):
     assert sum(s[k]['n'] for k in tasks)==49910
     upstream=read('upstream')
     assert upstream['mismatches']==0 and upstream['pairs']['comparisons']==2640
+    native=read('asc_native')
+    assert native['files']==76 and len(native['eligible_files'])==76
+    assert native['source_sha256']==upstream['asc']['sha256']
+    for method, row in native['summary']['release'].items():
+        assert row['rows']==50191 and not any(row[k] for k in ('grade_mismatches','stop_mismatches','callback_mismatches'))
+        eligible=native['summary']['eligible'][method]
+        assert eligible['rows']==49910
+        for k in ('rows','native_correct','calls','changed_grades'):
+            assert sum(v[method][k] for v in native['eligible_files'].values())==eligible[k]
+    check=read('check_open')
+    assert check['asc']==upstream['asc']['revision'] and check['f2r']==upstream['f2r']['revision']
+    assert not check['mismatches'] and check['stream_checks']==350442 and len(check['sources'])==48
+    for k,row in check['sources'].items():
+        ref=row['results']['full']
+        assert ref['mean_calls']==32 and ref['saved_pct']==0
+        compare(ref['estimate_pct'],row['results']['majority']['estimate_pct'],k+'/uniform tie')
+        assert row['terminal_tie_decision_differences']<=row['ties']
+    aba=read('asc_ablation')
+    assert aba['checks']==35872
+    for name,row in aba['sources'].items():
+        ref=s[name+'/32']['rules']['asc95']['audits']['0.1']
+        assert row['score_checks']==8*row['rows'] and row['audit_assignments']==2*row['rows']
+        for m,error in row['conditional_rmse_pp'].items():
+            compare(error,ref[m]['rmse_pp'],name+'/paired ASC '+m)
+            compare(row['expected_saving_pct'],100-ref[m]['cost_pct'],name+'/paired cost '+m)
     for k,item in s.items():
         rows=item['rules']
         assert len(rows)==11
@@ -70,6 +95,22 @@ def check(root):
         compare(row['veto3']['no_audit_pooled'],standard,name+'/independent recurrence')
         compare(screened[name]['methods']['veto3']['corrected'],standard,name+'/veto replication')
     assert len(screened)==26
+    caps=read('cap_control')['cuts']
+    for mode,source in [('flexible','gsm_new'),('explicit','gsm_new-explicit')]:
+        raw=caps['released'][mode]
+        compare(raw['full_score_pct'],screened[source]['target_pct'],source+'/released target')
+        assert raw['changed_full_grades']==0 and caps['released']['counts']['cut']==0
+        assert caps['128']['counts']['cut']>=caps['512']['counts']['cut']
+        for method,units in raw['methods'].items():
+            if method in ('asc95','f2r'):
+                ref=s[source+'/32']['rules'][method]['raw'] if source+'/32' in s else None
+            else:
+                ref=screened[source]['methods'][method]['corrected']
+            if ref is not None:
+                compare(units['conditional_rmse_pp'],ref['rmse_pp'],source+'/'+method+'/RMSE')
+                compare(units['expected_saved_pct'],100-ref['cost_pct'],source+'/'+method+'/cost')
+            compare(units['released_order_score_pct'],check['sources'][source]['results'][method]['estimate_pct'],
+                    source+'/'+method+'/order')
     control=read('screen_control')['sources']
     mt=read('mt')
     assert len(mt['pairs'])==len(mt['cells'])==42 and sum(row['n'] for row in mt['cells'].values())==14502
@@ -91,6 +132,18 @@ def check(root):
         sub=[r for r in mt['cells'].values() if r['n']>=n]
         for policy in ('veto3','combined','zeros','truncated'):
             assert sum(r['methods'][policy]['passes'] for r in sub)==mt['summary'][key][policy]['passed']
+    direct=read('screen_replay')
+    assert len(direct['cells'])==47 and direct['summary']['callback_checks']==37972
+    assert not direct['summary']['six_mcse_alerts']
+    for key,cell in {**mt['cells'],**{n:screened[n] for n in gap}}.items():
+        compare(check['sources'][key]['results']['full']['estimate_pct'],cell['target_pct'],key+'/open score')
+        for method in ('combined','zeros'):
+            q=direct['cells'][key][method]
+            assert cell['methods'][method]['passes']==q['analytic_pass']
+            if q['replay_pass']!=q['analytic_pass']:
+                extra=direct['post_hoc_recheck']['cells'][key][method]
+                assert extra['replay_pass']==q['analytic_pass']
+    print('Verified native ASC replication, streaming backends and independent order simulations.')
     z=read('zero_frontier')
     assert z['cells'].keys()==mt['cells'].keys()
     assert sum(100-v['methods']['combined']['corrected']['cost_pct']-z['cells'][k]['matched']['mixture_saving_pct']>1.e-8

@@ -1,0 +1,1115 @@
+{
+  "scope": "Two newly generated CPU batches, each fully billed. Short cap is a prefix of the longer generation. Simulated charges are not GPU timings. Random streams differ from the earlier GPU pilot.",
+  "source_sha256": "a2c67e8ed9e9dca6f32b7482846be54f793c243fab6274d4513e6e02601f79d6",
+  "metadata": {
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cpu",
+    "batch": 32,
+    "torch": "2.9.0",
+    "cap": 512,
+    "eos": [
+      151645,
+      151643
+    ]
+  },
+  "questions": [
+    {
+      "index": 0,
+      "seed": 917283,
+      "observed": {
+        "128": {
+          "cap": 128,
+          "tokens": 4096,
+          "unfinished": 32,
+          "channels": {
+            "fallback": 32
+          },
+          "parsers": {
+            "flexible": {
+              "invalid": 0,
+              "positive": 0,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 3,
+                  "tokens": 384,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 15,
+                  "tokens": 1920,
+                  "reason": "vote",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "vote",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 1,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                }
+              }
+            },
+            "explicit": {
+              "invalid": 32,
+              "positive": 0,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                }
+              }
+            },
+            "finished": {
+              "invalid": 32,
+              "positive": 0,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                }
+              }
+            }
+          }
+        },
+        "512": {
+          "cap": 512,
+          "tokens": 9893,
+          "unfinished": 0,
+          "channels": {
+            "box": 32
+          },
+          "parsers": {
+            "flexible": {
+              "invalid": 0,
+              "positive": 12,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 11,
+                  "tokens": 3374,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 5,
+                  "tokens": 1622,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 3107,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1937,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0000080605508581,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                }
+              }
+            },
+            "explicit": {
+              "invalid": 0,
+              "positive": 12,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 11,
+                  "tokens": 3374,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 5,
+                  "tokens": 1622,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 3107,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1937,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0000080605508581,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                }
+              }
+            },
+            "finished": {
+              "invalid": 0,
+              "positive": 12,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 11,
+                  "tokens": 3374,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 5,
+                  "tokens": 1622,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 3107,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1937,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0000080605508581,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 9893,
+                  "reason": "complete",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 2533,
+                  "reason": "vote",
+                  "answer_class": 2,
+                  "selected_grade": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "seed": 917284,
+      "observed": {
+        "128": {
+          "cap": 128,
+          "tokens": 4096,
+          "unfinished": 32,
+          "channels": {
+            "fallback": 31,
+            "box": 1
+          },
+          "parsers": {
+            "flexible": {
+              "invalid": 0,
+              "positive": 8,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 2,
+                  "tokens": 256,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 6,
+                  "tokens": 768,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 2,
+                  "tokens": 256,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 5,
+                  "tokens": 640,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 5,
+                  "tokens": 640,
+                  "reason": "vote",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                }
+              }
+            },
+            "explicit": {
+              "invalid": 31,
+              "positive": 0,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": 0,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                }
+              }
+            },
+            "finished": {
+              "invalid": 32,
+              "positive": 0,
+              "methods": {
+                "full": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "majority": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "asc95": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "f2r": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "m5": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "esc2": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "zeros": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                },
+                "veto3": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 32,
+                  "tokens": 4096,
+                  "reason": "complete",
+                  "answer_class": null,
+                  "selected_grade": 0
+                },
+                "combined": {
+                  "score": 0.0,
+                  "raw": 0.0,
+                  "calls": 16,
+                  "tokens": 2048,
+                  "reason": "no_positive",
+                  "answer_class": null,
+                  "selected_grade": null
+                }
+              }
+            }
+          }
+        },
+        "512": {
+          "cap": 512,
+          "tokens": 6997,
+          "unfinished": 0,
+          "channels": {
+            "non_numeric_box": 7,
+            "box": 25
+          },
+          "parsers": {
+            "flexible": {
+              "invalid": 7,
+              "positive": 20,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 2302,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 9,
+                  "tokens": 2116,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                }
+              }
+            },
+            "explicit": {
+              "invalid": 7,
+              "positive": 20,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 2302,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 9,
+                  "tokens": 2116,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                }
+              }
+            },
+            "finished": {
+              "invalid": 7,
+              "positive": 20,
+              "methods": {
+                "full": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "majority": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "asc95": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 10,
+                  "tokens": 2302,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "f2r": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "m5": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 9,
+                  "tokens": 2116,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "esc2": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 6,
+                  "tokens": 1498,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "zeros": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 32,
+                  "tokens": 6997,
+                  "reason": "complete",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "veto3": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                },
+                "combined": {
+                  "score": 1.0,
+                  "raw": 1.0,
+                  "calls": 8,
+                  "tokens": 1838,
+                  "reason": "vote",
+                  "answer_class": 3,
+                  "selected_grade": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

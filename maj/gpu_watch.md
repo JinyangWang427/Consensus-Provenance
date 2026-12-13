@@ -26,3 +26,16 @@ touch data/maj-gpu/armed
 ~~~bash
 touch data/maj-gpu/STOP
 ~~~
+
+## 配对开源基线试跑
+
+新增的 [配对测试](baseline_live.py) 使用同一个监控程序和同一把锁，由 --baseline 参数选择。此模式仍然写入 data/maj-gpu/status.json，字段 experiment 为 maj.baseline_live。监控目录中的 STOP 同时适用于两种模式。旧的 data/maj-gpu/pilot.json 保留原样，新结果写入 data/maj-gpu/baseline/pilot.json。若任务被抢占，已完成的各题各方法记录可以复用，尚未完成的单个方法重新开始。逐题的生成 Token ID 仅存放在被忽略的目录里。重叠前缀不一致时不得将结果解释为同一面板的配对实验。
+
+只有在旧监控未运行且未请求停止时才需启动新会话。先按 [工程排查记录](open_baselines.md) 获取固定版本的基线文件并通过离线预检。
+
+~~~bash
+umask 077
+mkdir -p data/maj-gpu/baseline
+tmux new-session -d -s consensus-maj-watch -c "$PWD" 'umask 077; exec python3 -B -u -m maj.gpu_watch --baseline >>data/maj-gpu/watcher.log 2>&1'
+touch data/maj-gpu/baseline/armed
+~~~

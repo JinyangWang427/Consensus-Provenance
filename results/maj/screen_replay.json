@@ -1,0 +1,5133 @@
+{
+  "scope": "First 32 slots of each fixed archive. Independent direct permutation replay. The combined estimator uses its production full-panel correction only on completions. Monte Carlo threshold crossings do not replace exact decisions. No test of input parsing.",
+  "trials": 2048,
+  "seed": 321503,
+  "summary": {
+    "rows": 18986,
+    "callback_checks": 37972,
+    "simulated_orders": 38883328,
+    "method_trajectories": 77766656,
+    "six_mcse_alerts": [],
+    "combined": {
+      "mt_analytic_passes": 14,
+      "mt_simulated_passes": 15,
+      "mt_threshold_crossings": [
+        "mt-chicken-all__rlzero__aime2025"
+      ],
+      "callback_early": 12867,
+      "max_abs_corrected_bias_pp": 0.07292436082728933
+    },
+    "zeros": {
+      "mt_analytic_passes": 19,
+      "mt_simulated_passes": 19,
+      "mt_threshold_crossings": [],
+      "callback_early": 6409,
+      "max_abs_corrected_bias_pp": 0.04501393251946624
+    }
+  },
+  "cells": {
+    "qwen": {
+      "rows": 500,
+      "target_pct": 65.85,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 13.01855078125,
+            "theory": 13.01415578388801,
+            "mcse": 0.006698866878330825,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 46.535794508433156,
+            "theory": 46.502889090070084,
+            "mcse": 0.024384709026607467,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 77.77363281250001,
+            "theory": 77.78867806811498,
+            "mcse": 0.029133964736739033,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4761881510416667,
+            "theory": -0.46589834830188637,
+            "mcse": 0.009889274682688813,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.42694715711805553,
+            "theory": 0.42052949880635954,
+            "mcse": 0.011648822073251902,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.015132099262686258,
+            "theory": 0.0,
+            "mcse": 0.011130624803649373,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.25383346546774693,
+            "theory": 0.2550878616457602,
+            "mcse": 0.008426614994819316,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5038188816109882,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 384
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 29.233828125000002,
+            "theory": 29.22853541466558,
+            "mcse": 0.002712908400182244,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 87.10863898680617,
+            "theory": 87.08667864387513,
+            "mcse": 0.011974549579756997,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 17.28857421875,
+            "theory": 17.321653658340118,
+            "mcse": 0.01695567750113901,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.1990234375,
+            "theory": -0.1955459863696435,
+            "mcse": 0.0037033099308359935,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.06768391927083334,
+            "theory": 0.06661414575495743,
+            "mcse": 0.0021435519674782343,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.003821388581551353,
+            "theory": 0.0,
+            "mcse": 0.004242618846448247,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.036860223652950094,
+            "theory": 0.037355771005803305,
+            "mcse": 0.0012442361062143445,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.19199016551102324,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 78
+      }
+    },
+    "llama": {
+      "rows": 500,
+      "target_pct": 60.78311827956989,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 13.8837998046875,
+            "theory": 13.886808991535473,
+            "mcse": 0.006710897637835168,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 50.728936504386894,
+            "theory": 50.72882038971947,
+            "mcse": 0.025047674480015616,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 75.98330078125,
+            "theory": 75.97076772404195,
+            "mcse": 0.030196381176749287,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.5741109606014785,
+            "theory": -0.5677411566733518,
+            "mcse": 0.010294026737561648,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.5465178163942814,
+            "theory": 0.5263457249671866,
+            "mcse": 0.014032990259966252,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.007442118619760933,
+            "theory": 0.0,
+            "mcse": 0.011959041693430119,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.29281461945653475,
+            "theory": 0.2746043925260542,
+            "mcse": 0.009017618844003195,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5411234789366792,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 372
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 28.5528125,
+            "theory": 28.549305719216694,
+            "mcse": 0.0032904014187789474,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 84.20065173813664,
+            "theory": 84.18453040247245,
+            "mcse": 0.015557031702699424,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 21.544921875,
+            "theory": 21.566839254895676,
+            "mcse": 0.020565008867368402,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4605937079973118,
+            "theory": -0.46021119779003267,
+            "mcse": 0.005740116874928857,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.27959304758407766,
+            "theory": 0.27489249769192897,
+            "mcse": 0.006523813354557973,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0005551263253037058,
+            "theory": 0.0,
+            "mcse": 0.006981079342214496,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.09976181276259283,
+            "theory": 0.09327060538296042,
+            "mcse": 0.003369125727089107,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3158509344019625,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 109
+      }
+    },
+    "hard": {
+      "rows": 2275,
+      "target_pct": 64.72539026104671,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.142586710164835,
+            "theory": 16.1449948911643,
+            "mcse": 0.003222487325250357,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 54.93458064532019,
+            "theory": 54.94424793043536,
+            "mcse": 0.011459200166424903,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 70.59673334478023,
+            "theory": 70.58649812618381,
+            "mcse": 0.01482915387841158,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.580782609190496,
+            "theory": -1.5864139254712097,
+            "mcse": 0.005676652229603004,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 2.564836964476011,
+            "theory": 2.582047138159505,
+            "mcse": 0.01813969808077102,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.00556238634806415,
+            "theory": 0.0,
+            "mcse": 0.006959644338995819,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.09918076131080814,
+            "theory": 0.09826263993677757,
+            "mcse": 0.0030883782362476795,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3149297720299053,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 1606
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 28.446871565934067,
+            "theory": 28.44518797601604,
+            "mcse": 0.0014507595183133307,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 87.85200761008336,
+            "theory": 87.84594841427118,
+            "mcse": 0.005674580710378108,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 22.207052712912088,
+            "theory": 22.217575149899737,
+            "mcse": 0.009067246989458315,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.42423510335008,
+            "theory": -1.4296281597449634,
+            "mcse": 0.0045032364516690215,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 2.0699570262052576,
+            "theory": 2.085064892126521,
+            "mcse": 0.013005449077100628,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.006652211607174905,
+            "theory": 0.0,
+            "mcse": 0.005848144804492064,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.07005328471763414,
+            "theory": 0.06908218181520523,
+            "mcse": 0.002206815720287959,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.264675810601638,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 493
+      }
+    },
+    "gsm": {
+      "rows": 726,
+      "target_pct": 44.97737111373475,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 21.994513897856407,
+            "theory": 21.998600839298543,
+            "mcse": 0.005624989385328159,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 69.41549354041064,
+            "theory": 69.42448578119884,
+            "mcse": 0.01958725026064383,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 52.86243112947658,
+            "theory": 52.83024538762901,
+            "mcse": 0.02919995863386405,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.1432871993063753,
+            "theory": -1.1353691324722253,
+            "mcse": 0.008824900179648956,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.4665236530288484,
+            "theory": 1.4436311309104137,
+            "mcse": 0.021541301850235027,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.009769918384840962,
+            "theory": 0.0,
+            "mcse": 0.009637278343352233,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1902149443314989,
+            "theory": 0.18561202896769405,
+            "mcse": 0.006222789068259597,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4361363827193266,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 384
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.177233987603305,
+            "theory": 27.183810438089107,
+            "mcse": 0.0035446063634191178,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 83.53573413474024,
+            "theory": 83.55382259285638,
+            "mcse": 0.01316007676972482,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 30.142287577479337,
+            "theory": 30.101184761943067,
+            "mcse": 0.022153789771369482,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.0448799198355307,
+            "theory": -1.0350057424067869,
+            "mcse": 0.007222821156681256,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.1985642876349956,
+            "theory": 1.1716957518318727,
+            "mcse": 0.01630276466349208,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.011166713810509472,
+            "theory": 0.0,
+            "mcse": 0.007977587681829646,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1303996754852862,
+            "theory": 0.12290910589612404,
+            "mcse": 0.0042740921649713605,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.36110895237488394,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 217
+      }
+    },
+    "gsm_new": {
+      "rows": 483,
+      "target_pct": 41.40441683919945,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 21.3105873123706,
+            "theory": 21.318311969894065,
+            "mcse": 0.006879408264759053,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 67.07438389438093,
+            "theory": 67.08917168219521,
+            "mcse": 0.023811879131656,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 57.03509155020704,
+            "theory": 56.99634203101168,
+            "mcse": 0.03560120871280644,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8125653737491373,
+            "theory": -0.8144206967563936,
+            "mcse": 0.009446463807628704,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.8429279204417888,
+            "theory": 0.8481020721027468,
+            "mcse": 0.01760612542726268,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0019944716100673554,
+            "theory": 0.0,
+            "mcse": 0.010222254060923348,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.21390417455917615,
+            "theory": 0.21597090245803735,
+            "mcse": 0.007258761507492442,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.46249775627474793,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 273
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 26.62716744306418,
+            "theory": 26.62921838236424,
+            "mcse": 0.00427888900268859,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 81.33417177973926,
+            "theory": 81.33331080409127,
+            "mcse": 0.016582733389969684,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 33.58020348084886,
+            "theory": 33.56738511022349,
+            "mcse": 0.026743056266803702,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7895160725069013,
+            "theory": -0.7899406271398991,
+            "mcse": 0.0074320408396648255,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.7364021466906093,
+            "theory": 0.7359649718561484,
+            "mcse": 0.013390581853232959,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0006289884968629117,
+            "theory": 0.0,
+            "mcse": 0.008152026652677046,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.13603488303010303,
+            "theory": 0.13576516550438528,
+            "mcse": 0.004452471081632136,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.36882907020746486,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 163
+      }
+    },
+    "mt-chicken-all__boxed__aime2024": {
+      "rows": 30,
+      "target_pct": 0.0,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.0541015625,
+            "theory": 16.054897898539817,
+            "mcse": 0.007202228490047225,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.782619874179446,
+            "theory": 51.81906136982365,
+            "mcse": 0.060765421117823334,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.50651041666669,
+            "theory": 97.48379393834247,
+            "mcse": 0.03198483429596289,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.400260416666665,
+            "theory": 16.404301075268815,
+            "mcse": 0.005101022487808494,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.63267272838562,
+            "theory": 52.68413400584861,
+            "mcse": 0.05804062160522648,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.49837239583334,
+            "theory": 97.47311827956989,
+            "mcse": 0.03188139054880294,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      }
+    },
+    "mt-chicken-all__boxed__aime2025": {
+      "rows": 30,
+      "target_pct": 0.0,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 15.620719401041665,
+            "theory": 15.627359123121545,
+            "mcse": 0.005991969062167104,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 48.982932467094415,
+            "theory": 49.01148742896937,
+            "mcse": 0.05298018326488348,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 100.0,
+            "theory": 100.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 30
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.0,
+            "theory": 16.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 49.994228735930285,
+            "theory": 50.0,
+            "mcse": 0.04852833023956195,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 100.0,
+            "theory": 100.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 30
+      }
+    },
+    "mt-chicken-all__boxed__amc23": {
+      "rows": 40,
+      "target_pct": 13.583333333333334,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.97938232421875,
+            "theory": 20.97902509454831,
+            "mcse": 0.019565119592675664,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 61.58761898399681,
+            "theory": 61.53085256765801,
+            "mcse": 0.08152350591040153,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 64.588623046875,
+            "theory": 64.57182348438401,
+            "mcse": 0.10365967294058967,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7619222005208333,
+            "theory": -0.7692979017073163,
+            "mcse": 0.025820995814864762,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.945309109157986,
+            "theory": 2.1229224784806964,
+            "mcse": 0.08517819149354472,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.009065709121501571,
+            "theory": 0.0,
+            "mcse": 0.02898409268350597,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.7197210930022493,
+            "theory": 1.9388308239113343,
+            "mcse": 0.06906397195315725,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.3113813682534343,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 25
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 22.316015625,
+            "theory": 22.30896035853041,
+            "mcse": 0.014795510131678445,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 64.9604747914681,
+            "theory": 64.91404736579653,
+            "mcse": 0.0670006506206255,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 60.52490234375,
+            "theory": 60.56899775918492,
+            "mcse": 0.0924719383229903,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8229573567708333,
+            "theory": -0.8441646112427658,
+            "mcse": 0.02319842586060331,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.7788865831163192,
+            "theory": 1.9083196664836337,
+            "mcse": 0.08357440521861469,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.023931489958733024,
+            "theory": 0.0,
+            "mcse": 0.026580371892395975,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.4468113160748826,
+            "theory": 1.5759104435525575,
+            "mcse": 0.05982247369430191,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.202834700228956,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 23
+      }
+    },
+    "mt-chicken-all__boxed__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 20.580370807643533,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 21.97763030697601,
+            "theory": 21.963695951958282,
+            "mcse": 0.011336177744030347,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 68.25304192481762,
+            "theory": 68.20716647899928,
+            "mcse": 0.04436803042251088,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 54.46530737058081,
+            "theory": 54.56619107444814,
+            "mcse": 0.05434035049466264,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.47755321836465303,
+            "theory": -0.4927916594446573,
+            "mcse": 0.017557219648718588,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.8590570301614254,
+            "theory": 0.8931691348767459,
+            "mcse": 0.027988901933384082,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.01774491216123141,
+            "theory": 0.0,
+            "mcse": 0.019370679455872074,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.7683968185332597,
+            "theory": 0.7888090821445184,
+            "mcse": 0.025137375161544576,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.87658246533527,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 107
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 25.478219696969695,
+            "theory": 25.470499853798522,
+            "mcse": 0.00637338064138774,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 78.670914352805,
+            "theory": 78.64942475988198,
+            "mcse": 0.02628724776771312,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 40.76112689393939,
+            "theory": 40.809375913759204,
+            "mcse": 0.039833629008673405,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.6436739981661856,
+            "theory": -0.6661462793974495,
+            "mcse": 0.010286922058507437,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.6309313227664336,
+            "theory": 0.665304128360853,
+            "mcse": 0.01846340555963755,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.024916806848393123,
+            "theory": 0.0,
+            "mcse": 0.011873993665475441,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.2892309095007063,
+            "theory": 0.2954904147197046,
+            "mcse": 0.009830925463045242,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5378019240396098,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 81
+      }
+    },
+    "mt-chicken-all__boxed__gsm8k": {
+      "rows": 1319,
+      "target_pct": 50.052965413745085,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.689530124620923,
+            "theory": 18.69258059840351,
+            "mcse": 0.004174531194358966,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 60.0138594920499,
+            "theory": 60.01512904561397,
+            "mcse": 0.02547038632480921,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 67.1965696668878,
+            "theory": 67.180828550315,
+            "mcse": 0.020124269726325722,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.07443189862639,
+            "theory": -2.088941498330563,
+            "mcse": 0.012704236126634157,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 4.633648621092622,
+            "theory": 4.690724446872253,
+            "mcse": 0.05429527524267263,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.013931846542634045,
+            "theory": 0.0,
+            "mcse": 0.01364007525180094,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.3810418297827876,
+            "theory": 0.37537734814044826,
+            "mcse": 0.011911632327362072,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6172858574297548,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 891
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 26.550197829795298,
+            "theory": 26.551843803874817,
+            "mcse": 0.0020800108382337842,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 78.2317474466421,
+            "theory": 78.24028513745394,
+            "mcse": 0.01893559865750466,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 34.06126356377938,
+            "theory": 34.05097622578237,
+            "mcse": 0.013000067738961162,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.0156789920501037,
+            "theory": -2.0189470261512894,
+            "mcse": 0.006584081551966238,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 4.1516995148625035,
+            "theory": 4.1635388376733795,
+            "mcse": 0.027119029378792667,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0034743243308998535,
+            "theory": 0.0,
+            "mcse": 0.00801577607250366,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.13153727832269324,
+            "theory": 0.13047498598031518,
+            "mcse": 0.004101725399017375,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.36268068369116824,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 451
+      }
+    },
+    "mt-chicken-all__boxed__math500": {
+      "rows": 500,
+      "target_pct": 31.27568871101379,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.8253017578125,
+            "theory": 18.82923178915536,
+            "mcse": 0.006336222651170719,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 59.34774222616914,
+            "theory": 59.346260672570764,
+            "mcse": 0.02757597253296037,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 69.5357421875,
+            "theory": 69.52310895027168,
+            "mcse": 0.029365600303892476,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.6065609995661212,
+            "theory": -0.6138903553360867,
+            "mcse": 0.011395816166033643,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.6337491358009512,
+            "theory": 0.6383032379352054,
+            "mcse": 0.017098572159411143,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.01182491259001496,
+            "theory": 0.0,
+            "mcse": 0.012190101400573717,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.30432110576164473,
+            "theory": 0.29969905040521544,
+            "mcse": 0.009499996533869792,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5516530664844026,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 360
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 24.327343749999997,
+            "theory": 24.329246501061196,
+            "mcse": 0.003095537022191536,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 68.96611266155116,
+            "theory": 68.9793202818966,
+            "mcse": 0.020317232670016543,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 47.9541015625,
+            "theory": 47.942209368367514,
+            "mcse": 0.01934710638869708,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.44125184250428395,
+            "theory": -0.4404874590010209,
+            "mcse": 0.005224356947019617,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.2505738130921336,
+            "theory": 0.2504033357385961,
+            "mcse": 0.005527150562377369,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0009617357728896982,
+            "theory": 0.0,
+            "mcse": 0.005647345259660632,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.06528488979796485,
+            "theory": 0.06614910702797848,
+            "mcse": 0.0020425725643394978,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.25550907967812975,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 239
+      }
+    },
+    "mt-chicken-all__boxed__olympiadbench": {
+      "rows": 300,
+      "target_pct": 9.012433862433863,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.690364583333334,
+            "theory": 17.691643177470052,
+            "mcse": 0.005021852811121329,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 54.04072121857919,
+            "theory": 54.033755677828125,
+            "mcse": 0.02271005619219399,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 84.46956380208334,
+            "theory": 84.4512599686514,
+            "mcse": 0.025083340559105136,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4268363508597884,
+            "theory": -0.4222805063511573,
+            "mcse": 0.007770835635503225,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.3057991800275923,
+            "theory": 0.2953509775410833,
+            "mcse": 0.009143559753694026,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.006246931642818665,
+            "theory": 0.0,
+            "mcse": 0.008634643381970545,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.15265733894025452,
+            "theory": 0.1442623096613663,
+            "mcse": 0.005312955892263219,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3907138837311192,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 251
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 19.075338541666667,
+            "theory": 19.078181740582156,
+            "mcse": 0.003410188629286949,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 57.250132438477706,
+            "theory": 57.23969357012547,
+            "mcse": 0.018327036987198946,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 80.77913411458333,
+            "theory": 80.76136412136154,
+            "mcse": 0.02131367893304342,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4234997623181217,
+            "theory": -0.4164383955403719,
+            "mcse": 0.006764769076225208,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.27302706872357996,
+            "theory": 0.26366238638733525,
+            "mcse": 0.008015673385323194,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.008062563580572352,
+            "theory": 0.0,
+            "mcse": 0.007637251953289136,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.11946163774523513,
+            "theory": 0.11494269193981897,
+            "mcse": 0.004264119292151428,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.34563222903143037,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 241
+      }
+    },
+    "mt-chicken-all__rlzero__aime2024": {
+      "rows": 30,
+      "target_pct": 3.3333333333333335,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.665983072916667,
+            "theory": 16.67149949134453,
+            "mcse": 0.007682738772111617,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.93411570612276,
+            "theory": 51.96278305250358,
+            "mcse": 0.030800594666131345,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 95.43619791666666,
+            "theory": 95.38549717644148,
+            "mcse": 0.04437401280480345,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4020182291666667,
+            "theory": -0.3763440860215054,
+            "mcse": 0.023993588413507645,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.3400607638888888,
+            "theory": 1.254480286738351,
+            "mcse": 0.07997862804502548,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.028822315569474656,
+            "theory": 0.0,
+            "mcse": 0.027052276926419903,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.4988779069666824,
+            "theory": 1.4146371651458443,
+            "mcse": 0.07867891567431147,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.2242866931265253,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.731510416666666,
+            "theory": 16.739784946236558,
+            "mcse": 0.007077331212876113,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.149774122404665,
+            "theory": 52.18461821724241,
+            "mcse": 0.028867701296150298,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 95.42805989583334,
+            "theory": 95.3763440860215,
+            "mcse": 0.04423332008047587,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4020182291666667,
+            "theory": -0.3763440860215054,
+            "mcse": 0.023993588413507645,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.3400607638888888,
+            "theory": 1.254480286738351,
+            "mcse": 0.07997862804502548,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.028941761363636666,
+            "theory": 0.0,
+            "mcse": 0.027047317847954066,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.498335629017447,
+            "theory": 1.4141414141414144,
+            "mcse": 0.07868310646677548,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.2240652061950976,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      }
+    },
+    "mt-chicken-all__rlzero__aime2025": {
+      "rows": 30,
+      "target_pct": 3.888888888888889,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.009391276041665,
+            "theory": 16.99570184929071,
+            "mcse": 0.013073030220380767,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.70166145736239,
+            "theory": 52.715879282309494,
+            "mcse": 0.041451837783018856,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 92.22981770833333,
+            "theory": 92.28871860504047,
+            "mcse": 0.06852214231019708,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.1641167534722222,
+            "theory": -0.18175180876627317,
+            "mcse": 0.00889327469620529,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.18883222415123457,
+            "theory": 0.24520880280339616,
+            "mcse": 0.026132747990120477,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.01872952988997964,
+            "theory": 0.0,
+            "mcse": 0.010040962118223822,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.20673121906131278,
+            "theory": 0.25946776582985953,
+            "mcse": 0.024181597880292255,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4546770491913054,
+        "analytic_pass": false,
+        "replay_pass": true,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 17.47083333333333,
+            "theory": 17.46915502822066,
+            "mcse": 0.009897821762619018,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.750335762014274,
+            "theory": 53.79460632676102,
+            "mcse": 0.03714452672765833,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 90.80729166666666,
+            "theory": 90.81778107362089,
+            "mcse": 0.061861386016368834,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.14133029513888887,
+            "theory": -0.14573806286820748,
+            "mcse": 0.006537172035275377,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.10745201581790122,
+            "theory": 0.11548186865444991,
+            "mcse": 0.014393011148373734,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.005320738957176198,
+            "theory": 0.0,
+            "mcse": 0.00793046850292534,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.12876891115659905,
+            "theory": 0.13639642156771484,
+            "mcse": 0.013243130800423778,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3588438534468705,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 28
+      }
+    },
+    "mt-chicken-all__rlzero__amc23": {
+      "rows": 40,
+      "target_pct": 29.2188832054561,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 19.6013916015625,
+            "theory": 19.593636979940907,
+            "mcse": 0.022303230406110264,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 65.06251895975971,
+            "theory": 64.96777627230638,
+            "mcse": 0.06829006094211418,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 65.706787109375,
+            "theory": 65.78381999722262,
+            "mcse": 0.10787259757776674,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.6962942658381286,
+            "theory": -0.7095002373719286,
+            "mcse": 0.03705862401833216,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 3.296055988767478,
+            "theory": 3.2378224399394875,
+            "mcse": 0.1346595406383127,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.00796851739568187,
+            "theory": 0.0,
+            "mcse": 0.038873916779505954,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 3.0934518349010536,
+            "theory": 2.9908869993990836,
+            "mcse": 0.11294640420237202,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.7588211492079158,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 25
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 24.274609375,
+            "theory": 24.278595755220028,
+            "mcse": 0.01162803224684274,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 72.23125461587222,
+            "theory": 72.18039807577897,
+            "mcse": 0.04833611508853444,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 48.28369140625,
+            "theory": 48.25877652987482,
+            "mcse": 0.07267520154276715,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.6861165364583333,
+            "theory": -0.6512033001158817,
+            "mcse": 0.024203094836628525,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.6698676215277777,
+            "theory": 1.5448480328668057,
+            "mcse": 0.08487585479090676,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.03952362263876805,
+            "theory": 0.0,
+            "mcse": 0.026690036289653364,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.4597590187782403,
+            "theory": 1.3573045400384525,
+            "mcse": 0.06753811515766774,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.2082048745052474,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 18
+      }
+    },
+    "mt-chicken-all__rlzero__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 24.03799903799904,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 21.78127466066919,
+            "theory": 21.763298619241684,
+            "mcse": 0.013926127144357387,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 69.33073557099887,
+            "theory": 69.29929131762628,
+            "mcse": 0.0474111029765829,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 48.89643505366162,
+            "theory": 48.95775428820431,
+            "mcse": 0.06306229916443876,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.195564978279822,
+            "theory": -0.2051204859726349,
+            "mcse": 0.019287060451581923,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.7997106253960979,
+            "theory": 0.8035184321581997,
+            "mcse": 0.024766649855759555,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0078035630498186495,
+            "theory": 0.0,
+            "mcse": 0.020616670240992997,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.8701322925637797,
+            "theory": 0.871224387829769,
+            "mcse": 0.026977304790914664,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.9328088188711445,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 86
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 28.528330176767682,
+            "theory": 28.529726536733175,
+            "mcse": 0.006414891617170654,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 87.55108329525243,
+            "theory": 87.56742154080933,
+            "mcse": 0.024922911648787842,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 21.69793639520202,
+            "theory": 21.68920914541763,
+            "mcse": 0.04009307260731655,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.24739935628607507,
+            "theory": -0.2517521652078263,
+            "mcse": 0.0066175455194088665,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.1508484786026291,
+            "theory": 0.15573356427215618,
+            "mcse": 0.006670500199511635,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.004715393617356108,
+            "theory": 0.0,
+            "mcse": 0.007135061530580778,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.10423316887043722,
+            "theory": 0.10742459491347371,
+            "mcse": 0.004409928085247864,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3228516205169756,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 37
+      }
+    },
+    "mt-chicken-all__rlzero__gsm8k": {
+      "rows": 1319,
+      "target_pct": 68.02369635954577,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.725972046176082,
+            "theory": 18.72322737355321,
+            "mcse": 0.0053553975772179865,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 61.64346699668649,
+            "theory": 61.65634193166448,
+            "mcse": 0.022256456689724147,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 59.00777103866565,
+            "theory": 59.01258400855873,
+            "mcse": 0.023407962265378893,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8315561484722263,
+            "theory": -0.8196829318657016,
+            "mcse": 0.009088856934510097,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.8605828128716196,
+            "theory": 0.8344568191273832,
+            "mcse": 0.01632949806948325,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.009861280196223574,
+            "theory": 0.0,
+            "mcse": 0.009814287275534149,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1972647653326869,
+            "theory": 0.1903674099358258,
+            "mcse": 0.005981673048621827,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4441449823342451,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 792
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 30.25565058756634,
+            "theory": 30.25470136493643,
+            "mcse": 0.0014854294116929119,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 92.36821920920192,
+            "theory": 92.37067095696224,
+            "mcse": 0.009058255229949876,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 10.902183827710386,
+            "theory": 10.9081164691473,
+            "mcse": 0.009283933823080702,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.3036362227544142,
+            "theory": -0.3017270965562635,
+            "mcse": 0.0030166221137944804,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.11082267414537542,
+            "theory": 0.10920967653788874,
+            "mcse": 0.0021136886387268005,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0019217971041955188,
+            "theory": 0.0,
+            "mcse": 0.003193673297210956,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.020882170371824257,
+            "theory": 0.020348961060906567,
+            "mcse": 0.0006759854153577927,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.14450664473242833,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 150
+      }
+    },
+    "mt-chicken-all__rlzero__math500": {
+      "rows": 500,
+      "target_pct": 49.542793156276126,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.314142578125,
+            "theory": 18.31273829267703,
+            "mcse": 0.0071170246552848,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 60.381676843751606,
+            "theory": 60.38038444141715,
+            "mcse": 0.023462014342277217,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 65.9205078125,
+            "theory": 65.94069979397861,
+            "mcse": 0.031747755842560274,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8660917583243829,
+            "theory": -0.8921548054593766,
+            "mcse": 0.014409104036983894,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.175117739254658,
+            "theory": 1.25483051839031,
+            "mcse": 0.029543401919763332,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.03373607971895244,
+            "theory": 0.0,
+            "mcse": 0.015279223585937907,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.4790198395022529,
+            "theory": 0.5156691888022769,
+            "mcse": 0.01493637790182227,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6921125916368326,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 344
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.180890625,
+            "theory": 27.178150195956317,
+            "mcse": 0.002725634321739144,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 76.0726807106371,
+            "theory": 76.0695140651477,
+            "mcse": 0.01464595907945268,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 30.119433593750003,
+            "theory": 30.13656127527301,
+            "mcse": 0.017035214510869638,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.5145242978592588,
+            "theory": -0.5211930086752579,
+            "mcse": 0.005326326326569594,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.3228081357122241,
+            "theory": 0.33778365408535627,
+            "mcse": 0.006259929063369282,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.006942288641405475,
+            "theory": 0.0,
+            "mcse": 0.005921950594812164,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0718354595122005,
+            "theory": 0.08062167487274541,
+            "mcse": 0.0021195383482330295,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.2680213788342275,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 145
+      }
+    },
+    "mt-chicken-all__rlzero__olympiadbench": {
+      "rows": 300,
+      "target_pct": 20.470743711626067,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 19.171108398437497,
+            "theory": 19.168320276692747,
+            "mcse": 0.006149442385312232,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 59.25096371437479,
+            "theory": 59.24502352085694,
+            "mcse": 0.019729102352041943,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 74.03873697916666,
+            "theory": 74.06000522831539,
+            "mcse": 0.03108346879403483,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.9390943203453257,
+            "theory": -0.920525184095696,
+            "mcse": 0.01329587818697649,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.2437675737385407,
+            "theory": 1.2047333772342204,
+            "mcse": 0.03007486757716513,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.01784689808711068,
+            "theory": 0.0,
+            "mcse": 0.014412088788086122,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.42549740849476403,
+            "theory": 0.42179209144903773,
+            "mcse": 0.014073118314332663,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6523016238633506,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 220
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 21.5715625,
+            "theory": 21.568012940254686,
+            "mcse": 0.0040781380256786895,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 63.207308758300954,
+            "theory": 63.20200989262637,
+            "mcse": 0.016039209823343628,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 65.177734375,
+            "theory": 65.19991912340821,
+            "mcse": 0.025488362660491794,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8710242832435215,
+            "theory": -0.8679911723280032,
+            "mcse": 0.00924026384384442,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.9334612301750886,
+            "theory": 0.9261412906068135,
+            "mcse": 0.019275577787463416,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0031692504679150923,
+            "theory": 0.0,
+            "mcse": 0.010663773245557845,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.23278681862601475,
+            "theory": 0.23069459263790676,
+            "mcse": 0.007911114047822522,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4824798634409676,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 194
+      }
+    },
+    "mt-control__boxed__aime2024": {
+      "rows": 30,
+      "target_pct": 6.666666666666667,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.630908203125,
+            "theory": 16.62191030263601,
+            "mcse": 0.007472406386376249,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.47389222950544,
+            "theory": 52.49579766667612,
+            "mcse": 0.03718329365251391,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 93.87695312499997,
+            "theory": 93.9073045945684,
+            "mcse": 0.02854947296743824,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.2978515625,
+            "theory": -0.3374119391916945,
+            "mcse": 0.021637602975678048,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.0470920138888888,
+            "theory": 1.1816298723268648,
+            "mcse": 0.08315603009241267,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.04124551464818817,
+            "theory": 0.0,
+            "mcse": 0.02280444197660555,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.0662283411789588,
+            "theory": 1.1869929289240948,
+            "mcse": 0.07677575837597549,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.0325833337697055,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 17.019010416666667,
+            "theory": 17.012680756395994,
+            "mcse": 0.003462016476108477,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.43174048651937,
+            "theory": 53.46571423363939,
+            "mcse": 0.031872735482444556,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 93.63118489583331,
+            "theory": 93.67074527252502,
+            "mcse": 0.021637602975678107,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.2978515625,
+            "theory": -0.3374119391916945,
+            "mcse": 0.021637602975678048,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.0470920138888888,
+            "theory": 1.1816298723268648,
+            "mcse": 0.08315603009241267,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0416693364333149,
+            "theory": 0.0,
+            "mcse": 0.02279110143542421,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.0650183551964547,
+            "theory": 1.184664453557248,
+            "mcse": 0.07681791808917071,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.0319972651109375,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      }
+    },
+    "mt-control__boxed__aime2025": {
+      "rows": 30,
+      "target_pct": 0.0,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 15.431233723958332,
+            "theory": 15.423460350379404,
+            "mcse": 0.00826830741800169,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 48.01308903513213,
+            "theory": 48.013066619294186,
+            "mcse": 0.04395280889790829,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 99.677734375,
+            "theory": 99.68491538832295,
+            "mcse": 0.021772501591933925,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 30
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.265625,
+            "theory": 16.266666666666666,
+            "mcse": 0.00589395068157744,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 50.79239504498726,
+            "theory": 50.832934408371074,
+            "mcse": 0.034851756643403335,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 98.33984375000001,
+            "theory": 98.33333333333333,
+            "mcse": 0.03683719175985883,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 30
+      }
+    },
+    "mt-control__boxed__amc23": {
+      "rows": 40,
+      "target_pct": 18.75,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 19.9083740234375,
+            "theory": 19.889686684219264,
+            "mcse": 0.020372881520063713,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 62.21003359841502,
+            "theory": 62.19747106756598,
+            "mcse": 0.07674049378412313,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 70.355224609375,
+            "theory": 70.40405335486574,
+            "mcse": 0.10544285679579422,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.19510904947916663,
+            "theory": -0.1918052526665796,
+            "mcse": 0.013096842531570087,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.3891838921440972,
+            "theory": 0.3874139930640169,
+            "mcse": 0.027265969354759657,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.001110244849204826,
+            "theory": 0.0,
+            "mcse": 0.013641658367390041,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.38093737629038205,
+            "theory": 0.381116878059506,
+            "mcse": 0.025628371988069023,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6172012445632155,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 22.3787109375,
+            "theory": 22.382788379437898,
+            "mcse": 0.012629396714285892,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 67.25920996365905,
+            "theory": 67.3034034162782,
+            "mcse": 0.06024842652179088,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 60.133056640625,
+            "theory": 60.10757262851314,
+            "mcse": 0.07893372946428684,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.14709472656249997,
+            "theory": -0.15878694071187385,
+            "mcse": 0.006472974224716307,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.10740492078993055,
+            "theory": 0.12984028321210403,
+            "mcse": 0.010448039609854309,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.012897742421484643,
+            "theory": 0.0,
+            "mcse": 0.007401036099829918,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1122914632230386,
+            "theory": 0.1320307959805383,
+            "mcse": 0.00920821867493412,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3350991841575246,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 24
+      }
+    },
+    "mt-control__boxed__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 19.99238415905083,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.910790029198232,
+            "theory": 20.909973329400305,
+            "mcse": 0.009527366425229184,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 69.17397499670739,
+            "theory": 69.17930124107855,
+            "mcse": 0.041453036826303455,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 63.838827730429294,
+            "theory": 63.86802774394747,
+            "mcse": 0.04901035122761473,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.1913092905117644,
+            "theory": -2.21338155414411,
+            "mcse": 0.019746250155734127,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 5.5999911736838355,
+            "theory": 5.738217453976395,
+            "mcse": 0.09150620320805324,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.03548576482780149,
+            "theory": 0.0,
+            "mcse": 0.024926050658624202,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.2730767184455205,
+            "theory": 1.3250491820930685,
+            "mcse": 0.03943998727672946,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.1283070142676241,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 135
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 22.873697916666668,
+            "theory": 22.86401875634356,
+            "mcse": 0.006803071827950623,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 74.60986108588533,
+            "theory": 74.57988270214747,
+            "mcse": 0.03376907343181234,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 57.039388020833336,
+            "theory": 57.09988277285275,
+            "mcse": 0.04251919892469142,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.207849553634059,
+            "theory": -2.2395316159477985,
+            "mcse": 0.01710734288225728,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 5.473677087947433,
+            "theory": 5.639164468673231,
+            "mcse": 0.08159721191439702,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.04501393251946624,
+            "theory": 0.0,
+            "mcse": 0.022670449472029442,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.0540804287739478,
+            "theory": 1.0854114305597693,
+            "mcse": 0.03316614133119437,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.026684191352895,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 116
+      }
+    },
+    "mt-control__boxed__gsm8k": {
+      "rows": 1319,
+      "target_pct": 54.01743259056069,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.70905508138268,
+            "theory": 16.709661704118428,
+            "mcse": 0.003813009699372,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 56.83607937106535,
+            "theory": 56.846107572164456,
+            "mcse": 0.02466660942023208,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 74.68352415418877,
+            "theory": 74.67493431539134,
+            "mcse": 0.018068617721304765,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.139425366537499,
+            "theory": -2.146672309376941,
+            "mcse": 0.012689493462233739,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 4.906755480123678,
+            "theory": 4.932821992466199,
+            "mcse": 0.055560389108890135,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0060585089444772,
+            "theory": 0.0,
+            "mcse": 0.013948174272438276,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.39828376017936085,
+            "theory": 0.3887443271898238,
+            "mcse": 0.013221139138805115,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6310972668134135,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 988
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 26.486536912433664,
+            "theory": 26.489725323162798,
+            "mcse": 0.0018937770902650339,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 76.18765385814862,
+            "theory": 76.20570687111308,
+            "mcse": 0.018118234095395154,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 34.45914429728961,
+            "theory": 34.43921673023247,
+            "mcse": 0.011836106814156463,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -2.150994630156583,
+            "theory": -2.1454756250696754,
+            "mcse": 0.006948014299080148,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 4.725596624789811,
+            "theory": 4.700898253521019,
+            "mcse": 0.030385109437084005,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.008363510658455007,
+            "theory": 0.0,
+            "mcse": 0.00885755047373132,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1606697905184808,
+            "theory": 0.15839127148223486,
+            "mcse": 0.00505629644940951,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4008363637676612,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 458
+      }
+    },
+    "mt-control__boxed__math500": {
+      "rows": 500,
+      "target_pct": 42.21518985142824,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.5233994140625,
+            "theory": 17.52932697495548,
+            "mcse": 0.006575538255245177,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 58.764605809515274,
+            "theory": 58.776827099689946,
+            "mcse": 0.02383451751155905,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 71.49501953125,
+            "theory": 71.47134781654732,
+            "mcse": 0.030767019072288158,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.6637940021118278,
+            "theory": -0.6634418006978606,
+            "mcse": 0.01035433900820626,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.6600861296393135,
+            "theory": 0.6618246690733804,
+            "mcse": 0.016291839167849417,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0009020988122525786,
+            "theory": 0.0,
+            "mcse": 0.011229230779616593,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.2581185559094333,
+            "theory": 0.260738124002748,
+            "mcse": 0.008087414360977534,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.508053693923618,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 344
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 25.671031250000002,
+            "theory": 25.672377503528274,
+            "mcse": 0.003230485097253159,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 70.29856604295207,
+            "theory": 70.28752824306144,
+            "mcse": 0.01700864683169922,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 39.5560546875,
+            "theory": 39.5476406029483,
+            "mcse": 0.020190531857832233,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.44494139568114177,
+            "theory": -0.4449887273133989,
+            "mcse": 0.005647621800846883,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.26326320430573824,
+            "theory": 0.26304615814287996,
+            "mcse": 0.006166666499454334,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0005491743769644034,
+            "theory": 0.0,
+            "mcse": 0.00628483499569152,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.08085506353201824,
+            "theory": 0.08075728762305504,
+            "mcse": 0.0025836513679751917,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.2843502479900769,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 193
+      }
+    },
+    "mt-control__boxed__olympiadbench": {
+      "rows": 300,
+      "target_pct": 11.501711251711253,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.761341145833335,
+            "theory": 17.75732805324537,
+            "mcse": 0.006150576645641622,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.476351984023495,
+            "theory": 53.47154475846608,
+            "mcse": 0.02113443465773492,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 82.6064453125,
+            "theory": 82.59499367266216,
+            "mcse": 0.029021911646017796,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.23998970006050085,
+            "theory": -0.24128637985199236,
+            "mcse": 0.007906883165119387,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.1855710425740078,
+            "theory": 0.1865017211153987,
+            "mcse": 0.006544876878855907,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0003054026960258847,
+            "theory": 0.0,
+            "mcse": 0.008495536231184639,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.14774054936675096,
+            "theory": 0.14791773892530183,
+            "mcse": 0.0052098575992126795,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.38437032841616553,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 253
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 19.90536458333333,
+            "theory": 19.90906456440322,
+            "mcse": 0.003332496566614139,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 58.51622106933522,
+            "theory": 58.52937255539263,
+            "mcse": 0.014057105603481194,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 75.59147135416666,
+            "theory": 75.56834647247989,
+            "mcse": 0.020828103541338346,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.21622667922716754,
+            "theory": -0.21516801599219568,
+            "mcse": 0.004517212399908025,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.08852343731107053,
+            "theory": 0.08832477253572965,
+            "mcse": 0.0032695215103981596,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0013626462567735884,
+            "theory": 0.0,
+            "mcse": 0.004970824485072464,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.050581376442498584,
+            "theory": 0.05062385973112532,
+            "mcse": 0.0019232567898061993,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.22490303786854143,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 231
+      }
+    },
+    "mt-control__rlzero__aime2024": {
+      "rows": 30,
+      "target_pct": 0.6666666666666667,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.040999348958334,
+            "theory": 16.042581080666903,
+            "mcse": 0.007467838700128282,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 50.128305114172775,
+            "theory": 50.14940135516206,
+            "mcse": 0.034633049032692514,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.49674479166669,
+            "theory": 97.47311827956989,
+            "mcse": 0.0318605396405876,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.166015625,
+            "theory": -0.16129032258064516,
+            "mcse": 0.006372107928117528,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.11067708333333334,
+            "theory": 0.1075268817204301,
+            "mcse": 0.004248071952078351,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.006233377659574499,
+            "theory": 0.0,
+            "mcse": 0.008405759394538014,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.14467330617172172,
+            "theory": 0.14184397163120568,
+            "mcse": 0.0038153801507122918,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.38035944338444094,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.40052083333333,
+            "theory": 16.404301075268815,
+            "mcse": 0.005097686342494038,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.08660655928419,
+            "theory": 51.107866157256645,
+            "mcse": 0.030346391855703456,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.49674479166669,
+            "theory": 97.47311827956989,
+            "mcse": 0.0318605396405876,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.166015625,
+            "theory": -0.16129032258064516,
+            "mcse": 0.006372107928117528,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.11067708333333334,
+            "theory": 0.1075268817204301,
+            "mcse": 0.004248071952078351,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.006233377659574499,
+            "theory": 0.0,
+            "mcse": 0.008405759394538014,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.14467330617172172,
+            "theory": 0.14184397163120568,
+            "mcse": 0.0038153801507122918,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.38035944338444094,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      }
+    },
+    "mt-control__rlzero__aime2025": {
+      "rows": 30,
+      "target_pct": 0.0,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.435579427083333,
+            "theory": 16.434203782842655,
+            "mcse": 0.008878338169668093,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.25890896282134,
+            "theory": 51.28279826633252,
+            "mcse": 0.03782604851301672,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 96.74641927083334,
+            "theory": 96.74378590567724,
+            "mcse": 0.05132280479720449,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.533593749999998,
+            "theory": 16.533333333333335,
+            "mcse": 0.00821648873701016,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.521232675682356,
+            "theory": 51.54271444181521,
+            "mcse": 0.036529133033521115,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 96.66503906250001,
+            "theory": 96.66666666666667,
+            "mcse": 0.05135305460631354,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0,
+            "theory": 0.0,
+            "mcse": 0.0,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.0,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 28
+      }
+    },
+    "mt-control__rlzero__amc23": {
+      "rows": 40,
+      "target_pct": 25.624999999999996,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.40408935546875,
+            "theory": 20.3845974075072,
+            "mcse": 0.020284870603019933,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 64.87028679378072,
+            "theory": 64.83180387764332,
+            "mcse": 0.07470488275530243,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 66.38427734375,
+            "theory": 66.47532627933322,
+            "mcse": 0.10183539762704588,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.524658203125,
+            "theory": -1.5936486095957552,
+            "mcse": 0.03331914805318263,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 4.5970916748046875,
+            "theory": 4.997149955693053,
+            "mcse": 0.16856664122121082,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.07292436082728933,
+            "theory": 0.0,
+            "mcse": 0.042948947493903586,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 3.781238912339446,
+            "theory": 3.9882421192838544,
+            "mcse": 0.12226976054448112,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.9445407972936557,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 27
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 22.86875,
+            "theory": 22.86872606707399,
+            "mcse": 0.012007105604701024,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 70.22859192819247,
+            "theory": 70.20201292283626,
+            "mcse": 0.05094362171573092,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 57.0703125,
+            "theory": 57.070462080787564,
+            "mcse": 0.07504441002938136,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.373291015625,
+            "theory": -1.401315807150188,
+            "mcse": 0.02953571612305464,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 3.6716461181640625,
+            "theory": 3.803097949685369,
+            "mcse": 0.140503156344431,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.031120791674459893,
+            "theory": 0.0,
+            "mcse": 0.03967118421609118,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 3.222542952172559,
+            "theory": 3.2887367904841263,
+            "mcse": 0.104973500288176,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.795144270573415,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 22
+      }
+    },
+    "mt-control__rlzero__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 20.345117845117844,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 22.95265891335227,
+            "theory": 22.960190671974743,
+            "mcse": 0.01112166554712909,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 69.6858831894922,
+            "theory": 69.72513101933954,
+            "mcse": 0.04031899129881509,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 48.41851128472222,
+            "theory": 48.378588363793185,
+            "mcse": 0.05441098090888476,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.35409843881523567,
+            "theory": -0.3656532301431529,
+            "mcse": 0.013742390401250556,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.5119683970673521,
+            "theory": 0.50071345533928,
+            "mcse": 0.01766169851715871,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.010046487273133394,
+            "theory": 0.0,
+            "mcse": 0.014584962640466248,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.43554109570964006,
+            "theory": 0.41261565803839995,
+            "mcse": 0.014776144100812969,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6599553740289111,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 94
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 26.43596117424243,
+            "theory": 26.431045235366632,
+            "mcse": 0.0066669454904773814,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 78.840390497861,
+            "theory": 78.81690329228897,
+            "mcse": 0.026030946753685523,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 34.775242660984844,
+            "theory": 34.80596727895855,
+            "mcse": 0.041668409315483636,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.39898085674452866,
+            "theory": -0.39412078285175195,
+            "mcse": 0.00766021715895026,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.279301487458497,
+            "theory": 0.270590379651237,
+            "mcse": 0.01044119390438879,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.005489992037876102,
+            "theory": 0.0,
+            "mcse": 0.008343254314577563,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.14252159007822293,
+            "theory": 0.137561015035779,
+            "mcse": 0.006323782469723587,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3775203174376486,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 69
+      }
+    },
+    "mt-control__rlzero__gsm8k": {
+      "rows": 1319,
+      "target_pct": 20.112067824349854,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.531405109813306,
+            "theory": 20.53962353203811,
+            "mcse": 0.005132684456580181,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 64.12114638930152,
+            "theory": 64.15123743263604,
+            "mcse": 0.02587921349786734,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 56.02736744219105,
+            "theory": 55.999591871002394,
+            "mcse": 0.023044207773227843,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.08776987238934617,
+            "theory": -0.08133543684697031,
+            "mcse": 0.007119669278531607,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.111465347230452,
+            "theory": 0.10893976750392287,
+            "mcse": 0.0035340295597277548,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.005425881671080587,
+            "theory": 0.0,
+            "mcse": 0.007785518253358925,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.12410690097892768,
+            "theory": 0.12099179493511888,
+            "mcse": 0.003902863117470006,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3522880937229183,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 743
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.021080126990142,
+            "theory": 27.02111344468134,
+            "mcse": 0.0024248110747677057,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 82.77588735580589,
+            "theory": 82.75872904988188,
+            "mcse": 0.015385849018277446,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 31.118249206311603,
+            "theory": 31.1180409707416,
+            "mcse": 0.015155069217298174,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.18149161451564133,
+            "theory": -0.18447208277159152,
+            "mcse": 0.002133825108426635,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.04225962617708559,
+            "theory": 0.043593514113334064,
+            "mcse": 0.0009477368012271269,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0032347375218542904,
+            "theory": 0.0,
+            "mcse": 0.0022671022681812216,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.010531537292256615,
+            "theory": 0.010810085055128517,
+            "mcse": 0.0003452097548887028,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.10262327851056316,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 413
+      }
+    },
+    "mt-control__rlzero__math500": {
+      "rows": 500,
+      "target_pct": 35.94038961038961,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.91545703125,
+            "theory": 20.924780514097403,
+            "mcse": 0.006836028003688525,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 63.967454250399825,
+            "theory": 63.991817738386686,
+            "mcse": 0.022420680810267584,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 59.38525390625,
+            "theory": 59.337005036554814,
+            "mcse": 0.03332679365560862,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7997854451321248,
+            "theory": -0.8003694114581827,
+            "mcse": 0.011328586555900733,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.9023623380019238,
+            "theory": 0.9061325171158324,
+            "mcse": 0.02115726629777035,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0007736475841241697,
+            "theory": 0.0,
+            "mcse": 0.012436475565233179,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.31660174595064644,
+            "theory": 0.31761158530227873,
+            "mcse": 0.010074313226598373,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5626737473444504,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 294
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 25.60665625,
+            "theory": 25.607018114778292,
+            "mcse": 0.0034187973110722985,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 72.82363870649553,
+            "theory": 72.82709941843362,
+            "mcse": 0.01490611522469661,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 39.958398437499994,
+            "theory": 39.95613678263569,
+            "mcse": 0.02136748319420185,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.5661603267609128,
+            "theory": -0.5698512380040023,
+            "mcse": 0.0061634420234144656,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.39829898757607796,
+            "theory": 0.4076583685939508,
+            "mcse": 0.00818701954671493,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.004514437952837273,
+            "theory": 0.0,
+            "mcse": 0.006643575852543014,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.09036902407211446,
+            "theory": 0.09626378589470068,
+            "mcse": 0.002892885485983163,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3006144109521605,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 199
+      }
+    },
+    "mt-control__rlzero__olympiadbench": {
+      "rows": 300,
+      "target_pct": 10.433465608465609,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.426936848958334,
+            "theory": 18.432764072064913,
+            "mcse": 0.0055470488436929625,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 56.34779139712668,
+            "theory": 56.35554772246209,
+            "mcse": 0.01770799318501746,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 81.08951822916666,
+            "theory": 81.05521981002998,
+            "mcse": 0.028902552935889534,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7310806516617063,
+            "theory": -0.7315990971647512,
+            "mcse": 0.009632983232691357,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.7244289863569124,
+            "theory": 0.7346396291480511,
+            "mcse": 0.016034738850184395,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0007840491748115613,
+            "theory": 0.0,
+            "mcse": 0.01286682039939447,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.33889183727159883,
+            "theory": 0.3496867843932764,
+            "mcse": 0.009898479208361559,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.582144172238801,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 242
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 19.783723958333333,
+            "theory": 19.789871185516464,
+            "mcse": 0.003995869632482407,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 58.86107481561844,
+            "theory": 58.87422342912664,
+            "mcse": 0.015295057664809689,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 76.35172526041667,
+            "theory": 76.31330509052209,
+            "mcse": 0.024974185203015017,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7618337156911376,
+            "theory": -0.7530570004947312,
+            "mcse": 0.0076004537978842076,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.6986394504341973,
+            "theory": 0.68472335621494,
+            "mcse": 0.012982020559587332,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.00982827200006315,
+            "theory": 0.0,
+            "mcse": 0.011314077280840315,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.2621296765658522,
+            "theory": 0.2575131917743839,
+            "mcse": 0.007261461157763831,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.511986012080264,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 229
+      }
+    },
+    "mt-question-okay__boxed__aime2024": {
+      "rows": 30,
+      "target_pct": 0.6666666666666667,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.70362955729167,
+            "theory": 16.6970165677302,
+            "mcse": 0.010521258792685286,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.59802868030417,
+            "theory": 52.59871277557955,
+            "mcse": 0.05230770840062449,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 93.15104166666666,
+            "theory": 93.11968779535214,
+            "mcse": 0.05477143022335338,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.16048177083333331,
+            "theory": -0.1594081467854259,
+            "mcse": 0.00629953544136006,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.10698784722222221,
+            "theory": 0.11319364755549886,
+            "mcse": 0.00419969029424004,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0008134226259218181,
+            "theory": 0.0,
+            "mcse": 0.008309702471263973,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1413483762707932,
+            "theory": 0.14812195539977166,
+            "mcse": 0.0038028839807183004,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.37596326452300255,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 17.138020833333332,
+            "theory": 17.144086021505373,
+            "mcse": 0.008753616806932643,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.92392977085176,
+            "theory": 53.95273962210774,
+            "mcse": 0.04851106245774073,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 92.88736979166666,
+            "theory": 92.84946236559139,
+            "mcse": 0.05471010504332901,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.16048177083333331,
+            "theory": -0.16129032258064516,
+            "mcse": 0.00629953544136006,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.10698784722222221,
+            "theory": 0.1075268817204301,
+            "mcse": 0.00419969029424004,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0010666001773049312,
+            "theory": 0.0,
+            "mcse": 0.008310025475836674,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.1413598410542729,
+            "theory": 0.14184397163120568,
+            "mcse": 0.003771926457117356,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3759785114262156,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 27
+      }
+    },
+    "mt-question-okay__boxed__aime2025": {
+      "rows": 30,
+      "target_pct": 0.5555555555555555,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 15.881852213541666,
+            "theory": 15.876422073291108,
+            "mcse": 0.008233343155418143,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 50.382154463842696,
+            "theory": 50.32285504197609,
+            "mcse": 0.049771684895610284,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.47070312500001,
+            "theory": 97.47311827956989,
+            "mcse": 0.03151946616245083,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.1340060763888889,
+            "theory": -0.13440860215053763,
+            "mcse": 0.005253244360408478,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.07444782021604937,
+            "theory": 0.07467144563918758,
+            "mcse": 0.00291846908911582,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0005309914302601536,
+            "theory": 0.0,
+            "mcse": 0.006929811709475014,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.09830191025490562,
+            "theory": 0.09850275807722617,
+            "mcse": 0.002621205374742321,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3135313545004799,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.4046875,
+            "theory": 16.404301075268815,
+            "mcse": 0.0050431145859921546,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 51.894943974052815,
+            "theory": 51.8382480186449,
+            "mcse": 0.04426926110897127,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 97.47070312500001,
+            "theory": 97.47311827956989,
+            "mcse": 0.03151946616245083,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.1340060763888889,
+            "theory": -0.13440860215053763,
+            "mcse": 0.005253244360408478,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.07444782021604937,
+            "theory": 0.07467144563918758,
+            "mcse": 0.00291846908911582,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0005309914302600452,
+            "theory": 0.0,
+            "mcse": 0.006929811709475014,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.09830191025490556,
+            "theory": 0.09850275807722617,
+            "mcse": 0.0026212053747423215,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.31353135450047986,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      }
+    },
+    "mt-question-okay__boxed__amc23": {
+      "rows": 40,
+      "target_pct": 12.1875,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.6028564453125,
+            "theory": 18.578708621798842,
+            "mcse": 0.019147928674021885,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 56.661760158108606,
+            "theory": 56.66704107998186,
+            "mcse": 0.06973931034315507,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 76.947021484375,
+            "theory": 77.0442111847111,
+            "mcse": 0.09329920040460202,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.3533935546875,
+            "theory": -0.3930286737172177,
+            "mcse": 0.02171193027159066,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.0898590087890625,
+            "theory": 1.2560163244083522,
+            "mcse": 0.057607694335875946,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.04325411159046365,
+            "theory": 0.0,
+            "mcse": 0.023784478853486477,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 1.1598617542469725,
+            "theory": 1.310973715576398,
+            "mcse": 0.055843408223052615,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 1.0769687805349664,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 21.2427734375,
+            "theory": 21.239802034466635,
+            "mcse": 0.012007235199638594,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 61.33049555057825,
+            "theory": 61.36817226410038,
+            "mcse": 0.05516029184742538,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 67.232666015625,
+            "theory": 67.25123728458351,
+            "mcse": 0.07504521999774118,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.384521484375,
+            "theory": -0.41534323564024433,
+            "mcse": 0.018469043292005397,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.846099853515625,
+            "theory": 0.9199823813187196,
+            "mcse": 0.05016302546935018,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0344449122396623,
+            "theory": 0.0,
+            "mcse": 0.020735984333758475,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.8813576537345763,
+            "theory": 0.9422709559304067,
+            "mcse": 0.04523487283954654,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.9388065049490104,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 24
+      }
+    },
+    "mt-question-okay__boxed__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 17.674107598350023,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.690614642518938,
+            "theory": 20.690136304074613,
+            "mcse": 0.012766861311829008,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 66.3564836896499,
+            "theory": 66.30197389719113,
+            "mcse": 0.04797770806515665,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 57.26182725694445,
+            "theory": 57.22269166558968,
+            "mcse": 0.05877805452143051,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.3225496497202819,
+            "theory": -0.34796788099782194,
+            "mcse": 0.0184043819186095,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.797400724015641,
+            "theory": 0.8190894054060045,
+            "mcse": 0.02545006233743647,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.02537493785684941,
+            "theory": 0.0,
+            "mcse": 0.019648457407632713,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.790912552759832,
+            "theory": 0.7972662355536054,
+            "mcse": 0.02491431822712062,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.8893326446048363,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 117
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 26.00564236111111,
+            "theory": 26.006897146511715,
+            "mcse": 0.00696992723750849,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 79.66021696950969,
+            "theory": 79.6786820353387,
+            "mcse": 0.030600033547134798,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 37.46473524305556,
+            "theory": 37.456892834301755,
+            "mcse": 0.043562045234427985,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.43267768620662794,
+            "theory": -0.439034692984284,
+            "mcse": 0.007292793547229977,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.296079342959118,
+            "theory": 0.30012544116300827,
+            "mcse": 0.009630782916144491,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.005538875585029585,
+            "theory": 0.0,
+            "mcse": 0.008457920468600711,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.14646572812579542,
+            "theory": 0.1448800098813386,
+            "mcse": 0.005425454658089911,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.38270841136013123,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 72
+      }
+    },
+    "mt-question-okay__boxed__gsm8k": {
+      "rows": 1319,
+      "target_pct": 36.92344349145697,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 15.211224767816528,
+            "theory": 15.220701579062965,
+            "mcse": 0.004025264127917524,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.881046851777995,
+            "theory": 53.92959951465421,
+            "mcse": 0.026115777282384702,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 77.48379306055725,
+            "theory": 77.44926670346,
+            "mcse": 0.01825281049390717,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.2425877100652518,
+            "theory": -1.2356367034329911,
+            "mcse": 0.01812635002976777,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 2.216595882582409,
+            "theory": 2.2487285687690055,
+            "mcse": 0.05000328693310053,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.008597393478926999,
+            "theory": 0.0,
+            "mcse": 0.018437226618531585,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.6959133382338158,
+            "theory": 0.7451679935477528,
+            "mcse": 0.023252901849079147,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.8342142040470276,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 1047
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.01621138172858,
+            "theory": 27.016557299469948,
+            "mcse": 0.0020402256952695196,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 79.44417321387358,
+            "theory": 79.44744811024206,
+            "mcse": 0.017574230352840954,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 31.14867886419636,
+            "theory": 31.146516878312813,
+            "mcse": 0.012751410595434505,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -1.3146240240862324,
+            "theory": -1.3150206731790692,
+            "mcse": 0.00423876394607292,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.765015018915889,
+            "theory": 1.7677971173558598,
+            "mcse": 0.011282457406167014,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0007549385328395775,
+            "theory": 0.0,
+            "mcse": 0.005046651251904947,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.05213497602523854,
+            "theory": 0.055161254707200486,
+            "mcse": 0.0016126119957351865,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.2283308477303024,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 421
+      }
+    },
+    "mt-question-okay__boxed__math500": {
+      "rows": 500,
+      "target_pct": 34.06983317531493,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.9546435546875,
+            "theory": 17.957595918076528,
+            "mcse": 0.006548594654816926,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 58.62901952419161,
+            "theory": 58.649197472427076,
+            "mcse": 0.025007044452012406,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 70.64921874999999,
+            "theory": 70.63946949034454,
+            "mcse": 0.030502160839857812,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.29154343542587846,
+            "theory": -0.30398797554939455,
+            "mcse": 0.013411990139790117,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.45321496329654,
+            "theory": 0.4551273097453325,
+            "mcse": 0.014363442716230492,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.013419980569809463,
+            "theory": 0.0,
+            "mcse": 0.014141256019033209,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.4095291701945845,
+            "theory": 0.4032027870169116,
+            "mcse": 0.012633506191479228,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.6399446618220864,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 351
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 25.313781249999998,
+            "theory": 25.311387956529405,
+            "mcse": 0.003199202021630008,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 71.97283912721132,
+            "theory": 71.97282566757549,
+            "mcse": 0.01642379997567181,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 41.788867187499996,
+            "theory": 41.803825271691196,
+            "mcse": 0.019995012635187534,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.30522460585204725,
+            "theory": -0.3089474090002098,
+            "mcse": 0.003818887359401895,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.12301530467633534,
+            "theory": 0.12545830904688604,
+            "mcse": 0.002985254272339127,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.005907649762715699,
+            "theory": 0.0,
+            "mcse": 0.004354042350299948,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.038841281087175564,
+            "theory": 0.03919761743988942,
+            "mcse": 0.0012734186946686732,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.19708191466285171,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 212
+      }
+    },
+    "mt-question-okay__boxed__olympiadbench": {
+      "rows": 300,
+      "target_pct": 7.473810789600263,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.692579752604168,
+            "theory": 17.702264918172375,
+            "mcse": 0.006047336715584824,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 54.365742775747094,
+            "theory": 54.373698945513524,
+            "mcse": 0.022577179385260642,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 82.34944661458333,
+            "theory": 82.28938337091407,
+            "mcse": 0.028732368330694428,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.21561779834292172,
+            "theory": -0.20237251582876353,
+            "mcse": 0.007912941091298848,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.17466319631655564,
+            "theory": 0.16477708714231074,
+            "mcse": 0.006192640933901304,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.013386985526158603,
+            "theory": 0.0,
+            "mcse": 0.008954157479631845,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.16430139972156366,
+            "theory": 0.1572561082922898,
+            "mcse": 0.005624157833623422,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.405341090591077,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 245
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 19.867578125,
+            "theory": 19.871846329240586,
+            "mcse": 0.0038720899475580533,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 59.35259607611563,
+            "theory": 59.362088803547366,
+            "mcse": 0.017948910327421463,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 75.82763671875,
+            "theory": 75.80096044224634,
+            "mcse": 0.024200562172237806,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.2506883849657287,
+            "theory": -0.24428178301895095,
+            "mcse": 0.004920524733362659,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.11240573715161953,
+            "theory": 0.10458962201084644,
+            "mcse": 0.0042547201556534815,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.006070649049114141,
+            "theory": 0.0,
+            "mcse": 0.00539736418546633,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.05966911546806282,
+            "theory": 0.05428904957998365,
+            "mcse": 0.0026556391368895526,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.24427262529408164,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 227
+      }
+    },
+    "mt-question-okay__rlzero__aime2024": {
+      "rows": 30,
+      "target_pct": 0.5555555555555555,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.688037109375,
+            "theory": 16.69166422918069,
+            "mcse": 0.007912175548124175,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.08450806906627,
+            "theory": 52.11158946680007,
+            "mcse": 0.03278555384833724,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 94.61751302083333,
+            "theory": 94.59489757644279,
+            "mcse": 0.04030856759897201,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.12939453124999997,
+            "theory": -0.13032363587007054,
+            "mcse": 0.006198662885111867,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.0953956886574074,
+            "theory": 0.08718989069223182,
+            "mcse": 0.010462494461235839,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.0004709025419863365,
+            "theory": 0.0,
+            "mcse": 0.007686160017490673,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.12093095500142872,
+            "theory": 0.11213863788396089,
+            "mcse": 0.011304448706888601,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3477512832491474,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 16.870572916666667,
+            "theory": 16.87741935483871,
+            "mcse": 0.006306313564813204,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.627600757393466,
+            "theory": 52.658583120806135,
+            "mcse": 0.029082267253395928,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 94.55891927083333,
+            "theory": 94.51612903225806,
+            "mcse": 0.039414459780082726,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.13590494791666666,
+            "theory": -0.13440860215053763,
+            "mcse": 0.005278404166911855,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.07550274884259257,
+            "theory": 0.07467144563918758,
+            "mcse": 0.002932446759395475,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.00197390292553192,
+            "theory": 0.0,
+            "mcse": 0.006963001241458193,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.0992493880254179,
+            "theory": 0.09850275807722617,
+            "mcse": 0.0026337593348305217,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3150387087730933,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 29
+      }
+    },
+    "mt-question-okay__rlzero__aime2025": {
+      "rows": 30,
+      "target_pct": 2.7777777777777777,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 16.921744791666665,
+            "theory": 16.90855561749415,
+            "mcse": 0.010567179035134712,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 52.43650553894169,
+            "theory": 52.37089494620598,
+            "mcse": 0.039096786688629606,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 93.17382812499999,
+            "theory": 93.22699806210831,
+            "mcse": 0.056426419434668806,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.23383246527777773,
+            "theory": -0.2468792485477691,
+            "mcse": 0.018627769958780616,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.7649739583333333,
+            "theory": 0.7858353650768091,
+            "mcse": 0.038139250372578676,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.014405123827512568,
+            "theory": 0.0,
+            "mcse": 0.0194947666072344,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.7781615162118845,
+            "theory": 0.7957582287792494,
+            "mcse": 0.03498919422471623,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.8821346361026101,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 17.188541666666666,
+            "theory": 17.177308120133482,
+            "mcse": 0.008100285900907271,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 53.187873681357445,
+            "theory": 53.13731329748343,
+            "mcse": 0.034175222296296257,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 92.57161458333333,
+            "theory": 92.64182424916574,
+            "mcse": 0.05062678688067043,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.22786458333333331,
+            "theory": -0.2468792485477691,
+            "mcse": 0.011211919719010494,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.30924479166666663,
+            "theory": 0.35484026014125175,
+            "mcse": 0.0251497947610757,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.020856476720803485,
+            "theory": 0.0,
+            "mcse": 0.01249517444031711,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.3200318422709292,
+            "theory": 0.3617615255343923,
+            "mcse": 0.022550633962375614,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.5657135691062476,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      }
+    },
+    "mt-question-okay__rlzero__amc23": {
+      "rows": 40,
+      "target_pct": 31.282391807277392,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 20.222094726562503,
+            "theory": 20.23606191011519,
+            "mcse": 0.022125541199079477,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 64.50398172977233,
+            "theory": 64.52436641369584,
+            "mcse": 0.06832176762751573,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 64.473876953125,
+            "theory": 64.43934067373229,
+            "mcse": 0.10832074917546626,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.5944773927839955,
+            "theory": -0.6084765215285848,
+            "mcse": 0.05044574389571801,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 5.562553859544039,
+            "theory": 5.6400354430373945,
+            "mcse": 0.19657877981777036,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.014296054231567067,
+            "theory": 0.0,
+            "mcse": 0.050832215551785895,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 5.2894766174544925,
+            "theory": 5.376205833530589,
+            "mcse": 0.16565623225689774,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 2.299886218371355,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 28
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 24.298632812499996,
+            "theory": 24.294219115682676,
+            "mcse": 0.011750028704105707,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 72.4007578373159,
+            "theory": 72.37806635239725,
+            "mcse": 0.044041244721197234,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 48.133544921875,
+            "theory": 48.16113052698326,
+            "mcse": 0.0734376794006607,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.3482636951264881,
+            "theory": -0.38491529863042356,
+            "mcse": 0.014613177982667097,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.5584141564747643,
+            "theory": 0.659153540354367,
+            "mcse": 0.042117760187916436,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.040339979730198844,
+            "theory": 0.0,
+            "mcse": 0.015453895590127427,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.490497767564549,
+            "theory": 0.566573803872341,
+            "mcse": 0.03325052751543054,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.7003554580101086,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 20
+      }
+    },
+    "mt-question-okay__rlzero__gpqa_diamond": {
+      "rows": 198,
+      "target_pct": 21.44620811287478,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 23.364122178819446,
+            "theory": 23.349661084725472,
+            "mcse": 0.012886107065296585,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 75.77692730940049,
+            "theory": 75.74383250015867,
+            "mcse": 0.04253766440198573,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 43.76627604166667,
+            "theory": 43.8354709026178,
+            "mcse": 0.06286347635426044,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.25591394162357706,
+            "theory": -0.2986179842687307,
+            "mcse": 0.01592568533457585,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.5846673425778328,
+            "theory": 0.6189006964793368,
+            "mcse": 0.019429644901819067,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.04445919351327324,
+            "theory": 0.0,
+            "mcse": 0.01698632088717484,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.5926079640242525,
+            "theory": 0.606794827691258,
+            "mcse": 0.01933358757888978,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.7698103428924897,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 94
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.690853851010097,
+            "theory": 27.69429398576349,
+            "mcse": 0.007658551827970643,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 86.71766194692121,
+            "theory": 86.73905562699608,
+            "mcse": 0.027649674895612895,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 26.932163431186872,
+            "theory": 26.910662588978173,
+            "mcse": 0.04786594892481653,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.32607354547458717,
+            "theory": -0.32797849566767945,
+            "mcse": 0.007620989421996044,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.22521265214791708,
+            "theory": 0.23236708827091518,
+            "mcse": 0.008409041439895898,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.001480048400417025,
+            "theory": 0.0,
+            "mcse": 0.008131664958703025,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.13535796736949304,
+            "theory": 0.14155610816013234,
+            "mcse": 0.004926594117320635,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.36791027081272554,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 59
+      }
+    },
+    "mt-question-okay__rlzero__gsm8k": {
+      "rows": 1319,
+      "target_pct": 70.65099601382721,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.326211855572403,
+            "theory": 18.326828614956504,
+            "mcse": 0.005279790823000814,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 60.429683809923894,
+            "theory": 60.40502134153508,
+            "mcse": 0.02135368180212274,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 59.50923106993935,
+            "theory": 59.5049766231454,
+            "mcse": 0.023096180446874146,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.8885633607220433,
+            "theory": -0.895845517864112,
+            "mcse": 0.00899622510114948,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.9552127852640719,
+            "theory": 0.9748229274279508,
+            "mcse": 0.016687020002125522,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.010050968981647436,
+            "theory": 0.0,
+            "mcse": 0.009756532978061542,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.19495482046181903,
+            "theory": 0.20243796440668482,
+            "mcse": 0.0064314102076008135,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.4415368845994851,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 771
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 30.50470882297195,
+            "theory": 30.505492843603555,
+            "mcse": 0.0015033260711522008,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 93.74313191631529,
+            "theory": 93.75671065971288,
+            "mcse": 0.007874409893968367,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 9.345569856425321,
+            "theory": 9.340669727477746,
+            "mcse": 0.009395787944701238,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.2832502678892137,
+            "theory": -0.2812124642522553,
+            "mcse": 0.002724268923252838,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.09542281372652514,
+            "theory": 0.09436440689153719,
+            "mcse": 0.0017582902997900695,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.002128012137223692,
+            "theory": 0.0,
+            "mcse": 0.002891300571491875,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.017116668517826,
+            "theory": 0.017238060509231903,
+            "mcse": 0.0005578581835512436,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.13083068645324,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 116
+      }
+    },
+    "mt-question-okay__rlzero__math500": {
+      "rows": 500,
+      "target_pct": 54.33513109411939,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 17.22868359375,
+            "theory": 17.24272196223764,
+            "mcse": 0.007131487793676751,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 58.82163600958985,
+            "theory": 58.863637664101745,
+            "mcse": 0.023849944626315296,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 68.94169921875,
+            "theory": 68.87940067236238,
+            "mcse": 0.03265511245046831,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.7754575394337282,
+            "theory": -0.7793648442776735,
+            "mcse": 0.01767227287618106,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 1.2406313864297014,
+            "theory": 1.2719238965919537,
+            "mcse": 0.03408560532097603,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": 0.002154255832865385,
+            "theory": 0.0,
+            "mcse": 0.018134510234846957,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.6731820054222467,
+            "theory": 0.7020964676152026,
+            "mcse": 0.01982637352349652,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.820476694015282,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 334
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 27.76140625,
+            "theory": 27.762502193944478,
+            "mcse": 0.0027818434333387507,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 79.6146670870632,
+            "theory": 79.6175300478801,
+            "mcse": 0.013721803632849142,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 26.4912109375,
+            "theory": 26.484361287847037,
+            "mcse": 0.01738652145836718,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.4570786822227252,
+            "theory": -0.45401343874331024,
+            "mcse": 0.0051307417069042655,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.26280719466015623,
+            "theory": 0.2602817889957999,
+            "mcse": 0.0056180549367929435,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.0034506187318981453,
+            "theory": 0.0,
+            "mcse": 0.0056641590767202935,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.06568518967059918,
+            "theory": 0.06577155260872632,
+            "mcse": 0.002144692982814814,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.25629122043214664,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 129
+      }
+    },
+    "mt-question-okay__rlzero__olympiadbench": {
+      "rows": 300,
+      "target_pct": 20.29882832309303,
+      "combined": {
+        "metrics": {
+          "calls": {
+            "observed": 18.024051106770834,
+            "theory": 18.02613339599577,
+            "mcse": 0.006992894311206508,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 57.05599699681501,
+            "theory": 57.05547397333549,
+            "mcse": 0.02138402435152505,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 77.68961588541666,
+            "theory": 77.67114870889152,
+            "mcse": 0.033445547132169025,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.59454321923194,
+            "theory": -0.5685827388565492,
+            "mcse": 0.015612664563408771,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.8524487279278861,
+            "theory": 0.8380819473929092,
+            "mcse": 0.025835360146763787,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.027462773077699752,
+            "theory": 0.0,
+            "mcse": 0.016116687103117207,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.5324575476141362,
+            "theory": 0.5486347210560233,
+            "mcse": 0.016707523380877425,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.729696887491057,
+        "analytic_pass": false,
+        "replay_pass": false,
+        "callback_hits": 238
+      },
+      "zeros": {
+        "metrics": {
+          "calls": {
+            "observed": 21.892578124999996,
+            "theory": 21.89582392855416,
+            "mcse": 0.0041023442045768415,
+            "beyond_six_mcse": false
+          },
+          "cost_pct": {
+            "observed": 65.00271538081925,
+            "theory": 65.0086636771869,
+            "mcse": 0.014894760469080205,
+            "beyond_six_mcse": false
+          },
+          "hit_pct": {
+            "observed": 63.17138671875,
+            "theory": 63.15110044653649,
+            "mcse": 0.025639651278605284,
+            "beyond_six_mcse": false
+          },
+          "raw_bias_pp": {
+            "observed": -0.48811771453373015,
+            "theory": -0.4803445839689691,
+            "mcse": 0.0068729317556872165,
+            "beyond_six_mcse": false
+          },
+          "raw_mse_pp2": {
+            "observed": 0.3349534330514613,
+            "theory": 0.32659664487794016,
+            "mcse": 0.009033247839817965,
+            "beyond_six_mcse": false
+          },
+          "corrected_bias_pp": {
+            "observed": -0.007914598136782212,
+            "theory": 0.0,
+            "mcse": 0.0077902615173627175,
+            "beyond_six_mcse": false
+          },
+          "corrected_mse_pp2": {
+            "observed": 0.12429133408339015,
+            "theory": 0.12270738506742719,
+            "mcse": 0.004533220813332579,
+            "beyond_six_mcse": false
+          }
+        },
+        "corrected_rmse_pp": 0.3525497611449909,
+        "analytic_pass": true,
+        "replay_pass": true,
+        "callback_hits": 193
+      }
+    }
+  },
+  "post_hoc_recheck": {
+    "trials": 65536,
+    "seed": 293841,
+    "criterion": "First pass threshold crossing or difference over four estimated MCSE.",
+    "cells": {
+      "mt-chicken-all__rlzero__aime2025": {
+        "rows": 30,
+        "target_pct": 3.888888888888889,
+        "combined": {
+          "metrics": {
+            "calls": {
+              "observed": 16.996370442708333,
+              "theory": 16.99570184929071,
+              "mcse": 0.0023037180511052743,
+              "beyond_six_mcse": false
+            },
+            "cost_pct": {
+              "observed": 52.71012438166869,
+              "theory": 52.715879282309494,
+              "mcse": 0.007339615611575797,
+              "beyond_six_mcse": false
+            },
+            "hit_pct": {
+              "observed": 92.28917439778645,
+              "theory": 92.28871860504047,
+              "mcse": 0.012069906586921074,
+              "beyond_six_mcse": false
+            },
+            "raw_bias_pp": {
+              "observed": -0.182037353515625,
+              "theory": -0.18175180876627317,
+              "mcse": 0.00180584953807031,
+              "beyond_six_mcse": false
+            },
+            "raw_mse_pp2": {
+              "observed": 0.2468532986111111,
+              "theory": 0.24520880280339616,
+              "mcse": 0.0056572233761797526,
+              "beyond_six_mcse": false
+            },
+            "corrected_bias_pp": {
+              "observed": -0.0002724121719453792,
+              "theory": 0.0,
+              "mcse": 0.0019954566261406767,
+              "beyond_six_mcse": false
+            },
+            "corrected_mse_pp2": {
+              "observed": 0.2609504269745017,
+              "theory": 0.25946776582985953,
+              "mcse": 0.005271726024515667,
+              "beyond_six_mcse": false
+            }
+          },
+          "corrected_rmse_pp": 0.5108330715356062,
+          "analytic_pass": false,
+          "replay_pass": false,
+          "callback_hits": 28
+        },
+        "zeros": {
+          "metrics": {
+            "calls": {
+              "observed": 17.469083658854167,
+              "theory": 17.46915502822066,
+              "mcse": 0.001720471454978704,
+              "beyond_six_mcse": false
+            },
+            "cost_pct": {
+              "observed": 53.78792638597646,
+              "theory": 53.79460632676102,
+              "mcse": 0.006361775909820136,
+              "beyond_six_mcse": false
+            },
+            "hit_pct": {
+              "observed": 90.81822713216145,
+              "theory": 90.81778107362089,
+              "mcse": 0.010752946593616895,
+              "beyond_six_mcse": false
+            },
+            "raw_bias_pp": {
+              "observed": -0.14617919921874997,
+              "theory": -0.14573806286820748,
+              "mcse": 0.0012132341730868644,
+              "beyond_six_mcse": false
+            },
+            "raw_mse_pp2": {
+              "observed": 0.11783175998263888,
+              "theory": 0.11548186865444991,
+              "mcse": 0.0028884641581791172,
+              "beyond_six_mcse": false
+            },
+            "corrected_bias_pp": {
+              "observed": -0.00036907890192210585,
+              "theory": 0.0,
+              "mcse": 0.00145427826437882,
+              "beyond_six_mcse": false
+            },
+            "corrected_mse_pp2": {
+              "observed": 0.13860176380472047,
+              "theory": 0.13639642156771484,
+              "mcse": 0.002691465439599358,
+              "beyond_six_mcse": false
+            }
+          },
+          "corrected_rmse_pp": 0.3722925782294357,
+          "analytic_pass": true,
+          "replay_pass": true,
+          "callback_hits": 28
+        }
+      },
+      "mt-chicken-all__rlzero__math500": {
+        "rows": 500,
+        "target_pct": 49.542793156276126,
+        "combined": {
+          "metrics": {
+            "calls": {
+              "observed": 18.311796508789065,
+              "theory": 18.31273829267703,
+              "mcse": 0.0012579632991436527,
+              "beyond_six_mcse": false
+            },
+            "cost_pct": {
+              "observed": 60.376311962751494,
+              "theory": 60.38038444141715,
+              "mcse": 0.004204030369860096,
+              "beyond_six_mcse": false
+            },
+            "hit_pct": {
+              "observed": 65.94542846679687,
+              "theory": 65.94069979397861,
+              "mcse": 0.005660421956061775,
+              "beyond_six_mcse": false
+            },
+            "raw_bias_pp": {
+              "observed": -0.89461080720513,
+              "theory": -0.8921548054593766,
+              "mcse": 0.0026472651498461413,
+              "beyond_six_mcse": false
+            },
+            "raw_mse_pp2": {
+              "observed": 1.2595986134854291,
+              "theory": 1.25483051839031,
+              "mcse": 0.005602685614749201,
+              "beyond_six_mcse": false
+            },
+            "corrected_bias_pp": {
+              "observed": -0.0024269842312504234,
+              "theory": 0.0,
+              "mcse": 0.0028051455292502623,
+              "beyond_six_mcse": false
+            },
+            "corrected_mse_pp2": {
+              "observed": 0.5156904140407325,
+              "theory": 0.5156691888022769,
+              "mcse": 0.0028750631226251012,
+              "beyond_six_mcse": false
+            }
+          },
+          "corrected_rmse_pp": 0.718115877864243,
+          "analytic_pass": false,
+          "replay_pass": false,
+          "callback_hits": 330
+        },
+        "zeros": {
+          "metrics": {
+            "calls": {
+              "observed": 27.1773544921875,
+              "theory": 27.178150195956317,
+              "mcse": 0.0004973089783753636,
+              "beyond_six_mcse": false
+            },
+            "cost_pct": {
+              "observed": 76.06592268168534,
+              "theory": 76.0695140651477,
+              "mcse": 0.002616552322532862,
+              "beyond_six_mcse": false
+            },
+            "hit_pct": {
+              "observed": 30.141534423828126,
+              "theory": 30.13656127527301,
+              "mcse": 0.00310818111484602,
+              "beyond_six_mcse": false
+            },
+            "raw_bias_pp": {
+              "observed": -0.5210550885661511,
+              "theory": -0.5211930086752579,
+              "mcse": 0.0009990841558082855,
+              "beyond_six_mcse": false
+            },
+            "raw_mse_pp2": {
+              "observed": 0.3369134205913018,
+              "theory": 0.33778365408535627,
+              "mcse": 0.0012401403004372773,
+              "beyond_six_mcse": false
+            },
+            "corrected_bias_pp": {
+              "observed": 0.0002143822941899884,
+              "theory": 0.0,
+              "mcse": 0.0011031679510166183,
+              "beyond_six_mcse": false
+            },
+            "corrected_mse_pp2": {
+              "observed": 0.07975479933709168,
+              "theory": 0.08062167487274541,
+              "mcse": 0.00046845593340079286,
+              "beyond_six_mcse": false
+            }
+          },
+          "corrected_rmse_pp": 0.28240892219809854,
+          "analytic_pass": false,
+          "replay_pass": false,
+          "callback_hits": 152
+        }
+      }
+    }
+  }
+}

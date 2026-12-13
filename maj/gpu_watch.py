@@ -81,17 +81,19 @@ def lock(path):
         raise
 
 
-def guard(uid):
+def guard(uid, baseline=False):
+    folder=BASE/'baseline' if baseline else BASE
+    worker='maj.baseline_live' if baseline else 'maj.live_pilot'
     # Cooperate with the pre-existing workshop launcher on this machine.
     with lock(SHARED) as shared:
         fresh=sample()
         if not idle(fresh) or fresh['gpu']!=uid or (BASE/'STOP').exists():
             return
-        if not (BASE/'armed').exists() or (BASE/'pilot.json').exists():
+        if not (folder/'armed').exists() or (folder/'pilot.json').exists():
             return
-        with (BASE/'pilot.log').open('a') as f:
+        with (folder/'pilot.log').open('a') as f:
             print(now(),'launch',file=f,flush=True)
-            job=subprocess.Popen([sys.executable,'-B','-u','-m','maj.live_pilot'],
+            job=subprocess.Popen([sys.executable,'-B','-u','-m',worker],
                 cwd=ROOT, stdout=f,stderr=subprocess.STDOUT,pass_fds=(shared.fileno(),),
                 env={**os.environ,'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1',
                      'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false'})
@@ -101,8 +103,8 @@ def guard(uid):
                 while job.poll() is None:
                     state=sample()
                     runtime=int(time.monotonic()-started)
-                    report('running',state,worker_pid=job.pid,runtime_seconds=runtime)
-                    if (BASE/'STOP').exists() or not (BASE/'armed').exists():
+                    report('running',state,worker_pid=job.pid,runtime_seconds=runtime,experiment=worker)
+                    if (BASE/'STOP').exists() or not (folder/'armed').exists():
                         reason='stopped'
                     elif state['gpu']!=uid or state['compute_processes']>1:
                         reason='sharing detected'
@@ -128,12 +130,14 @@ def guard(uid):
             if job.returncode==75:  # worker saw a competing process at startup
                 report('yielded',fresh,reason='busy before model load')
                 return
-            if reason!='stopped' and (job.returncode or not (BASE/'pilot.json').exists()):
-                write(BASE/'failure.json',dict(time=now(),code=job.returncode,reason=reason or 'see pilot.log'))
-            (BASE/'armed').unlink(missing_ok=True)
+            if reason!='stopped' and (job.returncode or not (folder/'pilot.json').exists()):
+                write(folder/'failure.json',dict(time=now(),code=job.returncode,reason=reason or 'see pilot.log'))
+            (folder/'armed').unlink(missing_ok=True)
 
 
-def watch():
+def watch(baseline=False):
+    folder=BASE/'baseline' if baseline else BASE
+    folder.mkdir(exist_ok=True)
     stable=None
     with lock(BASE/'watch.lock'):
         while not (BASE/'STOP').exists():
@@ -143,17 +147,18 @@ def watch():
                 stable=advance(stable,current,tick)
                 age=0 if stable is None else int(tick-stable[1])
                 kind='busy' if stable is None else ('ready' if age>=HOLD else 'confirming')
-                armed=(BASE/'armed').exists()
-                if (BASE/'pilot.json').exists():
+                armed=(folder/'armed').exists()
+                if (folder/'pilot.json').exists():
                     phase='completed'
-                elif (BASE/'failure.json').exists():
+                elif (folder/'failure.json').exists():
                     phase='needs_review'
                 else:
                     phase='queued' if armed else 'unarmed'
-                report(kind,current,idle_seconds=age,pilot=phase)
+                report(kind,current,idle_seconds=age,pilot=phase,
+                       experiment='maj.baseline_live' if baseline else 'maj.live_pilot')
                 if kind=='ready' and phase=='queued':
                     try:
-                        guard(current['gpu'])
+                        guard(current['gpu'],baseline)
                     except BlockingIOError:
                         report('other_workshop',current)
                     stable=None
@@ -167,6 +172,7 @@ def watch():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--once',action='store_true')
+    parser.add_argument('--baseline',action='store_true',help='Run the paired upstream test in its own output folder')
     args=parser.parse_args()
     if args.once:
         state=sample()
@@ -177,4 +183,4 @@ if __name__=='__main__':
             raise SystemExit(0)
         for sig in (signal.SIGHUP,signal.SIGTERM):
             signal.signal(sig,finish)
-        watch()
+        watch(args.baseline)

@@ -1,0 +1,74 @@
+{
+  "scope": "Both potential audit assignments checked on one predetermined random order per panel. Expected savings and RMSE are the separate analytic random-order results at the original 10% voluntary audit rate, not a simulated score.",
+  "seed": 351819,
+  "threshold": 0.95,
+  "rate": 0.1,
+  "sources": {
+    "qwen": {
+      "score_checks": 4000,
+      "audit_assignments": 1000,
+      "upstream_hits": 322,
+      "rows": 500,
+      "expected_saving_pct": 30.045763954733815,
+      "conditional_rmse_pp": {
+        "naive": 0.12039279307970933,
+        "ipw": 0.36924021553192893,
+        "independent": 0.12664937303524265,
+        "pooled": 0.11826005041876808
+      }
+    },
+    "llama": {
+      "score_checks": 4000,
+      "audit_assignments": 1000,
+      "upstream_hits": 285,
+      "rows": 500,
+      "expected_saving_pct": 24.474853409066696,
+      "conditional_rmse_pp": {
+        "naive": 0.12748424794557278,
+        "ipw": 0.40475301729966395,
+        "independent": 0.13803043313135752,
+        "pooled": 0.12939111060996838
+      }
+    },
+    "hard": {
+      "score_checks": 18200,
+      "audit_assignments": 4550,
+      "upstream_hits": 1190,
+      "rows": 2275,
+      "expected_saving_pct": 23.397368454997533,
+      "conditional_rmse_pp": {
+        "naive": 0.047173107368924445,
+        "ipw": 0.14829362443383334,
+        "independent": 0.04899635324927101,
+        "pooled": 0.04716838445175835
+      }
+    },
+    "gsm": {
+      "score_checks": 5808,
+      "audit_assignments": 1452,
+      "upstream_hits": 161,
+      "rows": 726,
+      "expected_saving_pct": 7.3872224022157695,
+      "conditional_rmse_pp": {
+        "naive": 0.03896006594899158,
+        "ipw": 0.12350038696125512,
+        "independent": 0.04079794582918396,
+        "pooled": 0.03924861597453322
+      }
+    },
+    "gsm_new": {
+      "score_checks": 3864,
+      "audit_assignments": 966,
+      "upstream_hits": 111,
+      "rows": 483,
+      "expected_saving_pct": 7.434038779104526,
+      "conditional_rmse_pp": {
+        "naive": 0.04008585125369839,
+        "ipw": 0.12684950492078947,
+        "independent": 0.040476855877728056,
+        "pooled": 0.04015476975748709
+      }
+    }
+  },
+  "checks": 35872
+}

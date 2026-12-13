@@ -36,7 +36,7 @@ def setup():
 
 def measure(mode, draw, gold, synchronize):
     from .gsm_data import parse
-    from .score import panel
+    from .open_baseline import full_score
     from .screen import run
     groups, observed, hashes = {}, [], []
     def read():
@@ -52,7 +52,7 @@ def measure(mode, draw, gold, synchronize):
     if mode=='full':
         for _ in range(32):
             read()
-        target = panel(*zip(*observed),'veto3').target
+        target = full_score(observed)
         result = float(target),32,sum(v[-1] for v in observed),False
     else:
         result = run(read)

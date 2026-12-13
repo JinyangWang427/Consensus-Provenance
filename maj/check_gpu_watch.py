@@ -20,6 +20,24 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(w.advance(window,QUIET,190)[1],190)
         self.assertEqual(w.advance(window,dict(QUIET,gpu='other'),150)[1],150)
 
+    def test_separate_baseline(self):
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name)
+            (base/'pilot.json').write_text('{}')
+            new=base/'baseline'
+            new.mkdir()
+            (new/'armed').touch()
+            with patch.object(w,'BASE',base),patch.object(w,'SHARED',base/'lock'), \
+                 patch.object(w,'sample',return_value=QUIET),patch.object(w.subprocess,'Popen') as launch:
+                worker=launch.return_value
+                worker.poll.return_value=0
+                worker.returncode=0
+                w.guard('test',baseline=True)
+                self.assertEqual(launch.call_args.args[0][-1],'maj.baseline_live')
+                self.assertTrue((new/'failure.json').exists())
+                self.assertEqual((base/'pilot.json').read_text(),'{}')
+                self.assertFalse((new/'armed').exists())
+
     def test_lock_and_launch(self):
         with tempfile.TemporaryDirectory() as name:
             folder=Path(name)

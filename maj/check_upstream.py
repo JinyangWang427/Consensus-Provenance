@@ -46,18 +46,23 @@ def require(condition, *detail):
         raise AssertionError(detail)
 
 
-def load(args):
+def load_modules(args):
     src = SimpleNamespace(out=args.data, cache=args.cache, offline=args.offline)
     # Populates adaptive_consistency from the four verified files.
     asc_data.singleton_grader(src)
     asc = sys.modules['adaptive_consistency']
-    rules = {'asc'+str(level): asc.AC(max_gens=1000,
-             stop_criteria=asc.BetaStoppingCriteria(conf_thresh=level/100)) for level in LEVELS}
     url = f'https://raw.githubusercontent.com/{F2R}/{REV}/{PATH}'
     raw = asc_data.get(src, 'upstream/f2r/'+PATH, url, DIGEST).read_bytes()
     require(sha256(raw).hexdigest() == DIGEST, 'unexpected F2R source')
     f2r = ModuleType('f2r_decide')
     exec(compile(raw, PATH, 'exec'), f2r.__dict__)
+    return asc, f2r
+
+
+def load(args):
+    asc, f2r = load_modules(args)
+    rules = {'asc'+str(level): asc.AC(max_gens=1000,
+             stop_criteria=asc.BetaStoppingCriteria(conf_thresh=level/100)) for level in LEVELS}
     rules['f2r'] = f2r.f2r
     return rules
 

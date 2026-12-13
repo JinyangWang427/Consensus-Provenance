@@ -59,6 +59,8 @@ python3 -B maj/check_mixture.py --results results/maj --data data/maj
 bash maj/replay.sh data/maj-offline data/maj --offline
 ~~~
 
+新增的 [开源基线核对](open_baselines.md) 随上述重算一起执行。首先对 76 个原始文件逐题调用 ASC 作者的评测脚本，然后在 32 票档案上测试共用的在线接口，最后用 Numba 加速的独立模拟检查判分规则。第一步额外读取作者发布的 outputs.zip。离线重算需在默认缓存或指定的备用缓存中保留压缩档。
+
 ## 评测接口
 
 ~~~bash

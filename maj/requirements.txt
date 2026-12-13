@@ -1,3 +1,4 @@
 -r ../requirements.txt
 tqdm==4.67.3
 tokenizers==0.22.2
+numba==0.59.1
