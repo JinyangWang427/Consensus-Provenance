@@ -71,6 +71,15 @@ def parse(text):
     return Decimal(last.replace(',', '')), 'fallback'
 
 
+def parse_currency_fixed(text):
+    """Opt-in correction for escaped currency. Preserve the frozen parse().
+
+    math_key removes dollar signs inside boxes. Convert an escaped dollar
+    first so that no stray backslash survives into numeric validation.
+    """
+    return parse(text.replace(r'\$', '$'))
+
+
 def check_parser():
     cases = [(r'11 then \boxed{1,200.00}', (1200, 'box')),
              (r'\boxed{3} then \fbox{-1} then #### 5', (-1, 'box')),
@@ -80,6 +89,15 @@ def check_parser():
              ('', (None, 'missing'))]
     for text, expected in cases:
         require(parse(text) == expected, 'numeric parser self-check')
+        require(parse_currency_fixed(text) == expected, 'currency parser compatibility')
+    # Keep the pre-fix outcome reproducible for the old archives.
+    require(parse(r'\boxed{\$1,170}') == (None, 'non_numeric_box'), 'frozen currency handling')
+    for text, expected in [(r'\boxed{\$1,170}', (1170, 'box')),
+                           (r'\fbox{\$-5.00}', (-5, 'box')),
+                           (r'#### \$12', (12, 'marker')),
+                           (r'\$4 followed by \boxed{\$7}', (7, 'box')),
+                           (r'\boxed{\$5+6}', (None, 'non_numeric_box'))]:
+        require(parse_currency_fixed(text) == expected, 'currency parser regression')
 
 
 def inputs(out, offline):
