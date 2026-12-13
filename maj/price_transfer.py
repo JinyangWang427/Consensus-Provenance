@@ -105,6 +105,9 @@ def read_pool(path):
 
 def extract(g,y,t,prior=None):
     n=len(g)
+    if not np.isin(y,[0,1]).all():
+        raise ValueError('Non-binary grades')
+    y=np.asarray(y,dtype=bool)
     assert g.shape==y.shape==t.shape==(n,K) and not y[g<0].any()
     base=len(RULES)+2
     vals=np.empty((n,len(NAMES),4))

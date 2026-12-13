@@ -63,10 +63,11 @@ def write(path, content):
 
 def report(state, details, **extra):
     row = dict(time=now(), state=state, watcher_pid=os.getpid(), **details, **extra)
-    write(BASE/'status.json',row)
-    hist=BASE/'samples.jsonl'
+    directory=BASE/'batch' if extra.get('experiment')=='maj.batch_live' else BASE
+    write(directory/'status.json',row)
+    hist=directory/'samples.jsonl'
     if hist.exists() and hist.stat().st_size >= 5*1024*1024:
-        hist.replace(BASE/'previous.jsonl')
+        hist.replace(directory/'previous.jsonl')
     with hist.open('a') as handle:
         print(json.dumps(row), file=handle)
 
@@ -81,9 +82,11 @@ def lock(path):
         raise
 
 
-def guard(uid, baseline=False):
+def guard(uid, baseline=False, *, batch=False):
     folder=BASE/'baseline' if baseline else BASE
     worker='maj.baseline_live' if baseline else 'maj.live_pilot'
+    if batch:
+        folder,worker=BASE/'batch','maj.batch_live'
     # Cooperate with the pre-existing workshop launcher on this machine.
     with lock(SHARED) as shared:
         fresh=sample()
@@ -125,10 +128,10 @@ def guard(uid, baseline=False):
                         job.kill()
                         job.wait()
             if reason=='sharing detected':
-                report('yielded',fresh,reason=reason)
+                report('yielded',fresh,experiment=worker,reason=reason)
                 return
             if job.returncode==75:  # worker saw a competing process at startup
-                report('yielded',fresh,reason='busy before model load')
+                report('yielded',fresh,experiment=worker,reason='busy before model load')
                 return
             if reason!='stopped' and (job.returncode or not (folder/'pilot.json').exists()):
                 write(folder/'failure.json',dict(time=now(),code=job.returncode,reason=reason or 'see pilot.log'))

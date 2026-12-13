@@ -151,7 +151,14 @@ def check(root):
     assert len(z['sources'])==22
     print('Checked 26 grade-screen evaluations, 42 OLMo panels and 42 ranking comparisons.')
     if root.resolve()!=ROOT.resolve():
-        files=list(ROOT.rglob('*.json'))
+        # The separately packaged transfer suite uses additional raw archives.
+        # maj.verify_transfer checks its own explicit manifest.
+        if __package__:
+            from .verify_transfer import EXTRAS
+        else:
+            from verify_transfer import EXTRAS
+        files=[p for p in ROOT.rglob('*.json') if p.relative_to(ROOT).as_posix() not in
+               {name+'.json' for name in EXTRAS}]
         for file in files:
             key=file.relative_to(ROOT)
             compare(json.loads(file.read_text()),json.loads((root/key).read_text()),str(key))

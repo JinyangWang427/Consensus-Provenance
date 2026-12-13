@@ -38,6 +38,24 @@ class GuardTest(unittest.TestCase):
                 self.assertEqual((base/'pilot.json').read_text(),'{}')
                 self.assertFalse((new/'armed').exists())
 
+    def test_batch_isolation(self):
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name)
+            (base/'status.json').write_text('existing')
+            folder=base/'batch'
+            folder.mkdir()
+            (folder/'armed').touch()
+            with patch.object(w,'BASE',base),patch.object(w,'SHARED',base/'lock'), \
+                 patch.object(w,'sample',return_value=QUIET),patch.object(w.subprocess,'Popen') as launch:
+                worker=launch.return_value
+                worker.poll.return_value=75
+                worker.returncode=75
+                w.guard('test',batch=True)
+                self.assertEqual(launch.call_args.args[0][-1],'maj.batch_live')
+                self.assertTrue((folder/'armed').exists())
+                self.assertTrue((folder/'status.json').exists())
+                self.assertEqual((base/'status.json').read_text(),'existing')
+
     def test_lock_and_launch(self):
         with tempfile.TemporaryDirectory() as name:
             folder=Path(name)

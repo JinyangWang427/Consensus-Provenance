@@ -2,3 +2,5 @@
 tqdm==4.67.3
 tokenizers==0.22.2
 numba==0.59.1
+sacrebleu==2.6.0
+PyYAML==6.0.2

@@ -10,6 +10,8 @@ python3 -B maj/check_small.py
 
 第一条检查结果之间的关系。后两条分别检验早期人类投票理论和本次早停估计的小规模枚举。仅运行这三条无法重新验证公开数据。
 
+[新一轮复核](transfer_results.md)使用额外上游源码与 PRICE 训练池，分开运行 `python3 -B -m maj.verify_transfer` 和 `bash maj/replay_transfer.sh data/transfer-rebuilt data/maj`。原 `maj/replay.sh` 覆盖原有项目文件，两组程序可单独重跑。
+
 ## 从公开文件重建输入
 
 ~~~bash

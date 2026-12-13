@@ -21,7 +21,8 @@ def trigger(rule, a, b):
         if d < 2:
             raise ValueError('veto margin must be at least two')
         return a-b>=d and b<d
-    if rule not in ('asc80','asc85','asc90','asc95','asc99'):
+    if not (rule.startswith('asc') and len(rule)==5 and rule[3:].isdigit()
+            and 80<=int(rule[3:])<=99):
         raise ValueError(rule)
     # Exact integer version of upstream Adaptive-Consistency's Beta tail.
     n = a + b + 1

@@ -23,6 +23,8 @@ The [joint rejection diagnostic](results/opposition.json) quantifies why the ave
 
 ## Estimating a 32-vote LLM benchmark score
 
+The [cross-model evaluation](maj/transfer_results.md) compares score estimators on 6,000 shared PRICE prompts. Keeping the stopping decisions fixed, correction reduced aggregate RMSE from 0.616 to 0.431 percentage points with 59.46% fewer completion tokens in random-order replay. The report covers [batch overshoot](maj/price_batch.md), [answer extraction](maj/parser_audit.md) and [repeated generations](maj/olmo_audit.md). Run `python3 -B -m maj.verify_transfer` to check the archived numbers.
+
 The [open-source baseline audit](maj/open_baselines.md) covers direct ASC and F2R integration, native scoring, tie handling and independent order simulations. The [streaming evaluator](maj/open_baseline.py) uses the same callback for published rules and the proposed grade screen.
 
 A separate [experimental report in Chinese](maj/README.md) tests whether evaluators can estimate a fixed plurality score after reading fewer generated responses. The [cost and error figure](results/maj/cost_error.pdf), [estimator proof](maj/proof.md), [grade-aware rule](maj/screen.md), [finite-sample interval for the original rule](maj/mean_interval.md) and [reproduction guide](maj/reproduction.md) cover this later project. Costs refer to recorded completions under random reveal orders. No live serving speed or model accuracy improvement was measured. The existing human preference manuscript is unchanged.

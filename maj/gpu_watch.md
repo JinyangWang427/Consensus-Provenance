@@ -39,3 +39,27 @@ mkdir -p data/maj-gpu/baseline
 tmux new-session -d -s consensus-maj-watch -c "$PWD" 'umask 077; exec python3 -B -u -m maj.gpu_watch --baseline >>data/maj-gpu/watcher.log 2>&1'
 touch data/maj-gpu/baseline/armed
 ~~~
+
+## 64 题完整批量生成
+
+按[事先记录的设置](batch_protocol.md)选择题目。新队列和早期试跑分别写入独立目录，沿用同一设备文件锁。每批四道题，每题同时生成 32 条。用同一批完整生成做随机顺序回放。该设置已经支付所有候选的费用，实测的只有完整生成用时。结果包括批内填充位置、每题内重复序列数、结束符检查以及三个评分协议。修复转义美元符号的解析器仅用于新报告。历史生成可按旧口径复现。
+
+~~~bash
+umask 077
+mkdir -p data/maj-gpu/batch
+python3 -B -m maj.check_gpu_watch
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 python3 -B -m maj.batch_live --check
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 python3 -B -m maj.check_batch_report
+touch data/maj-gpu/batch/armed
+python3 -B -u -m maj.batch_live --queue
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 python3 -B -m maj.batch_report
+~~~
+
+日志在 data/maj-gpu/batch 下。用 --wait 可以在另一个会话提前启动报告脚本，pilot.json 到齐后自动检查并写 report.json。--partial 只用于调试，会将未完成状态标为 true。移除该目录下的 armed 可撤销排队。data/maj-gpu/STOP 可停止整个项目的设备任务。重启时检查现有日志，已完成批次只有在模型版本、生成配置、题号、输入哈希、设备和软件版本一致时才能复用。
+
+共享卡繁忙时可另做 CPU 对照。它使用相同问题、每批种子和生成协议。设备间随机数流与数值路径不同，不能进行逐 token 的配对耗时比较。两种结果不能合并为 128 个独立问题。CPU 的停止标记是 data/maj-gpu/batch_cpu/STOP，在批次边界生效。
+
+~~~bash
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 python3 -B -u -m maj.batch_live --cpu
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 python3 -B -m maj.batch_report --folder data/maj-gpu/batch_cpu
+~~~
