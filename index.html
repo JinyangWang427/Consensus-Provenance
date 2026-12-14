@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Does Early Stopping Distort a Language Model’s Voting Score?</title>
+<meta name="description" content="A fixed-pool analysis of early stopping in language model evaluation, with an interactive comparison of MATH and SuperGPQA.">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="">Consensus Provenance</a><div class="navlinks"><a href="#example">Method</a><a href="#evidence">Results</a><a href="https://github.com/JinyangWang427/Consensus-Provenance">GitHub ↗</a></div></nav></header>
+<main id="top" class="wrap">
+<section class="opening">
+<div class="eyebrow"><span></span> Language model evaluation &nbsp; / &nbsp; Research manuscript</div>
+<h1>When does early stopping distort a language model’s <em>voting score?</em></h1>
+<p class="standfirst">We can recover a full vote’s average score in expectation by adjusting only the questions that finish. Whether this reduces error depends on how early decisions go wrong across questions.</p>
+<div class="links"><a class="button" href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/paper/main.pdf">Read the paper <span>↗</span></a><a class="button quiet" href="https://github.com/JinyangWang427/Consensus-Provenance/tree/main/maj">Code <span>↗</span></a><a class="button quiet" href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/REPRODUCE.md">Reproduce <span>↗</span></a></div>
+</section>
+<section class="experiment" id="explore">
+<div class="intro"><div class="eyebrow">Interactive figure &nbsp; / &nbsp; 01</div>
+<h2>When does the correction pay off?</h2><p>Change the number of questions in a test. Each question has 32 fixed answers. Both scoring rules pay for exactly the same answers.</p>
+<div class="select" role="group" aria-label="Answer archive"><button data-source="price" aria-pressed="true">MATH · PRICE</button><button data-source="lite" aria-pressed="false">SuperGPQA</button></div>
+<label for="n">Questions <output id="number" for="n">500</output></label>
+<input type="range" id="n" min="10" max="3500" step="1" value="500">
+<div id="verdict" aria-live="polite"></div></div>
+<div class="vis"><div class="legend"><span class="key raw">Raw score</span><span class="key adj">Adjusted score</span></div>
+<svg id="plot" role="img" viewBox="0 0 500 280" aria-label="Conditional root mean squared error by number of questions"></svg>
+<p id="note"></p></div></section>
+<noscript>The interactive figure needs JavaScript. The fixed-condition results are listed below.</noscript>
+<section class="row" id="example">
+<div><div class="eyebrow">Method &nbsp; / &nbsp; 02</div><h2>Five votes, one benchmark question</h2></div>
+<div><p>Suppose three answers say <b class="a">A</b>, the correct answer, and two say <b class="b">B</b>. Read two at random. When they agree, stop. Otherwise read all five.</p>
+<div class="toy"><div><span>First pair</span><span>Chance</span><span>Raw</span><span>Adjusted</span></div>
+<div><span><b class="a">A</b> <b class="a">A</b></span><span>30%</span><span>1</span><span>1</span></div>
+<div><span><b class="b">B</b> <b class="b">B</b></span><span>10%</span><span>0</span><span>0</span></div>
+<div><span><b class="a">A</b> <b class="b">B</b> or reverse</span><span>60%</span><span>1</span><strong>7/6</strong></div>
+<div><span>Expected score</span><span></span><span>0.90</span><strong>1.00</strong></div></div>
+<p>Only the split paths finish. Once they do, the evaluator can count the orders that would have stopped on B. The extra 1/6 on completed paths exactly offsets that missed credit. A contribution above one is meaningful in the average. It is unsuitable as an individual grade.</p>
+<p class="minor">The paper uses a different stopping rule for 32 votes. It tests a three-vote lead with a runner-up veto, then checks for zero correct responses after 16 draws.</p></div>
+</section>
+<section id="evidence">
+<div class="eyebrow">Evidence &nbsp; / &nbsp; 03</div><h2>Same reads, different outcomes</h2>
+<p>These are actual benchmark groups. The interactive figure above averages over all random subsets of a given size, so the two sets of numbers can differ.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Archive</th><th>Questions</th><th>Tokens saved</th><th>Raw RMSE</th><th>Adjusted RMSE</th><th>Groups improved</th></tr></thead>
+<tbody><tr><th>MATH · PRICE</th><td>500</td><td>59.46%</td><td>0.616</td><td class="good">0.431</td><td>47 / 48</td></tr>
+<tr><th>SuperGPQA</th><td>500</td><td>66.94%</td><td>0.616</td><td class="bad">0.660</td><td>9 / 56</td></tr>
+<tr><th>Math contests</th><td>30</td><td>61.12%</td><td>1.701</td><td class="bad">1.823</td><td>22 / 160</td></tr>
+</tbody></table></div>
+<p class="minor">RMSE in percentage points, conditional on fixed responses. Conditions share prompts. Savings measure expected generation tokens in replay. They exclude grading and scheduling time. No increase in model capability is implied.</p>
+</section>
+<section class="row" id="resources"><div><div class="eyebrow">Resources &nbsp; / &nbsp; 04</div><h2>Check the evidence</h2></div><div><p>All results can be examined without generating new answers. Run the archive checks with Python from the repository root.</p>
+<pre><code>python3 -B -m maj.verify_paper</code></pre>
+<div class="sources"><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/ppat.md">PPAT and LURE comparisons ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/cost_opt.md">Adaptive audit controls ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/holdout.md">External validation ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/parser_price.md">Answer parser audit ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/tree/main/results/maj">Machine-readable results ↗</a></div></div></section></main>
+<footer class="wrap">Consensus Provenance &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; Research draft <a href="#top">Back to top ↑</a></footer>
+<script src="moments.js"></script><script src="plot.js"></script>
+</body></html>
