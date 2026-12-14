@@ -1,0 +1,158 @@
+{
+  "cost_opt_lite_sha256": "c84ed4d38b15e0eb16d1fae084ddc49e82ddc7cbc9e43c1348859e4c2cd052b6",
+  "holdout_cal_sha256": "e8e5d3464b05257eb6c3a632a396929b362922dc30e116a859d7f9afb9da05b9",
+  "net": {
+    "adaptive_error045": {
+      "net_once_3500_pct": 31.347778394111767,
+      "net_once_500_pct": 14.467135788378304
+    },
+    "adaptive_budget40": {
+      "net_once_3500_pct": 51.44574954399765,
+      "net_once_500_pct": 34.54364491249968
+    },
+    "ppat_budget40": {
+      "net_once_3500_pct": 54.51207243785526,
+      "net_once_500_pct": 37.588421483292414
+    },
+    "ppat_error045": {
+      "net_once_3500_pct": 28.563507555785968,
+      "net_once_500_pct": 11.65293588201011
+    }
+  },
+  "paired": {
+    "pooled": {
+      "adaptive_error045": {
+        "saving": {
+          "delta_pp": 27.345352140426144,
+          "percentile95_pp": [
+            26.62232862704043,
+            28.101025039119044
+          ]
+        },
+        "rmse": {
+          "delta_pp": 0.016265577637741946,
+          "percentile95_pp": [
+            0.007209450680388036,
+            0.024931025146885784
+          ]
+        }
+      },
+      "adaptive_budget40": {
+        "saving": {
+          "delta_pp": 7.2688430163047855,
+          "percentile95_pp": [
+            6.34793210773293,
+            8.24184089695742
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.63129031048458,
+          "percentile95_pp": [
+            -0.6579464327642051,
+            -0.6050155414615956
+          ]
+        }
+      },
+      "ppat_budget40": {
+        "saving": {
+          "delta_pp": 4.224066445512037,
+          "percentile95_pp": [
+            2.9245249973982226,
+            5.516314219225683
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.74410031890521,
+          "percentile95_pp": [
+            -0.7794421786540294,
+            -0.7071765024455454
+          ]
+        }
+      },
+      "ppat_error045": {
+        "saving": {
+          "delta_pp": 30.159552046794342,
+          "percentile95_pp": [
+            28.944089968579657,
+            31.33543909993649
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.02236532142959996,
+          "percentile95_pp": [
+            -0.0384940548552018,
+            -0.00852623035423511
+          ]
+        }
+      }
+    },
+    "veto4": {
+      "adaptive_error045": {
+        "saving": {
+          "delta_pp": 24.28452153080073,
+          "percentile95_pp": [
+            23.625914562427653,
+            24.99267035076322
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.05923683051259615,
+          "percentile95_pp": [
+            -0.06900553180474575,
+            -0.04932195343332052
+          ]
+        }
+      },
+      "adaptive_budget40": {
+        "saving": {
+          "delta_pp": 4.208012406679373,
+          "percentile95_pp": [
+            3.365900552350361,
+            5.10371084424952
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.7067927186349181,
+          "percentile95_pp": [
+            -0.733970043486911,
+            -0.6806136295793873
+          ]
+        }
+      },
+      "ppat_budget40": {
+        "saving": {
+          "delta_pp": 1.1632358358866242,
+          "percentile95_pp": [
+            -0.0947878082214686,
+            2.3765615834855356
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.8196027270555482,
+          "percentile95_pp": [
+            -0.8569683000051427,
+            -0.782566593088181
+          ]
+        }
+      },
+      "ppat_error045": {
+        "saving": {
+          "delta_pp": 27.09872143716893,
+          "percentile95_pp": [
+            25.926744414473767,
+            28.195270531801885
+          ]
+        },
+        "rmse": {
+          "delta_pp": -0.09786772957993806,
+          "percentile95_pp": [
+            -0.11568553162802125,
+            -0.08411678967345204
+          ]
+        }
+      }
+    }
+  },
+  "seed": 258412,
+  "note": "Each paired difference is reference minus control, conditional on fitted policies and observed panels. Bootstrap resamples seven UUID groups jointly within configurations and seed blocks."
+}

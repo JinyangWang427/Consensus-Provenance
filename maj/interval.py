@@ -12,11 +12,11 @@ import numpy as np
 
 if __package__:
     from .evaluate import ROOT,load
-    from .score import profile,panel,run
+    from .score import slot, profile,panel,run
     from .worst import partitions
 else:
     from evaluate import ROOT,load
-    from score import profile,panel,run
+    from score import slot, profile,panel,run
     from worst import partitions
 
 RHO=F(3197,6300)
@@ -76,7 +76,7 @@ def observe(read,rng,*,homogeneous):
     """One stream, one score and two penalties. Caller fixes grade contract."""
     rows=[]
     def take():
-        rows.append(read())
+        rows.append(slot(*read()))
         return rows[-1]
     rate=0. if homogeneous else .1
     x,t,c,_=run(K,'veto3',take,rng,rate)

@@ -7,6 +7,14 @@ from hashlib import sha256
 
 
 ROOT=Path(__file__).resolve().parents[1]/'results/maj'
+# Contract of replay.sh. Other experiments share the archive directory but
+# rebuild independently. Require every base artifact even on a partial replay.
+BASE_RESULTS=(
+    'asc_ablation','asc_native','cap_control','check_open','combined','frontier',
+    'frozen','gap','interval','last/scores','lock','mean_interval','mt','scores',
+    'screen','screen_control','screen_replay','stability','tasks','transfer',
+    'uncertainty','upstream','worst','zero_frontier',
+)
 
 
 def compare(a,b,key):
@@ -151,18 +159,9 @@ def check(root):
     assert len(z['sources'])==22
     print('Checked 26 grade-screen evaluations, 42 OLMo panels and 42 ranking comparisons.')
     if root.resolve()!=ROOT.resolve():
-        # The separately packaged transfer suite uses additional raw archives.
-        # maj.verify_transfer checks its own explicit manifest.
-        if __package__:
-            from .verify_transfer import EXTRAS
-        else:
-            from verify_transfer import EXTRAS
-        files=[p for p in ROOT.rglob('*.json') if p.relative_to(ROOT).as_posix() not in
-               {name+'.json' for name in EXTRAS}]
-        for file in files:
-            key=file.relative_to(ROOT)
-            compare(json.loads(file.read_text()),json.loads((root/key).read_text()),str(key))
-        print('Regenerated JSON agrees with',len(files),'archived files.')
+        for name in BASE_RESULTS:
+            compare(read(name),json.loads((ROOT/(name+'.json')).read_text()),name)
+        print('Regenerated JSON agrees with',len(BASE_RESULTS),'archived files.')
     print('Verified 21 evaluations, 76 external task/seed groups, cost accounting and held-out comparisons.')
 
 

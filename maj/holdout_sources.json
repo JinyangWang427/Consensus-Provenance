@@ -1,0 +1,912 @@
+{
+  "lite": {
+    "dataset": "harimo/scorio-lite",
+    "files": {
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00000.parquet": [
+        25216038,
+        "5aba68693f7324bcac493a7bdd2df3736a9c4fb58263a682170b49db4d81ba62"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00001.parquet": [
+        16021826,
+        "250768b76c17ee65b142b2c47d18b261e4af20275b1f8083eea745245e9c2295"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00002.parquet": [
+        16442947,
+        "308a68a3a0b262756d3f662832eb9794a14212657aa403baa27daa170cf7ac7d"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00003.parquet": [
+        23010921,
+        "2fea3bc9b1d048a0eee7a2472faca81bba01078766a599827959cdbbd91551e0"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00004.parquet": [
+        17866387,
+        "150884deb80a4415dd6b1e71f50e15836062e18ee3e3e73b963a3dc5c0994e59"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00005.parquet": [
+        17983155,
+        "dbfda7bb9712a5b2b2d23d462fd9090960e6523a1833bb7feb8063f16cba4320"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00006.parquet": [
+        41229046,
+        "d5a0be8b9c6cd2c527df69721f4b1ebec0f55e3fa77165c0d8c7610871742d77"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00007.parquet": [
+        26027835,
+        "922c084daa6b0220eb666bdcd5436e139726bd08cffa611eae67686a94682631"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00008.parquet": [
+        32314169,
+        "442fef137d2f05cca8474669b1a1a2fda6be4bba6e2407c465e30d67de107724"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00009.parquet": [
+        14974112,
+        "1cd4af78d9111eb6f5dc2b773ed6199133ef3b9702d424ebeda5b32cfa26a08f"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00010.parquet": [
+        37846392,
+        "93fbbd9b55d52fb8ba7e09301cbfe22e0ab055080c00fee6543ab89c44428c93"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00011.parquet": [
+        20898997,
+        "48613ab409bdab444300700eea61456956b32b130dbe009cc8efb87377101d2f"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00012.parquet": [
+        17310284,
+        "f0727871861b41d2e15cb64342cb1e1780f2c58b3dd0f17ff9a0c20a8d54208e"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00013.parquet": [
+        16867013,
+        "58906566b13b1da5f204add21910343965eb0402404cc3cf6b3a4827b1e25aa0"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00014.parquet": [
+        24832415,
+        "814e4bcf0fa21811b38a6c9bc4916ad9ee865f52e18e98e2b54b5d5950001eb2"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00015.parquet": [
+        23038359,
+        "ddf39737bf412c84577f38fe6b9c2d431b50e93e30a9699a0d7f6eb6dfb89f1d"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00016.parquet": [
+        34540489,
+        "fd202d21e98075377134030762e705f97a5a21445c959e49ce4f11210bb93c12"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00017.parquet": [
+        17513575,
+        "c9b2185624dc78ba6fec626c1033dbccf65d8cada2b35b24b8fea0becc14595d"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00018.parquet": [
+        17937712,
+        "4f565f708ea6e7dfa9bc313211d4285b8f9be887a8c2e95eef2141e52310a5a2"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00019.parquet": [
+        26214749,
+        "455e8657d726e547744cde1bbfe0f1aec90b8266147e7eff9d972ca35a2edae0"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00020.parquet": [
+        35692860,
+        "33b35d8ebcf8818350b4384030eeb09cce4feba2a0c0ed962395def319beff9f"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00021.parquet": [
+        45984852,
+        "f136718a2e526681feb8310e7733b4d23aba9c4acd359393486256ecb812e7b6"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00022.parquet": [
+        18339813,
+        "d6c6d77e40a0f05433cf998e2b67eb0df608a20cbe1de13b8c599287ae4d193c"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00023.parquet": [
+        20405836,
+        "cb9feef1254ac8b5503d64ad1435fe5b0b709cda1b00d42f77348fc5df6ce434"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00024.parquet": [
+        24860049,
+        "e3600f651a57efde436b73910bd5bf5ceff7d0eae41f6077a2c15a5ac47fe5a8"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00025.parquet": [
+        32904556,
+        "7ee60d643ffbaa04debb6a6993f1148b5e6a2681933c577f25f0a56532a8d1a7"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00026.parquet": [
+        15763279,
+        "b4da5b0b41506fd90755d5be84cccf8f3ec356424326ffb3697e5b45268106a9"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00027.parquet": [
+        23942556,
+        "f746552b940594c420168da7c36dcda72b9815e76400291ac56a4e0e21e042b9"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00028.parquet": [
+        29465233,
+        "ed9f2d5c90b0dd2f7497f05824f468fd21f2475d3797ada53d2b7c72c13d014e"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00029.parquet": [
+        30888102,
+        "251ccd1604f86127f4384a27461838e60357fd6adea5321aed668faad5ddcc56"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00030.parquet": [
+        16410358,
+        "406c8edfc47c939570a2962aeb4f0f3b88150b5d03e5128d1a7b529d980627ac"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00031.parquet": [
+        15950093,
+        "f969e206fec885a8c64a76fc0aa70cd10dbb0cf407c7220acafb564d4418773e"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00032.parquet": [
+        24583344,
+        "e0c3276f656fd9e71d058eaa2ae287e0c38fb09f5d797c188044149b9425f4b0"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00033.parquet": [
+        18098366,
+        "f9f7e9a5646a0eb248d060ed374a92569e53922a988b305b83a486b5b017168d"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00034.parquet": [
+        18006805,
+        "5ab06f7b0e9e45ee97f64334c1b3cba5e264337988a2b6dbbc58fbe92866e47f"
+      ],
+      "meta-gpqa/Qwen3.6-35B-A3B/super_gpqa-00035.parquet": [
+        20686566,
+        "cd5ddf15b456848a36ea02fb0c8509d08580a5135f4c9b26dbda418a8f00fd3e"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00000.parquet": [
+        11574294,
+        "c0856b8e8a6f5ec8de5da73a3bd7055e4cc0f4dcc16d7feb0c1085f92683105f"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00001.parquet": [
+        4524275,
+        "b03dc76701568e89a62730c8dd47918090470d1f8f90889e2b9cf392ca582427"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00002.parquet": [
+        4212504,
+        "c60a65aa320e0aa809a597584d5bbe1f0afa13db6ac8e6d29f3b65c2ea68cbbc"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00003.parquet": [
+        5278961,
+        "453b0489cc3e186a1e43cc30801baedec5b8006a41dd43f7682cc6091ddb3396"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00004.parquet": [
+        4598639,
+        "eecc6ed4a935ec99280d8005926642408c8653b1be63a2241a0948ea44d107f5"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00005.parquet": [
+        4814886,
+        "f2fa2ca56fa3633091dc7722647b39f4ac330bab135f03c7ead38b321033a20a"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00006.parquet": [
+        29489243,
+        "56171edeafdea448f4a589f84d297a98cbfc86b7401730dbb4b9f5c9e72bb171"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00007.parquet": [
+        6616190,
+        "e51101050090efba2746499a41131f34754b7d2c59b0451385eac1b066d95117"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00008.parquet": [
+        26813907,
+        "532f139eb851190b878b2725f417369f2032a11eca499dff489cc04a7b61728b"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00009.parquet": [
+        4380333,
+        "b748c9bb91e36090e255174518f10ea8dbffefbaa3bfd409b5f32260a3f73639"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00010.parquet": [
+        27824642,
+        "1e1fece890b538b0a27902887ca8edfea597c89c32397ff2b9a8801d8c87d1b3"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00011.parquet": [
+        5268323,
+        "6cffa7b9425c48b5951ffcfa29923eb7897914e8837b674ddd51ddee3cbd357f"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00012.parquet": [
+        4499731,
+        "b42e2eb101657fb3481ff079aecf71d9649317030c3802ac908c326febd3e5d7"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00013.parquet": [
+        4449689,
+        "d0cb3a75fcd58598373f2875b82fbf93dfd946dab1091c4541a4865e8a412221"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00014.parquet": [
+        15824589,
+        "8f35911abb3610f766bf441bb31e5d1ebf4afba0e5d9c4e8a6bd8845cb6bded7"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00015.parquet": [
+        11717424,
+        "41ed6242f2b4aa93349231855cc1abd7c9e30ed99964bfafca39f95167aee268"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00016.parquet": [
+        18743862,
+        "e9c5ccea8f8f73322076b7468cfac3c7f99ee58ac485e37a1fef922babea246c"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00017.parquet": [
+        4203049,
+        "cfc235383ccdeb383a3f39c1936efc4e50312c69f2724135676d270bb7c55824"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00018.parquet": [
+        4561382,
+        "264eb473c0df302a77e531ec7813845c0c3f23c45e49a076527bbec8ec5b0815"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00019.parquet": [
+        5440804,
+        "c35b6d3a5614669d8c57bd0f73ed9796044e11578f052b7994affffbf1bbee84"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00020.parquet": [
+        29200432,
+        "e9a17f61b4451acd446401e81cd1440dd14ea411911710c2a275ae6daab7e81a"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00021.parquet": [
+        25156499,
+        "c1fcde7022232a8f2371d67bc82c086caff7af796cab848bf66ad5b79993424e"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00022.parquet": [
+        6260453,
+        "420f056757e29767e2b99010c3e631fbf77940f2e17ee40dc1d2de50d3c90120"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00023.parquet": [
+        4368392,
+        "8e07c1776baa1377b1f8b43e14ba47a9e213c83b99029fb8cf8bcbf81f249e6a"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00024.parquet": [
+        11229894,
+        "8f5c1fcffd017c0be50d6f568cd1ddb05ec0fa52690af79f29444a2d0e78d620"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00025.parquet": [
+        17400805,
+        "cd7c92f817c53317c4016b2712098b044a8d8873121f25a7eb10345459b0fc2c"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00026.parquet": [
+        4323153,
+        "a8cca66a126f383c291897e53b5f1831669b4484e4c4623fd4f559299784137d"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00027.parquet": [
+        9467659,
+        "aa2dc7092c947c5b2932efbab8cecc3573b5fd5afed025d3edf261d86b600156"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00028.parquet": [
+        8352329,
+        "76dcfa24a5a3e6534b6b76814423245d9ea4876b7efc75e6e26574744dc5cc4b"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00029.parquet": [
+        21205028,
+        "dbdb9488f5239437447359e859aef61e7106956866429796a727bdfb2170eaa9"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00030.parquet": [
+        4405314,
+        "16c89a311839cdf3c7351e59b6064fd8bdf8267e99672a6b3a9b030848272eac"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00031.parquet": [
+        4243737,
+        "dc38b5ed11b4b5a368df2ad4093bbaddfdfddeb16388b4bc83d0f356472fb9ab"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00032.parquet": [
+        10912742,
+        "7509be067909484985c196ef6b2b785d79002d419a9924c272e1bd4b449647a9"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00033.parquet": [
+        4804299,
+        "645bdf514f4ed02e022eafef65e610425ebc5ea9577a22ffe30f96014a791c1a"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00034.parquet": [
+        4606075,
+        "a4555799877091fbbf2c13f4a94cc535a7b75bdf98ad26bd73ccf7a9548ab376"
+      ],
+      "meta-gpqa/gpt-oss-20b_high/super_gpqa-00035.parquet": [
+        6360311,
+        "dc6c57300a991fdf56c4792cc4fb745e34c185fd24e5cc28cc345c4353daf610"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00000.parquet": [
+        4651141,
+        "06d17905d6faadbfca373e9b808ac6f656d380b97aa284d280aee30539284573"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00001.parquet": [
+        4085939,
+        "d64ec45f539d64a40c824ccaee14ee17716b51a596eae5863d1ba835fe4e036a"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00002.parquet": [
+        3997931,
+        "722e8cac89f8e7d90df1a1180a08307cc84199fc87e5001cb3c0f9547a73bdd8"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00003.parquet": [
+        4272771,
+        "72520e05a60e6cd79ca50f1127f740ddcd8ef41f3784507021e3e7fcb250b6bb"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00004.parquet": [
+        4200137,
+        "faa40708aaf5d49697b86a6d0f411f1b782eba59d24d2cc165db619e143bafbd"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00005.parquet": [
+        4285644,
+        "3064d08b758f5812b6b36452f8cae77e4c36aa27132afae1730f80a878baaada"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00006.parquet": [
+        5721537,
+        "d6eb3d6bd3343bab147afb46a6b309f61f43023296e7a2970fa3958ec5172e8f"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00007.parquet": [
+        4655406,
+        "f05914109c9e29c8efdc7062c658740f2fec17c9b9052edb5111f5bc32abfd4b"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00008.parquet": [
+        4764168,
+        "deee3e5aab0259b8e0f7349bbd59ed57c7e7d710b0099ba201f00036ddff2611"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00009.parquet": [
+        4027234,
+        "1779e9de0a43762ebadf0a775fa9391d086ceefc0bc613f00791d3f82ace738b"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00010.parquet": [
+        5204457,
+        "ebb8ad6e418e92833a630c4de0838892d4d4196ea624d0013bdfcfe45f8b597d"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00011.parquet": [
+        4441309,
+        "813193c165bdb1c5dfb79309e3b688b7c326d01afbb1ae82b9a332deffd80a01"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00012.parquet": [
+        4154115,
+        "8f09d94a954625037627d40937b4c5f23a82e7aa222f1dc363bcceedcde89659"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00013.parquet": [
+        4013788,
+        "53883bf2819cb4f805338be83873bb89c25a4349a20d28c5e223f3d6faf76cfa"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00014.parquet": [
+        4438300,
+        "14549a5637f7308b24e4f3192166e2261bca5c9a3a45457bb5df484fd74af25f"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00015.parquet": [
+        4492206,
+        "fc78916fb09ad7874eff684bc5941b74a27c0c2d90c1a0082ae14ac9c7d8ac5c"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00016.parquet": [
+        4838840,
+        "09b170940a5349cadeb6e1df7c0ae3d6977688505152974ba2f8338b5cc860d2"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00017.parquet": [
+        3946160,
+        "0f837214292acfa5dd3cb33756d864a2af81fbc4544b5d21256abfef7fcd142a"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00018.parquet": [
+        4274934,
+        "f4dc9cabf3156c9f7e720a7950d338437864da24ec550e9024b67a28c9bfae33"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00019.parquet": [
+        4607876,
+        "c984cd83abdf55e91a2c984bef6d24b11940a1419c11e1f95e026c7b18c867a8"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00020.parquet": [
+        4921052,
+        "aa4c8abe5c6a26d7e9ea4178030630a2274b09b6b4a1ac97823ec79c1e8235a9"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00021.parquet": [
+        5006152,
+        "85ae9e061a3a22c3012dd94e9bfb7286c6370a71609bfa7c3a225c5382494a1a"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00022.parquet": [
+        4244158,
+        "d98628a99eabfc073916ac02559e02b54d7bfdeea1709b6b561ae3b18c345a13"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00023.parquet": [
+        4193197,
+        "1403ad2d743a24da968f722825b35e99df32a1ad2f14bdafb5d234968351d34d"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00024.parquet": [
+        4657246,
+        "817d760b443503a91af78e22ac0b881a19a67550545047a6db4a733a089a34e3"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00025.parquet": [
+        4798789,
+        "89e431b51972492840dfbd9cfb4651a3a47598cdbaaef2d3ca76586552da3c37"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00026.parquet": [
+        4079077,
+        "f1c2750f26d639351dbb14c0b9430b3604ee555e0a33762a01e0f15d7eb00d58"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00027.parquet": [
+        4497902,
+        "dcefec9c7e78f266563d20c5d2b5b0598449922698de70cc50b611a8736ced0c"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00028.parquet": [
+        4574398,
+        "e33a3056d41410d59c5ffc93f41843a8c510483569c27f4a05826e76d3eb7af0"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00029.parquet": [
+        5014646,
+        "0ccf4cc3d0807f64f2cfb334b4c15599e238f910df03e86dca2da495e0cc28d7"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00030.parquet": [
+        4108056,
+        "9d02a5e6ecb1839d2d8294436a08d9a8a11e901fe14c9f480012b1d41bb5fe94"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00031.parquet": [
+        3866886,
+        "5b305b6476a35823ae5ab89f0c6ea1fda9c71ab15364bca42bb14c5d8355834c"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00032.parquet": [
+        4462411,
+        "6957c2c35a945fd2e453f87a68374c228129d9e1c52cd02f7a48aa53e29f133d"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00033.parquet": [
+        4250420,
+        "a859cb7571da434cf931129870158a15c862064e2c2bfb14fd43206ded12cac7"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00034.parquet": [
+        4302513,
+        "56e27687f98318b32049e3fa6d7fee1b269526d7abdd10bbfdaa06c2bae73d6c"
+      ],
+      "meta-gpqa/gpt-oss-20b_low/super_gpqa-00035.parquet": [
+        4219229,
+        "fe370fde462718c30317f62c49bf34c25cd3c2753543b2e2381d1e4cd85cf23f"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00000.parquet": [
+        4650938,
+        "8e2932ad63246ca540ae36025c8a46b79c5b1ff7cac65b69204f510d910d8958"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00001.parquet": [
+        4219860,
+        "695f6f7db4a291135b52eca3470de7a526e9747ade2899e79e2a9cc9b20ce231"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00002.parquet": [
+        4123722,
+        "66b4a60deb6b1033a12fddad3d80b48fd5b8c3cdc791a153e133503423d29cdc"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00003.parquet": [
+        4414630,
+        "dad73f9b8817f89802206b688fdeca6a8a8ffeec4a3b51101e7259776bf7af74"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00004.parquet": [
+        4269290,
+        "66880a02fd0ef916e36b5b70e9fdccdf60aec4b97c61559bbf1b5d83a2b80970"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00005.parquet": [
+        4403247,
+        "1b36ec1c493bd8422d62a983c574be73ae39f486e0cf4062bff67ccb95d8828b"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00006.parquet": [
+        5529423,
+        "cf3118e71ce9d4f875025590a0a7f251bc68da8b50befa98f34af8ff3774a3e6"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00007.parquet": [
+        4668139,
+        "7f162ce27851e0e91d6f0c70798e6e3fbc9045ff1b97343cbc4a35331a550d7a"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00008.parquet": [
+        4694776,
+        "2e1205497fb7840af9b8077e348697f7e02a738889b8c2fd770a384a745156af"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00009.parquet": [
+        4116503,
+        "a8a838460d70a567d9ffb157c343073dbcd6064584823a2413155610a8730acd"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00010.parquet": [
+        5141024,
+        "04cbc17b08df492f60b92b227b22f385d3424aa99b02da5b9d13fc0e75ca75a1"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00011.parquet": [
+        4473905,
+        "4ac9495ca6942c27614277c04bb010ff4e5ea971e8ca3824a73ddea2bf215f4c"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00012.parquet": [
+        4244499,
+        "b7829c55280cd0d59d1cbd95cff02db018fac12bdcde7da0a5f7ed840c08b376"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00013.parquet": [
+        4088096,
+        "c5edf75a210d51f430809263bdb11ff18e9bcafeed7b95fd6a2b09d1b88c898f"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00014.parquet": [
+        4516166,
+        "21b3a84cb25f76dc4167fbaca21c87e2bd7c182f5c4c938d6e949c4b062c13b7"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00015.parquet": [
+        4481538,
+        "dcecc94a84b76908af04d0bcf4b8d51c0871f3d5da8029c131351417406086c5"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00016.parquet": [
+        4825462,
+        "cbd6eb4086c76248f3a3bd0a703217ee2bc4dad012fe91d557ec2d3a3669c18a"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00017.parquet": [
+        4052974,
+        "c0b463545f94bb4f42c89485249339fad4d190d066dfe07ab25c6ee15209f4aa"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00018.parquet": [
+        4304192,
+        "0e52feddb0f3218facf8476a1de4854e404e13d20069ab4c3d004eb3eeba9fbe"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00019.parquet": [
+        4635018,
+        "593832b2e89e76864f04c980086c51dd281559654311fc89a214ad768d712c40"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00020.parquet": [
+        4991178,
+        "f4e01789ee0e09ae780deaf694e293b9e93f2974b482a27eef3bbe99fbb01360"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00021.parquet": [
+        5015500,
+        "4fe2d5c6a187d8b6a6f47ccaf5013d74892e5baea4a6f7dc5afb646f89bc8250"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00022.parquet": [
+        4285794,
+        "49438d739f60d21db9d6847378185b9932ae700572c058b12585a730e04f28d1"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00023.parquet": [
+        4267120,
+        "3e54ae8bbed1d70fa1a0a47a1ca975d5b60b6c37b8c73d86cc0d13d265519f43"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00024.parquet": [
+        4617940,
+        "463281799814274ae18cce20b46efc350fa014930966be522a477cc318adde71"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00025.parquet": [
+        4718916,
+        "f335953e9a99a0ec54e079807194179eb0bea9b6ac46e905bcb0968a52c3843d"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00026.parquet": [
+        4133795,
+        "5f500ba83c45e2bbda1af79a47fbce851701c8986fbe47b1bf37e8c4c170dabe"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00027.parquet": [
+        4523024,
+        "adc5ca151871610b92f707bd30b6d9f2d5a6e20d4307d559d073644f9299a76f"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00028.parquet": [
+        4617416,
+        "31fd20eca4fad072dce52d40fc05ef77b14538b890106a0d14f075d91210a14f"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00029.parquet": [
+        4872179,
+        "8e1f5e9e4ccdd7aaf34fe94e94a3f29ef2e4ed9eb73781b92b49385e07c1ef64"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00030.parquet": [
+        4181442,
+        "f3dd875aad97ef5181f3d2179ffde44b95ee083e222ec9feebf01b77e02b3ccb"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00031.parquet": [
+        3979014,
+        "ec6203a5d3ed6dbfe34718899a7e2582d7587c8deb8b9e0cc81be24fe9a5ac8e"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00032.parquet": [
+        4511681,
+        "3c96b9bd8c3bd9ebaab4e1ef26ab75215286d7fbd9b12863254576810f7afecf"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00033.parquet": [
+        4269674,
+        "f36aa1ca96eab3060b03c9c977f6398e259461fa48d3a578806c1821dbd5065d"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00034.parquet": [
+        4344851,
+        "6f440e0436aa7d1e59253edcb7dc7daa11f96a2603673f24d17707b5f21ff5bd"
+      ],
+      "meta-gpqa/gpt-oss-20b_medium/super_gpqa-00035.parquet": [
+        4271409,
+        "99229c111f67a1ca9fa68e051aecff175817e8cb7ff9e0a853034f9ab7cbc795"
+      ]
+    },
+    "license": "mit",
+    "revision": "8a00506b9f016b7136b366f105f137d5947d5093"
+  },
+  "trace": {
+    "dataset": "harimo/scorio-trace",
+    "files": {
+      "meta/aime24/AceReason-Nemotron-1.1-7B.parquet": [
+        16655823,
+        "e8af523f8b286f1dfc9a6fdb8faf947971fd96ea620b206f30d288d1538c188d"
+      ],
+      "meta/aime24/Bespoke-Stratos-7B.parquet": [
+        11904933,
+        "254d2603e50d883d92703add3bc2f0c522c4c2718fc2d8e6167a4b6f03de8981"
+      ],
+      "meta/aime24/DeepSeek-R1-Distill-Qwen-1.5B.parquet": [
+        17446360,
+        "ab864b1f5f3cb4fb57bb62a3769281981c99925b3414f112290fb6e77db09115"
+      ],
+      "meta/aime24/EXAONE-4.0-1.2B.parquet": [
+        23861560,
+        "365189585a0bf35d8ff4a74ce3655170774596e9f7c459b73779afaa0e8252f2"
+      ],
+      "meta/aime24/FuseO1-DeepSeekR1-QwQ-SkyT1-Flash-32B-Preview.parquet": [
+        12470676,
+        "06927f806be561d219a7be3a37cd0af8b9d6bf39700ec952eeee6687e91f2697"
+      ],
+      "meta/aime24/LIMO-v2.parquet": [
+        19550568,
+        "63cbb092e4d6caec23b83fc2b7281593ae87acbeeb00b9985043842fb316418d"
+      ],
+      "meta/aime24/Light-R1-14B-DS.parquet": [
+        13704009,
+        "5dd7ff3c7504d21bc3a62ac9ffb9d4e0aab5784b83a522025960fddb6521f4f4"
+      ],
+      "meta/aime24/NVIDIA-Nemotron-Nano-9B-v2.parquet": [
+        17967020,
+        "3396cb2518f99645b0ab5d55c92223099a1519f296a909a5b532444c3fb71109"
+      ],
+      "meta/aime24/OpenR1-Distill-7B.parquet": [
+        15099390,
+        "c7791a8978229e4e46f184e7752dc5accb6b6b613819471b2e23d651667b8e4b"
+      ],
+      "meta/aime24/OpenReasoning-Nemotron-1.5B.parquet": [
+        27227816,
+        "ee3d40b95d6abb19eeebf1cb86a9fb6d1373902fb037d1294fb971a65012ad1e"
+      ],
+      "meta/aime24/OpenThinker2-32B.parquet": [
+        12748501,
+        "c5a66058582110a603b622fac941b1530acd22a9c8d50e0fee73171368dd75b6"
+      ],
+      "meta/aime24/OpenThinker3-1.5B.parquet": [
+        25070126,
+        "886a24ae8372e38819fa3c8412f3b9cfbb7b2d9a159892b926cde72ef04e5734"
+      ],
+      "meta/aime24/Phi-4-reasoning-plus.parquet": [
+        18780206,
+        "532f427fdd126d30058281ee175b6ad81b828335743d22c0d6dab73e88f867ae"
+      ],
+      "meta/aime24/Phi-4-reasoning.parquet": [
+        13921256,
+        "9a07cfe9dd5c07024428e1aee417a13fcceffc2bf9aeeae09d3d4113a95ae271"
+      ],
+      "meta/aime24/Qwen3-30B-A3B-Thinking-2507.parquet": [
+        21506397,
+        "45973f4bc4c8d1504ca2629028f5c9d81b0abb7907398e64e857b53d86b6ee66"
+      ],
+      "meta/aime24/Qwen3-4B-Thinking-2507.parquet": [
+        25086949,
+        "ddf6496c5580e3e025f9c819214b1025c730b00a7b4da3dc3be69ae9a020a12f"
+      ],
+      "meta/aime24/Sky-T1-32B-Flash.parquet": [
+        2352045,
+        "3df8f90df231b2215a6b70458722c2fbdf67978a757f82b8ea164b5eb084cda5"
+      ],
+      "meta/aime24/gpt-oss-20b_high.parquet": [
+        17621651,
+        "d523957fee51c3b0f805d5902316d7932f0906ca89e8acda7d7a1baafe6acc6f"
+      ],
+      "meta/aime24/gpt-oss-20b_low.parquet": [
+        9949840,
+        "931d8736293c178892302a19152a1af4ae13bc91161aa202639a2709bccfaf1b"
+      ],
+      "meta/aime24/gpt-oss-20b_medium.parquet": [
+        14122565,
+        "4224920bf35119a451673b3fe22f219e575808e141dc21d46dedd957624fea23"
+      ],
+      "meta/aime25/AceReason-Nemotron-1.1-7B.parquet": [
+        19205531,
+        "4cfafc0775bddf17ff319c55906bf81ed4060b4f0c2ad956a02edcd5bf8add2d"
+      ],
+      "meta/aime25/Bespoke-Stratos-7B.parquet": [
+        9383581,
+        "7cb1651be2281afde87e89a48868ddb35da98814a58893ad80a07e28bfd8a3a4"
+      ],
+      "meta/aime25/DeepSeek-R1-Distill-Qwen-1.5B.parquet": [
+        17000723,
+        "45d2b45d1242167438ad666ef8d9b782fe9d577679e72d044869e8d8a563bd3b"
+      ],
+      "meta/aime25/EXAONE-4.0-1.2B.parquet": [
+        24748905,
+        "8b7379cb1f0379a2b84420d07bb4dc87370bc4a43732cdcd9bd8428dbd94e696"
+      ],
+      "meta/aime25/FuseO1-DeepSeekR1-QwQ-SkyT1-Flash-32B-Preview.parquet": [
+        14229864,
+        "0b26ad8166d3f2fbc83e9ab664e1d5ea0696d82ddde16e2f6888db96fc953dab"
+      ],
+      "meta/aime25/LIMO-v2.parquet": [
+        21061984,
+        "b24596158f8a61a55827242ac9dd07f10871746290e14cf0bc265ae36240f233"
+      ],
+      "meta/aime25/Light-R1-14B-DS.parquet": [
+        15628441,
+        "1985ff1791a1fc2c3e312b1aea5576242d672fbcf31250c7ca2ff88d909623e1"
+      ],
+      "meta/aime25/NVIDIA-Nemotron-Nano-9B-v2.parquet": [
+        20367277,
+        "4767e04c176aff644595af7000ce1ed57575b3b5575163bab9d0d52683974cd9"
+      ],
+      "meta/aime25/OpenR1-Distill-7B.parquet": [
+        16476648,
+        "6ae68ddc128709b33f4b49ac676dd79dd688f15030d340c6f04757734c2fb7c7"
+      ],
+      "meta/aime25/OpenReasoning-Nemotron-1.5B.parquet": [
+        28856317,
+        "153c77f8bbcd1c9ebfc086d18fce00ed968b16ab9b919ac88fedfe0b83af02ee"
+      ],
+      "meta/aime25/OpenThinker2-32B.parquet": [
+        14645232,
+        "2f6442817aad2393f5426c99546bcfff0f74e4ce4fc9b312df39022e3af5412e"
+      ],
+      "meta/aime25/OpenThinker3-1.5B.parquet": [
+        27081648,
+        "566b04bed365d7e4c635f5b734ce44fcbe37fa2b14803c4b6258dc5d182f94ee"
+      ],
+      "meta/aime25/Phi-4-reasoning-plus.parquet": [
+        21437294,
+        "8578a9121aa8f86cbdd20c0b27f446f6fa61730c28f2265f55e2950d66cad7fe"
+      ],
+      "meta/aime25/Phi-4-reasoning.parquet": [
+        15995077,
+        "0486ee91296c05e8d4140f15a237ba068cee3b6ed01a8d7ba704dae0e895f650"
+      ],
+      "meta/aime25/Qwen3-30B-A3B-Thinking-2507.parquet": [
+        23464813,
+        "0d5556fb7a6c51d020a6df9df27839221bb09abff1c85d57bff9d0c7ca7a03c5"
+      ],
+      "meta/aime25/Qwen3-4B-Thinking-2507.parquet": [
+        27316560,
+        "bed67490c4311fd62825b68078b232d41a4b05b64a95084627ee6e8cf2bc7d9b"
+      ],
+      "meta/aime25/Sky-T1-32B-Flash.parquet": [
+        2039609,
+        "9b878c795c7f10a0406793c446fb73bd5487eeb461ca1fbaf917ba2996c349f5"
+      ],
+      "meta/aime25/gpt-oss-20b_high.parquet": [
+        20669975,
+        "1c915378d6c7007dcc1e7d669c75e57c4888c2099e9c50c8949c22f454698388"
+      ],
+      "meta/aime25/gpt-oss-20b_low.parquet": [
+        11556750,
+        "25d4c68068b55ac6deb3937a82f9f54ba96a4aae9d64dcd0dcddfbc952529f2c"
+      ],
+      "meta/aime25/gpt-oss-20b_medium.parquet": [
+        16882773,
+        "b7120758d7169dbd9452d66445f54fa9b63a551a1deb887d6768eaca5d6f5e8f"
+      ],
+      "meta/brumo25/AceReason-Nemotron-1.1-7B.parquet": [
+        14939703,
+        "28d68e216f989665919724d497f6a38c6e443d2af568f52e10084d1979c4c7b2"
+      ],
+      "meta/brumo25/Bespoke-Stratos-7B.parquet": [
+        10919669,
+        "e025914a735fb1347f80c8c124d57eb78a4e74fd07024c97dbdd319fcaf789d5"
+      ],
+      "meta/brumo25/DeepSeek-R1-Distill-Qwen-1.5B.parquet": [
+        16274169,
+        "d388913c5542c1a5cdd73ad4a38a3af79b5dea0aa95747a26d7cfb15ee906b34"
+      ],
+      "meta/brumo25/EXAONE-4.0-1.2B.parquet": [
+        22390345,
+        "755310faa8cd20c0abb5268c1a59f903e7d6ec2fd0238fbb2a789ac39e7010e0"
+      ],
+      "meta/brumo25/FuseO1-DeepSeekR1-QwQ-SkyT1-Flash-32B-Preview.parquet": [
+        11350269,
+        "eedeff6ecd49b89cc2294e143f05cc98d9672492b1f043e0423ce4f0adaefdcf"
+      ],
+      "meta/brumo25/LIMO-v2.parquet": [
+        17465499,
+        "af70b1b4ec1606ce818fa0a2ec56058c6d8c61596f9efd8c97b216860ddc0fd5"
+      ],
+      "meta/brumo25/Light-R1-14B-DS.parquet": [
+        13409148,
+        "4cb370f8bd632d19e5daf6633f192670b53c83068b50d33396c989b36fdd558e"
+      ],
+      "meta/brumo25/NVIDIA-Nemotron-Nano-9B-v2.parquet": [
+        16896412,
+        "74ef113376573cc34194f2a0e10c7372e9b51e96e3dde9959c29b86822363373"
+      ],
+      "meta/brumo25/OpenR1-Distill-7B.parquet": [
+        13561887,
+        "220a23802e392c4fe2fb2fa6713f8b8d68d445ebcc4e9f47a6e6a3f5253fee92"
+      ],
+      "meta/brumo25/OpenReasoning-Nemotron-1.5B.parquet": [
+        24286594,
+        "5f403e2dd0963b07057e04bf9866774eb8c26dbca55f3738d5e083c51a70e689"
+      ],
+      "meta/brumo25/OpenThinker2-32B.parquet": [
+        11412850,
+        "3c4b8c882f41f9ada758651d45122e8d0384e31d0c3851b4dd20e47d8955d53d"
+      ],
+      "meta/brumo25/OpenThinker3-1.5B.parquet": [
+        24149934,
+        "164517fad5d5db9dd2eb415d3c70e93af2f39e426afa65cb1127b70c07ab4eca"
+      ],
+      "meta/brumo25/Phi-4-reasoning-plus.parquet": [
+        19414083,
+        "5b065f834680e4fe645c8313a9fc208f291e83941927c214cb2963f0a8e0c958"
+      ],
+      "meta/brumo25/Phi-4-reasoning.parquet": [
+        14587320,
+        "6be735f0172b6f844461ccc95088a22eb64c855347254a6a748f3ca44f0d085c"
+      ],
+      "meta/brumo25/Qwen3-30B-A3B-Thinking-2507.parquet": [
+        21484038,
+        "7294311e709d923d3e156411a67bc918e6baefe603b0819cafc1bf015dc2a6af"
+      ],
+      "meta/brumo25/Qwen3-4B-Thinking-2507.parquet": [
+        25678838,
+        "e6702d198f5caeea1327b6b6666d47cef86ec6c88e195644af6319b53b6f4d43"
+      ],
+      "meta/brumo25/Sky-T1-32B-Flash.parquet": [
+        2067817,
+        "f2cac8ccd5e7fe9b7a8855b10179a9ac58b58a54806b433b59fd2e8f2e62db59"
+      ],
+      "meta/brumo25/gpt-oss-20b_high.parquet": [
+        23337182,
+        "de7f56a318edf446d3e75e251e8ac633794590d2939cf80dcdd06f8597a1ca30"
+      ],
+      "meta/brumo25/gpt-oss-20b_low.parquet": [
+        2472246,
+        "6b49ed2c91d5733ad5430060db1c05c903d348f9d846482b3756122a70d99929"
+      ],
+      "meta/brumo25/gpt-oss-20b_medium.parquet": [
+        11613910,
+        "22a547c7bce44ec76516c31375e6ecd6b99e92ea423d3306cf8561ea483c6246"
+      ],
+      "meta/hmmt25_feb/AceReason-Nemotron-1.1-7B.parquet": [
+        22360881,
+        "4445abe6b9ef45cbf51102d61de23e6a2d8deeca8fde58cc6ce7366e8cd222a3"
+      ],
+      "meta/hmmt25_feb/Bespoke-Stratos-7B.parquet": [
+        12715850,
+        "8e0f406dd297d303835f6a1602a2cafc91a16297ee8b00cde54306a842b86cf6"
+      ],
+      "meta/hmmt25_feb/DeepSeek-R1-Distill-Qwen-1.5B.parquet": [
+        19609742,
+        "91f38181e8d334d92441dc1edf43686e170509dd7f8ab39be06f9e92b61f5dfa"
+      ],
+      "meta/hmmt25_feb/EXAONE-4.0-1.2B.parquet": [
+        29246837,
+        "368752331fb6a3322f057d9b1e1569e7a54750db5cd2ad82a59a4058fa7c360a"
+      ],
+      "meta/hmmt25_feb/FuseO1-DeepSeekR1-QwQ-SkyT1-Flash-32B-Preview.parquet": [
+        16430046,
+        "2c2df2acc984668da6392794b814eb49ba67487ed7c6012215e9d2985c208e8f"
+      ],
+      "meta/hmmt25_feb/LIMO-v2.parquet": [
+        22424877,
+        "97080662caa6f924bdcba73da2e1a96c3bcb0e90dffde8f517fc329c45f61bd3"
+      ],
+      "meta/hmmt25_feb/Light-R1-14B-DS.parquet": [
+        18409630,
+        "fc019d473184429673a62458c2e8bfeb2b32c79d66e029622aaa3772d79c8248"
+      ],
+      "meta/hmmt25_feb/NVIDIA-Nemotron-Nano-9B-v2.parquet": [
+        24380235,
+        "46ceb1e11d402de30785f7286e4aa64387b24d8934378ccf33ae728a13d0fcb5"
+      ],
+      "meta/hmmt25_feb/OpenR1-Distill-7B.parquet": [
+        18356897,
+        "aed1b9fd1797395b3e5ea7522217ce89172251726e26dbdce07bbe542f5172e1"
+      ],
+      "meta/hmmt25_feb/OpenReasoning-Nemotron-1.5B.parquet": [
+        30516564,
+        "75bf12cb5850b8dda28cba00ab83a8aef717d311f0605693b8dca6ed171da0aa"
+      ],
+      "meta/hmmt25_feb/OpenThinker2-32B.parquet": [
+        16769425,
+        "d99c24ffc0d1c37b6f563740b3ad3403f6232649417f1a0fef96ca42795cbef9"
+      ],
+      "meta/hmmt25_feb/OpenThinker3-1.5B.parquet": [
+        29669887,
+        "9f6be6e16392d75eb7250c99521ee9171444e9da6b3db608fff68f8390c55a41"
+      ],
+      "meta/hmmt25_feb/Phi-4-reasoning-plus.parquet": [
+        29663029,
+        "12c7f10d4c2a9f6bd7f73d56fa30de664f251b664ae5359d293bcac700524bbf"
+      ],
+      "meta/hmmt25_feb/Phi-4-reasoning.parquet": [
+        22033175,
+        "ccae33966dd2c85d0ed9b203d1e3def77cb0524b8ddf53c6813f1451dd15a857"
+      ],
+      "meta/hmmt25_feb/Qwen3-30B-A3B-Thinking-2507.parquet": [
+        30352912,
+        "ec030eacd867c5d4c287eae84a55b938aafb30850641d63e73dcfc3c4aa26c8f"
+      ],
+      "meta/hmmt25_feb/Qwen3-4B-Thinking-2507.parquet": [
+        32662066,
+        "635125fad150e53fa1e3acfbef0c35aca38ff6977f80c6356d400a43d9d21ed7"
+      ],
+      "meta/hmmt25_feb/Sky-T1-32B-Flash.parquet": [
+        2238581,
+        "2c357950a0dafaae5aa4e0c0fb276963b795c9e535f9d261283b02f0cef60e55"
+      ],
+      "meta/hmmt25_feb/gpt-oss-20b_high.parquet": [
+        32970518,
+        "1e20c7fa60281cb2cb9183a66e89b015573e039bb80ff0de14659891e02199a9"
+      ],
+      "meta/hmmt25_feb/gpt-oss-20b_low.parquet": [
+        2946090,
+        "bdcc398fde8b74688890684bb7eba8d84be4ab8d24bf17cec471d737e868f20d"
+      ],
+      "meta/hmmt25_feb/gpt-oss-20b_medium.parquet": [
+        19985347,
+        "e8e145f4ce242946121f83d57f14091cefb808281b0cf89789f754c17e8f7921"
+      ]
+    },
+    "license": "mit",
+    "revision": "176c59089b2367d569e1062ffe94a890bf3cbd17"
+  }
+}

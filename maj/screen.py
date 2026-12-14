@@ -17,10 +17,10 @@ import numpy as np
 
 if __package__:
     from .evaluate import ROOT, load, summarize
-    from .score import Panel, panel, words, trigger
+    from .score import Panel, panel, words, trigger, count_index, slot
 else:
     from evaluate import ROOT, load, summarize
-    from score import Panel, panel, words, trigger
+    from score import Panel, panel, words, trigger, count_index, slot
 
 
 @lru_cache(None)
@@ -97,11 +97,12 @@ def design(groups, grades, costs, L, variant):
     vote = variant in ('truncated', 'combined')
     screen = variant in ('zeros', 'combined')
     k = len(groups)
-    assert 7 <= L < k and (vote or screen)
+    L = count_index(L)
+    if not 7 <= L < k or not (vote or screen):
+        raise ValueError('invalid checkpoint or policy')
     counts, neg, fees = Counter(), Counter(), Counter()
     for v, g, t in zip(groups, grades, costs, strict=True):
-        v, g, t = int(v), int(g), int(t)
-        assert v >= -1 and g in (0,1) and t >= 0 and (v >= 0 or g == 0)
+        v, g, t = slot(v, g, t)
         counts[v] += 1
         neg[v] += 1-g
         fees[v,g] += t
@@ -138,20 +139,19 @@ def design(groups, grades, costs, L, variant):
 
 def run(read, K=32, L=16, variant='combined'):
     """Return estimate, number of slots read, fee and early flag. No hidden inputs."""
+    K, L = count_index(K), count_index(L)
     if not 7 <= L < K or variant not in ('combined','truncated','zeros'):
         raise ValueError('invalid checkpoint or policy')
     rows, seen, first = [], Counter(), {}
     paid = correct = 0
     for i in range(1, K+1):
-        v,g,t = row = read()
-        if v < -1 or g not in (0,1) or t < 0 or (v == -1 and g):
-            raise ValueError('invalid observation')
+        v,g,t = row = slot(*read())
         rows.append(row)
-        paid += int(t)
-        correct += int(g)
+        paid += t
+        correct += g
         if i <= L and v >= 0 and variant != 'zeros':
             seen[v] += 1
-            first.setdefault(v, int(g))
+            first.setdefault(v, g)
             top = seen.most_common(2)
             a,x = top[0]
             if trigger('veto3',x,top[1][1] if len(top) > 1 else 0):

@@ -1,0 +1,133 @@
+\section{Experiments}
+\subsection{Design}
+We ask whether natural completions save tokens relative to voluntary audits, whether the score adjustment helps at identical stopping times, and whether either result transfers to new benchmarks. We use archived generations so that the unseen full score is available for evaluation. We never deploy a stop rule on the order in which the archive happens to store answers.
+
+\paragraph{PRICE.}
+We use MATH training questions \citep{math} with 64 answers each from Qwen2.5-1.5B-Instruct and Llama-3.2-3B-Instruct in the PRICE rollout release.\footnote{\url{https://huggingface.co/datasets/zach-wang/PRICE-rollouts}} After removing duplicates and overlaps with development questions, we order normalized prompts by hash. We use the first 1,000 for calibration and the next 6,000 in 12 groups of 500. Each model contributes two disjoint 32-slot blocks on the same questions, giving 48 correlated conditions. This split holds out questions from policy fitting. The questions may have appeared during model training.
+
+\paragraph{External tests.}
+We froze the rule before evaluating two Scorio releases \citep{scorio,lite}. SuperGPQA has seven groups of 500 questions, four generator configurations and two 32-slot blocks, giving 56 conditions. The four contests in Scorio Trace have 30 questions each, 20 configurations and two blocks, giving 160 conditions. Each condition targets its own full score. We also examine a parser change on 483 GSM8K-Platinum questions \citep{platinum} with Qwen2.5-0.5B. Appendix~\ref{app:data} details the splits and audits.
+
+\paragraph{Metrics.}
+Savings are one minus expected paid generation tokens divided by all generation tokens, using actual slot lengths. We average savings and MSE over conditions, then take the square root of mean MSE. We report root MSE (RMSE) in percentage points (pp). For independent question orders we use exact moments. For adaptive comparison methods we also sample orders and acquisitions. Our engineering target, specified locally before the PRICE transfer, combines at least 25\% savings with at most 0.5 pp conditional RMSE. This is neither a confidence level nor a bound on individual runs.
+
+\subsection{Does the source of completions matter?}
+Our planned comparison gives two estimators the same menu of early rules and allows each to fit its own mixture on the first 32 slots of the calibration questions. One reserves the correction for a randomly assigned full-read arm. The other uses all completed paths, including cases where an early rule failed to fire. Both target 0.45 pp calibration RMSE for groups of 500. The weights are then held fixed (Appendix~\ref{app:baselines}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule and scoring & Saved & RMSE & Pass \\
+\midrule
+F2R & 83.26\% & 4.811 & 0 \\
+Fifth occurrence & 55.25\% & 0.844 & 0\\
+ASC 0.90 & 49.88\% & 0.274 & 48 \\
+ASC 0.95 & 42.55\% & 0.112 & 48 \\
+\midrule
+Voluntary audits only & 51.19\% & 0.449 & 42 \\
+All completions & 59.56\% & 0.446 & 46 \\
+\midrule
+Fixed rule, raw & 59.46\% & 0.616 & 8 \\
+Fixed rule, adjusted & 59.46\% & 0.431 & 48 \\
+\bottomrule
+\end{tabular}
+\caption{PRICE. Pass counts refer to 48 conditions sharing 12 question groups. Savings exclude one-time calibration. The last two rows differ only in the score returned after reading all 32 slots.}
+\label{tab:primary}
+\end{table}
+
+Using natural completions saves an additional 8.37 pp at similar error (Table~\ref{tab:primary}). A paired 95\% percentile interval is [8.24, 8.50] pp. We resample the 12 question groups 10,000 times, keeping both models and blocks together. This interval describes group variation conditional on the fitted weights and archived pools. Generating the calibration set from scratch and charging it to the first 6,000 questions reduces net savings of the pooled method to 40.20\% for Qwen and 46.12\% for Llama.
+
+\paragraph{Identical observations.}
+Fitting different weights can change which questions finish. To isolate the score, we also evaluate the fixed rule of Proposition~2. With the exact same reads, correction reduces RMSE in 47 of 48 conditions. The aggregate drop is 0.185 pp (paired interval [0.167, 0.204]). The adjusted rule saves 57.03\% at 0.445 pp on Qwen and 61.89\% at 0.415 pp on Llama, with no calibration charge. Only about 18\% and 14\% of questions, respectively, reach completion in expectation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/paired.pdf}
+\caption{Changing only the score on completion. Each point compares the two conditional RMSEs on one question group, model configuration and block of 32 responses. Blue circles below the diagonal favor correction. Orange triangles favor raw scoring. Axes differ between panels.}
+\label{fig:paired}
+\end{figure*}
+
+\subsection{What else could the same budget buy?}
+We added active evaluation controls after seeing the PRICE results. Simple random sampling without replacement would pay for all 32 votes on about 203 of 500 questions at the fixed rule's expected cost. Its RMSE is 2.126 pp. Stronger controls first read a short prefix on every question and predict the full score from observed agreement and grades.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Cost target}&\multicolumn{2}{c}{Error target}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & Saved & RMSE & Saved & RMSE \\
+\midrule
+LURE & 60.10 & 2.074 & 10.16 & 0.471\\
+PPAT & 60.05 & 1.618 & 15.50 & 0.457\\
+PPAT shifted & 60.04 & 1.204 & 34.58 & 0.465\\
+\quad variable & 59.68 & 1.112 & 39.81 & 0.460\\
+GLIDE & 59.64 & 1.234 & 27.92 & 0.449\\
+Two-stage & 59.00 & 1.128 & 40.33 & 0.443\\
+Adaptive audit & 58.44 & 0.971 & 47.33 & 0.464\\
+\bottomrule
+\end{tabular}
+\caption{Active evaluation on PRICE. Each pair gives held-out savings (\%) and RMSE (pp). Calibration targets either 40\% of full cost or 0.45 pp RMSE. Targets need not hold on test. The fixed rule has one operating point, 59.46\% savings at 0.431 pp.}
+\label{tab:active}
+\end{table}
+
+We use the prediction-powered active testing (PPAT) authors' implementation of LURE and adapt their residual estimators to a frozen vote-based proxy \citep{lure,ppat}. Allowing the proxy itself to stop early improves the shifted PPAT variant (Table~\ref{tab:active}). We also adapt the weak/strong rater allocation of \citet{cost} through GLIDE and compare with a two-stage residual estimator. Our strongest error-targeted audit control learns whether to read one more vote before deciding on an audit. The fixed rule saves 12.13 pp more tokens than this control and has 0.034 pp lower RMSE. The paired intervals are [11.95, 12.33] and [0.022, 0.046] pp. These are comparisons of fitted implementations, conditional on simulation and calibration.
+
+\paragraph{Raw stopping is competitive.}
+ASC at 0.90 has smaller RMSE than our fixed rule and saves 9.58 pp fewer tokens. To see how much of that gap comes from the threshold choice, we gave a comparator each test condition's true error curve. It could mix any two of full generation, stopping on occurrences 2 through 10, and ASC thresholds 0.80 through 0.99 in steps of 0.01. At the adjusted rule's RMSE in each condition, the best such mixture saves 5.18 pp fewer tokens on average. This is a hindsight diagnostic. The raw vote rules do not use intermediate grades.
+
+\subsection{The same correction can hurt}
+Figure~\ref{fig:paired} shows a reversal. At 500 questions, adjusting the fixed rule improves only 9 of 56 SuperGPQA conditions. On 30-question contests, it improves 22 of 160. The adjusted rule misses the joint target in every SuperGPQA condition. ASC at 0.95 meets it in all 56 (Table~\ref{tab:transfer}). This failure persists when we mask nonstandard finishes and when we recheck the option labels.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source and rule & Saved & RMSE & Pass \\
+\midrule
+\multicolumn{4}{@{}l}{SuperGPQA, 500 questions (56 conditions)}\\
+ASC 0.90 & 63.22\% & 0.482 & 43\\
+ASC 0.95 & 53.40\% & 0.250 & 56\\
+Fixed, raw & 66.94\% & 0.616 & 2\\
+Fixed, adjusted & 66.94\% & 0.660 & 0\\
+\midrule
+\multicolumn{4}{@{}l}{Contests, 30 questions (160 conditions)}\\
+ASC 0.90 & 48.07\% & 0.976 & 42\\
+ASC 0.95 & 40.42\% & 0.462 & 94\\
+Fixed, raw & 61.12\% & 1.701 & 5\\
+Fixed, adjusted & 61.12\% & 1.823 & 4\\
+\bottomrule
+\end{tabular}
+\caption{External replay with frozen rules. Short tests keep their actual size. Reusing the same questions across configurations creates dependence.}
+\label{tab:transfer}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{figures/size.pdf}
+\caption{How many questions does it take for the correction to pay off? Each gray curve is a model configuration and response block. The blue line is the ratio of RMSEs after averaging MSE over banks and all uniform subsets of each size (Eq.~\ref{eq:size}). Below one, adjustment helps. Circles mark the aggregate crossings. Vertical scales differ.}
+\label{fig:size}
+\end{figure*}
+
+\paragraph{Where the error goes.}
+Raw scores have negative bias in all 48 PRICE conditions. Averaging across groups, correction removes 0.233 squared pp of squared bias and adds 0.040 squared pp of variance. On SuperGPQA, 40 of 56 biases are negative and the rest are nonnegative. The reduction in squared bias is only 0.070 against an added variance of 0.126. On contests these terms are 0.648 and 1.076. The variance penalty exceeds the available bias reduction on both external tests.
+
+\paragraph{Size and cancellation.}
+Equation~\ref{eq:size} lets us vary question count while holding the source fixed. On PRICE all four banks cross between 42 and 89 questions. On SuperGPQA, two of eight banks have $P\leq0$ and two more cross beyond 3,500 questions. Pooling MSEs equally across banks gives crossing points of 59.5 and 1,904.9 questions respectively (Figure~\ref{fig:size}). On all 3,500 SuperGPQA questions, RMSE changes from 0.269 to 0.250 pp. Only four of eight banks improve. The number of questions alone cannot determine whether correction helps.
+
+\paragraph{Can a single run reveal the difference?}
+We draw 4,096 independent terminal outcomes per condition and calculate Eq.~\ref{eq:diagnostic} using only observed score changes. The estimated mean gains on PRICE, SuperGPQA and contests are $0.193$, $-0.056$ and $-0.426$ squared pp. Exact gains are $0.193$, $-0.056$ and $-0.428$. A single draw gets the direction right 94\%, 82\% and 80\% of the time. We count ties as misses, including 6.56\% of contest draws. Always predicting the more frequent direction in hindsight achieves 98\%, 84\% and 86\%. This limits the usefulness of the diagnostic as a decision rule for one run.
+
+\paragraph{A more conservative rule.}
+After observing the SuperGPQA failure we tested a four-vote lead, requiring fewer than four runner-up votes, through slot 31 without the zero-grade check. It saves 58.50\% with adjusted RMSE 0.422 pp and passes in all 56 conditions. Raw RMSE is still lower at 0.403 pp. This exploratory result illustrates the effect of changing the stopping schedule. It does not rescue the frozen rule. Appendix~\ref{app:transfer} reports the calibration experiments.
+
+\subsection{Operational costs and risks}
+\paragraph{One run can miss the target.}
+Over 10,000 terminal draws per PRICE condition, the adjusted fixed rule exceeds 0.5 pp absolute error in 23.88\% of runs. The 95th percentile is 0.844 pp. ASC at 0.90 exceeds the same tolerance in 5.94\% of runs. Switching between the two complete 32-slot blocks changes the full benchmark score by 0.640 pp on average for Qwen and 0.702 pp for Llama. That source of variation lies outside our conditional RMSE.
+
+\paragraph{Batching.}
+In a replay on the first 32 slots we charge every response in each launched batch, including responses beyond the stop. With eight simultaneous attempts per question, savings fall to 50.31\% for Qwen and 53.75\% for Llama. Issuing all 32 requests together eliminates the token advantage. An implementation can instead batch across questions while keeping few requests outstanding per question.

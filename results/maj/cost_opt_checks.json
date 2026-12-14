@@ -1,0 +1,77 @@
+{
+  "cost_opt_sha256": "61ded787bfdbd781ad71e63022855682f852ba6ad6aa66f675726abbc5c1d65a",
+  "price_phase2_sha256": "20e2070677ef6a9b7d6b01e9f5b1aa248364fe936f21987a3a11021320abdba4",
+  "glide_max_abs_diff": 7.771561172376096e-16,
+  "scalar_adaptive_paths": 96000,
+  "phase2_max_diff_pp": {
+    "qwen": 5.551115123125783e-13,
+    "llama": 1.0436096431476471e-12
+  },
+  "paired_note": "Fixed combined minus comparison, 10000 paired resamples of 12 prompt groups, seed 103906. Conditional on fitted policies, observed answer pools and simulated prefixes. No simultaneous coverage.",
+  "paired": {
+    "adaptive_budget40": {
+      "saving": {
+        "delta_pp": 1.0203381490898664,
+        "percentile95_pp": [
+          0.7966078618782323,
+          1.253545625027203
+        ]
+      },
+      "rmse": {
+        "delta_pp": -0.5401181639596848,
+        "percentile95_pp": [
+          -0.5541145797077835,
+          -0.5259094058960577
+        ]
+      }
+    },
+    "adaptive_error045": {
+      "saving": {
+        "delta_pp": 12.133853570001868,
+        "percentile95_pp": [
+          11.951050147512634,
+          12.331103329976989
+        ]
+      },
+      "rmse": {
+        "delta_pp": -0.03386702555321558,
+        "percentile95_pp": [
+          -0.045575917992216504,
+          -0.02224448907574255
+        ]
+      }
+    },
+    "glide_budget40": {
+      "saving": {
+        "delta_pp": -0.1740975293192477,
+        "percentile95_pp": [
+          -0.8849366736831262,
+          0.6518311521353534
+        ]
+      },
+      "rmse": {
+        "delta_pp": -0.80368877269249,
+        "percentile95_pp": [
+          -0.8329243888387666,
+          -0.7742755724354433
+        ]
+      }
+    },
+    "glide_error045": {
+      "saving": {
+        "delta_pp": 31.540881131449087,
+        "percentile95_pp": [
+          31.191106713732243,
+          31.9028981559199
+        ]
+      },
+      "rmse": {
+        "delta_pp": -0.01881248065821478,
+        "percentile95_pp": [
+          -0.030274796059368836,
+          -0.007014919926503755
+        ]
+      }
+    }
+  }
+}

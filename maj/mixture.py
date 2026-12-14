@@ -13,10 +13,10 @@ from scipy.optimize import minimize
 
 if __package__:
     from .evaluate import RULES, ROOT, load
-    from .score import panel, run
+    from .score import slot, panel, run
 else:
     from evaluate import RULES, ROOT, load
-    from score import panel, run
+    from score import slot, panel, run
 
 METHODS=('pooled','independent','ipw')
 FLOOR=.001
@@ -192,7 +192,7 @@ def online(K,read,rng,design):
     i=rng.choice(len(p),p=p)
     rows=[]
     def consume():
-        rows.append(read())
+        rows.append(slot(*read()))
         return rows[-1]
     if i<len(names):
         z,t,c,hit=run(K,names[i],consume,rng,0,method='raw')

@@ -1,0 +1,3 @@
+# Supplementary size diagnostic
+
+After seeing the Trace outcomes and before the Lite SuperGPQA replay, add this diagnostic to separate benchmark size from task. The original protocol and thresholds remain fixed. For each configuration and seed block, retain the same 3,500 prompts used by the seven groups. Calculate the conditional RMSE of raw and corrected scores on all 3,500 together. Compute expected squared error over every uniformly sampled subset of size 30, 500 and the sizes in size_effect.py up to 3,500. Each subset has its own full-score target. Use the same formula as for PRICE, and verify against finite population variance of the subset mean bias. Report the diagnostic as exploratory.

@@ -91,7 +91,7 @@ OPENBLAS_NUM_THREADS=6 python3 downstream/jacobians.py --out data/dpo/rebuilt.np
 OPENBLAS_NUM_THREADS=1 python3 downstream/gradient_audit.py --source data/reproduction/independent-source.jsonl --gram data/dpo/rebuilt.npz --out data/dpo/gradient-replay.json
 ~~~
 
-One device used 18.77 GiB peak for this stage. Low-precision forward and backward passes can differ between runs. The Gram matrices are accumulated in double precision on CPU. We check nine single-loss gradients and eight batch gradients against autograd. The other scripts and their caveats are in the [root README](../README.md).
+One device used 18.77 GiB peak for this stage. Low-precision forward and backward passes can differ between runs. The Gram matrices are accumulated in double precision on CPU. We check nine single-loss gradients and eight batch gradients against autograd. The other scripts and their caveats are in the [human vote study](../HUMAN_VOTES.md).
 
 ## Attribution and use
 

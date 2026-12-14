@@ -17,12 +17,12 @@ if __package__:
     from .check_small import stop
     from .evaluate import ROOT, load
     from .interval import K, NREP, RHO, SOURCES, certificate
-    from .score import panel, profile, run
+    from .score import slot, panel, profile, run
 else:
     from check_small import stop
     from evaluate import ROOT, load
     from interval import K, NREP, RHO, SOURCES, certificate
-    from score import panel, profile, run
+    from score import slot, panel, profile, run
 
 
 def require(ok, *details):
@@ -104,7 +104,7 @@ def observe(read, rng):
     """
     rows = []
     def take():
-        rows.append(read())
+        rows.append(slot(*read()))
         return rows[-1]
     score, n, fees, hit = run(K, 'veto3', take, rng, audit=0.)
     require(n == len(rows) and hit == (n < K), 'callback count')

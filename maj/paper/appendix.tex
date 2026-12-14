@@ -1,0 +1,111 @@
+\section{Counting reveal orders}
+\label{app:dp}
+\paragraph{Margin hits.}
+Treat each slot as distinct, including invalid slots. For a population $S$ of size $t\geq L$, let $U(S)$ count orders with no margin hit through $L$ and $F_j(S)$ count orders that first hit class $j$ by $L$. For $t>L$ both counts sum over the $t$ choices of last slot $x$ using the count for $S\setminus\{x\}$. For $t\leq L$ we instead count through $t$. Initialize $U(\emptyset)=1$ and $F_j(\emptyset)=0$. Let $h(S)$ denote the class satisfying the margin and runner-up conditions on $S$, or $\bot$ if none. Put $u=\sum_x U(S\setminus\{x\})$. The update is
+\begin{align*}
+ U(S)&=\ind_{\{h(S)=\bot\}}u,\\
+ F_j(S)&=\ind_{\{h(S)=j\}}u+\sum_x F_j(S\setminus\{x\}).
+\end{align*}
+Earlier hits retain their label even if the final leader changes. A surviving sequence cannot acquire a new hit at an invalid last slot. Classes of identical size are symmetric, so the implementation caches the sorted nonzero class counts and the number of invalid slots, keeping the hit count for one designated class of each size. At full size, $p_j=F_j(S)/K!$. Every order must contribute to exactly one of $U$ or the $F_j$.
+
+\paragraph{All-negative check.}
+Write $S_0$ for the subpopulation of zero grades and $z=|S_0|$. If $z<L$ then $s=0$. Otherwise the first $L$ slots all come from $S_0$ with a hypergeometric probability, giving
+\[
+ s=\frac{\binom zL}{\binom KL}\frac{U(S_0)}{z!}.
+\]
+This calculation preserves the dependence between agreement and correctness. Summing the hit and screen probabilities yields $1-q$. The early second moment for binary outputs is
+\[
+ R=a(1-Y)^2+(1-q-a)Y^2,
+ \quad a=\sum_j p_j\mu_j .
+\]
+We use integer counts and rational probabilities in this calculation. Floating point arithmetic is used for summaries, optimization and sampling.
+
+\paragraph{Expected token bill.}
+For each marked slot $x$, draw a uniform order of the remaining slots and insert $x$ at a uniform position. If the first margin hit without $x$ is at $t\leq L$, the marked slot is skipped due to the hit with probability $(K-t)/K$. In the absence of such a hit, this component is zero. The additional probability of being skipped by the all-negative check equals $(K-L)/K$ times the screen probability on $S\setminus\{x\}$. These events are disjoint. Sum the inclusion probabilities times their own token counts. Multiplying an expected number of reads by the overall average length could lose the correlation of answer length with the event of stopping.
+
+\paragraph{Can rare completions make the score unbounded?}
+We give a certificate for $K=32$ and $L=16$. Let $H$ denote the chance of no margin hit by $L$ and $\mu_*=\max_j \mu_j$, taking zero for no valid classes. Then
+\[
+ q\geq H\mu_* L/K.
+\]
+To see this, condition on no hit. A class of size $m$ appears in the first $L$ positions with probability at least $L/K$. If it could be absent, couple a prefix with no such members to one with a single member by deleting the last slot and inserting a uniform class member at a uniform position. This cannot cause a margin hit. Thus the odds of one occurrence versus none conditional on survival are at least the unconditional odds $mL/(K-m-L+1)\geq L/(K-L)$. Apply this to a class attaining $\mu_*$. Its first member is positive with probability $\mu_*$.
+
+Let $w$ be the chance of hitting a class outside the eventual winning set. For the margin rule through slot 31, we enumerate every integer partition of each valid count from zero to 32, with the remaining slots invalid. Over 43,820 histograms the largest ratio of nonwinner hits to survival is $\rho=3197/6300$, attained at sizes $(16,15)$ and one invalid slot. Enumeration uses the preceding recurrence without the grade screen. Zero survival implies zero nonwinner hits. Truncating at 16 can only reduce nonwinner hits and increase survival, so $w\leq\rho H$.
+
+By symmetry among tied winners, the corrected score equals $[(H+w)Y-wz]/q$, where $z$ is the mean grade on hits outside the winning set (zero if none). Both $Y$ and $z$ lie in $[0,\mu_*]$. For $q>0$ and $\mu_*>0$ this gives
+\[
+ -\rho K/L \leq T \leq (1+\rho)K/L.
+\]
+If all grades are zero, the rule always exits. This certificate is specific to the stated rule and horizon.
+
+\paragraph{A worked check.}
+For Figure~\ref{fig:toy}, the first two votes agree on A with probability $3/10$ and on B with probability $1/10$. Here $b=-1/10$, $q=3/5$ and $R=1/10$. The adjusted score has variance $7/60$, which exceeds the raw single-question MSE of $1/10$. For $n$ independent reveals of pools of this type the raw MSE is $0.09/n+0.01$ and the corrected MSE is $7/(60n)$. The adjusted mean has smaller error starting at three questions.
+
+\section{Data and implementation checks}
+\label{app:data}
+\paragraph{PRICE.}
+The public pools contain 7,425 MATH training questions per model at temperature 0.8, top-$p$ 1.0 and a maximum of 2,048 new tokens. We use the shared query identifiers and the released canonical answers, grades and lengths. Two prompts were excluded by normalization and overlap checks and 423 did not fill a group. Each original condition is also scored with length-limited outputs treated as invalid while retaining their cost. All 48 adjusted conditions still pass. The archives give shard seeds and cannot establish independence of the original generations. The release is CC BY 4.0, with Qwen and Llama model terms applying separately.
+
+Across 768,000 held-out slots, the invalid-canonical-key rule suppresses 1,262 source positives for Qwen and 102 for Llama. Eight panels have conflicting grades within a valid class. Using literal raw answers instead changes the target on 134 of 24,000 question panels. Under this different target the same rule saves 58.57\% and RMSE falls from 0.596 to 0.422 pp. This checks normalization, leaving the source mathematical grader in place.
+
+\paragraph{Scorio.}
+SuperGPQA comes from Scorio Lite, with Qwen3.6-35B-A3B and low, medium and high reasoning effort for gpt-oss-20b. We hash the UUIDs rather than reusing local indices across stages. Of 3,600 questions, the first 3,500 form the test groups, using seeds 0--31 and 32--63. We retain the published EvalScope grades. Case-sensitive option matching disagrees on 24 of 1,152,000 source attempts. Case-normalized regrading yields 0.660 pp adjusted RMSE, while masking non-stop outputs yields 0.662 pp. The 20 Scorio Trace configurations share four contests, AIME 2024 and 2025, BrUMO 2025 and HMMT February 2025. We use seeds 1234--1265 and 1266--1297. List answers use the sorted set of unique nonempty members. We count the full price of invalid attempts, including length-limited generations. Both archives retain the original terms for their problems.
+
+\paragraph{Verification.}
+We compare the implementations with the upstream ASC and F2R stopping code and an independent count of voting outcomes. PRICE checks include 24,800 streaming traces, both scoring protocols and full costs in 96 conditions. The Scorio checks cover every tenth panel, totaling 2,800 SuperGPQA and 480 contest panels. Small exhaustive tests cover invalid slots, disagreeing grades, one-class pools, tied winners and unequal costs. Callback rows are copied on receipt to prevent later mutation. We reject fractional identifiers and token counts. All reported results use archived pools and run without model training.
+
+\section{Policy fitting and active controls}
+\label{app:baselines}
+\paragraph{Mixing rules.}
+Let $x_j$ be the probability of running early rule $j$, with remaining probability $a=1-\sum_jx_j$ devoted to a full read. Let $e_{ij}$, $b_{ij}$ and $R_{ij}$ denote early exit probability, bias and early second moment on question $i$ for rule $j$. With $B_i=\sum_j x_j b_{ij}$, the variance on that question is
+\[
+ \sum_j x_jR_{ij}+\frac{B_i^2}{v_i}.
+\]
+Voluntary-only adjustment uses $v_i=a$ and changes just the full-read arm. Pooled adjustment uses $v_i=1-\sum_jx_je_{ij}$ and changes every completion. We maximize mean token savings relative to the total full bill on calibration questions, with $a\geq0.001$ and average variance at most $500(0.0045)^2$. The quadratic-over-linear term is convex at positive denominators. We fit with sequential least squares programming. No empirical calibration constraint guarantees test accuracy.
+
+The menu includes ASC at 0.80, 0.85, 0.90, 0.95 and 0.99, F2R, a four-of-six check, margins two through five with the corresponding runner-up veto, the truncated three-vote rule with and without the grade screen, and negative-only checks at depths 1 through 31. For a pure margin $d$ with $2d<K$, two classes reaching $d$ votes admit an alternating prefix that prevents all subsequent hits. If only one class can ever trigger and every path exits, it must be the unique winner. This justifies the audit-free four- and five-vote variants.
+
+\paragraph{Random questions.}
+For a sample of $m$ whole questions without replacement, the variance of the mean is $S_Y^2(1/m-1/n)$ with divisor $n-1$ in $S_Y^2$. We randomize between adjacent integers to match each condition's expected cost in hindsight. This is the only active control given the true cost of our test rule.
+
+\paragraph{Prediction-assisted controls.}
+On PRICE, PPAT uses 500 fitting and 500 validation questions. Proxies condition on the largest multiplicity among correct and incorrect votes separately. The variable prefix also records whether its lead criterion fired. Each fitting question has weight one split over 128 permutations. In a stratum of weighted size $s$, take $h=(0.5+\sum Y)/(1+s)$ and $U=(0.025+\sum(Y-h)^2)/(1+s)$. We fix the PPAT coefficient to one without refitting on test outcomes. We use residuals $Y-c$, where $c$ is zero for LURE, the centered proxy for PPAT, and $h$ for shifted PPAT with the mean proxy added back. The acquisition scores are $\sqrt{U+(h-c)^2}$. Independent exponential clocks implement sampling without replacement. We call the original LURE estimator on recorded acquisition probabilities. We average conditional martingale variances over 512 paths per condition and check against direct Monte Carlo squared errors. Direct variable-prefix PPAT simulations give 1.121 and 0.461 pp RMSE at the cost and error targets. The variable rule searches 30 lead and cap pairs. Its error-targeted choice acquires 213 complete questions for Qwen and 157 for Llama.
+
+\paragraph{Residual audits.}
+A second family fits on 700 and validates on 300 questions. The score is $h+I(Y-h)/p$ for an audit coin $I$ of probability $p>0$. The strong observation reuses the prefix. We use the third-party GLIDE 0.7.0 implementation of the allocation in \citet{cost} with depth and remaining slot count as cost units. Their original optimization permits variable sample size. Our implementation retains a fixed question set and charges actual tokens.
+
+Our two-stage control estimates residual second moment $U$ and remaining cost $C'$ and clips $s\sqrt{U/C'}$ to $[0.001,1]$, choosing the scale and depth on validation data. Our adaptive extension compares the value of another draw against the fitted terminal objective $U(1/p-1)+\lambda p C'$. We run a backward recursion on empirical transitions between prefix states and tune the price among 25 log-spaced values from 0.003 to 10. Unseen states read again. This state compression need not be optimal. The test averages 128 orders per question and integrates the audit coin exactly. Independent scalar code checks 96,000 stopping paths. At the error target, net savings after paying for calibration on the first 6,000 questions are 27.20\% and 34.62\% for the adaptive audit.
+
+\section{Transfer and robustness}
+\label{app:transfer}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Saved & RMSE & Pass \\
+\midrule
+PPAT, variable &31.40\%&0.520&16\\
+Adaptive audit &34.22\%&0.482&35\\
+Voluntary only &55.44\%&0.542&15\\
+Pooled &61.56\%&0.498&28\\
+Selected raw &58.10\%&0.381&50\\
+\midrule
+Margin 4, raw &58.50\%&0.403&55\\
+Margin 4, adjusted &58.50\%&0.422&56\\
+Margin 5, raw &53.50\%&0.264&56\\
+Margin 5, adjusted &53.50\%&0.271&56\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory SuperGPQA controls. Fitted methods target 0.45 pp on calibration data. Fixed margins require no calibration. Savings here exclude calibration.}
+\label{tab:lite}
+\end{table}
+
+\paragraph{SuperGPQA.}
+After seeing the primary outcomes, we used the 100 excluded UUIDs for calibration, with the first 32 seeds only. Test groups were unchanged. The mixed rules fit on all 100. Selected raw chooses the cheapest qualifying ASC threshold from the menu, F2R or a full read, using only calibration. PPAT and adaptive audits fit on 70 and tune on just 30. For PPAT we create three balanced validation pools of size 500 by replicating these 30 questions with independent permutations. This cannot create new question diversity. Calibration transfers poorly (Table~\ref{tab:lite}). Across 3,500 questions, charging a full calibration once yields net savings of 58.65\% for the pooled method, 52.52\% for voluntary audits, 31.35\% for adaptive audits and 28.56\% for PPAT. We average these net ratios over configuration and block, charging each hypothetical deployment separately. With just one 500-question evaluation the pooled net saving is 41.81\%. The two fixed margins were evaluated after the failure and need fresh confirmation. At margin four, adjustment improves only seven of 56 groups.
+
+\paragraph{GSM8K-Platinum.}
+We evaluate the same 483 prompts on response positions 129--160 and 161--192. We charge re-encoded lengths. A flexible parser accepts a numeric box, an explicit answer marker or the final number. A strict parser drops the fallback. Repairing escaped dollar signs changed 110 parsed values on a separate 30,912-response audit. Under the repaired flexible rule the fixed estimator saves 31.86\% and 33.19\% with errors of 0.452 and 0.482 pp. Requiring explicit answers gives 30.64\% and 31.74\% savings at 0.804 and 0.713 pp. The two parsers define different targets. Allowing later checkpoints with weights frozen on a disjoint set of 726 calibration prompts yields 0.410 and 0.376 pp under strict extraction, but only 21.28\% and 24.97\% savings before calibration costs.
+
+\paragraph{Data excluded from generalization claims.}
+An exploratory OLMo 3 7B archive showed heavy repetition across shifted positions in separate batches. We retain its audit and earlier failures in the experimental records and do not use it as evidence for transfer to independent generations.

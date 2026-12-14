@@ -66,10 +66,10 @@ def main():
     results={}
     paths=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
     for name in paths:
-        if not name or name in ('README.md','.gitignore','paper/make_submission.py',
+        if not name or name in ('README.md','HUMAN_VOTES.md','.gitignore','paper/make_submission.py',
             'paper/reviewer_guide.md','paper/all_evidence.pdf','confirmation/validation.pdf'):
             continue
-        if name.startswith(('data/','prospective/')):
+        if name.startswith(('data/','prospective/','docs/','.github/','maj/','results/maj/')):
             continue
         path=ROOT/name
         if path.is_symlink() or path.suffix not in ('.py','.json','.jsonl','.md','.tex','.bib',

@@ -12,7 +12,6 @@ from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction as F
 from math import comb, fsum, isfinite
-from operator import index
 
 from . import score, screen
 from .evaluate import RULES
@@ -131,11 +130,7 @@ def run(engine: Engine, read, rng, design):
     def consume():
         if len(rows) >= K:
             raise ArithmeticError('Attempted to read past cap')
-        v, g, t = read()
-        v, t = index(v), index(t)
-        if v < -1 or g not in (0, 1) or (v == -1 and g) or t < 0:
-            raise ValueError('Invalid response')
-        rows.append((v, int(g), t))
+        rows.append(score.slot(*read()))
         return rows[-1]
 
     value, reason = _observe(engine, consume, arm)

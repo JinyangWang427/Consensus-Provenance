@@ -1,0 +1,98 @@
+\section{Correcting completed questions}
+\subsection{A condition for unbiased scoring}
+Suppress the question index. Let $E$ be early exit and let $Z$ be the score returned on exit. Define
+\begin{align}
+ q&=\Pr(E^c), & D&=\ind_E(Z-Y), \nonumber\\
+ b&=\E D, & R&=\E D^2 .
+\end{align}
+We set $D=0$ on completion. The raw estimator is $Y+D$. Although $b$ depends on unseen answers during an early exit, it can be calculated on completion by averaging over all possible reveal orders of the now known pool.
+
+\paragraph{Proposition 1.}
+Consider estimators local to one question. Suppose $q$ and $b$ can be evaluated exactly on completion. An unbiased score that agrees with $Z$ on every early path exists on all pools if and only if $q=0$ implies $b=0$ on each pool. Whenever $q>0$, the minimum-variance choice with those early scores is
+\begin{equation}
+ T=\begin{cases}
+ Z & \text{on } E,\\
+ Y-b/q & \text{on } E^c.
+ \end{cases}
+ \label{eq:score}
+\end{equation}
+Its variance is $R+b^2/q$, defining $0/0=0$ when $q=b=0$.
+
+\paragraph{Proof.}
+The early paths contribute $b$ to the mean error. For $q>0$, an unbiased estimator $X$ must therefore have mean error $-b/q$ conditional on completion. Its squared error has expectation
+\begin{equation}
+ R+b^2/q+q\V(X\mid E^c).
+\end{equation}
+Equation~\ref{eq:score} makes the last term zero. If no path completes, all outputs are prescribed and $b$ must vanish. \hfill$\square$
+
+The restriction on early scores is essential. A different stopping rule or different prefix predictions can improve on this variance. Conversely, clamping $T$ to the unit interval can reintroduce bias. An unbiased score bounded by one for a pool with $Y=1$ would have to equal one on every path, including the BB exit in Figure~\ref{fig:toy}.
+
+\paragraph{Why use natural completions?}
+Suppose that an initial rule has completion probability $q_0$, bias $b_0$ and early second moment $R_0$. A separate audit coin with probability $r>0$ forces a full read. Random completion and inverse probability weighting are familiar from multifidelity estimation \citep{abc}. One can average over orders on the forced reads and leave natural completions unchanged. The resulting score returns $Y-(1-r)b_0/r$ on forced reads. Its variance is
+\[
+ (1-r)R_0+(1-r)^2 b_0^2/r .
+\]
+Using \emph{all} completions in Eq.~\ref{eq:score} replaces $r$ in the denominator by $r+(1-r)q_0$. This is Rao--Blackwellization over the reason for completion, after averaging over the order on forced reads. The statistical question peculiar to voting is whether we can let $r$ reach zero and still compute the correction from what was observed.
+
+\subsection{A stopping rule that needs no audits}
+F2R illustrates why this is nontrivial. With three A votes and two B votes it stops by draw three on every order. It returns A with probability $7/10$ despite A being the unique winner. If A alone is correct, then $q=0$ but $b=-0.3$.
+
+Our fixed rule has a checkpoint $L=16$ among $K=32$ slots. Until and including $L$, let $a_1,a_2$ be the two largest valid vote counts, padding with zeros.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item If $a_1-a_2\geq 3$ and $a_2<3$, stop and return the grade of the first observed member of the leading class.
+\item If no lead triggered by $L$ and all $L$ grades are zero, stop with score zero.
+\item Otherwise finish the pool and return Eq.~\ref{eq:score}.
+\end{enumerate}
+The second inequality in step 1 ensures that once two classes reach three votes, the margin can never trigger again. At slot $L$ a margin hit takes precedence.
+
+\paragraph{Proposition 2.}
+For $7\leq L<K$, the fixed rule satisfies $q=0\Rightarrow b=0$.
+
+\paragraph{Proof.}
+If every grade is zero the claim follows directly. Otherwise suppose two classes each have at least three members. Alternate them for the first six slots. No lead of three occurs and both classes now veto any future lead. Arrange for a positive grade among these six or at position seven. This order completes with positive probability.
+
+If at most one class has at least three members and some order survives the margin test to $L$, we can put a positive grade in that prefix without causing a hit. For a class already present, exchange its members. For an absent class, insert one positive member at the beginning and drop the final slot of the prefix. The singleton cannot win and can only impede another class's lead. Thus $q=0$ requires a margin hit on every order. Only one class can then hit, and it is the unique full winner. Its first member is uniform within that class, giving mean $Y$. \hfill$\square$
+
+\paragraph{Computation.}
+On a completed question let $p_j$ be the probability that class $j$ first hits by $L$ and let $s$ be the probability of stopping at the zero-grade check. Then
+\begin{align}
+ q &= 1-s-\sum_j p_j, \nonumber\\
+ b &= \sum_j p_j\mu_j-(1-q)Y .
+\end{align}
+The margin test ignores grades, so the representative of each hit class has mean $\mu_j$. We count orders by removing the last slot recursively and caching equal class-size histograms. To compute $s$ we restrict to zero-grade slots and count survival of the margin test on that population. Appendix~\ref{app:dp} gives the recursion and bounds the completed score between $-1.015$ and $3.015$ for the fixed rule. Plugging noisy estimates of $q$ and $b$ into their ratio need not preserve unbiasedness.
+
+\section{When is the correction worth it?}
+\label{sec:when}
+The correction costs no extra generations, yet it can hurt accuracy. Its effect on the MSE of the benchmark mean follows from two quantities,
+\begin{equation}
+ B=\sum_{i\ne j}b_i b_j,\qquad
+ C=\sum_i b_i^2/q_i .
+\end{equation}
+The first sum runs over ordered pairs. Signs matter. If some questions tend to gain credit from early stopping and others lose it, $B$ can be negative.
+
+\paragraph{Proposition 3.}
+Under jointly independent question-level orders and policy draws, the reduction in MSE is
+\begin{equation}
+ G=\mse_{\raw}-\mse_{\adj}=(B-C)/n^2 .
+ \label{eq:gain}
+\end{equation}
+Moreover, let $d_i$ be the observed raw score minus the corrected score on question $i$. One run gives an unbiased estimate
+\begin{equation}
+ \widehat G=\frac{(\sum_i d_i)^2-2\sum_i d_i^2}{n^2}.
+ \label{eq:diagnostic}
+\end{equation}
+
+\paragraph{Proof.}
+The raw MSE times $n^2$ is $\sum_i R_i+B$ by independence. The adjusted counterpart is $\sum_i R_i+C$ by Proposition~1. On early exit $d_i=0$, and otherwise $d_i=b_i/q_i$. Thus $\E d_i=b_i$ and $\E d_i^2=b_i^2/q_i$. Expanding the square in Eq.~\ref{eq:diagnostic} proves the claim. \hfill$\square$
+
+This diagnostic never needs the full score of an early exit. Its sign can be noisy. Choosing which score to report based on that same sign would invalidate the unbiasedness argument.
+
+\paragraph{Varying the benchmark size.}
+Take a uniform subset of $m$ questions without replacement from a bank of $N$ and target the full score \emph{on that subset}. Write $\bar R$ and $\bar C$ for bank averages of $R_i$ and $b_i^2/q_i$, and $P$ for the average $b_i b_j$ over distinct ordered pairs. Averaging over subsets gives
+\begin{align}
+ \E\mse_{\raw}&=\{\bar R+(m-1)P\}/m, \nonumber\\
+ \E\mse_{\adj}&=(\bar R+\bar C)/m.
+ \label{eq:size}
+\end{align}
+Each sampled pair has expectation $P$. Hence, for $P>0$, the correction helps in expectation exactly when $m>1+\bar C/P$. For $P\leq0$ it cannot lower average MSE. These thresholds describe a particular bank and rule. They can lie beyond the number of available questions.

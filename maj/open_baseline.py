@@ -29,7 +29,8 @@ class Observation:
 
 def full_score(rows):
     counts,good=Counter(),Counter()
-    for v,g,_ in rows:
+    for row in rows:
+        v,g,_=score.slot(*row)
         if v!=-1:
             counts[v]+=1
             good[v]+=g
@@ -73,10 +74,7 @@ class Engine:
         rows,valid,all_keys,first=[],[],[],{}
         cost=correct=0
         for n in range(1,33):
-            v,g,t=read()
-            if v < -1 or g not in (0,1) or t < 0 or (v==-1 and g):
-                raise ValueError('bad generation record')
-            v,g,t=int(v),int(g),int(t)
+            v,g,t=score.slot(*read())
             rows.append((v,g,t))
             cost+=t
             correct+=g
@@ -140,7 +138,7 @@ class Engine:
         flagged=bool(rng.random()<audit)
         rows=[]
         def consume():
-            row=read()
+            row=score.slot(*read())
             rows.append(row)
             return row
         original=self.run(method,consume)

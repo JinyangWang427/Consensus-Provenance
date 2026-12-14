@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym,amsmath,amssymb,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\mse}{\operatorname{MSE}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\raw}{\mathrm{raw}}
+\newcommand{\adj}{\mathrm{adj}}
+\title{When Does Early Stopping Distort a Language Model's Voting Score?}
+\author{Anonymous}
+\begin{document}
+\maketitle
+\begin{abstract}
+A benchmark that votes over 32 answers pays for all 32 even on questions where the first few answers agree. Stopping on agreement changes the score. We show how to recover the full benchmark mean in expectation while leaving every early decision intact. The key is to change the score on questions that the stopping rule already reads to completion. For a fixed pool of responses revealed in random order, we characterize exactly when this correction exists and when its variance outweighs the bias it removes. On 500-question MATH groups, a fixed rule saves 59.46\% of generation tokens in replay. Correcting its score reduces root mean squared error from 0.616 to 0.431 percentage points. On SuperGPQA groups of the same size, error rises from 0.616 to 0.660. An exact decomposition relates this reversal to the alignment of signed stopping errors and the variance added by correction. We give a diagnostic that estimates the change in squared error using only paid observations.
+\end{abstract}
+
+\section{Introduction}
+A developer wants to know what score a language model would receive if it answered each question 32 times and submitted the most frequent answer. On a 500-question benchmark, this takes 16,000 generations. A tempting shortcut is to stop when the votes look decisive. Indeed, adaptive sampling can return useful answers after only a few draws \citep{asc,f2r}. But a benchmark reports an average. Even a small tendency to stop on the wrong answer can persist across thousands of questions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/mechanism.pdf}
+\caption{One question has three correct A votes and two incorrect B votes. Read two at random. Stop if they agree, otherwise read all five. The raw rule misses the correct winner one time in ten. Giving the completed paths a score of $7/6$ restores the mean. Both columns read exactly the same answers.}
+\label{fig:toy}
+\end{figure}
+
+Consider the five votes in Figure~\ref{fig:toy}. On seeing two B votes, the evaluator cannot tell whether A would eventually win. On seeing a split, it reads the remaining votes. At that point it knows the entire pool, including how often \emph{other orders of these same votes} would have made the evaluator stop on B. It can use that probability to offset the missing credit. In this example the evaluator reads 3.8 votes on average and recovers the five-vote score in expectation.
+
+This argument exploits a distinction between selecting an answer for a user and measuring a benchmark score. A corrected contribution of $7/6$ makes sense in an average. It has no interpretation as the correctness of one returned answer. Our setting is automated evaluation, where the evaluator can compare a generated answer with a reference as soon as it is available.
+
+There are two obstacles. First, some rules always stop early on a pool for which they make mistakes. Then no completed path can compensate for those mistakes. Second, the correction can be noisy when completions are rare. On a small benchmark, removing the bias can \emph{increase} mean squared error (MSE).
+
+We address both obstacles. We give a condition for unbiased scoring with prescribed early outputs and prove that a rule based on the vote margin and a check for correct answers satisfies it. For a fixed observation schedule, using every completion minimizes variance among unbiased scores that preserve those outputs. We then derive a criterion for when the correction improves on unadjusted stopping and an unbiased estimate of this improvement from one paid run. Finally, we test the same rule on mathematical reasoning and multiple-choice archives, including cases where the sign reverses. Our estimates concern generation costs under random reveal and the score of a specified set of answers.
+
+\section{Evaluating a vote}
+\paragraph{Target.}
+Fix $n$ questions. Each has $K$ numbered slots, for example generation seeds assigned in advance. A slot contains a parsed answer, a binary grade and its generation token count. Invalid outputs occupy a slot and incur cost but have grade zero and cast no vote. Let $W_i$ contain all most frequent valid answer classes on question $i$. With $\mu_{ij}$ the mean grade among slots in class $j$, define
+\begin{equation}
+ Y_i=\frac{1}{|W_i|}\sum_{j\in W_i}\mu_{ij},
+ \qquad \theta=\frac{1}{n}\sum_{i=1}^n Y_i .
+\end{equation}
+An empty vote has $Y_i=0$. This tie convention also covers distinct strings that normalize to one class but receive inconsistent grades. Our reference is the full plurality score, often called majority voting in work on self-consistency \citep{sc}.
+
+\paragraph{Observation model.}
+Independently permute each question's slots uniformly. A callback reveals the next slot only when requested. A rule can use the visible prefix and its own random bits. Theory conditions on the full pools and any previously fitted parameters. Each question uses its own random bits, jointly independent across questions with their reveal orders. Comparisons that sample across questions use their own variance calculations. The answers can be dependent and lengths can correlate with correctness. The ordering distribution must be known. For prospective use, revealing a slot must yield the same response it would have yielded under full generation. Scheduling that changes the random stream can violate this requirement. In replay all slots are available to the experimenter, who withholds the unread ones from the policy.
+
+\paragraph{What other methods observe.}
+Adaptive-Consistency (ASC) uses a posterior confidence threshold for the leading answer \citep{asc}. First-to-Repeat (F2R) stops on the first repeated answer \citep{f2r}. Both can run without prefix grades. MARS estimates how unfinished parallel traces might change a lead \citep{mars}. Our evaluator observes only finished responses. We evaluate ASC and F2R by grading their decisions against the same references. We also compare with methods that receive the same prefix grades as our rule.
+
+Another way to save compute is to evaluate fewer questions \citep{tiny,faq}. Prediction-powered inference combines cheap predictions with residual corrections \citep{ppi}. Active approaches decide which expensive outcomes to acquire \citep{active,cost,ppat}. In our setting the cheap prediction can come from a few votes and the expensive outcome from reading the rest. This gives a direct comparison at the level of $\theta$. Other work varies generation depth across tasks for paired model tests \citep{asdepth}, or handles censored event times \citep{harp}.
+
+The information retained about agreement matters for voting accuracy. \citet{plurality} average over subsets of a given size using available class counts. We sum over orders that reach a stopping decision, and need complete counts only on paths that finish. The resulting estimate addresses a different source of variation from model ranking across fresh trials \citep{scorio}.
+
+\input{method}
+\input{experiments}
+\input{end}
+\bibliography{refs}
+\appendix
+\input{appendix}
+\end{document}

@@ -133,15 +133,31 @@ class Panel:
         return self.target-(1-r)*self.bias/q
 
 
+def count_index(value):
+    """Require an integer index without rounding a fraction or parsing a string."""
+    try:
+        return index(value)
+    except TypeError as exc:
+        raise ValueError('expected an integer count or vote ID') from exc
+
+
+def slot(v, g, t):
+    """Validate the observed fields and snapshot the slot as immutable Python ints."""
+    v, t = count_index(v), count_index(t)
+    # Binary float and NumPy boolean grades also occur in archived streams.
+    if (v < -1 or t < 0 or getattr(g, 'ndim', 0) != 0 or g not in (0, 1)
+            or (v == -1 and g)):
+        raise ValueError('invalid slot')
+    return v, int(g), t
+
+
 def panel(groups, grades, costs, rule):
     K = len(groups)
     if not K or len(grades)!=K or len(costs)!=K:
         raise ValueError('invalid panel')
     counts, good, fee = Counter(), Counter(), Counter()
     for v,g,t in zip(groups,grades,costs):
-        v,t = index(v),index(t)
-        if v < -1 or g not in (0,1) or t<0:
-            raise ValueError('invalid slot')
+        v,g,t = slot(v,g,t)
         if v>=0:
             counts[v]+=1
             good[v]+=int(g)
@@ -177,6 +193,7 @@ def run(K, rule, read, rng, audit=.1, *, method='pooled'):
         raise ValueError(method)
     if not 0<=audit<=1 or (audit==0 and method in ('ipw','independent')):
         raise ValueError('invalid audit probability')
+    K = count_index(K)
     if K<1 or (rule=='four' and K<7) or (rule=='f2r' and audit==0 and method=='pooled'):
         raise ValueError('unsupported K or uncorrectable design')
     if not audit and rule!='four' and not rule.startswith('veto') and method=='pooled':
@@ -185,7 +202,7 @@ def run(K, rule, read, rng, audit=.1, *, method='pooled'):
     seen,first,rows = Counter(),{},[]
     z = None
     for t in range(1,K+1):
-        v,g,c = row = read()
+        v,g,c = row = slot(*read())
         rows.append(row)
         if t==K or z is not None or method=='full' or v<0:
             continue

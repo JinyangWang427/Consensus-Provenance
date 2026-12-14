@@ -25,9 +25,9 @@ from statistics import NormalDist
 import numpy as np
 
 if __package__:
-    from .score import panel, run
+    from .score import slot, panel, run
 else:
-    from score import panel, run
+    from score import slot, panel, run
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,7 +55,7 @@ def observed(k, rule, read, rng, audit=0.1):
     paid = []
 
     def capture():
-        row = read()
+        row = slot(*read())
         paid.append(row)
         return row
 
