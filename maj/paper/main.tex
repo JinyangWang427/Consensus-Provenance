@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A benchmark that votes over 32 answers pays for all 32 even on questions where the first few answers agree. Stopping on agreement changes the score. We show how to recover the full benchmark mean in expectation while leaving every early decision intact. The key is to change the score on questions that the stopping rule already reads to completion. For a fixed pool of responses revealed in random order, we characterize exactly when this correction exists and when its variance outweighs the bias it removes. On 500-question MATH groups, a fixed rule saves 59.46\% of generation tokens in replay. Correcting its score reduces root mean squared error from 0.616 to 0.431 percentage points. On SuperGPQA groups of the same size, error rises from 0.616 to 0.660. An exact decomposition relates this reversal to the alignment of signed stopping errors and the variance added by correction. We give a diagnostic that estimates the change in squared error using only paid observations.
+A language model benchmark may spend 32 generations per question to score the most frequent answer. Stopping early saves tokens but can bias the benchmark mean. We show how to remove this bias by changing the score only on questions that already reach 32 votes. For fixed responses revealed in random order, we characterize when this correction exists and when its variance exceeds the squared bias it removes. A diagnostic estimates the change in squared error from paid observations. On 500-question MATH groups, a fixed stopping rule saves 59.46\% of generation tokens in replay. Correction reduces root mean squared error from 0.616 to 0.431 percentage points. On SuperGPQA groups of the same size, error rises from 0.616 to 0.660. We also collect 288,000 short answers from two model families. On four evaluations of 1,500 held-out questions each, the same rule saves 55.73\% and correction reduces error from 0.372 to 0.245 points. Pilot estimates of whether correction will help fail to beat a constant prediction.
 \end{abstract}
 
 \section{Introduction}
@@ -33,7 +33,7 @@ This argument exploits a distinction between selecting an answer for a user and 
 
 There are two obstacles. First, some rules always stop early on a pool for which they make mistakes. Then no completed path can compensate for those mistakes. Second, the correction can be noisy when completions are rare. On a small benchmark, removing the bias can \emph{increase} mean squared error (MSE).
 
-We address both obstacles. We give a condition for unbiased scoring with prescribed early outputs and prove that a rule based on the vote margin and a check for correct answers satisfies it. For a fixed observation schedule, using every completion minimizes variance among unbiased scores that preserve those outputs. We then derive a criterion for when the correction improves on unadjusted stopping and an unbiased estimate of this improvement from one paid run. Finally, we test the same rule on mathematical reasoning and multiple-choice archives, including cases where the sign reverses. Our estimates concern generation costs under random reveal and the score of a specified set of answers.
+We address both obstacles. We give a condition for unbiased scoring with prescribed early outputs and prove that a rule based on the vote margin and a check for correct answers satisfies it. For a fixed observation schedule, using every completion minimizes variance among unbiased scores that preserve those outputs. We then derive a criterion for when the correction improves on unadjusted stopping and an unbiased estimate of this improvement from one paid run. We also bound the worst-case savings compatible with a uniform error requirement. We test the same rule on reasoning archives and on new generations for factual recall, science and reading comprehension. Our estimates concern generation costs under random reveal and the score of a specified set of answers.
 
 \section{Evaluating a vote}
 \paragraph{Target.}
@@ -57,7 +57,9 @@ The information retained about agreement matters for voting accuracy. \citet{plu
 \input{method}
 \input{experiments}
 \input{end}
-\bibliography{refs}
+\bibliography{refs,extra_refs}
 \appendix
+\input{bounds}
 \input{appendix}
+\input{additional}
 \end{document}

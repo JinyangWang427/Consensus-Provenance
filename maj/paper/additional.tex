@@ -1,0 +1,65 @@
+\section{Further transfer checks}
+\label{app:qa}
+\paragraph{Additional mathematics archives.}
+We froze the four-vote schedule after seeing the SuperGPQA results. It stops on a lead of at least four with fewer than four runner-up votes, through slot 31. There is no grade check. The proof of Proposition~2 applies by alternating two large classes for eight slots. If at most one class can reach four and every order hits, this class must be the unique winner.
+
+We used the public Qwen3-4B-Base DeepScaleR release.\footnote{\url{https://huggingface.co/datasets/mnoukhov/deepscaler-10k-qwen3-4b-base-32samples}} Of 10,000 prompts, 1,940 match earlier inventories after normalization. We also removed all repeated prompts and one empty reference. These exclusions overlap. The remaining 7,890 include a final 390 used only for the full result. These are training questions. We do not know which appeared in pretraining. Re-encoding all responses gives a proxy bill of 272 million tokens. We use the MATH authors' boxed-answer utilities \citep{math}. The number of accepted slots differs from the publisher's aggregate count on 1,028 questions. Literal matching moves the target from 42.04\% to 38.60\% and reduces passes for adjusted margin four from 15 to 13 of 15 groups. Results are specific to a parser.
+
+The five additional Scorio Lite contests contain 186 distinct questions in total. Four configurations and two seed blocks give 40 contest conditions. Margin four raises RMSE from 0.835 to 0.884 pp at 56.03\% savings. On the eight unions of 186 questions it raises error from 0.371 to 0.393 at 55.12\%. A more conservative ASC threshold of 0.95 achieves 0.210 at 50.16\% and passes all eight unions. Dropping unfinished generations or changing to the released evaluation keys leaves the adjusted margin at seven passes.
+
+\paragraph{Previously inspected data.}
+We also revisited the first 32 responses in 76 files from \citet{asc}, totaling 49,910 panels across 13 tasks. All question keys had appeared in earlier analyses. We count calls because token lengths are unavailable. Margin four saves 59.31\% and adjustment raises error from 0.547 to 0.565 pp. Three pairs of files in different model directories are byte-identical. Removing both copies and all remaining duplicate question--generation sequences leaves 43,146 panels. The change is then 0.558 to 0.576. We exclude this archive from independent transfer evidence.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr rrrrr rrr@{}}
+\toprule
+& & & & \multicolumn{5}{c}{Margin four} & \multicolumn{3}{c}{Original 16/32}\\
+\cmidrule(lr){5-9}\cmidrule(l){10-12}
+Model & Task & Full & Invalid & Saved & Raw & Adj. & SRS & Prefix & Saved & Raw & Adj.\\
+\midrule
+\input{pilot_rows}\\
+\bottomrule
+\end{tabular}
+\caption{New 500-question groups. Full score, invalid slots and expected tokens saved are percentages. Other columns are RMSE in pp. SRS samples complete questions. Prefix uses the best fixed prefix with constant audit rate in hindsight. Both costs match the four-vote rule within each row.}
+\label{tab:qa}
+\end{table*}
+
+\paragraph{New generations.}
+Table~\ref{tab:qa} uses NQ-Open validation \citep{nq}, OpenBookQA test \citep{obqa} and SQuAD v1 validation \citep{squad}. We sort by a hash of the question, deduplicate normalized free-response questions and keep one per passage for SQuAD. We use the full OpenBookQA test split. Both models receive direct prompts using their own chat templates. Each slot draws up to 16 tokens at temperature 0.8 from the 20 most likely tokens. The same random uniforms are used for corresponding slots across models. We use one accelerator, bfloat16 and Transformers 4.57.1. Independent random reveal is applied only after collection.
+
+Slot cost includes the first end token. Missing end tokens invalidate the response. We use the Transformers SQuAD normalizer and match against any reference for both free-response tasks. Empty keys are invalid. For science questions we accept only a capital option letter with an optional period or closing parenthesis. Retaining parseable strings at the length cap changes the SQuAD targets to 57.47\% and 41.07\%. Margin four still passes three of six groups. NQ-Open full scores are low. A small absolute error can conceal substantial relative error.
+
+\paragraph{Matched controls.}
+For each rule we match expected cost with simple random sampling (SRS) of complete questions, randomizing between adjacent sample sizes. A second control reads a fixed $m$ slots and predicts with their tied plurality grade $Z$. Independently audit with probability $r$ and report $Z+\ind_{\rm audit}(Y-Z)/r$. At fraction $s$ saved, $r=1-s/(1-m/32)$. Each prefix length with $0<r\leq1$ gives variance $(1/r-1)\E[(Y-Z)^2]$ per question. We count subsets and choose the lowest aggregate variance using all test outcomes. This is an optimistic reference within the constant-rate family. Neither control beats the adjusted rule at any of the 12 budgets.
+
+\paragraph{Independent implementation checks.}
+A separate implementation reconstructs prompts, slot order, EOS handling, class partitions, grades and costs from the original receipts. It counts first hits by enumerating valid class-count partitions and inserting invalid slots in the gaps. Across the two scoring conventions and nine methods all 108 pilot comparisons agree within $10^{-9}$ in the reported units. In a CPU float32 greedy check, all 324 generated tokens across 48 sequences match native Transformers generation, including compaction after EOS. This checks the cache logic. Floating point changes during stochastic decoding can still change a slot.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrrrrrrr@{}}
+\toprule
+Model & Task & Schedule & Full & Saved & Net & Raw & Adj. & Pairs & Plug-in & Helped\\
+\midrule
+\input{followup_rows}\\
+\bottomrule
+\end{tabular}
+\caption{Disjoint follow-up groups of 1,500 questions. Each pair of rows shares a target (Full, \%). Saved is the expected reduction in generated tokens for a fixed rule. Net also charges a separate full 500-question pilot. Negative values mean the pilot costs more than the rule saves. Raw and adjusted RMSE are in pp. The last three columns compare predicted and observed reductions in MSE.}
+\label{tab:followup}
+\end{table*}
+
+\paragraph{Can a pilot predict the direction?}
+After seeing the six 500-question groups we used the two tasks with enough unused questions for a follow-up. We recorded the eight signs and the evaluation plan locally before generating further responses. We continued the same question ordering and passage exclusions to select the next 1,500 per task. This gives 192,000 additional responses across models. Every 32-slot panel was generated in full and checked with the independent counting implementation. The two studies share the tasks, prompts across models and generation settings, with disjoint question indices between stages.
+
+The primary forecast substitutes pilot moments into Eq.~\ref{eq:size} at $m=1{,}500$, including the average over ordered distinct pairs $P$. This extrapolates beyond the pilot bank under a stability assumption. The finite subset result does not guarantee it. An alternative uses the squared pilot mean bias for $P$. Each forecast gets five of eight signs right (Table~\ref{tab:followup}), as does always predicting that adjustment helps. Always predicting harm gets three. We find no basis for choosing between scores using these forecasts. The 16/32 schedule needs no pilot to run as a fixed rule.
+
+\paragraph{Sampling sensitivity.}
+Splitting each held-out group into three consecutive groups of 500 makes the 16/32 schedule pass on all six NQ-Open groups and none of the six SQuAD groups. To assess sensitivity to composition, we also draw 10,000 question bootstrap samples within task, keeping models and schedules paired. The central 95\% of the aggregate RMSE reductions runs from 0.059 to 0.211 pp for 16/32 and from $-0.005$ to 0.037 pp for margin four. These exploratory ranges condition on the tasks, model configurations and generated panels. They do not quantify variation across new domains.
+
+\paragraph{Stratified audits.}
+As an additional control, allow the audit probability after $m$ votes to depend on prefix score, the two largest counts and the number of valid votes. For stratum $h$, let $L_h$ and $c_h$ be its probability-weighted squared residual and remaining cost, summed over questions. Minimizing $\sum_h(1/r_h-1)L_h$ at a fixed budget for $\sum_h r_h c_h$ gives $r_h=\min(1,\lambda\sqrt{L_h/c_h})$ on positive-loss strata. Surplus budget can go to zero-loss strata. An oracle knows the losses in the evaluated pools and selects the best affordable $m$. It beats adjustment at two of the 12 pilot budgets. Both are NQ-Open at margin four. The oracle achieves zero error there by auditing every stratum with positive loss. This uses information unavailable to a deployed policy.
+
+For a feasible comparison, we estimate the rates and select $m$ on the 500 pilot questions, setting the budget to the corresponding schedule's pilot token cost. We smooth each stratum loss toward a global mean with one pseudo-observation and assign unseen strata a positive fallback rate. All rates are then fixed on the disjoint 1,500. For the 16/32 budget the audit saves 49.98\%, 63.71\%, 51.08\% and 54.15\% in the order of Table~\ref{tab:followup}, at 0.213, 0.851, 0.357 and 0.779 pp RMSE. For the four-vote budget, the fitted audit beats the adjusted error on Qwen NQ-Open (0.031 versus 0.044 pp) while saving fewer tokens (6.81\% versus 8.18\%). This exploratory control was added after the initial experiments. Budgets match on the pilot and can differ on test.

@@ -24,8 +24,12 @@ Our evaluator keeps every early decision. On a question that reaches all 32 vote
 | PRICE, MATH | 500 | 59.46% | 0.616 | 0.431 | 47/48 |
 | Scorio Lite, SuperGPQA | 500 | 66.94% | 0.616 | 0.660 | 9/56 |
 | Scorio Trace, four contests | 30 | 61.12% | 1.701 | 1.823 | 22/160 |
+| DeepScaleR, Qwen3-4B-Base | 500 | 44.63% | 0.713 | 0.545 | 15/15 |
+| NQ-Open and SQuAD, two models | 1,500 | 55.73% | 0.372 | 0.245 | 4/4 |
 
-RMSE is in percentage points, conditional on fixed answer pools and independent random reveal orders. Multiple configurations and blocks share questions. These are expected token savings in replay. Costs depend on batching and do not measure serving speed. The fixed rule uses automatic prefix grades. The [additional four-vote rule](maj/holdout_cal.md) followed the external failure and is exploratory.
+RMSE is in percentage points, conditional on fixed answer pools and independent random reveal orders. Multiple configurations and blocks share questions. These are expected token savings in replay. Costs depend on batching and do not measure serving speed. The fixed rule uses automatic prefix grades. We chose the [four-vote alternative](maj/holdout_cal.md) after seeing SuperGPQA.
+
+**New short-answer experiments.** We collected 288,000 completions with Qwen2.5-0.5B-Instruct and SmolLM2-1.7B-Instruct. The first six groups of 500 questions include OpenBookQA. Each adjusted rule passes our joint threshold in only three. On the disjoint follow-up, the original 16/32 rule passes all four groups of 1,500 but only six of the twelve subgroups of 500. Two forecasts of whether correction helps tie a constant prediction. See the [complete results](maj/fresh_qa.md), [fitted adaptive audits](maj/fresh_adaptive.md) and [mathematics transfer checks](maj/novel_archive.md).
 
 ## Quick start
 
@@ -47,6 +51,8 @@ python3 -B -m maj.vote_demo
 
 | Question | Evidence |
 |---|---|
+| Where does the theory extend earlier work? | [Literature and counterexamples](maj/related_audit.md) · [Worst-case cost bounds](maj/paper/bounds.tex) |
+| How were the new answers checked? | [Generation](maj/fresh_native.md) · [Independent counting](maj/fresh_review.md) · [Same-cost controls](maj/fresh_controls.md) · [Repeated archive files](maj/asc_transfer.md) |
 | Can early scores be left intact? | [Proof](maj/screen.md) · [Streaming implementation](maj/screen.py) · [Worst cases](results/maj/worst.json) |
 | Does the result survive different parsers? | [PRICE](maj/parser_price.md) · [GSM8K-Platinum](maj/parser_audit.md) · [OLMo archive](maj/olmo_audit.md) |
 | Are there strong statistical baselines? | [PPAT and LURE](maj/ppat.md) · [GLIDE and adaptive audits](maj/cost_opt.md) · [SuperGPQA controls](maj/cost_opt_lite.md) |

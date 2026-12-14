@@ -27,6 +27,8 @@ Equation~\ref{eq:score} makes the last term zero. If no path completes, all outp
 
 The restriction on early scores is essential. A different stopping rule or different prefix predictions can improve on this variance. Conversely, clamping $T$ to the unit interval can reintroduce bias. An unbiased score bounded by one for a pool with $Y=1$ would have to equal one on every path, including the BB exit in Figure~\ref{fig:toy}.
 
+Averaging over orders has a long history in sequential sampling \citep{salehi}. For a sample mean, a first-stage estimate can itself be unbiased before stopping, and conditioning it on completion gives a familiar two-stage correction \citep{jung}. A prefix winner's grade generally lacks this property. We need a rule whose mistakes can always be compensated by observable completions.
+
 \paragraph{Why use natural completions?}
 Suppose that an initial rule has completion probability $q_0$, bias $b_0$ and early second moment $R_0$. A separate audit coin with probability $r>0$ forces a full read. Random completion and inverse probability weighting are familiar from multifidelity estimation \citep{abc}. One can average over orders on the forced reads and leave natural completions unchanged. The resulting score returns $Y-(1-r)b_0/r$ on forced reads. Its variance is
 \[
@@ -62,6 +64,9 @@ On a completed question let $p_j$ be the probability that class $j$ first hits b
 \end{align}
 The margin test ignores grades, so the representative of each hit class has mean $\mu_j$. We count orders by removing the last slot recursively and caching equal class-size histograms. To compute $s$ we restrict to zero-grade slots and count survival of the margin test on that population. Appendix~\ref{app:dp} gives the recursion and bounds the completed score between $-1.015$ and $3.015$ for the fixed rule. Plugging noisy estimates of $q$ and $b$ into their ratio need not preserve unbiasedness.
 
+\paragraph{Can we cap every question below $K$?}
+No. Even allowing arbitrary signed estimates, some pools require a positive probability of a full read. A stronger limit holds if independent local scores must be unbiased and achieve 0.5 pp RMSE on \emph{every} collection of 500 questions. Then on some collection they need at least 29.43 of 32 votes on average. The reason is that changing one unseen vote can turn a many-way tie into a correct win (Appendix~\ref{app:bounds}).
+
 \section{When is the correction worth it?}
 \label{sec:when}
 The correction costs no extra generations, yet it can hurt accuracy. Its effect on the MSE of the benchmark mean follows from two quantities,
@@ -86,7 +91,7 @@ Moreover, let $d_i$ be the observed raw score minus the corrected score on quest
 \paragraph{Proof.}
 The raw MSE times $n^2$ is $\sum_i R_i+B$ by independence. The adjusted counterpart is $\sum_i R_i+C$ by Proposition~1. On early exit $d_i=0$, and otherwise $d_i=b_i/q_i$. Thus $\E d_i=b_i$ and $\E d_i^2=b_i^2/q_i$. Expanding the square in Eq.~\ref{eq:diagnostic} proves the claim. \hfill$\square$
 
-This diagnostic never needs the full score of an early exit. Its sign can be noisy. Choosing which score to report based on that same sign would invalidate the unbiasedness argument.
+This is a voting instance of covariance-corrected risk estimation \citep[Theorem B.1]{pas}. Here $(T_i-Y_i)d_i=-d_i^2$ on every path. Thus for adjusted and raw means $X$ and $A$, $\V(X)-\operatorname{Cov}(X,A)=\sum_i\E[d_i^2]/n^2$. The whole penalty is estimable without knowing these covariances or the full score of an early exit. Its sign can be noisy. Choosing which score to report based on that same sign would invalidate the unbiasedness argument.
 
 \paragraph{Varying the benchmark size.}
 Take a uniform subset of $m$ questions without replacement from a bank of $N$ and target the full score \emph{on that subset}. Write $\bar R$ and $\bar C$ for bank averages of $R_i$ and $b_i^2/q_i$, and $P$ for the average $b_i b_j$ over distinct ordered pairs. Averaging over subsets gives

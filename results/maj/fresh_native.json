@@ -1,0 +1,538 @@
+{
+  "attn": "sdpa",
+  "cap": 16,
+  "collector_sha256": "cc2c6dce1a80397ec9bf03308e9cddeb999b9b9e68b381b8a7f3de691e9f21ed",
+  "device": "cpu",
+  "do_sample": false,
+  "dtype": "float32",
+  "k": 2,
+  "num_beams": 1,
+  "protocol_sha256": "6fd966ab4bdd9b733ceb7a97bb810ea28a1169646dfbdbbc0286d60d54a51257",
+  "qwen": {
+    "eos": [
+      151645,
+      151643
+    ],
+    "pad": 151643,
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "saved_repetition_penalty": 1.1,
+    "tasks": {
+      "nq": {
+        "collector_eos": [
+          null,
+          null,
+          151645,
+          151645,
+          151645,
+          151645,
+          null,
+          null
+        ],
+        "collector_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "collector_lengths": [
+          16,
+          16,
+          4,
+          4,
+          16,
+          16,
+          16,
+          16
+        ],
+        "collector_sha256": "84c73c783bbfc02502bea10dcf8b9f2899548821a1cbb9c4d2ea6e6d5614e726",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "indices": [
+          107,
+          1825,
+          1114,
+          2178
+        ],
+        "input_lengths": [
+          51,
+          50,
+          52,
+          59
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          null,
+          151645,
+          151645,
+          null
+        ],
+        "native_repeated_sha256": "84c73c783bbfc02502bea10dcf8b9f2899548821a1cbb9c4d2ea6e6d5614e726",
+        "output_lengths": [
+          16,
+          4,
+          16,
+          16
+        ],
+        "partial_compaction_steps": 1,
+        "passed": true,
+        "prompt_sha256": [
+          "7f48fadf6828ef5f534578551f3768d28e9f0f84be551415b066dcd20efc0fa4",
+          "54d022d3f2228dc1b752f699cd1754295b9412b74875a668bd05cf8ced5e259b",
+          "61dff54b9b08c5de54a257f89ed38d886c061ad6f5bc8c23d106b82d3bc0de01",
+          "62f86223522355f8dc4294b4e3a1277267942a8a941cabcb4f7b20ca6b2ffbab"
+        ]
+      },
+      "obqa": {
+        "collector_eos": [
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "collector_forward_sizes": [
+          4,
+          8
+        ],
+        "collector_lengths": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_sha256": "8d3c4992293ebc5ffa1471fdcf206120e82fb09b9d61862ee9c726f712caab60",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8
+        ],
+        "indices": [
+          180,
+          12,
+          236,
+          447
+        ],
+        "input_lengths": [
+          82,
+          90,
+          76,
+          78
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "native_repeated_sha256": "8d3c4992293ebc5ffa1471fdcf206120e82fb09b9d61862ee9c726f712caab60",
+        "output_lengths": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "partial_compaction_steps": 0,
+        "passed": true,
+        "prompt_sha256": [
+          "cf58aca0a7eb1193e43b4bf3f12c3bb0c4dc43f982ddb42a58ff5749d6a726cf",
+          "366da24c490bc3af4b047408754e1242942f7c8c77d5aba237d69a68ace35bcb",
+          "9919b502547090b1f57360f495b9d82328daed4e79bfbbdad21b18c05f755e9b",
+          "486b3f740d89ea10c7226953b526156e0e4ecadfcda57f1927a38b03a0c54cb2"
+        ]
+      },
+      "squad": {
+        "collector_eos": [
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "collector_forward_sizes": [
+          4,
+          8,
+          8,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "collector_lengths": [
+          3,
+          3,
+          3,
+          3,
+          8,
+          8,
+          5,
+          5
+        ],
+        "collector_sha256": "b7065911972a3b08505cdbf1c7a23a7e24a0225e4aaa42350147ca73362b15fb",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8,
+          8,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "indices": [
+          8793,
+          8562,
+          10427,
+          5088
+        ],
+        "input_lengths": [
+          208,
+          231,
+          288,
+          170
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "native_repeated_sha256": "b7065911972a3b08505cdbf1c7a23a7e24a0225e4aaa42350147ca73362b15fb",
+        "output_lengths": [
+          3,
+          3,
+          8,
+          5
+        ],
+        "partial_compaction_steps": 2,
+        "passed": true,
+        "prompt_sha256": [
+          "5002dccff85d604c78e060e0715f235b73f51875822749116f9847c4a89d02f2",
+          "0c966a8bd4f98e7809faea1dafab2490013076d13a584f71fe37c180abeb4c96",
+          "4d0721f5439497027e049d39502444bb7f7e8a17420f44e3ce888304908aa492",
+          "5964dc940cf83d5e241b03eb01c95a426df351c8260a7c6eb9e862e5672821dd"
+        ]
+      }
+    },
+    "weights": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "repetition_penalty": 1.0,
+  "smol": {
+    "eos": 2,
+    "pad": 2,
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "saved_repetition_penalty": 1.0,
+    "tasks": {
+      "nq": {
+        "collector_eos": [
+          null,
+          null,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          8,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          2
+        ],
+        "collector_lengths": [
+          16,
+          16,
+          5,
+          5,
+          14,
+          14,
+          5,
+          5
+        ],
+        "collector_sha256": "39bff784d8f8d4a08ee7252317478a9c4c41e71e67f69102e939d7e8dfae2cd8",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          8,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          2
+        ],
+        "indices": [
+          107,
+          1825,
+          569,
+          2178
+        ],
+        "input_lengths": [
+          54,
+          52,
+          53,
+          60
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          null,
+          2,
+          2,
+          2
+        ],
+        "native_repeated_sha256": "39bff784d8f8d4a08ee7252317478a9c4c41e71e67f69102e939d7e8dfae2cd8",
+        "output_lengths": [
+          16,
+          5,
+          14,
+          5
+        ],
+        "partial_compaction_steps": 2,
+        "passed": true,
+        "prompt_sha256": [
+          "7f48fadf6828ef5f534578551f3768d28e9f0f84be551415b066dcd20efc0fa4",
+          "54d022d3f2228dc1b752f699cd1754295b9412b74875a668bd05cf8ced5e259b",
+          "c14f9b8ad1397ccc4a6998497fb357a855e0abcc3ffa8a14a16fa3db8d999a7c",
+          "62f86223522355f8dc4294b4e3a1277267942a8a941cabcb4f7b20ca6b2ffbab"
+        ]
+      },
+      "obqa": {
+        "collector_eos": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_forward_sizes": [
+          4,
+          8
+        ],
+        "collector_lengths": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_sha256": "e7ae6378afa8a1f7ae8f1492eeadfd06ba2ad6c2c9f685dfa93f531f4e110853",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8
+        ],
+        "indices": [
+          180,
+          12,
+          236,
+          447
+        ],
+        "input_lengths": [
+          84,
+          92,
+          78,
+          80
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_repeated_sha256": "e7ae6378afa8a1f7ae8f1492eeadfd06ba2ad6c2c9f685dfa93f531f4e110853",
+        "output_lengths": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "partial_compaction_steps": 0,
+        "passed": true,
+        "prompt_sha256": [
+          "cf58aca0a7eb1193e43b4bf3f12c3bb0c4dc43f982ddb42a58ff5749d6a726cf",
+          "366da24c490bc3af4b047408754e1242942f7c8c77d5aba237d69a68ace35bcb",
+          "9919b502547090b1f57360f495b9d82328daed4e79bfbbdad21b18c05f755e9b",
+          "486b3f740d89ea10c7226953b526156e0e4ecadfcda57f1927a38b03a0c54cb2"
+        ]
+      },
+      "squad": {
+        "collector_eos": [
+          2,
+          2,
+          null,
+          null,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          6,
+          6,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "collector_lengths": [
+          6,
+          6,
+          16,
+          16,
+          4,
+          4,
+          9,
+          9
+        ],
+        "collector_sha256": "ee9192588b85794979b871fb81befb3726e80f6d9c33efec1d04aadf6358be4a",
+        "different_pairs": 0,
+        "expected_forward_sizes": [
+          4,
+          8,
+          8,
+          8,
+          6,
+          6,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "indices": [
+          8793,
+          8562,
+          10427,
+          5088
+        ],
+        "input_lengths": [
+          211,
+          244,
+          292,
+          165
+        ],
+        "mismatched_rows": [],
+        "native_eos": [
+          2,
+          null,
+          2,
+          2
+        ],
+        "native_repeated_sha256": "ee9192588b85794979b871fb81befb3726e80f6d9c33efec1d04aadf6358be4a",
+        "output_lengths": [
+          6,
+          16,
+          4,
+          9
+        ],
+        "partial_compaction_steps": 3,
+        "passed": true,
+        "prompt_sha256": [
+          "5002dccff85d604c78e060e0715f235b73f51875822749116f9847c4a89d02f2",
+          "0c966a8bd4f98e7809faea1dafab2490013076d13a584f71fe37c180abeb4c96",
+          "4d0721f5439497027e049d39502444bb7f7e8a17420f44e3ce888304908aa492",
+          "5964dc940cf83d5e241b03eb01c95a426df351c8260a7c6eb9e862e5672821dd"
+        ]
+      }
+    },
+    "weights": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8"
+  },
+  "smol_protocol_sha256": "be444155d84ec9fa1edbfa9a8848f2047552f7a893f637e3357b9ee6b531a219",
+  "sources_sha256": "f2471160d1b5d93503abab4e7498c6aac845328a538f1daebd6507941125f118",
+  "summary": {
+    "eos": 40,
+    "passed_batches": 6,
+    "prompts": 24,
+    "slots": 48,
+    "smaller_batch_events": 8,
+    "tokens": 324
+  },
+  "torch": "2.9.0",
+  "transformers": "4.57.1",
+  "uniform": 0.0
+}

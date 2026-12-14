@@ -18,3 +18,21 @@ jobs:
           persist-credentials: false
       - name: Check archived summaries, paired conditions and calibration charges
         run: python3 -B -m maj.verify_paper
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        module: [fresh_review, fresh_controls, fresh_adaptive, followup_audit]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Independently replay public vote panels
+        run: |
+          case "${{ matrix.module }}" in
+            fresh_review) python3 -B -S -c 'from maj import fresh_review as f; f.verify()' ;;
+            fresh_controls) python3 -B -S -m maj.fresh_controls ;;
+            fresh_adaptive) python3 -B -S -m maj.fresh_adaptive ;;
+            followup_audit) python3 -B -S -m maj.followup_audit --public ;;
+          esac

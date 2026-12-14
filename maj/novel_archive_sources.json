@@ -1,0 +1,87 @@
+{
+  "dataset": "harimo/scorio-lite",
+  "files": {
+    "meta-math/Qwen3.6-35B-A3B/aime_2026.parquet": [
+      39869854,
+      "9e98b1a1e30795bdb58b00313cf244128100898d77f59cdbc7e3624a4c22ca18"
+    ],
+    "meta-math/Qwen3.6-35B-A3B/cmimc_2025.parquet": [
+      66212455,
+      "5383416c56810bea6dc87de746ecec3c3ab3a54eeae84ede415db4a1c963ebd9"
+    ],
+    "meta-math/Qwen3.6-35B-A3B/hmmt_feb_2026.parquet": [
+      55134399,
+      "eed00d3c07f199101ae770bef7adafc762675778bd0d853442c7be68b5003eb5"
+    ],
+    "meta-math/Qwen3.6-35B-A3B/hmmt_nov_2025.parquet": [
+      43472547,
+      "945426e5001d5f68b9e14ace66049264823c2f6b7bd7591d0ca2e37fdd7a1c2b"
+    ],
+    "meta-math/Qwen3.6-35B-A3B/smt_2025.parquet": [
+      62035797,
+      "44b1e7a489a78eefb87c2e7d3805974b553bf6c6125775ee064388d076b2ef0c"
+    ],
+    "meta-math/gpt-oss-20b_high/aime_2026.parquet": [
+      19567641,
+      "533c4d94bafe34b3baac57e90e714fde734f3cadc68a216d98d8a373f3cf1d53"
+    ],
+    "meta-math/gpt-oss-20b_high/cmimc_2025.parquet": [
+      51555314,
+      "dcc64e5d3f7fd47aaafd751245f8852a43b949905d4a0350e1de4f67d27b0699"
+    ],
+    "meta-math/gpt-oss-20b_high/hmmt_feb_2026.parquet": [
+      47492942,
+      "4a01ee01d30c37d7b464be0a0eb1004d7e5ce89bfe4d9451585528eb0d5059a9"
+    ],
+    "meta-math/gpt-oss-20b_high/hmmt_nov_2025.parquet": [
+      32278517,
+      "8a77acf11d88dabe668a4b66cad525fe8c21e965c53dde2d5d9f7aa54f03e0a4"
+    ],
+    "meta-math/gpt-oss-20b_high/smt_2025.parquet": [
+      34688843,
+      "a9d92d384de89ee91aad1b0268ef5542d4f2a937b7e662243b5d7d10d9e5b944"
+    ],
+    "meta-math/gpt-oss-20b_low/aime_2026.parquet": [
+      1666675,
+      "2d98721747f006324f4c16fede2a759affbd93228225ee3ba15c91764f832782"
+    ],
+    "meta-math/gpt-oss-20b_low/cmimc_2025.parquet": [
+      2174915,
+      "ead0f942b77295419d4590679bde84a8afb41dbd265cd330d467a14ac07ad995"
+    ],
+    "meta-math/gpt-oss-20b_low/hmmt_feb_2026.parquet": [
+      1730111,
+      "4acbb3c9ed747485fda4bab394cbfc02f24323927c03240a152d803356674a8c"
+    ],
+    "meta-math/gpt-oss-20b_low/hmmt_nov_2025.parquet": [
+      1641839,
+      "45320296b00d7bd6cd8929bb93d06775c0c4b755f9ab35a8229d7256d701ba94"
+    ],
+    "meta-math/gpt-oss-20b_low/smt_2025.parquet": [
+      2862011,
+      "c656ca92ea4c6c463655a9917759ce63dd482ff39a4058facf2581961b461a1c"
+    ],
+    "meta-math/gpt-oss-20b_medium/aime_2026.parquet": [
+      2471317,
+      "e32abdb188405ba5802130fbf6a694cbe593275b35fc2e56c347f83505c70f47"
+    ],
+    "meta-math/gpt-oss-20b_medium/cmimc_2025.parquet": [
+      3483799,
+      "1797e3df263271d276d7d03ad19af95c11de1ec33f808b3f8214bfd4a19077de"
+    ],
+    "meta-math/gpt-oss-20b_medium/hmmt_feb_2026.parquet": [
+      3269759,
+      "04da8ec1398108a4441a9a170cd6c5700675caa9f818a0ee3871d45a00401d2d"
+    ],
+    "meta-math/gpt-oss-20b_medium/hmmt_nov_2025.parquet": [
+      2404363,
+      "54391baf27a17de00e614485ed10f2d1ad0256bc15ddc52a9f77d08548d02af2"
+    ],
+    "meta-math/gpt-oss-20b_medium/smt_2025.parquet": [
+      3682922,
+      "df10efd4fc2c43e318041ced6e30de0b04f9bb8ac40edf756ac4097a9a0590cb"
+    ]
+  },
+  "license": "mit",
+  "revision": "8a00506b9f016b7136b366f105f137d5947d5093"
+}

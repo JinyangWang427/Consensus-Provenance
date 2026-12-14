@@ -1,0 +1,2611 @@
+{
+  "protocol": "strict",
+  "pilot_n": 500,
+  "test_n": 1500,
+  "oracle": {
+    "fresh_qa": {
+      "votes_sha256": "563a8d85eb15895049c236cbad2570f4be3451502f7d9bbc15246883fa3e0ae0",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "tasks": {
+        "nq": {
+          "combined": {
+            "saving_pct": 51.03683578896173,
+            "expected_tokens": 85591.52809403178,
+            "corrected_rmse_pp": 0.19564665636453726,
+            "fixed_oracle_rmse_pp": 0.5229629706810125,
+            "best": {
+              "m": 10,
+              "strata": 226,
+              "rmse_pp": 0.23619836041892675,
+              "saturated": 119,
+              "zero_rate": 44,
+              "positive_loss_strata": 182,
+              "expected_prefix_tokens": 54627.5,
+              "expected_audit_tokens": 30964.02809403177,
+              "positive_loss_remaining_tokens": 107488.38456134836
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 0.4207060350412439,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 5462.75,
+                "expected_audit_tokens": 80128.77809403178,
+                "positive_loss_remaining_tokens": 169345.25
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 0.34092663697068776,
+                "saturated": 4,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 10925.5,
+                "expected_audit_tokens": 74666.02809403178,
+                "positive_loss_remaining_tokens": 163882.5
+              },
+              {
+                "m": 3,
+                "strata": 14,
+                "rmse_pp": 0.3065963456771798,
+                "saturated": 8,
+                "zero_rate": 0,
+                "positive_loss_strata": 14,
+                "expected_prefix_tokens": 16388.25,
+                "expected_audit_tokens": 69203.27809403176,
+                "positive_loss_remaining_tokens": 158419.75
+              },
+              {
+                "m": 4,
+                "strata": 25,
+                "rmse_pp": 0.286646881798541,
+                "saturated": 12,
+                "zero_rate": 0,
+                "positive_loss_strata": 25,
+                "expected_prefix_tokens": 21851.0,
+                "expected_audit_tokens": 63740.528094031775,
+                "positive_loss_remaining_tokens": 152957.0
+              },
+              {
+                "m": 5,
+                "strata": 39,
+                "rmse_pp": 0.27174301294981945,
+                "saturated": 20,
+                "zero_rate": 1,
+                "positive_loss_strata": 38,
+                "expected_prefix_tokens": 27313.75,
+                "expected_audit_tokens": 58277.778094031775,
+                "positive_loss_remaining_tokens": 146612.50818369616
+              },
+              {
+                "m": 6,
+                "strata": 61,
+                "rmse_pp": 0.2594366484641457,
+                "saturated": 32,
+                "zero_rate": 3,
+                "positive_loss_strata": 58,
+                "expected_prefix_tokens": 32776.5,
+                "expected_audit_tokens": 52815.02809403176,
+                "positive_loss_remaining_tokens": 139464.39508956159
+              },
+              {
+                "m": 7,
+                "strata": 88,
+                "rmse_pp": 0.24906267613789757,
+                "saturated": 48,
+                "zero_rate": 7,
+                "positive_loss_strata": 81,
+                "expected_prefix_tokens": 38239.25,
+                "expected_audit_tokens": 47352.27809403179,
+                "positive_loss_remaining_tokens": 131795.1036722902
+              },
+              {
+                "m": 8,
+                "strata": 124,
+                "rmse_pp": 0.24151455396456356,
+                "saturated": 68,
+                "zero_rate": 15,
+                "positive_loss_strata": 109,
+                "expected_prefix_tokens": 43702.0,
+                "expected_audit_tokens": 41889.52809403177,
+                "positive_loss_remaining_tokens": 123810.09455463335
+              },
+              {
+                "m": 9,
+                "strata": 169,
+                "rmse_pp": 0.23709297309535338,
+                "saturated": 90,
+                "zero_rate": 27,
+                "positive_loss_strata": 142,
+                "expected_prefix_tokens": 49164.75,
+                "expected_audit_tokens": 36426.778094031775,
+                "positive_loss_remaining_tokens": 115653.2877536294
+              },
+              {
+                "m": 10,
+                "strata": 226,
+                "rmse_pp": 0.23619836041892675,
+                "saturated": 119,
+                "zero_rate": 44,
+                "positive_loss_strata": 182,
+                "expected_prefix_tokens": 54627.5,
+                "expected_audit_tokens": 30964.02809403177,
+                "positive_loss_remaining_tokens": 107488.38456134836
+              },
+              {
+                "m": 11,
+                "strata": 290,
+                "rmse_pp": 0.24065112177564774,
+                "saturated": 151,
+                "zero_rate": 66,
+                "positive_loss_strata": 224,
+                "expected_prefix_tokens": 60090.25,
+                "expected_audit_tokens": 25501.278094031783,
+                "positive_loss_remaining_tokens": 99466.91216311045
+              },
+              {
+                "m": 12,
+                "strata": 366,
+                "rmse_pp": 0.2536625355050973,
+                "saturated": 179,
+                "zero_rate": 97,
+                "positive_loss_strata": 269,
+                "expected_prefix_tokens": 65553.0,
+                "expected_audit_tokens": 20038.528094031775,
+                "positive_loss_remaining_tokens": 91583.51574853304
+              },
+              {
+                "m": 13,
+                "strata": 450,
+                "rmse_pp": 0.28254602807061985,
+                "saturated": 205,
+                "zero_rate": 136,
+                "positive_loss_strata": 314,
+                "expected_prefix_tokens": 71015.75,
+                "expected_audit_tokens": 14575.778094031779,
+                "positive_loss_remaining_tokens": 83964.02622575809
+              },
+              {
+                "m": 14,
+                "strata": 544,
+                "rmse_pp": 0.3496671798395209,
+                "saturated": 203,
+                "zero_rate": 186,
+                "positive_loss_strata": 358,
+                "expected_prefix_tokens": 76478.5,
+                "expected_audit_tokens": 9113.028094031773,
+                "positive_loss_remaining_tokens": 76516.73376086363
+              },
+              {
+                "m": 15,
+                "strata": 641,
+                "rmse_pp": 0.5762972692768688,
+                "saturated": 105,
+                "zero_rate": 248,
+                "positive_loss_strata": 393,
+                "expected_prefix_tokens": 81941.25,
+                "expected_audit_tokens": 3650.278094031774,
+                "positive_loss_remaining_tokens": 69433.39020735635
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 7.099314391235458,
+            "expected_tokens": 162397.83049896912,
+            "corrected_rmse_pp": 0.1104967631536731,
+            "fixed_oracle_rmse_pp": 0.13206357534559007,
+            "best": {
+              "m": 10,
+              "strata": 226,
+              "rmse_pp": 0.0,
+              "saturated": 182,
+              "zero_rate": 0,
+              "positive_loss_strata": 182,
+              "expected_prefix_tokens": 54627.5,
+              "expected_audit_tokens": 107770.33049896912,
+              "positive_loss_remaining_tokens": 107488.38456134836
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 0.06921486786682907,
+                "saturated": 2,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 5462.75,
+                "expected_audit_tokens": 156935.08049896912,
+                "positive_loss_remaining_tokens": 169345.25
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 0.05050163198473147,
+                "saturated": 7,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 10925.5,
+                "expected_audit_tokens": 151472.33049896915,
+                "positive_loss_remaining_tokens": 163882.5
+              },
+              {
+                "m": 3,
+                "strata": 14,
+                "rmse_pp": 0.041324520551645254,
+                "saturated": 12,
+                "zero_rate": 0,
+                "positive_loss_strata": 14,
+                "expected_prefix_tokens": 16388.25,
+                "expected_audit_tokens": 146009.58049896912,
+                "positive_loss_remaining_tokens": 158419.75
+              },
+              {
+                "m": 4,
+                "strata": 25,
+                "rmse_pp": 0.032821669334987535,
+                "saturated": 21,
+                "zero_rate": 0,
+                "positive_loss_strata": 25,
+                "expected_prefix_tokens": 21851.0,
+                "expected_audit_tokens": 140546.83049896907,
+                "positive_loss_remaining_tokens": 152957.0
+              },
+              {
+                "m": 5,
+                "strata": 39,
+                "rmse_pp": 0.025498979625035233,
+                "saturated": 33,
+                "zero_rate": 1,
+                "positive_loss_strata": 38,
+                "expected_prefix_tokens": 27313.75,
+                "expected_audit_tokens": 135084.0804989691,
+                "positive_loss_remaining_tokens": 146612.50818369616
+              },
+              {
+                "m": 6,
+                "strata": 61,
+                "rmse_pp": 0.018738109852859806,
+                "saturated": 51,
+                "zero_rate": 3,
+                "positive_loss_strata": 58,
+                "expected_prefix_tokens": 32776.5,
+                "expected_audit_tokens": 129621.33049896911,
+                "positive_loss_remaining_tokens": 139464.39508956159
+              },
+              {
+                "m": 7,
+                "strata": 88,
+                "rmse_pp": 0.012865517152470066,
+                "saturated": 72,
+                "zero_rate": 7,
+                "positive_loss_strata": 81,
+                "expected_prefix_tokens": 38239.25,
+                "expected_audit_tokens": 124158.58049896912,
+                "positive_loss_remaining_tokens": 131795.1036722902
+              },
+              {
+                "m": 8,
+                "strata": 124,
+                "rmse_pp": 0.008103608163544235,
+                "saturated": 99,
+                "zero_rate": 15,
+                "positive_loss_strata": 109,
+                "expected_prefix_tokens": 43702.0,
+                "expected_audit_tokens": 118695.83049896908,
+                "positive_loss_remaining_tokens": 123810.09455463335
+              },
+              {
+                "m": 9,
+                "strata": 169,
+                "rmse_pp": 0.003888706578125886,
+                "saturated": 134,
+                "zero_rate": 27,
+                "positive_loss_strata": 142,
+                "expected_prefix_tokens": 49164.75,
+                "expected_audit_tokens": 113233.08049896914,
+                "positive_loss_remaining_tokens": 115653.2877536294
+              },
+              {
+                "m": 10,
+                "strata": 226,
+                "rmse_pp": 0.0,
+                "saturated": 182,
+                "zero_rate": 0,
+                "positive_loss_strata": 182,
+                "expected_prefix_tokens": 54627.5,
+                "expected_audit_tokens": 107770.33049896912,
+                "positive_loss_remaining_tokens": 107488.38456134836
+              },
+              {
+                "m": 11,
+                "strata": 290,
+                "rmse_pp": 0.0,
+                "saturated": 224,
+                "zero_rate": 0,
+                "positive_loss_strata": 224,
+                "expected_prefix_tokens": 60090.25,
+                "expected_audit_tokens": 102307.58049896912,
+                "positive_loss_remaining_tokens": 99466.91216311045
+              },
+              {
+                "m": 12,
+                "strata": 366,
+                "rmse_pp": 0.0,
+                "saturated": 269,
+                "zero_rate": 0,
+                "positive_loss_strata": 269,
+                "expected_prefix_tokens": 65553.0,
+                "expected_audit_tokens": 96844.83049896912,
+                "positive_loss_remaining_tokens": 91583.51574853304
+              },
+              {
+                "m": 13,
+                "strata": 450,
+                "rmse_pp": 0.0,
+                "saturated": 314,
+                "zero_rate": 0,
+                "positive_loss_strata": 314,
+                "expected_prefix_tokens": 71015.75,
+                "expected_audit_tokens": 91382.08049896912,
+                "positive_loss_remaining_tokens": 83964.02622575809
+              },
+              {
+                "m": 14,
+                "strata": 544,
+                "rmse_pp": 0.0,
+                "saturated": 358,
+                "zero_rate": 0,
+                "positive_loss_strata": 358,
+                "expected_prefix_tokens": 76478.5,
+                "expected_audit_tokens": 85919.33049896912,
+                "positive_loss_remaining_tokens": 76516.73376086363
+              },
+              {
+                "m": 15,
+                "strata": 641,
+                "rmse_pp": 0.0,
+                "saturated": 393,
+                "zero_rate": 0,
+                "positive_loss_strata": 393,
+                "expected_prefix_tokens": 81941.25,
+                "expected_audit_tokens": 80456.58049896912,
+                "positive_loss_remaining_tokens": 69433.39020735635
+              },
+              {
+                "m": 16,
+                "strata": 741,
+                "rmse_pp": 0.0,
+                "saturated": 419,
+                "zero_rate": 0,
+                "positive_loss_strata": 419,
+                "expected_prefix_tokens": 87404.0,
+                "expected_audit_tokens": 74993.83049896912,
+                "positive_loss_remaining_tokens": 62812.861620501375
+              },
+              {
+                "m": 17,
+                "strata": 844,
+                "rmse_pp": 0.0,
+                "saturated": 436,
+                "zero_rate": 0,
+                "positive_loss_strata": 436,
+                "expected_prefix_tokens": 92866.75,
+                "expected_audit_tokens": 69531.08049896912,
+                "positive_loss_remaining_tokens": 56326.29838622886
+              },
+              {
+                "m": 18,
+                "strata": 951,
+                "rmse_pp": 0.0,
+                "saturated": 439,
+                "zero_rate": 0,
+                "positive_loss_strata": 439,
+                "expected_prefix_tokens": 98329.5,
+                "expected_audit_tokens": 64068.330498969124,
+                "positive_loss_remaining_tokens": 50022.139230635104
+              },
+              {
+                "m": 19,
+                "strata": 1058,
+                "rmse_pp": 0.0,
+                "saturated": 430,
+                "zero_rate": 0,
+                "positive_loss_strata": 430,
+                "expected_prefix_tokens": 103792.25,
+                "expected_audit_tokens": 58605.580498969124,
+                "positive_loss_remaining_tokens": 44099.88917027949
+              },
+              {
+                "m": 20,
+                "strata": 1167,
+                "rmse_pp": 0.0,
+                "saturated": 413,
+                "zero_rate": 0,
+                "positive_loss_strata": 413,
+                "expected_prefix_tokens": 109255.0,
+                "expected_audit_tokens": 53142.830498969124,
+                "positive_loss_remaining_tokens": 37909.983622859785
+              },
+              {
+                "m": 21,
+                "strata": 1278,
+                "rmse_pp": 0.0,
+                "saturated": 390,
+                "zero_rate": 0,
+                "positive_loss_strata": 390,
+                "expected_prefix_tokens": 114717.75,
+                "expected_audit_tokens": 47680.080498969124,
+                "positive_loss_remaining_tokens": 30544.413136755134
+              },
+              {
+                "m": 22,
+                "strata": 1383,
+                "rmse_pp": 0.0,
+                "saturated": 361,
+                "zero_rate": 0,
+                "positive_loss_strata": 361,
+                "expected_prefix_tokens": 120180.5,
+                "expected_audit_tokens": 42217.330498969124,
+                "positive_loss_remaining_tokens": 24699.556295627
+              },
+              {
+                "m": 23,
+                "strata": 1475,
+                "rmse_pp": 0.0,
+                "saturated": 329,
+                "zero_rate": 0,
+                "positive_loss_strata": 329,
+                "expected_prefix_tokens": 125643.25,
+                "expected_audit_tokens": 36754.580498969124,
+                "positive_loss_remaining_tokens": 19564.59638822338
+              },
+              {
+                "m": 24,
+                "strata": 1532,
+                "rmse_pp": 0.0,
+                "saturated": 291,
+                "zero_rate": 0,
+                "positive_loss_strata": 291,
+                "expected_prefix_tokens": 131106.0,
+                "expected_audit_tokens": 31291.830498969124,
+                "positive_loss_remaining_tokens": 15160.206891132597
+              },
+              {
+                "m": 25,
+                "strata": 1536,
+                "rmse_pp": 0.0,
+                "saturated": 243,
+                "zero_rate": 0,
+                "positive_loss_strata": 243,
+                "expected_prefix_tokens": 136568.75,
+                "expected_audit_tokens": 25829.080498969124,
+                "positive_loss_remaining_tokens": 10813.633841435878
+              },
+              {
+                "m": 26,
+                "strata": 1491,
+                "rmse_pp": 0.0,
+                "saturated": 192,
+                "zero_rate": 0,
+                "positive_loss_strata": 192,
+                "expected_prefix_tokens": 142031.5,
+                "expected_audit_tokens": 20366.330498969124,
+                "positive_loss_remaining_tokens": 7390.154838047566
+              },
+              {
+                "m": 27,
+                "strata": 1395,
+                "rmse_pp": 0.0,
+                "saturated": 141,
+                "zero_rate": 0,
+                "positive_loss_strata": 141,
+                "expected_prefix_tokens": 147494.25,
+                "expected_audit_tokens": 14903.580498969124,
+                "positive_loss_remaining_tokens": 4678.417745908152
+              },
+              {
+                "m": 28,
+                "strata": 1253,
+                "rmse_pp": 0.0,
+                "saturated": 95,
+                "zero_rate": 0,
+                "positive_loss_strata": 95,
+                "expected_prefix_tokens": 152957.0,
+                "expected_audit_tokens": 9440.830498969124,
+                "positive_loss_remaining_tokens": 2768.0146273637374
+              },
+              {
+                "m": 29,
+                "strata": 1073,
+                "rmse_pp": 0.0,
+                "saturated": 56,
+                "zero_rate": 0,
+                "positive_loss_strata": 56,
+                "expected_prefix_tokens": 158419.75,
+                "expected_audit_tokens": 3978.0804989691237,
+                "positive_loss_remaining_tokens": 1382.8284274193547
+              }
+            ]
+          }
+        },
+        "obqa": {
+          "combined": {
+            "saving_pct": 88.08300422143705,
+            "expected_tokens": 4280.823223575381,
+            "corrected_rmse_pp": 0.13297656615057163,
+            "fixed_oracle_rmse_pp": 2.016815278523865,
+            "best": {
+              "m": 3,
+              "strata": 13,
+              "rmse_pp": 0.7251657000316766,
+              "saturated": 0,
+              "zero_rate": 0,
+              "positive_loss_strata": 13,
+              "expected_prefix_tokens": 3367.6875,
+              "expected_audit_tokens": 913.1357235753809,
+              "positive_loss_remaining_tokens": 32554.3125
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 1.897886843998271,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 1122.5625,
+                "expected_audit_tokens": 3158.260723575381,
+                "positive_loss_remaining_tokens": 34799.4375
+              },
+              {
+                "m": 2,
+                "strata": 7,
+                "rmse_pp": 0.8699092403305556,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 7,
+                "expected_prefix_tokens": 2245.125,
+                "expected_audit_tokens": 2035.6982235753808,
+                "positive_loss_remaining_tokens": 33676.875
+              },
+              {
+                "m": 3,
+                "strata": 13,
+                "rmse_pp": 0.7251657000316766,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 13,
+                "expected_prefix_tokens": 3367.6875,
+                "expected_audit_tokens": 913.1357235753809,
+                "positive_loss_remaining_tokens": 32554.3125
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 84.32268383163725,
+            "expected_tokens": 5631.605513999269,
+            "corrected_rmse_pp": 0.039849202215240985,
+            "fixed_oracle_rmse_pp": 1.3049980853844951,
+            "best": {
+              "m": 4,
+              "strata": 22,
+              "rmse_pp": 0.32302730063855517,
+              "saturated": 0,
+              "zero_rate": 0,
+              "positive_loss_strata": 22,
+              "expected_prefix_tokens": 4490.25,
+              "expected_audit_tokens": 1141.3555139992682,
+              "positive_loss_remaining_tokens": 31431.75
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 1.5297665018885502,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 1122.5625,
+                "expected_audit_tokens": 4509.043013999269,
+                "positive_loss_remaining_tokens": 34799.4375
+              },
+              {
+                "m": 2,
+                "strata": 7,
+                "rmse_pp": 0.5920418988996814,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 7,
+                "expected_prefix_tokens": 2245.125,
+                "expected_audit_tokens": 3386.4805139992686,
+                "positive_loss_remaining_tokens": 33676.875
+              },
+              {
+                "m": 3,
+                "strata": 13,
+                "rmse_pp": 0.3690545175206782,
+                "saturated": 3,
+                "zero_rate": 0,
+                "positive_loss_strata": 13,
+                "expected_prefix_tokens": 3367.6875,
+                "expected_audit_tokens": 2263.9180139992686,
+                "positive_loss_remaining_tokens": 32554.3125
+              },
+              {
+                "m": 4,
+                "strata": 22,
+                "rmse_pp": 0.32302730063855517,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 22,
+                "expected_prefix_tokens": 4490.25,
+                "expected_audit_tokens": 1141.3555139992682,
+                "positive_loss_remaining_tokens": 31431.75
+              },
+              {
+                "m": 5,
+                "strata": 34,
+                "rmse_pp": 2.2479722145524574,
+                "saturated": 0,
+                "zero_rate": 3,
+                "positive_loss_strata": 31,
+                "expected_prefix_tokens": 5612.8125,
+                "expected_audit_tokens": 18.793013999268403,
+                "positive_loss_remaining_tokens": 29576.917606864772
+              }
+            ]
+          }
+        },
+        "squad": {
+          "combined": {
+            "saving_pct": 63.36028604798271,
+            "expected_tokens": 38086.616255982444,
+            "corrected_rmse_pp": 0.6025486653095546,
+            "fixed_oracle_rmse_pp": 2.005761971269911,
+            "best": {
+              "m": 6,
+              "strata": 71,
+              "rmse_pp": 1.5393733131229401,
+              "saturated": 0,
+              "zero_rate": 1,
+              "positive_loss_strata": 70,
+              "expected_prefix_tokens": 19490.4375,
+              "expected_audit_tokens": 18596.17875598244,
+              "positive_loss_remaining_tokens": 84455.78358559775
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 2.3202548202353173,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 3248.40625,
+                "expected_audit_tokens": 34838.210005982444,
+                "positive_loss_remaining_tokens": 100700.59375
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 1.8608527670374393,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 6496.8125,
+                "expected_audit_tokens": 31589.803755982448,
+                "positive_loss_remaining_tokens": 97452.1875
+              },
+              {
+                "m": 3,
+                "strata": 16,
+                "rmse_pp": 1.7148544657916973,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 9745.21875,
+                "expected_audit_tokens": 28341.397505982448,
+                "positive_loss_remaining_tokens": 94200.20100806451
+              },
+              {
+                "m": 4,
+                "strata": 29,
+                "rmse_pp": 1.5878775297698249,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 28,
+                "expected_prefix_tokens": 12993.625,
+                "expected_audit_tokens": 25092.991255982444,
+                "positive_loss_remaining_tokens": 90950.19741379311
+              },
+              {
+                "m": 5,
+                "strata": 46,
+                "rmse_pp": 1.56032463483131,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 45,
+                "expected_prefix_tokens": 16242.03125,
+                "expected_audit_tokens": 21844.58500598244,
+                "positive_loss_remaining_tokens": 87702.57314178452
+              },
+              {
+                "m": 6,
+                "strata": 71,
+                "rmse_pp": 1.5393733131229401,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 70,
+                "expected_prefix_tokens": 19490.4375,
+                "expected_audit_tokens": 18596.17875598244,
+                "positive_loss_remaining_tokens": 84455.78358559775
+              },
+              {
+                "m": 7,
+                "strata": 102,
+                "rmse_pp": 1.5930474379283501,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 101,
+                "expected_prefix_tokens": 22738.84375,
+                "expected_audit_tokens": 15347.772505982444,
+                "positive_loss_remaining_tokens": 81208.74148359288
+              },
+              {
+                "m": 8,
+                "strata": 143,
+                "rmse_pp": 1.678452850880218,
+                "saturated": 0,
+                "zero_rate": 3,
+                "positive_loss_strata": 140,
+                "expected_prefix_tokens": 25987.25,
+                "expected_audit_tokens": 12099.366255982446,
+                "positive_loss_remaining_tokens": 77808.26026743866
+              },
+              {
+                "m": 9,
+                "strata": 194,
+                "rmse_pp": 1.8810885841527774,
+                "saturated": 0,
+                "zero_rate": 5,
+                "positive_loss_strata": 189,
+                "expected_prefix_tokens": 29235.65625,
+                "expected_audit_tokens": 8850.960005982444,
+                "positive_loss_remaining_tokens": 74642.30595765238
+              },
+              {
+                "m": 10,
+                "strata": 258,
+                "rmse_pp": 2.259345392259956,
+                "saturated": 0,
+                "zero_rate": 8,
+                "positive_loss_strata": 250,
+                "expected_prefix_tokens": 32484.0625,
+                "expected_audit_tokens": 5602.553755982447,
+                "positive_loss_remaining_tokens": 71316.40302948712
+              },
+              {
+                "m": 11,
+                "strata": 332,
+                "rmse_pp": 3.3900508911875904,
+                "saturated": 0,
+                "zero_rate": 13,
+                "positive_loss_strata": 319,
+                "expected_prefix_tokens": 35732.46875,
+                "expected_audit_tokens": 2354.147505982446,
+                "positive_loss_remaining_tokens": 67719.77451893625
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 51.7861847559712,
+            "expected_tokens": 50117.7788080155,
+            "corrected_rmse_pp": 0.36364822986320694,
+            "fixed_oracle_rmse_pp": 1.4896589912605533,
+            "best": {
+              "m": 8,
+              "strata": 143,
+              "rmse_pp": 0.9313209911261815,
+              "saturated": 2,
+              "zero_rate": 3,
+              "positive_loss_strata": 140,
+              "expected_prefix_tokens": 25987.25,
+              "expected_audit_tokens": 24130.5288080155,
+              "positive_loss_remaining_tokens": 77808.26026743866
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 1.7950125573530102,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 3248.40625,
+                "expected_audit_tokens": 46869.37255801551,
+                "positive_loss_remaining_tokens": 100700.59375
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 1.3909814843383561,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 6496.8125,
+                "expected_audit_tokens": 43620.96630801551,
+                "positive_loss_remaining_tokens": 97452.1875
+              },
+              {
+                "m": 3,
+                "strata": 16,
+                "rmse_pp": 1.2369557111027727,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 9745.21875,
+                "expected_audit_tokens": 40372.5600580155,
+                "positive_loss_remaining_tokens": 94200.20100806451
+              },
+              {
+                "m": 4,
+                "strata": 29,
+                "rmse_pp": 1.098863735137204,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 28,
+                "expected_prefix_tokens": 12993.625,
+                "expected_audit_tokens": 37124.1538080155,
+                "positive_loss_remaining_tokens": 90950.19741379311
+              },
+              {
+                "m": 5,
+                "strata": 46,
+                "rmse_pp": 1.0339258305358747,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 45,
+                "expected_prefix_tokens": 16242.03125,
+                "expected_audit_tokens": 33875.7475580155,
+                "positive_loss_remaining_tokens": 87702.57314178452
+              },
+              {
+                "m": 6,
+                "strata": 71,
+                "rmse_pp": 0.9710024553819807,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 70,
+                "expected_prefix_tokens": 19490.4375,
+                "expected_audit_tokens": 30627.341308015497,
+                "positive_loss_remaining_tokens": 84455.78358559775
+              },
+              {
+                "m": 7,
+                "strata": 102,
+                "rmse_pp": 0.9472688265721757,
+                "saturated": 1,
+                "zero_rate": 1,
+                "positive_loss_strata": 101,
+                "expected_prefix_tokens": 22738.84375,
+                "expected_audit_tokens": 27378.935058015497,
+                "positive_loss_remaining_tokens": 81208.74148359288
+              },
+              {
+                "m": 8,
+                "strata": 143,
+                "rmse_pp": 0.9313209911261815,
+                "saturated": 2,
+                "zero_rate": 3,
+                "positive_loss_strata": 140,
+                "expected_prefix_tokens": 25987.25,
+                "expected_audit_tokens": 24130.5288080155,
+                "positive_loss_remaining_tokens": 77808.26026743866
+              },
+              {
+                "m": 9,
+                "strata": 194,
+                "rmse_pp": 0.948228372834443,
+                "saturated": 2,
+                "zero_rate": 5,
+                "positive_loss_strata": 189,
+                "expected_prefix_tokens": 29235.65625,
+                "expected_audit_tokens": 20882.122558015493,
+                "positive_loss_remaining_tokens": 74642.30595765238
+              },
+              {
+                "m": 10,
+                "strata": 258,
+                "rmse_pp": 0.9806261504523345,
+                "saturated": 3,
+                "zero_rate": 8,
+                "positive_loss_strata": 250,
+                "expected_prefix_tokens": 32484.0625,
+                "expected_audit_tokens": 17633.716308015504,
+                "positive_loss_remaining_tokens": 71316.40302948712
+              },
+              {
+                "m": 11,
+                "strata": 332,
+                "rmse_pp": 1.0531062455663702,
+                "saturated": 2,
+                "zero_rate": 13,
+                "positive_loss_strata": 319,
+                "expected_prefix_tokens": 35732.46875,
+                "expected_audit_tokens": 14385.310058015499,
+                "positive_loss_remaining_tokens": 67719.77451893625
+              },
+              {
+                "m": 12,
+                "strata": 423,
+                "rmse_pp": 1.162860162141347,
+                "saturated": 2,
+                "zero_rate": 22,
+                "positive_loss_strata": 401,
+                "expected_prefix_tokens": 38980.875,
+                "expected_audit_tokens": 11136.903808015491,
+                "positive_loss_remaining_tokens": 63494.20006587897
+              },
+              {
+                "m": 13,
+                "strata": 525,
+                "rmse_pp": 1.3621468598485498,
+                "saturated": 0,
+                "zero_rate": 36,
+                "positive_loss_strata": 489,
+                "expected_prefix_tokens": 42229.28125,
+                "expected_audit_tokens": 7888.497558015499,
+                "positive_loss_remaining_tokens": 59482.87266323347
+              },
+              {
+                "m": 14,
+                "strata": 642,
+                "rmse_pp": 1.7476923924596228,
+                "saturated": 0,
+                "zero_rate": 58,
+                "positive_loss_strata": 584,
+                "expected_prefix_tokens": 45477.6875,
+                "expected_audit_tokens": 4640.091308015499,
+                "positive_loss_remaining_tokens": 55491.10748495234
+              },
+              {
+                "m": 15,
+                "strata": 773,
+                "rmse_pp": 3.178495972817392,
+                "saturated": 0,
+                "zero_rate": 88,
+                "positive_loss_strata": 685,
+                "expected_prefix_tokens": 48726.09375,
+                "expected_audit_tokens": 1391.6850580154999,
+                "positive_loss_remaining_tokens": 51378.50305565596
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fresh_qa_smol": {
+      "votes_sha256": "fcf404f43b6c7730f6b08c079a5e005cd133c59a9461c7e8a26aa2521d481653",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "tasks": {
+        "nq": {
+          "combined": {
+            "saving_pct": 51.12475043530294,
+            "expected_tokens": 76491.23182623782,
+            "corrected_rmse_pp": 0.2766407312823422,
+            "fixed_oracle_rmse_pp": 0.8588303408476861,
+            "best": {
+              "m": 8,
+              "strata": 136,
+              "rmse_pp": 0.6088601962103393,
+              "saturated": 49,
+              "zero_rate": 2,
+              "positive_loss_strata": 134,
+              "expected_prefix_tokens": 39125.75,
+              "expected_audit_tokens": 37365.481826237825,
+              "positive_loss_remaining_tokens": 117341.07143198045
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 0.8913336131941709,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 4890.71875,
+                "expected_audit_tokens": 71600.51307623782,
+                "positive_loss_remaining_tokens": 151612.28125
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 0.7739656750429558,
+                "saturated": 3,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 9781.4375,
+                "expected_audit_tokens": 66709.79432623782,
+                "positive_loss_remaining_tokens": 146721.5625
+              },
+              {
+                "m": 3,
+                "strata": 15,
+                "rmse_pp": 0.7113615099701662,
+                "saturated": 6,
+                "zero_rate": 0,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 14672.15625,
+                "expected_audit_tokens": 61819.07557623783,
+                "positive_loss_remaining_tokens": 141830.84375
+              },
+              {
+                "m": 4,
+                "strata": 27,
+                "rmse_pp": 0.6749209884185403,
+                "saturated": 9,
+                "zero_rate": 0,
+                "positive_loss_strata": 27,
+                "expected_prefix_tokens": 19562.875,
+                "expected_audit_tokens": 56928.35682623783,
+                "positive_loss_remaining_tokens": 136940.125
+              },
+              {
+                "m": 5,
+                "strata": 43,
+                "rmse_pp": 0.6478099374092713,
+                "saturated": 15,
+                "zero_rate": 0,
+                "positive_loss_strata": 43,
+                "expected_prefix_tokens": 24453.59375,
+                "expected_audit_tokens": 52037.63807623781,
+                "positive_loss_remaining_tokens": 132049.40625
+              },
+              {
+                "m": 6,
+                "strata": 67,
+                "rmse_pp": 0.6255853983594107,
+                "saturated": 25,
+                "zero_rate": 0,
+                "positive_loss_strata": 67,
+                "expected_prefix_tokens": 29344.3125,
+                "expected_audit_tokens": 47146.91932623785,
+                "positive_loss_remaining_tokens": 127158.6875
+              },
+              {
+                "m": 7,
+                "strata": 97,
+                "rmse_pp": 0.6133114335838513,
+                "saturated": 35,
+                "zero_rate": 1,
+                "positive_loss_strata": 96,
+                "expected_prefix_tokens": 34235.03125,
+                "expected_audit_tokens": 42256.20057623782,
+                "positive_loss_remaining_tokens": 122265.54218748515
+              },
+              {
+                "m": 8,
+                "strata": 136,
+                "rmse_pp": 0.6088601962103393,
+                "saturated": 49,
+                "zero_rate": 2,
+                "positive_loss_strata": 134,
+                "expected_prefix_tokens": 39125.75,
+                "expected_audit_tokens": 37365.481826237825,
+                "positive_loss_remaining_tokens": 117341.07143198045
+              },
+              {
+                "m": 9,
+                "strata": 184,
+                "rmse_pp": 0.6118242536580903,
+                "saturated": 60,
+                "zero_rate": 5,
+                "positive_loss_strata": 179,
+                "expected_prefix_tokens": 44016.46875,
+                "expected_audit_tokens": 32474.763076237825,
+                "positive_loss_remaining_tokens": 112371.13324741165
+              },
+              {
+                "m": 10,
+                "strata": 244,
+                "rmse_pp": 0.6248022905430846,
+                "saturated": 70,
+                "zero_rate": 8,
+                "positive_loss_strata": 236,
+                "expected_prefix_tokens": 48907.1875,
+                "expected_audit_tokens": 27584.044326237854,
+                "positive_loss_remaining_tokens": 107361.10232166795
+              },
+              {
+                "m": 11,
+                "strata": 313,
+                "rmse_pp": 0.6522492540956348,
+                "saturated": 78,
+                "zero_rate": 12,
+                "positive_loss_strata": 301,
+                "expected_prefix_tokens": 53797.90625,
+                "expected_audit_tokens": 22693.325576237847,
+                "positive_loss_remaining_tokens": 102316.01993587574
+              },
+              {
+                "m": 12,
+                "strata": 397,
+                "rmse_pp": 0.7004361364198947,
+                "saturated": 72,
+                "zero_rate": 18,
+                "positive_loss_strata": 379,
+                "expected_prefix_tokens": 58688.625,
+                "expected_audit_tokens": 17802.60682623784,
+                "positive_loss_remaining_tokens": 96915.52330137217
+              },
+              {
+                "m": 13,
+                "strata": 493,
+                "rmse_pp": 0.7864147464520428,
+                "saturated": 42,
+                "zero_rate": 29,
+                "positive_loss_strata": 464,
+                "expected_prefix_tokens": 63579.34375,
+                "expected_audit_tokens": 12911.888076237845,
+                "positive_loss_remaining_tokens": 91549.6663253166
+              },
+              {
+                "m": 14,
+                "strata": 605,
+                "rmse_pp": 0.9610268197770239,
+                "saturated": 5,
+                "zero_rate": 49,
+                "positive_loss_strata": 556,
+                "expected_prefix_tokens": 68470.0625,
+                "expected_audit_tokens": 8021.1693262378285,
+                "positive_loss_remaining_tokens": 85968.8553747129
+              },
+              {
+                "m": 15,
+                "strata": 732,
+                "rmse_pp": 1.4916691055366273,
+                "saturated": 0,
+                "zero_rate": 88,
+                "positive_loss_strata": 644,
+                "expected_prefix_tokens": 73360.78125,
+                "expected_audit_tokens": 3130.4505762378294,
+                "positive_loss_remaining_tokens": 79770.76131241467
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 12.330550898752136,
+            "expected_tokens": 137205.31792692596,
+            "corrected_rmse_pp": 0.14549183811138008,
+            "fixed_oracle_rmse_pp": 0.2702134419158908,
+            "best": {
+              "m": 23,
+              "strata": 1975,
+              "rmse_pp": 0.0,
+              "saturated": 584,
+              "zero_rate": 0,
+              "positive_loss_strata": 584,
+              "expected_prefix_tokens": 112486.53125,
+              "expected_audit_tokens": 24718.786676925945,
+              "positive_loss_remaining_tokens": 23392.722827892816
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 0.3135488414568825,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 4890.71875,
+                "expected_audit_tokens": 132314.59917692599,
+                "positive_loss_remaining_tokens": 151612.28125
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 0.26534686214214015,
+                "saturated": 4,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 9781.4375,
+                "expected_audit_tokens": 127423.88042692597,
+                "positive_loss_remaining_tokens": 146721.5625
+              },
+              {
+                "m": 3,
+                "strata": 15,
+                "rmse_pp": 0.22533622198762582,
+                "saturated": 8,
+                "zero_rate": 0,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 14672.15625,
+                "expected_audit_tokens": 122533.16167692594,
+                "positive_loss_remaining_tokens": 141830.84375
+              },
+              {
+                "m": 4,
+                "strata": 27,
+                "rmse_pp": 0.19649584745628978,
+                "saturated": 15,
+                "zero_rate": 0,
+                "positive_loss_strata": 27,
+                "expected_prefix_tokens": 19562.875,
+                "expected_audit_tokens": 117642.44292692596,
+                "positive_loss_remaining_tokens": 136940.125
+              },
+              {
+                "m": 5,
+                "strata": 43,
+                "rmse_pp": 0.17464297972498757,
+                "saturated": 28,
+                "zero_rate": 0,
+                "positive_loss_strata": 43,
+                "expected_prefix_tokens": 24453.59375,
+                "expected_audit_tokens": 112751.72417692597,
+                "positive_loss_remaining_tokens": 132049.40625
+              },
+              {
+                "m": 6,
+                "strata": 67,
+                "rmse_pp": 0.156911063249077,
+                "saturated": 45,
+                "zero_rate": 0,
+                "positive_loss_strata": 67,
+                "expected_prefix_tokens": 29344.3125,
+                "expected_audit_tokens": 107861.00542692596,
+                "positive_loss_remaining_tokens": 127158.6875
+              },
+              {
+                "m": 7,
+                "strata": 97,
+                "rmse_pp": 0.14118461039399166,
+                "saturated": 65,
+                "zero_rate": 1,
+                "positive_loss_strata": 96,
+                "expected_prefix_tokens": 34235.03125,
+                "expected_audit_tokens": 102970.28667692593,
+                "positive_loss_remaining_tokens": 122265.54218748515
+              },
+              {
+                "m": 8,
+                "strata": 136,
+                "rmse_pp": 0.12612562785850917,
+                "saturated": 91,
+                "zero_rate": 2,
+                "positive_loss_strata": 134,
+                "expected_prefix_tokens": 39125.75,
+                "expected_audit_tokens": 98079.56792692593,
+                "positive_loss_remaining_tokens": 117341.07143198045
+              },
+              {
+                "m": 9,
+                "strata": 184,
+                "rmse_pp": 0.11185491914195107,
+                "saturated": 122,
+                "zero_rate": 5,
+                "positive_loss_strata": 179,
+                "expected_prefix_tokens": 44016.46875,
+                "expected_audit_tokens": 93188.84917692597,
+                "positive_loss_remaining_tokens": 112371.13324741165
+              },
+              {
+                "m": 10,
+                "strata": 244,
+                "rmse_pp": 0.09864209497613033,
+                "saturated": 164,
+                "zero_rate": 8,
+                "positive_loss_strata": 236,
+                "expected_prefix_tokens": 48907.1875,
+                "expected_audit_tokens": 88298.13042692594,
+                "positive_loss_remaining_tokens": 107361.10232166795
+              },
+              {
+                "m": 11,
+                "strata": 313,
+                "rmse_pp": 0.08679486134445939,
+                "saturated": 212,
+                "zero_rate": 12,
+                "positive_loss_strata": 301,
+                "expected_prefix_tokens": 53797.90625,
+                "expected_audit_tokens": 83407.41167692606,
+                "positive_loss_remaining_tokens": 102316.01993587574
+              },
+              {
+                "m": 12,
+                "strata": 397,
+                "rmse_pp": 0.07579942532744764,
+                "saturated": 267,
+                "zero_rate": 18,
+                "positive_loss_strata": 379,
+                "expected_prefix_tokens": 58688.625,
+                "expected_audit_tokens": 78516.69292692588,
+                "positive_loss_remaining_tokens": 96915.52330137217
+              },
+              {
+                "m": 13,
+                "strata": 493,
+                "rmse_pp": 0.06537745805641898,
+                "saturated": 326,
+                "zero_rate": 29,
+                "positive_loss_strata": 464,
+                "expected_prefix_tokens": 63579.34375,
+                "expected_audit_tokens": 73625.97417692584,
+                "positive_loss_remaining_tokens": 91549.6663253166
+              },
+              {
+                "m": 14,
+                "strata": 605,
+                "rmse_pp": 0.055380059008556935,
+                "saturated": 387,
+                "zero_rate": 49,
+                "positive_loss_strata": 556,
+                "expected_prefix_tokens": 68470.0625,
+                "expected_audit_tokens": 68735.25542692593,
+                "positive_loss_remaining_tokens": 85968.8553747129
+              },
+              {
+                "m": 15,
+                "strata": 732,
+                "rmse_pp": 0.04578688593338421,
+                "saturated": 455,
+                "zero_rate": 88,
+                "positive_loss_strata": 644,
+                "expected_prefix_tokens": 73360.78125,
+                "expected_audit_tokens": 63844.536676925985,
+                "positive_loss_remaining_tokens": 79770.76131241467
+              },
+              {
+                "m": 16,
+                "strata": 876,
+                "rmse_pp": 0.03657451028125192,
+                "saturated": 537,
+                "zero_rate": 157,
+                "positive_loss_strata": 719,
+                "expected_prefix_tokens": 78251.5,
+                "expected_audit_tokens": 58953.81792692598,
+                "positive_loss_remaining_tokens": 73023.7566375872
+              },
+              {
+                "m": 17,
+                "strata": 1033,
+                "rmse_pp": 0.028414554329350705,
+                "saturated": 607,
+                "zero_rate": 257,
+                "positive_loss_strata": 776,
+                "expected_prefix_tokens": 83142.21875,
+                "expected_audit_tokens": 54063.0991769259,
+                "positive_loss_remaining_tokens": 66339.0065589464
+              },
+              {
+                "m": 18,
+                "strata": 1203,
+                "rmse_pp": 0.020200813159126692,
+                "saturated": 673,
+                "zero_rate": 397,
+                "positive_loss_strata": 806,
+                "expected_prefix_tokens": 88032.9375,
+                "expected_audit_tokens": 49172.38042692603,
+                "positive_loss_remaining_tokens": 58540.633692058895
+              },
+              {
+                "m": 19,
+                "strata": 1373,
+                "rmse_pp": 0.012581458030789078,
+                "saturated": 714,
+                "zero_rate": 564,
+                "positive_loss_strata": 809,
+                "expected_prefix_tokens": 92923.65625,
+                "expected_audit_tokens": 44281.661676925905,
+                "positive_loss_remaining_tokens": 51071.94262334846
+              },
+              {
+                "m": 20,
+                "strata": 1541,
+                "rmse_pp": 0.006386994314343847,
+                "saturated": 733,
+                "zero_rate": 758,
+                "positive_loss_strata": 783,
+                "expected_prefix_tokens": 97814.375,
+                "expected_audit_tokens": 39390.942926925934,
+                "positive_loss_remaining_tokens": 43207.13692914709
+              },
+              {
+                "m": 21,
+                "strata": 1705,
+                "rmse_pp": 0.0024590172220975886,
+                "saturated": 713,
+                "zero_rate": 971,
+                "positive_loss_strata": 734,
+                "expected_prefix_tokens": 102705.09375,
+                "expected_audit_tokens": 34500.22417692592,
+                "positive_loss_remaining_tokens": 36386.27458648932
+              },
+              {
+                "m": 22,
+                "strata": 1850,
+                "rmse_pp": 0.00025934170735021124,
+                "saturated": 665,
+                "zero_rate": 1183,
+                "positive_loss_strata": 667,
+                "expected_prefix_tokens": 107595.8125,
+                "expected_audit_tokens": 29609.50542692595,
+                "positive_loss_remaining_tokens": 29824.816271516847
+              },
+              {
+                "m": 23,
+                "strata": 1975,
+                "rmse_pp": 0.0,
+                "saturated": 584,
+                "zero_rate": 0,
+                "positive_loss_strata": 584,
+                "expected_prefix_tokens": 112486.53125,
+                "expected_audit_tokens": 24718.786676925945,
+                "positive_loss_remaining_tokens": 23392.722827892816
+              },
+              {
+                "m": 24,
+                "strata": 2074,
+                "rmse_pp": 0.0,
+                "saturated": 499,
+                "zero_rate": 0,
+                "positive_loss_strata": 499,
+                "expected_prefix_tokens": 117377.25,
+                "expected_audit_tokens": 19828.067926925945,
+                "positive_loss_remaining_tokens": 18210.855022579693
+              },
+              {
+                "m": 25,
+                "strata": 2120,
+                "rmse_pp": 0.0,
+                "saturated": 409,
+                "zero_rate": 0,
+                "positive_loss_strata": 409,
+                "expected_prefix_tokens": 122267.96875,
+                "expected_audit_tokens": 14937.349176925945,
+                "positive_loss_remaining_tokens": 13543.791936434594
+              },
+              {
+                "m": 26,
+                "strata": 2101,
+                "rmse_pp": 0.0,
+                "saturated": 322,
+                "zero_rate": 0,
+                "positive_loss_strata": 322,
+                "expected_prefix_tokens": 127158.6875,
+                "expected_audit_tokens": 10046.630426925945,
+                "positive_loss_remaining_tokens": 10036.661675450678
+              },
+              {
+                "m": 27,
+                "strata": 2000,
+                "rmse_pp": 0.007912149262942716,
+                "saturated": 233,
+                "zero_rate": 1759,
+                "positive_loss_strata": 241,
+                "expected_prefix_tokens": 132049.40625,
+                "expected_audit_tokens": 5155.911676925939,
+                "positive_loss_remaining_tokens": 7187.51579632131
+              },
+              {
+                "m": 28,
+                "strata": 1799,
+                "rmse_pp": 0.39446401103112155,
+                "saturated": 14,
+                "zero_rate": 1633,
+                "positive_loss_strata": 166,
+                "expected_prefix_tokens": 136940.125,
+                "expected_audit_tokens": 265.1929269259461,
+                "positive_loss_remaining_tokens": 4656.215711902113
+              }
+            ]
+          }
+        },
+        "obqa": {
+          "combined": {
+            "saving_pct": 38.17074896590844,
+            "expected_tokens": 21784.91830935182,
+            "corrected_rmse_pp": 1.11676155154826,
+            "fixed_oracle_rmse_pp": 1.7845461120598451,
+            "best": {
+              "m": 6,
+              "strata": 51,
+              "rmse_pp": 1.7710389907796191,
+              "saturated": 0,
+              "zero_rate": 0,
+              "positive_loss_strata": 51,
+              "expected_prefix_tokens": 6606.375,
+              "expected_audit_tokens": 15178.543309351822,
+              "positive_loss_remaining_tokens": 28627.625
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 2.0353730265689185,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 1101.0625,
+                "expected_audit_tokens": 20683.855809351822,
+                "positive_loss_remaining_tokens": 34132.9375
+              },
+              {
+                "m": 2,
+                "strata": 7,
+                "rmse_pp": 1.7785165522972104,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 7,
+                "expected_prefix_tokens": 2202.125,
+                "expected_audit_tokens": 19582.793309351822,
+                "positive_loss_remaining_tokens": 33031.875
+              },
+              {
+                "m": 3,
+                "strata": 13,
+                "rmse_pp": 1.8195562738317923,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 13,
+                "expected_prefix_tokens": 3303.1875,
+                "expected_audit_tokens": 18481.730809351822,
+                "positive_loss_remaining_tokens": 31930.8125
+              },
+              {
+                "m": 4,
+                "strata": 22,
+                "rmse_pp": 1.8067477826090876,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 22,
+                "expected_prefix_tokens": 4404.25,
+                "expected_audit_tokens": 17380.66830935182,
+                "positive_loss_remaining_tokens": 30829.75
+              },
+              {
+                "m": 5,
+                "strata": 34,
+                "rmse_pp": 1.7874602254275735,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 34,
+                "expected_prefix_tokens": 5505.3125,
+                "expected_audit_tokens": 16279.60580935182,
+                "positive_loss_remaining_tokens": 29728.6875
+              },
+              {
+                "m": 6,
+                "strata": 51,
+                "rmse_pp": 1.7710389907796191,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 51,
+                "expected_prefix_tokens": 6606.375,
+                "expected_audit_tokens": 15178.543309351822,
+                "positive_loss_remaining_tokens": 28627.625
+              },
+              {
+                "m": 7,
+                "strata": 71,
+                "rmse_pp": 1.7788169441783002,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 71,
+                "expected_prefix_tokens": 7707.4375,
+                "expected_audit_tokens": 14077.480809351824,
+                "positive_loss_remaining_tokens": 27526.5625
+              },
+              {
+                "m": 8,
+                "strata": 96,
+                "rmse_pp": 1.781594583990148,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 96,
+                "expected_prefix_tokens": 8808.5,
+                "expected_audit_tokens": 12976.418309351817,
+                "positive_loss_remaining_tokens": 26425.5
+              },
+              {
+                "m": 9,
+                "strata": 127,
+                "rmse_pp": 1.7913598434665454,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 127,
+                "expected_prefix_tokens": 9909.5625,
+                "expected_audit_tokens": 11875.355809351819,
+                "positive_loss_remaining_tokens": 25324.4375
+              },
+              {
+                "m": 10,
+                "strata": 164,
+                "rmse_pp": 1.8136274271844128,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 164,
+                "expected_prefix_tokens": 11010.625,
+                "expected_audit_tokens": 10774.293309351817,
+                "positive_loss_remaining_tokens": 24223.375
+              },
+              {
+                "m": 11,
+                "strata": 206,
+                "rmse_pp": 1.8468877249443065,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 206,
+                "expected_prefix_tokens": 12111.6875,
+                "expected_audit_tokens": 9673.23080935182,
+                "positive_loss_remaining_tokens": 23122.3125
+              },
+              {
+                "m": 12,
+                "strata": 256,
+                "rmse_pp": 1.8898494388416969,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 256,
+                "expected_prefix_tokens": 13212.75,
+                "expected_audit_tokens": 8572.168309351822,
+                "positive_loss_remaining_tokens": 22021.25
+              },
+              {
+                "m": 13,
+                "strata": 313,
+                "rmse_pp": 1.9553860998580244,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 313,
+                "expected_prefix_tokens": 14313.8125,
+                "expected_audit_tokens": 7471.1058093518195,
+                "positive_loss_remaining_tokens": 20920.1875
+              },
+              {
+                "m": 14,
+                "strata": 378,
+                "rmse_pp": 2.044133434332218,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 378,
+                "expected_prefix_tokens": 15414.875,
+                "expected_audit_tokens": 6370.043309351823,
+                "positive_loss_remaining_tokens": 19819.125
+              },
+              {
+                "m": 15,
+                "strata": 451,
+                "rmse_pp": 2.1697414882956347,
+                "saturated": 0,
+                "zero_rate": 7,
+                "positive_loss_strata": 444,
+                "expected_prefix_tokens": 16515.9375,
+                "expected_audit_tokens": 5268.980809351819,
+                "positive_loss_remaining_tokens": 18707.573197314756
+              },
+              {
+                "m": 16,
+                "strata": 533,
+                "rmse_pp": 2.358360588692409,
+                "saturated": 0,
+                "zero_rate": 26,
+                "positive_loss_strata": 507,
+                "expected_prefix_tokens": 17617.0,
+                "expected_audit_tokens": 4167.918309351819,
+                "positive_loss_remaining_tokens": 17584.883101383493
+              },
+              {
+                "m": 17,
+                "strata": 624,
+                "rmse_pp": 2.6587775558265525,
+                "saturated": 0,
+                "zero_rate": 60,
+                "positive_loss_strata": 564,
+                "expected_prefix_tokens": 18718.0625,
+                "expected_audit_tokens": 3066.8558093518204,
+                "positive_loss_remaining_tokens": 16448.44349314802
+              },
+              {
+                "m": 18,
+                "strata": 724,
+                "rmse_pp": 3.2089699938329734,
+                "saturated": 0,
+                "zero_rate": 115,
+                "positive_loss_strata": 609,
+                "expected_prefix_tokens": 19819.125,
+                "expected_audit_tokens": 1965.7933093518207,
+                "positive_loss_remaining_tokens": 15305.764410604545
+              },
+              {
+                "m": 19,
+                "strata": 831,
+                "rmse_pp": 4.6839741236601,
+                "saturated": 0,
+                "zero_rate": 192,
+                "positive_loss_strata": 639,
+                "expected_prefix_tokens": 20920.1875,
+                "expected_audit_tokens": 864.7308093518191,
+                "positive_loss_remaining_tokens": 14106.293221209096
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 27.5890828604978,
+            "expected_tokens": 25513.262544932208,
+            "corrected_rmse_pp": 0.6955151655087877,
+            "fixed_oracle_rmse_pp": 1.3905501365793267,
+            "best": {
+              "m": 12,
+              "strata": 256,
+              "rmse_pp": 1.2663501444518186,
+              "saturated": 3,
+              "zero_rate": 0,
+              "positive_loss_strata": 256,
+              "expected_prefix_tokens": 13212.75,
+              "expected_audit_tokens": 12300.512544932211,
+              "positive_loss_remaining_tokens": 22021.25
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 1.588441478131481,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 1101.0625,
+                "expected_audit_tokens": 24412.200044932208,
+                "positive_loss_remaining_tokens": 34132.9375
+              },
+              {
+                "m": 2,
+                "strata": 7,
+                "rmse_pp": 1.384045537506552,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 7,
+                "expected_prefix_tokens": 2202.125,
+                "expected_audit_tokens": 23311.137544932208,
+                "positive_loss_remaining_tokens": 33031.875
+              },
+              {
+                "m": 3,
+                "strata": 13,
+                "rmse_pp": 1.4015615929805096,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 13,
+                "expected_prefix_tokens": 3303.1875,
+                "expected_audit_tokens": 22210.07504493221,
+                "positive_loss_remaining_tokens": 31930.8125
+              },
+              {
+                "m": 4,
+                "strata": 22,
+                "rmse_pp": 1.371996061643627,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 22,
+                "expected_prefix_tokens": 4404.25,
+                "expected_audit_tokens": 21109.012544932204,
+                "positive_loss_remaining_tokens": 30829.75
+              },
+              {
+                "m": 5,
+                "strata": 34,
+                "rmse_pp": 1.3485455401543558,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 34,
+                "expected_prefix_tokens": 5505.3125,
+                "expected_audit_tokens": 20007.950044932208,
+                "positive_loss_remaining_tokens": 29728.6875
+              },
+              {
+                "m": 6,
+                "strata": 51,
+                "rmse_pp": 1.3205780139875298,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 51,
+                "expected_prefix_tokens": 6606.375,
+                "expected_audit_tokens": 18906.887544932208,
+                "positive_loss_remaining_tokens": 28627.625
+              },
+              {
+                "m": 7,
+                "strata": 71,
+                "rmse_pp": 1.306806844675089,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 71,
+                "expected_prefix_tokens": 7707.4375,
+                "expected_audit_tokens": 17805.82504493221,
+                "positive_loss_remaining_tokens": 27526.5625
+              },
+              {
+                "m": 8,
+                "strata": 96,
+                "rmse_pp": 1.2911880710267827,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 96,
+                "expected_prefix_tokens": 8808.5,
+                "expected_audit_tokens": 16704.762544932204,
+                "positive_loss_remaining_tokens": 26425.5
+              },
+              {
+                "m": 9,
+                "strata": 127,
+                "rmse_pp": 1.2775504011622951,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 127,
+                "expected_prefix_tokens": 9909.5625,
+                "expected_audit_tokens": 15603.700044932204,
+                "positive_loss_remaining_tokens": 25324.4375
+              },
+              {
+                "m": 10,
+                "strata": 164,
+                "rmse_pp": 1.2701183344136926,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 164,
+                "expected_prefix_tokens": 11010.625,
+                "expected_audit_tokens": 14502.637544932202,
+                "positive_loss_remaining_tokens": 24223.375
+              },
+              {
+                "m": 11,
+                "strata": 206,
+                "rmse_pp": 1.2678717695327244,
+                "saturated": 3,
+                "zero_rate": 0,
+                "positive_loss_strata": 206,
+                "expected_prefix_tokens": 12111.6875,
+                "expected_audit_tokens": 13401.575044932206,
+                "positive_loss_remaining_tokens": 23122.3125
+              },
+              {
+                "m": 12,
+                "strata": 256,
+                "rmse_pp": 1.2663501444518186,
+                "saturated": 3,
+                "zero_rate": 0,
+                "positive_loss_strata": 256,
+                "expected_prefix_tokens": 13212.75,
+                "expected_audit_tokens": 12300.512544932211,
+                "positive_loss_remaining_tokens": 22021.25
+              },
+              {
+                "m": 13,
+                "strata": 313,
+                "rmse_pp": 1.2744597885957447,
+                "saturated": 3,
+                "zero_rate": 0,
+                "positive_loss_strata": 313,
+                "expected_prefix_tokens": 14313.8125,
+                "expected_audit_tokens": 11199.450044932211,
+                "positive_loss_remaining_tokens": 20920.1875
+              },
+              {
+                "m": 14,
+                "strata": 378,
+                "rmse_pp": 1.2889561177875792,
+                "saturated": 5,
+                "zero_rate": 0,
+                "positive_loss_strata": 378,
+                "expected_prefix_tokens": 15414.875,
+                "expected_audit_tokens": 10098.387544932213,
+                "positive_loss_remaining_tokens": 19819.125
+              },
+              {
+                "m": 15,
+                "strata": 451,
+                "rmse_pp": 1.3103837087690198,
+                "saturated": 3,
+                "zero_rate": 7,
+                "positive_loss_strata": 444,
+                "expected_prefix_tokens": 16515.9375,
+                "expected_audit_tokens": 8997.325044932208,
+                "positive_loss_remaining_tokens": 18707.573197314756
+              },
+              {
+                "m": 16,
+                "strata": 533,
+                "rmse_pp": 1.3455283506689621,
+                "saturated": 4,
+                "zero_rate": 26,
+                "positive_loss_strata": 507,
+                "expected_prefix_tokens": 17617.0,
+                "expected_audit_tokens": 7896.262544932205,
+                "positive_loss_remaining_tokens": 17584.883101383493
+              },
+              {
+                "m": 17,
+                "strata": 624,
+                "rmse_pp": 1.397398575355068,
+                "saturated": 8,
+                "zero_rate": 60,
+                "positive_loss_strata": 564,
+                "expected_prefix_tokens": 18718.0625,
+                "expected_audit_tokens": 6795.200044932208,
+                "positive_loss_remaining_tokens": 16448.44349314802
+              },
+              {
+                "m": 18,
+                "strata": 724,
+                "rmse_pp": 1.4698771283563274,
+                "saturated": 7,
+                "zero_rate": 115,
+                "positive_loss_strata": 609,
+                "expected_prefix_tokens": 19819.125,
+                "expected_audit_tokens": 5694.13754493221,
+                "positive_loss_remaining_tokens": 15305.764410604545
+              },
+              {
+                "m": 19,
+                "strata": 831,
+                "rmse_pp": 1.580019260412687,
+                "saturated": 7,
+                "zero_rate": 192,
+                "positive_loss_strata": 639,
+                "expected_prefix_tokens": 20920.1875,
+                "expected_audit_tokens": 4593.075044932205,
+                "positive_loss_remaining_tokens": 14106.293221209096
+              },
+              {
+                "m": 20,
+                "strata": 942,
+                "rmse_pp": 1.7515435122849354,
+                "saturated": 3,
+                "zero_rate": 288,
+                "positive_loss_strata": 654,
+                "expected_prefix_tokens": 22021.25,
+                "expected_audit_tokens": 3492.0125449322063,
+                "positive_loss_remaining_tokens": 12812.03236434778
+              },
+              {
+                "m": 21,
+                "strata": 1056,
+                "rmse_pp": 2.0467019112149587,
+                "saturated": 0,
+                "zero_rate": 409,
+                "positive_loss_strata": 647,
+                "expected_prefix_tokens": 23122.3125,
+                "expected_audit_tokens": 2390.950044932209,
+                "positive_loss_remaining_tokens": 11455.535349911894
+              },
+              {
+                "m": 22,
+                "strata": 1165,
+                "rmse_pp": 2.6999101063529807,
+                "saturated": 0,
+                "zero_rate": 535,
+                "positive_loss_strata": 630,
+                "expected_prefix_tokens": 24223.375,
+                "expected_audit_tokens": 1289.8875449322072,
+                "positive_loss_remaining_tokens": 10101.392515265321
+              },
+              {
+                "m": 23,
+                "strata": 1263,
+                "rmse_pp": 6.8375556943151565,
+                "saturated": 0,
+                "zero_rate": 669,
+                "positive_loss_strata": 594,
+                "expected_prefix_tokens": 25324.4375,
+                "expected_audit_tokens": 188.8250449322075,
+                "positive_loss_remaining_tokens": 8705.161894733465
+              }
+            ]
+          }
+        },
+        "squad": {
+          "combined": {
+            "saving_pct": 54.03917994664725,
+            "expected_tokens": 67902.97515502389,
+            "corrected_rmse_pp": 0.5887268395815914,
+            "fixed_oracle_rmse_pp": 1.7606597632015621,
+            "best": {
+              "m": 8,
+              "strata": 140,
+              "rmse_pp": 1.3789999960852277,
+              "saturated": 0,
+              "zero_rate": 0,
+              "positive_loss_strata": 140,
+              "expected_prefix_tokens": 36935.25,
+              "expected_audit_tokens": 30967.725155023876,
+              "positive_loss_remaining_tokens": 110805.75
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 2.145316998572908,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 4616.90625,
+                "expected_audit_tokens": 63286.06890502387,
+                "positive_loss_remaining_tokens": 143124.09375
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 1.7819672607398362,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 9233.8125,
+                "expected_audit_tokens": 58669.16265502388,
+                "positive_loss_remaining_tokens": 138507.1875
+              },
+              {
+                "m": 3,
+                "strata": 15,
+                "rmse_pp": 1.6305724582626449,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 13850.71875,
+                "expected_audit_tokens": 54052.25640502387,
+                "positive_loss_remaining_tokens": 133890.28125
+              },
+              {
+                "m": 4,
+                "strata": 27,
+                "rmse_pp": 1.5201343229167812,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 27,
+                "expected_prefix_tokens": 18467.625,
+                "expected_audit_tokens": 49435.35015502389,
+                "positive_loss_remaining_tokens": 129273.375
+              },
+              {
+                "m": 5,
+                "strata": 43,
+                "rmse_pp": 1.452968388137441,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 43,
+                "expected_prefix_tokens": 23084.53125,
+                "expected_audit_tokens": 44818.44390502388,
+                "positive_loss_remaining_tokens": 124656.46875
+              },
+              {
+                "m": 6,
+                "strata": 68,
+                "rmse_pp": 1.4050188009199909,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 68,
+                "expected_prefix_tokens": 27701.4375,
+                "expected_audit_tokens": 40201.53765502387,
+                "positive_loss_remaining_tokens": 120039.5625
+              },
+              {
+                "m": 7,
+                "strata": 99,
+                "rmse_pp": 1.3817071189171668,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 99,
+                "expected_prefix_tokens": 32318.34375,
+                "expected_audit_tokens": 35584.63140502387,
+                "positive_loss_remaining_tokens": 115422.65625
+              },
+              {
+                "m": 8,
+                "strata": 140,
+                "rmse_pp": 1.3789999960852277,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 140,
+                "expected_prefix_tokens": 36935.25,
+                "expected_audit_tokens": 30967.725155023876,
+                "positive_loss_remaining_tokens": 110805.75
+              },
+              {
+                "m": 9,
+                "strata": 191,
+                "rmse_pp": 1.401619028252657,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 191,
+                "expected_prefix_tokens": 41552.15625,
+                "expected_audit_tokens": 26350.81890502388,
+                "positive_loss_remaining_tokens": 106188.84375
+              },
+              {
+                "m": 10,
+                "strata": 255,
+                "rmse_pp": 1.4565720627787084,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 255,
+                "expected_prefix_tokens": 46169.0625,
+                "expected_audit_tokens": 21733.91265502389,
+                "positive_loss_remaining_tokens": 101571.9375
+              },
+              {
+                "m": 11,
+                "strata": 329,
+                "rmse_pp": 1.5598966879431666,
+                "saturated": 0,
+                "zero_rate": 1,
+                "positive_loss_strata": 328,
+                "expected_prefix_tokens": 50785.96875,
+                "expected_audit_tokens": 17117.00640502387,
+                "positive_loss_remaining_tokens": 96902.28153131096
+              },
+              {
+                "m": 12,
+                "strata": 420,
+                "rmse_pp": 1.7432213825393919,
+                "saturated": 0,
+                "zero_rate": 2,
+                "positive_loss_strata": 418,
+                "expected_prefix_tokens": 55402.875,
+                "expected_audit_tokens": 12500.100155023878,
+                "positive_loss_remaining_tokens": 92292.91433275297
+              },
+              {
+                "m": 13,
+                "strata": 523,
+                "rmse_pp": 2.1098943414079723,
+                "saturated": 0,
+                "zero_rate": 5,
+                "positive_loss_strata": 518,
+                "expected_prefix_tokens": 60019.78125,
+                "expected_audit_tokens": 7883.193905023879,
+                "positive_loss_remaining_tokens": 87176.10368999543
+              },
+              {
+                "m": 14,
+                "strata": 642,
+                "rmse_pp": 3.1638400412274645,
+                "saturated": 0,
+                "zero_rate": 11,
+                "positive_loss_strata": 631,
+                "expected_prefix_tokens": 64636.6875,
+                "expected_audit_tokens": 3266.2876550238825,
+                "positive_loss_remaining_tokens": 81756.33500819199
+              }
+            ]
+          },
+          "veto4": {
+            "saving_pct": 33.903153311023374,
+            "expected_tokens": 97652.14226676094,
+            "corrected_rmse_pp": 0.32781103292575153,
+            "fixed_oracle_rmse_pp": 1.043129493211383,
+            "best": {
+              "m": 13,
+              "strata": 523,
+              "rmse_pp": 0.5051485763643164,
+              "saturated": 175,
+              "zero_rate": 5,
+              "positive_loss_strata": 518,
+              "expected_prefix_tokens": 60019.78125,
+              "expected_audit_tokens": 37632.361016760944,
+              "positive_loss_remaining_tokens": 87176.10368999543
+            },
+            "candidates": [
+              {
+                "m": 1,
+                "strata": 3,
+                "rmse_pp": 1.391657427999139,
+                "saturated": 0,
+                "zero_rate": 0,
+                "positive_loss_strata": 3,
+                "expected_prefix_tokens": 4616.90625,
+                "expected_audit_tokens": 93035.23601676093,
+                "positive_loss_remaining_tokens": 143124.09375
+              },
+              {
+                "m": 2,
+                "strata": 8,
+                "rmse_pp": 1.1025533186786654,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 8,
+                "expected_prefix_tokens": 9233.8125,
+                "expected_audit_tokens": 88418.32976676093,
+                "positive_loss_remaining_tokens": 138507.1875
+              },
+              {
+                "m": 3,
+                "strata": 15,
+                "rmse_pp": 0.9634067173976689,
+                "saturated": 1,
+                "zero_rate": 0,
+                "positive_loss_strata": 15,
+                "expected_prefix_tokens": 13850.71875,
+                "expected_audit_tokens": 83801.42351676093,
+                "positive_loss_remaining_tokens": 133890.28125
+              },
+              {
+                "m": 4,
+                "strata": 27,
+                "rmse_pp": 0.8557746704276036,
+                "saturated": 5,
+                "zero_rate": 0,
+                "positive_loss_strata": 27,
+                "expected_prefix_tokens": 18467.625,
+                "expected_audit_tokens": 79184.51726676096,
+                "positive_loss_remaining_tokens": 129273.375
+              },
+              {
+                "m": 5,
+                "strata": 43,
+                "rmse_pp": 0.7756729700034033,
+                "saturated": 11,
+                "zero_rate": 0,
+                "positive_loss_strata": 43,
+                "expected_prefix_tokens": 23084.53125,
+                "expected_audit_tokens": 74567.61101676091,
+                "positive_loss_remaining_tokens": 124656.46875
+              },
+              {
+                "m": 6,
+                "strata": 68,
+                "rmse_pp": 0.7099588656891113,
+                "saturated": 22,
+                "zero_rate": 0,
+                "positive_loss_strata": 68,
+                "expected_prefix_tokens": 27701.4375,
+                "expected_audit_tokens": 69950.70476676096,
+                "positive_loss_remaining_tokens": 120039.5625
+              },
+              {
+                "m": 7,
+                "strata": 99,
+                "rmse_pp": 0.6566010132216179,
+                "saturated": 35,
+                "zero_rate": 0,
+                "positive_loss_strata": 99,
+                "expected_prefix_tokens": 32318.34375,
+                "expected_audit_tokens": 65333.79851676094,
+                "positive_loss_remaining_tokens": 115422.65625
+              },
+              {
+                "m": 8,
+                "strata": 140,
+                "rmse_pp": 0.6127104491755515,
+                "saturated": 52,
+                "zero_rate": 0,
+                "positive_loss_strata": 140,
+                "expected_prefix_tokens": 36935.25,
+                "expected_audit_tokens": 60716.892266760915,
+                "positive_loss_remaining_tokens": 110805.75
+              },
+              {
+                "m": 9,
+                "strata": 191,
+                "rmse_pp": 0.5760776321795504,
+                "saturated": 73,
+                "zero_rate": 0,
+                "positive_loss_strata": 191,
+                "expected_prefix_tokens": 41552.15625,
+                "expected_audit_tokens": 56099.98601676093,
+                "positive_loss_remaining_tokens": 106188.84375
+              },
+              {
+                "m": 10,
+                "strata": 255,
+                "rmse_pp": 0.5477946447206932,
+                "saturated": 93,
+                "zero_rate": 0,
+                "positive_loss_strata": 255,
+                "expected_prefix_tokens": 46169.0625,
+                "expected_audit_tokens": 51483.07976676093,
+                "positive_loss_remaining_tokens": 101571.9375
+              },
+              {
+                "m": 11,
+                "strata": 329,
+                "rmse_pp": 0.5264721762979091,
+                "saturated": 115,
+                "zero_rate": 1,
+                "positive_loss_strata": 328,
+                "expected_prefix_tokens": 50785.96875,
+                "expected_audit_tokens": 46866.17351676096,
+                "positive_loss_remaining_tokens": 96902.28153131096
+              },
+              {
+                "m": 12,
+                "strata": 420,
+                "rmse_pp": 0.5120317778618991,
+                "saturated": 152,
+                "zero_rate": 2,
+                "positive_loss_strata": 418,
+                "expected_prefix_tokens": 55402.875,
+                "expected_audit_tokens": 42249.26726676095,
+                "positive_loss_remaining_tokens": 92292.91433275297
+              },
+              {
+                "m": 13,
+                "strata": 523,
+                "rmse_pp": 0.5051485763643164,
+                "saturated": 175,
+                "zero_rate": 5,
+                "positive_loss_strata": 518,
+                "expected_prefix_tokens": 60019.78125,
+                "expected_audit_tokens": 37632.361016760944,
+                "positive_loss_remaining_tokens": 87176.10368999543
+              },
+              {
+                "m": 14,
+                "strata": 642,
+                "rmse_pp": 0.5063678642879897,
+                "saturated": 199,
+                "zero_rate": 11,
+                "positive_loss_strata": 631,
+                "expected_prefix_tokens": 64636.6875,
+                "expected_audit_tokens": 33015.45476676093,
+                "positive_loss_remaining_tokens": 81756.33500819199
+              },
+              {
+                "m": 15,
+                "strata": 778,
+                "rmse_pp": 0.5184358995451056,
+                "saturated": 215,
+                "zero_rate": 32,
+                "positive_loss_strata": 746,
+                "expected_prefix_tokens": 69253.59375,
+                "expected_audit_tokens": 28398.54851676096,
+                "positive_loss_remaining_tokens": 73731.36585739919
+              },
+              {
+                "m": 16,
+                "strata": 931,
+                "rmse_pp": 0.5452502377794329,
+                "saturated": 229,
+                "zero_rate": 68,
+                "positive_loss_strata": 863,
+                "expected_prefix_tokens": 73870.5,
+                "expected_audit_tokens": 23781.642266760973,
+                "positive_loss_remaining_tokens": 65573.29314239814
+              },
+              {
+                "m": 17,
+                "strata": 1095,
+                "rmse_pp": 0.5944978652654873,
+                "saturated": 205,
+                "zero_rate": 123,
+                "positive_loss_strata": 972,
+                "expected_prefix_tokens": 78487.40625,
+                "expected_audit_tokens": 19164.736016760933,
+                "positive_loss_remaining_tokens": 58032.01145664788
+              },
+              {
+                "m": 18,
+                "strata": 1272,
+                "rmse_pp": 0.6795330058183411,
+                "saturated": 143,
+                "zero_rate": 210,
+                "positive_loss_strata": 1062,
+                "expected_prefix_tokens": 83104.3125,
+                "expected_audit_tokens": 14547.82976676094,
+                "positive_loss_remaining_tokens": 51078.02528733723
+              },
+              {
+                "m": 19,
+                "strata": 1463,
+                "rmse_pp": 0.8357819843538288,
+                "saturated": 71,
+                "zero_rate": 336,
+                "positive_loss_strata": 1127,
+                "expected_prefix_tokens": 87721.21875,
+                "expected_audit_tokens": 9930.923516760951,
+                "positive_loss_remaining_tokens": 44597.71062023136
+              },
+              {
+                "m": 20,
+                "strata": 1670,
+                "rmse_pp": 1.1732505095003036,
+                "saturated": 6,
+                "zero_rate": 504,
+                "positive_loss_strata": 1166,
+                "expected_prefix_tokens": 92338.125,
+                "expected_audit_tokens": 5314.017266760944,
+                "positive_loss_remaining_tokens": 38647.29808554603
+              },
+              {
+                "m": 21,
+                "strata": 1886,
+                "rmse_pp": 3.3444398656575434,
+                "saturated": 0,
+                "zero_rate": 708,
+                "positive_loss_strata": 1178,
+                "expected_prefix_tokens": 96955.03125,
+                "expected_audit_tokens": 697.1110167609461,
+                "positive_loss_remaining_tokens": 32985.04090915925
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "transfer": {
+    "extra": {
+      "votes_sha256": "b86623084a18fffc47ceea1b480f23d383002eaf0f7a2d8731ad0ef395da54c2",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "tasks": {
+        "nq": {
+          "combined": {
+            "pilot_saving_pct": 51.03683578896173,
+            "pilot_tokens": 174808,
+            "test_tokens": 506939,
+            "adaptive": {
+              "m": 6,
+              "fallback_rate": 0.6604681278874448,
+              "unseen_prefix_pct": 0.00411149072161308,
+              "saving_pct": 49.97628397895302,
+              "rmse_pp": 0.21343612171463697
+            },
+            "corrected": {
+              "saving_pct": 51.36546873498171,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.09926495968502638
+            },
+            "adaptive_net_saving_pct": 15.49323966790179,
+            "corrected_net_saving_pct_if_pilot_charged": 16.88242442393048
+          },
+          "veto4": {
+            "pilot_saving_pct": 7.099314391235458,
+            "pilot_tokens": 174808,
+            "test_tokens": 506939,
+            "adaptive": {
+              "m": 7,
+              "fallback_rate": 1.0,
+              "unseen_prefix_pct": 0.006563877559428171,
+              "saving_pct": 6.812439891791354,
+              "rmse_pp": 0.03139656113078139
+            },
+            "corrected": {
+              "saving_pct": 8.1832116523184,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.044298769105067075
+            },
+            "adaptive_net_saving_pct": -27.670604419259877,
+            "corrected_net_saving_pct_if_pilot_charged": -26.299832658732832
+          }
+        },
+        "squad": {
+          "combined": {
+            "pilot_saving_pct": 63.36028604798271,
+            "pilot_tokens": 103949,
+            "test_tokens": 322362,
+            "adaptive": {
+              "m": 5,
+              "fallback_rate": 0.3007104705988759,
+              "unseen_prefix_pct": 0.0,
+              "saving_pct": 63.712777720598496,
+              "rmse_pp": 0.8509585882773028
+            },
+            "corrected": {
+              "saving_pct": 63.84488633644694,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.3154923059023491
+            },
+            "adaptive_net_saving_pct": 31.466731350368754,
+            "corrected_net_saving_pct_if_pilot_charged": 31.5988399662172
+          },
+          "veto4": {
+            "pilot_saving_pct": 51.7861847559712,
+            "pilot_tokens": 103949,
+            "test_tokens": 322362,
+            "adaptive": {
+              "m": 6,
+              "fallback_rate": 0.4503005258371494,
+              "unseen_prefix_pct": 2.0599019486672435e-05,
+              "saving_pct": 52.351822417050776,
+              "rmse_pp": 0.5428320723828249
+            },
+            "corrected": {
+              "saving_pct": 50.54068845809749,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.1926546740675289
+            },
+            "adaptive_net_saving_pct": 20.105776046821035,
+            "corrected_net_saving_pct_if_pilot_charged": 18.29464208786775
+          }
+        }
+      }
+    },
+    "extra_smol": {
+      "votes_sha256": "2b794a4bb60d8139398bb37af2e9a69dff4c74f23bb34f0bcab785c171a1f9c9",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "tasks": {
+        "nq": {
+          "combined": {
+            "pilot_saving_pct": 51.12475043530294,
+            "pilot_tokens": 156503,
+            "test_tokens": 464407,
+            "adaptive": {
+              "m": 7,
+              "fallback_rate": 0.44543145889236874,
+              "unseen_prefix_pct": 0.009958635584330801,
+              "saving_pct": 51.077077027795646,
+              "rmse_pp": 0.3572800536007637
+            },
+            "corrected": {
+              "saving_pct": 52.186571807735284,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.13828976710011498
+            },
+            "adaptive_net_saving_pct": 17.377541921735663,
+            "corrected_net_saving_pct_if_pilot_charged": 18.4870367016753
+          },
+          "veto4": {
+            "pilot_saving_pct": 12.330550898752136,
+            "pilot_tokens": 156503,
+            "test_tokens": 464407,
+            "adaptive": {
+              "m": 12,
+              "fallback_rate": 1.0,
+              "unseen_prefix_pct": 0.03244436006031015,
+              "saving_pct": 11.818004083627848,
+              "rmse_pp": 0.08971754968715612
+            },
+            "corrected": {
+              "saving_pct": 13.198472691887787,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.05251571542158149
+            },
+            "adaptive_net_saving_pct": -21.881531022432135,
+            "corrected_net_saving_pct_if_pilot_charged": -20.501062414172196
+          }
+        },
+        "squad": {
+          "combined": {
+            "pilot_saving_pct": 54.03917994664725,
+            "pilot_tokens": 147741,
+            "test_tokens": 441057,
+            "adaptive": {
+              "m": 6,
+              "fallback_rate": 0.3782892658393238,
+              "unseen_prefix_pct": 0.004657438305936637,
+              "saving_pct": 54.15339476897982,
+              "rmse_pp": 0.7790139920370316
+            },
+            "corrected": {
+              "saving_pct": 55.51489585098422,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.3332953384963125
+            },
+            "adaptive_net_saving_pct": 20.656363772986104,
+            "corrected_net_saving_pct_if_pilot_charged": 22.0178648549905
+          },
+          "veto4": {
+            "pilot_saving_pct": 33.903153311023374,
+            "pilot_tokens": 147741,
+            "test_tokens": 441057,
+            "adaptive": {
+              "m": 8,
+              "fallback_rate": 0.6604110996401017,
+              "unseen_prefix_pct": 0.002419389698588809,
+              "saving_pct": 34.05004942711525,
+              "rmse_pp": 0.37258948774587025
+            },
+            "corrected": {
+              "saving_pct": 35.591196889088685,
+              "bias_pp": 0.0,
+              "rmse_pp": 0.18336339531279353
+            },
+            "adaptive_net_saving_pct": 0.5530184311215294,
+            "corrected_net_saving_pct_if_pilot_charged": 2.094165893094967
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 \section{Experiments}
 \subsection{Design}
-We ask whether natural completions save tokens relative to voluntary audits, whether the score adjustment helps at identical stopping times, and whether either result transfers to new benchmarks. We use archived generations so that the unseen full score is available for evaluation. We never deploy a stop rule on the order in which the archive happens to store answers.
+We ask whether natural completions save tokens relative to voluntary audits, whether the score adjustment helps at identical stopping times, and whether either result transfers to new benchmarks. We use archived generations and collect complete new pools so the experimenter knows the target. We never deploy a stop rule on the order in which the archive happens to store answers.
 
 \paragraph{PRICE.}
 We use MATH training questions \citep{math} with 64 answers each from Qwen2.5-1.5B-Instruct and Llama-3.2-3B-Instruct in the PRICE rollout release.\footnote{\url{https://huggingface.co/datasets/zach-wang/PRICE-rollouts}} After removing duplicates and overlaps with development questions, we order normalized prompts by hash. We use the first 1,000 for calibration and the next 6,000 in 12 groups of 500. Each model contributes two disjoint 32-slot blocks on the same questions, giving 48 correlated conditions. This split holds out questions from policy fitting. The questions may have appeared during model training.
@@ -124,6 +124,17 @@ We draw 4,096 independent terminal outcomes per condition and calculate Eq.~\ref
 
 \paragraph{A more conservative rule.}
 After observing the SuperGPQA failure we tested a four-vote lead, requiring fewer than four runner-up votes, through slot 31 without the zero-grade check. It saves 58.50\% with adjusted RMSE 0.422 pp and passes in all 56 conditions. Raw RMSE is still lower at 0.403 pp. This exploratory result illustrates the effect of changing the stopping schedule. It does not rescue the frozen rule. Appendix~\ref{app:transfer} reports the calibration experiments.
+
+\subsection{Does a four-vote lead transfer?}
+We carried both schedules forward unchanged. In 15 groups of 500 previously unused DeepScaleR questions with Qwen3-4B-Base completions, the four-vote rule passes in every group. Its adjusted RMSE is 0.273 pp at 27.85\% savings. ASC at 0.90 passes all 15 at 0.300 pp and 28.74\%. In 40 smaller contest conditions the four-vote rule passes 13 times and ASC at 0.95 passes 27 times. The original 16/32 rule illustrates why group size matters. Adjustment reduces error in all 15 DeepScaleR groups, but only two meet the tolerance. On all 7,890 questions the same adjustment reduces RMSE from 0.512 to 0.137 pp at 44.65\% savings.
+
+\paragraph{Beyond mathematical reasoning.}
+We generated 32 short answers per question for Qwen2.5-0.5B-Instruct and SmolLM2-1.7B-Instruct on 500 questions each from NQ-Open, OpenBookQA and SQuAD. The adjusted four-vote rule passes three of these six tests. On SQuAD it saves 51.79\% and 33.90\% with RMSEs of 0.364 and 0.328 pp. On NQ-Open the answers rarely agree enough to save even 13\%. On OpenBookQA the RMSE ranges from 0.040 to 0.696 pp. Adjustment lowers the four-vote error only on SmolLM2 OpenBookQA.
+
+Requiring an unbiased estimate changes the comparison. We match each rule's token cost with an independent audit after a fixed prefix, even allowing the control to choose the best prefix length in hindsight. Across the six tests, the four-vote rule has aggregate RMSE of 0.356 pp against 1.083 for this control. For the original 16/32 rule the errors are 0.590 and 1.601 pp. Appendix~\ref{app:qa} reports the individual results and scope of these comparisons.
+
+\paragraph{Larger evaluations on new questions.}
+For NQ-Open and SQuAD we then generated responses on 1,500 disjoint questions per task. The original 16/32 rule saves 55.73\% averaged across the two models and tasks. Adjustment reduces aggregate RMSE from 0.372 to 0.245 pp. A stratified audit fitted on the initial 500 questions saves 54.73\% at 0.613 pp, excluding pilot costs. The adjusted rule meets our criteria on all four evaluations. Splitting them into groups of 500 yields only six passes out of 12. Each of two pilot forecasts correctly predicts whether adjustment helps in five of eight comparisons across both rules, tying a constant prediction (Table~\ref{tab:followup}).
 
 \subsection{Operational costs and risks}
 \paragraph{One run can miss the target.}

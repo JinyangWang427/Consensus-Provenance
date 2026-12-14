@@ -15,30 +15,37 @@ RULES=(*KEYS,*(k+'_raw' for k in KEYS),'asc90','asc95','f2r')
 DESIGNS={k:dict(kind='pooled' if k in KEYS else 'raw',
                 weights={k.removesuffix('_raw'):1.},full=0.) for k in RULES}
 
-def encode(args):
+def encode(args,followup=False):
     from transformers.data.metrics import squad_metrics as sm
     from transformers import AutoTokenizer
     assert data.digest(Path(sm.__file__))==SQUAD
-    root=args.data/('smol' if args.smol else 'runs')
+    root=args.data/('extra' if followup else '')/('smol' if args.smol else 'runs')
+    width=4 if followup else 3
+    if followup:
+        from . import forecast as f, followup_generate as fg
     tok=AutoTokenizer.from_pretrained(args.model_dir,local_files_only=True,padding_side='left')
-    receipt=json.loads((root/'nq/000.json').read_text())['key']['info']
+    receipt=json.loads((root/'nq'/('0'*width+'.json')).read_text())['key']['info']
     assert receipt['model']==(s.REV if args.smol else '7ae557604adf67be50417f59c2c2f167def9a775')
     if args.smol:
         assert receipt['wrapper']==data.digest(Path(s.__file__)) and receipt['extension']==data.digest(s.PLAN)
     assert receipt['plan']==data.digest(g.PLAN) and receipt['code']==data.digest(Path(g.__file__))
     assert [receipt[k] for k in ('seed','K','cap','top_k','temp')]==[g.SEED,g.K,g.CAP,20,.8]
+    if followup:
+        assert receipt['forecast']==data.digest(f.OUT)
+        assert receipt['followup_plan']==data.digest(f.PLAN)
+        assert receipt['followup_code']==data.digest(Path(fg.__file__))
     eos=set(np.atleast_1d(receipt['eos']).tolist())
     assert tok.eos_token_id in eos
     batch=receipt['batch']
     votes=dict(model='HuggingFaceTB/SmolLM2-1.7B-Instruct' if args.smol else 'Qwen/Qwen2.5-0.5B-Instruct',
                collection=receipt,manifest=data.digest(g.SOURCES),normalizer=SQUAD,tasks={})
-    for task in g.TASKS:
-        rows=g.prompts(task,args.data,offline=True)
+    for task in (f.TASKS if followup else g.TASKS):
+        rows=(fg.questions if followup else g.prompts)(task,args.data,offline=True)
         order=sorted(rows,key=lambda x:len(tok.encode(x[1])))
         by_id={}
         for start in range(0,len(rows),batch):
             cur=order[start:start+batch]
-            rec=json.loads((root/task/f'{start:03d}.json').read_text())
+            rec=json.loads((root/task/f'{start:0{width}d}.json').read_text())
             assert rec['key']==dict(info=receipt,indices=[i for i,_,_ in cur],
                                      prompt_hash=[g.hashstr(x) for _,x,_ in cur])
             tokens=rec['tokens']
@@ -65,21 +72,21 @@ def encode(args):
         votes['tasks'][task]=[[i,by_id[i]] for i,_,_ in rows]
     return votes
 
-def evaluate(votes):
+def evaluate(votes,size=g.N,modes=('strict','flexible')):
     out=dict(model=votes['model'],tasks={})
-    for task in g.TASKS:
+    for task in votes['tasks']:
         ids,panels=zip(*votes['tasks'][task],strict=True)
-        assert len(ids)==len(set(ids))==g.N
+        assert len(ids)==len(set(ids))==size
         cls,y,tokens,ended=np.asarray(panels).transpose(2,0,1)
-        assert cls.shape==(g.N,g.K) and not np.any(y[cls<0])
+        assert cls.shape==(size,g.K) and not np.any(y[cls<0])
         assert np.isin(ended,[0,1]).all() and np.all(tokens[ended==0]==g.CAP)
         cell=out['tasks'][task]=dict(slots=int(cls.size),no_eos=int((ended==0).sum()))
-        for mode in ('strict','flexible'):
+        for mode in modes:
             ok=(cls>=0) & ((ended==1)|(mode=='flexible'))
             groups=np.where(ok,cls,-1)
             hits=ok&(y==1)
             d=pt.extract(groups,hits,tokens)
-            stats=pt.evaluate(d,DESIGNS)
+            stats=pt.evaluate(d,DESIGNS,size=size)
             stats.update(invalid=int((~ok).sum()),empty_panels=int((~ok.any(axis=1)).sum()),
                          positive=int(hits.sum()),decomposition={})
             for k in KEYS:

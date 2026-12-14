@@ -1,0 +1,36 @@
+{
+  "dataset": "mnoukhov/deepscaler-10k-qwen3-4b-base-32samples",
+  "files": {
+    "data/train-00000-of-00002.parquet": [
+      192244396,
+      "8d3230b16ed753a11f89728ba7c1a1a4aec9f09342159c1f2495ec9a1059104a"
+    ],
+    "data/train-00001-of-00002.parquet": [
+      194302717,
+      "407ad593f80d419f8f89b6035aa4b635cedefa102ce7eff6956d9ad586994637"
+    ]
+  },
+  "revision": "20d86f4cf7d17b6b49c122693b2400e997d5198f",
+  "upstream": {
+    "LICENSE": [
+      "https://raw.githubusercontent.com/hendrycks/math/985bdc1696e88e8643f081a0ff4719da39f2ae2a/LICENSE",
+      1070,
+      "8f6401fb0b1fbfcac17aac8d61e4e1b0d2de9aa190d8aa655fedc5fd783b2ace"
+    ],
+    "math_equivalence.py": [
+      "https://raw.githubusercontent.com/hendrycks/math/985bdc1696e88e8643f081a0ff4719da39f2ae2a/modeling/math_equivalence.py",
+      4471,
+      "c4101b1f51a2bb65665194aecd9f761d668c0c248a0350f196c2950e87488527"
+    ],
+    "tokenizer.json": [
+      "https://huggingface.co/Qwen/Qwen3-4B-Base/resolve/906bfd4b4dc7f14ee4320094d8b41684abff8539/tokenizer.json",
+      7031645,
+      "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    ],
+    "util.py": [
+      "https://raw.githubusercontent.com/hendrycks/math/985bdc1696e88e8643f081a0ff4719da39f2ae2a/modeling/dataset/util.py",
+      2522,
+      "9183a9ea7bce3c126ac33f993d21bf85cffbdb7bab10088216d286699c9e084a"
+    ]
+  }
+}

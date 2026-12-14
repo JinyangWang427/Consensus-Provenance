@@ -1,6 +1,6 @@
 # Reproducing the voting study
 
-Start at the repository root in Bash. The paper replays public response archives on CPU. They require no model weights, training run, GPU, API key or human labeling. You can verify the saved summaries before downloading any data. The full runs fetch several GB of inputs and execute selected, digest-checked upstream Python functions.
+Start at the repository root in Bash. The study replays public response archives and our own short-answer pools on CPU. Replaying the released records requires no model weights, GPU, API key or human labeling. Section 7 covers optional generation from scratch. You can verify the saved summaries before downloading any data. The full runs fetch several GB of inputs and execute selected, digest-checked upstream Python functions.
 
 **Fastest check, standard library only.** Run the same [archive verifier](verify_paper.py) used in continuous integration. It reconstructs the headline statistics from saved conditions. Verifying raw responses, simulated trajectories and bootstrap quantiles requires the replays below.
 
@@ -137,7 +137,73 @@ python3 -B -m maj.gsm_transfer --lock data/gsm-refit.json --out data/gsm-refit-r
 
 GSM8K-Platinum uses 726 calibration and 483 evaluation questions. The later transfer uses positions 65–96 on calibration questions and 129–160 and 161–192 on test questions, numbered from one. It compares flexible and explicit numerical answers under separate targets. Text lengths are re-encoded with the pinned tokenizer. The [lm-evaluation-harness comparison](https://github.com/EleutherAI/lm-evaluation-harness/tree/b733598568fde3afa0e008892f8e7bb18cd472b6) checks extraction conventions. The [OLMo audit](olmo_audit.md) documents repeated outputs across batches. Those panels cannot establish an independent-sampling claim.
 
-## 7. Paper and figures
+## 7. New source checks and new generations
+
+The [additional archive experiments](novel_archive.md) use the pinned MATH and Scorio sources. The [ASC checks](asc_transfer.md) reuse previously inspected prompts and report call savings. The [literature audit](related_audit.md) details the theoretical overlap. The [forecast plan](followup_protocol.md) separates the two stages of the new [short-answer experiment](fresh_qa.md). These plans are local records.
+
+~~~bash
+python3 -B -m maj.novel_archive
+RAYON_NUM_THREADS=8 TOKENIZERS_PARALLELISM=true python3 -B -m maj.novel_archive_deep
+python3 -B -m maj.asc_data
+python3 -B -m maj.asc_transfer --offline
+python3 -B -m maj.asc_transfer_duplicates --offline
+~~~
+
+### Offline replay without a model
+
+The six pilot groups and four follow-up groups have complete public slot records. The first four commands below use the standard library and independent combination counting. The remaining commands use the study environment. No network or GPU is needed. Per-slot records contain source row numbers, question-local class indices, binary grades, generated lengths and end flags. Strict scoring masks any slot without an end token. A negative class index denotes an invalid answer.
+
+~~~bash
+python3 -B -S -c 'from maj import fresh_review as f; f.verify()'
+python3 -B -S -m maj.fresh_controls
+python3 -B -S -m maj.fresh_adaptive
+python3 -B -S -m maj.followup_audit --public
+python3 -B -m maj.fresh_qa --replay
+python3 -B -m maj.fresh_qa --smol --replay
+python3 -B -m maj.forecast
+python3 -B -m maj.followup --replay
+python3 -B -m maj.followup --smol --replay
+python3 -B -m maj.qa_resample
+~~~
+
+### Optional regeneration from model weights
+
+Use a separate working copy for a new collection. Sampling can change with libraries, hardware and batching. The original pilot hashes are inputs to the forecast and to follow-up receipts. In a new copy move the archived forecast outside results before rebuilding it. Keep the original records for comparison. We used PyTorch 2.9.0, Transformers 4.57.1 and a single 96 GiB accelerator. Generation uses bfloat16 and SDPA. Smaller machines can run on CPU by switching the device option. CUDA collection checks exclusive availability using nvidia-smi. The native greedy test uses CPU float32. Reproduction of the headline conditional results uses the offline records above.
+
+~~~bash
+python3 -m pip install 'torch==2.9.0' 'transformers==4.57.1' 'tokenizers==0.22.2'
+python3 -B -m downstream.download data/dpo/model
+export SMOL_MODEL_DIR="$PWD/data/fresh/smol-model"
+python3 - <<'PY'
+import os
+from huggingface_hub import snapshot_download
+from maj.fresh_smol import REV, FILES
+snapshot_download("HuggingFaceTB/SmolLM2-1.7B-Instruct", revision=REV,
+                  local_dir=os.environ["SMOL_MODEL_DIR"], allow_patterns=list(FILES))
+PY
+python3 -B -m maj.fresh_qa_generate --device cuda:0
+python3 -B -m maj.fresh_smol --offline --device cuda:0 --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.fresh_qa
+python3 -B -m maj.fresh_qa --smol --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.fresh_review --raw
+python3 -B -m maj.fresh_review --raw --smol --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.fresh_native --offline --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.fresh_controls --write
+mv results/maj/forecast.json data/fresh/forecast-original.json
+python3 -B -m maj.forecast
+python3 -B -m maj.followup_generate --offline --device cuda:0
+python3 -B -m maj.followup_generate --offline --device cuda:0 --smol --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.followup
+python3 -B -m maj.followup --smol --model-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.followup_audit --smol-dir "$SMOL_MODEL_DIR"
+python3 -B -m maj.fresh_adaptive --write
+python3 -B -m maj.qa_resample --write
+~~~
+
+For the scoring and generation checks see the [native comparison](fresh_native.md), [independent counting implementation](fresh_review.md), [matched controls](fresh_controls.md) and [adaptive stratification](fresh_adaptive.md).
+
+
+## 8. Paper and figures
 
 The vector plots use the JSON archives and can be rebuilt without raw responses. Building the manuscript additionally needs a LaTeX installation with pdfLaTeX, BibTeX and latexmk.
 
@@ -165,3 +231,5 @@ The downloaders pin revisions and SHA-256 digests. Retain upstream terms and att
 | [GSM8K-Platinum generations](https://huggingface.co/datasets/mnoukhov/gsm8k-platinum-qwen2.5-0.5b-base-1024samples/tree/3a2e3cf96cd48d6c2586854cfd920f242e390f8b) and [official references](https://huggingface.co/datasets/madrylab/gsm8k-platinum/tree/e762492455a1cf7967de89f05b6bef72fc713b66) | We verify the label inventory and re-encode responses with [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B/tree/060db6499f32faf8b98477b0a26969ef7d8b9987). Consult the source cards before redistribution. |
 | [OLMo rollout manifest](mt_sources.json) | Three reasoning-cues releases under CC BY 4.0. The code checks source metrics and groups equal extracted answers. |
 | [ASC archive loader](asc_data.py), [upstream voting checks](check_upstream.py), [PPAT adapter](ppat.py) and [GLIDE adapter](cost_opt.py) | Original code and archives retain their own terms. The scripts fetch only the selected code or distributions and keep their local copies in the ignored cache. |
+| [NQ-Open, OpenBookQA and SQuAD input pins](fresh_qa_sources.json) | [Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674) direct generations. The public records omit raw text and token IDs. |
+| [DeepScaleR archive and MATH code](novel_archive_deep_sources.json) | Derived aggregates only. Full cost is re-encoded from completion text. |

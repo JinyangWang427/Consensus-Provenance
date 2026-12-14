@@ -1,0 +1,33 @@
+\section{Worst-case limits on savings}
+\label{app:bounds}
+Consider valid, equal-cost slots with deterministic grades. The only way to learn a slot's contents is to read it. We hold all visible metadata fixed. Randomness includes reveal order, private coins and any randomization of an output.
+
+\paragraph{Hard cap.}
+No integrable estimator unbiased on every pool can always stop short of $K$ reads for $K\geq3$. To see this, let bit $x_j=1$ encode a correct answer A in slot $j$. A zero encodes a distinct wrong answer B$_j$. For $h=\sum_jx_j$ the true score is
+\[
+ f(h)=\begin{cases}
+ 0 & h=0,\\
+ 1/K & h=1,\\
+ 1 & h\geq2 .
+ \end{cases}
+\]
+Use a decision-tree argument related to query complexity in expectation \citep{query}. Fix all randomness. With a hard cap of $K-1$, every leaf has at least one unread bit. Flipping it pairs identical outputs with opposite signs in $\sum_x(-1)^{\sum_j x_j} T(x)$. The sum is zero even after averaging over randomness, including for signed estimates. But the same sum for $f$ is $K-2$. Thus some pool requires positive probability of completion. This argument alone places no quantitative lower bound on expected cost.
+
+\paragraph{Expected cost under uniform risk control.}
+Suppose independent local estimators $T_i$ are each unbiased on every pool. Their mean must have RMSE at most $\epsilon$ on \emph{every} collection of $n$ pools. There exists a collection where the average number of distinct slots read per question is at least
+\begin{equation}
+ (K-1)\frac{\delta^2}{\delta^2+4n\epsilon^2},
+ \qquad \delta=1-1/K .
+ \label{eq:costbound}
+\end{equation}
+For each question start from the pool with one A and $K-1$ different wrong answers. Changing any one of these wrong slots to A changes the score by $\delta$. Let $v_i$ be the largest variance over this base pool and its $K-1$ neighbors. The maximizing pools can be chosen simultaneously, hence $\sum_i v_i\leq n^2\epsilon^2$.
+
+Couple the base pool and a neighbor with the same random bits. The two trajectories agree until the changed slot is read. Let $H$ be that read event and $D$ the neighbor's estimate minus the base estimate. Unbiasedness and Cauchy--Schwarz give
+\begin{align*}
+ \delta^2&=(\E[D\ind_H])^2\\
+ &\leq\Pr(H)\E[D^2]\\
+ &\leq\Pr(H)(\delta^2+4v_i).
+\end{align*}
+The final step uses $\sqrt{\V(D)}\leq2\sqrt{v_i}$. Summing the inclusion probabilities on the base pool over wrong slots gives a lower bound for that question. Average over questions and apply convexity of $v\mapsto\delta^2/(\delta^2+4v)$ to obtain Eq.~\ref{eq:costbound}.
+
+For $K=32$, $n=500$ and $\epsilon=0.005$, this gives 29.43 reads, allowing at most 8.03\% savings on that collection. The bound permits different local rules. It does not cover joint sampling across questions, biased estimators or restrictions to a particular distribution of pools. Our empirical tolerance is measured separately on each observed benchmark. It is not a uniform guarantee.

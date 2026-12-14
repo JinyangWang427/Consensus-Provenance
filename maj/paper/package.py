@@ -43,7 +43,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     software={'README.md':b'# Anonymous voting score artifact\n\nStart with [the reproduction guide](maj/REPRODUCE.md). Extract both archives into this folder. Run python3 -B -m maj.verify_paper from here.\n'}
     scores={}
-    for name in run('git','ls-files','-z','maj','results/maj','requirements.txt').decode().split('\0'):
+    for name in run('git','ls-files','-z','maj','results/maj','requirements.txt','downstream/download.py').decode().split('\0'):
         if not name or name in {'maj/paper/package.py','maj/site_data.py'}:
             continue
         path=ROOT/name

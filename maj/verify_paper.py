@@ -404,6 +404,8 @@ def main():
     price_costs(price)
     active_checks(price)
     lite_controls(external['lite'])
+    from . import verify_extensions
+    verify_extensions.check()
     print('Verified archived summaries, paired gains, upstream pins and calibration bills.')
 
 
