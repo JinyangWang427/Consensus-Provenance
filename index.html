@@ -46,10 +46,17 @@
 <tbody><tr><th>MATH · PRICE</th><td>500</td><td>59.46%</td><td>0.616</td><td class="good">0.431</td><td>47 / 48</td></tr>
 <tr><th>SuperGPQA</th><td>500</td><td>66.94%</td><td>0.616</td><td class="bad">0.660</td><td>9 / 56</td></tr>
 <tr><th>Math contests</th><td>30</td><td>61.12%</td><td>1.701</td><td class="bad">1.823</td><td>22 / 160</td></tr>
+<tr><th>DeepScaleR</th><td>500</td><td>44.63%</td><td>0.713</td><td class="good">0.545</td><td>15 / 15</td></tr>
+<tr><th>NQ-Open + SQuAD</th><td>1,500</td><td>55.73%</td><td>0.372</td><td class="good">0.245</td><td>4 / 4</td></tr>
 </tbody></table></div>
 <p class="minor">RMSE in percentage points, conditional on fixed responses. Conditions share prompts. Savings measure expected generation tokens in replay. They exclude grading and scheduling time. No increase in model capability is implied.</p>
 </section>
-<section class="row" id="resources"><div><div class="eyebrow">Resources &nbsp; / &nbsp; 04</div><h2>Check the evidence</h2></div><div><p>All results can be examined without generating new answers. Run the archive checks with Python from the repository root.</p>
+<section class="row" id="fresh"><div><div class="eyebrow">New answers &nbsp; / &nbsp; 04</div><h2>Does it travel across tasks?</h2></div><div>
+<p>We collected 288,000 short answers from Qwen2.5-0.5B-Instruct and SmolLM2-1.7B-Instruct. On the first six groups of 500 questions, the 16/32 rule reached both targets only three times.</p>
+<p>We then tested both models on 1,500 new questions each from NQ-Open and SQuAD. All four evaluations saved at least 25% of tokens at an RMSE of at most 0.5 percentage points. Splitting those same questions into groups of 500 gave six passes out of twelve.</p>
+<p class="minor">The full NQ-Open scores were just 3.09% and 7.06%. Reporting small absolute error alone can hide large relative errors.</p>
+<div class="sources"><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/fresh_qa.md">Short-answer results and forecasts ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/fresh_adaptive.md">Stratified audits ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/novel_archive.md">Mathematics transfer ↗</a></div></div></section>
+<section class="row" id="resources"><div><div class="eyebrow">Resources &nbsp; / &nbsp; 05</div><h2>Check the evidence</h2></div><div><p>All results can be examined without generating new answers. Run the archive checks with Python from the repository root.</p>
 <pre><code>python3 -B -m maj.verify_paper</code></pre>
 <div class="sources"><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/ppat.md">PPAT and LURE comparisons ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/cost_opt.md">Adaptive audit controls ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/holdout.md">External validation ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/blob/main/maj/parser_price.md">Answer parser audit ↗</a><a href="https://github.com/JinyangWang427/Consensus-Provenance/tree/main/results/maj">Machine-readable results ↗</a></div></div></section></main>
 <footer class="wrap">Consensus Provenance &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; Research draft <a href="#top">Back to top ↑</a></footer>
