@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]/'results/maj'
 EXTRAS = ('parser_audit','compare_audit','olmo_audit','price_transfer','price_checks',
-          'price_batch','price_frontier','price_risk','gsm_policy','gsm_transfer')
+          'price_batch','price_frontier','price_risk','gsm_policy','gsm_transfer','repeat_frontier')
 
 
 def close(a,b):
@@ -50,6 +50,31 @@ def check(root=ROOT):
     assert transfer['split']==traces['split'] and transfer['split']['blocks']==12
     risk=read('price_risk')
     frontier=read('price_frontier')
+    repeats=read('repeat_frontier')
+    assert repeats['native_checks']==48*16*9
+    rows=[]
+    for model in ('qwen','llama'):
+        cells=repeats['models'][model]['cells']
+        assert len(cells)==24
+        rows.extend(cells)
+        for trial,old in zip(cells,frontier['models'][model]['cells'],strict=True):
+            assert (trial['start'],trial['index'])==(old['start'],old['index'])
+            ref=transfer['models'][model]['blocks']['original'+str(trial['start'])]['cells'][trial['index']]['methods']
+            for metric in ('saving_pct','rmse_pp'):
+                close(trial['raw']['repeat2'][metric],ref['f2r'][metric])
+                close(trial['raw']['combined'][metric],ref['combined'][metric])
+            for key,baseline in [('all_matched','matched'),('all_half','half')]:
+                assert trial[key]['saving_pct']>=old[baseline]['saving_pct']-1.e-8
+                limit=old['combined']['rmse_pp'] if key=='all_matched' else .5
+                assert trial[key]['rmse_pp']<=limit+1.e-8
+    for k in ('combined',*(f'repeat{i}' for i in range(2,11))):
+        summary=repeats['summary'][k]
+        close(summary['saving_pct'],sum(v['raw'][k]['saving_pct'] for v in rows)/48)
+        close(summary['rms_pp'],sqrt(sum(v['raw'][k]['rmse_pp']**2 for v in rows)/48))
+    for k in ('repeat_matched','all_matched','all_half'):
+        gains=[v['raw']['combined']['saving_pct']-v[k]['saving_pct'] for v in rows]
+        close(repeats['summary'][k]['mean_gain_pp'],sum(gains)/48)
+        assert repeats['summary'][k]['cheaper']==sum(v>1.e-8 for v in gains)
     assert frontier['threshold_checks']==5760 and risk['trials']==10000
     for model in ('qwen','llama'):
         b=batch['models'][model]['aggregated']

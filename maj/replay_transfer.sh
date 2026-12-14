@@ -15,6 +15,7 @@ python3 -B -m maj.price_transfer --data "$data" --out "$out/price_transfer.json"
 for mod in price_checks price_batch price_frontier price_risk; do
     python3 -B -m "maj.$mod" --data "$data" --reference "$out/price_transfer.json" --out "$out/$mod.json" "${@:3}"
 done
+python3 -B -m maj.repeat_frontier --data "$data" --reference "$out" --out "$out/repeat_frontier.json" "${@:3}"
 for mod in olmo_audit compare_audit; do
     python3 -B -m "maj.$mod" --data "$data" --out "$out/$mod.json" "${@:3}"
 done

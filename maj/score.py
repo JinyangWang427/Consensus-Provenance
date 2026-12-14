@@ -16,6 +16,11 @@ from operator import index
 def trigger(rule, a, b):
     if rule == 'f2r':
         return a >= 2
+    if rule.startswith('repeat') and rule[6:].isdigit():
+        m=int(rule[6:])
+        if m<2:
+            raise ValueError('at least two repetitions required')
+        return a>=m
     if rule.startswith('veto'):
         d=int(rule[4:])
         if d < 2:
